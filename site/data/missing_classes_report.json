@@ -53,7 +53,8 @@
     "demand_tariffs_missing_thresholds": [
       "Medium Commercial (Rate 3.3)",
       "Large Commercial - Primary (Rate 4.1)",
-      "Industrial - Primary (Rate 5.1)"
+      "Industrial - Primary (Rate 5.1)",
+      "Medium Commercial (Rate 3.3)"
     ]
   },
   {
@@ -274,7 +275,8 @@
     "demand_tariffs_missing_thresholds": [
       "General Service (Commercial) — Snare Zone (Yellowknife)",
       "General Service — Taltson Zone",
-      "Large General Service — Taltson Zone"
+      "Large General Service — Taltson Zone",
+      "General Service — Thermal Zone"
     ]
   },
   {
