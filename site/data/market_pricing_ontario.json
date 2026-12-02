@@ -24,8 +24,8 @@
       2025,
       2026
     ],
-    "generated_at": "2026-11-26T16:52:44Z",
-    "as_of": "2026-11-26",
+    "generated_at": "2026-12-02T01:45:39Z",
+    "as_of": "2026-12-02",
     "change_date": "2025-05-01",
     "eras": [
       {
@@ -569,7 +569,12 @@
         "reason": "No validated hourly legacy HOEP values: the IESO yearly hourly HOEP report for the final, partial year does not reproduce the HOEP Monthly Averages report for this month (or no hourly report exists), so the month's hours are left out of the heatmap and its monthly values come from the HOEP Monthly Averages report."
       }
     ],
-    "incomplete_months": [],
+    "incomplete_months": [
+      {
+        "month": "2026-11",
+        "reason": "energy not validated (not in the IESO monthly table); no Class B GA actual rate published (latest: SecondEstimateRate)"
+      }
+    ],
     "revisions": [],
     "ga_adjustments": [
       {
@@ -1105,7 +1110,7 @@
         "unit": "$/MWh",
         "tolerance": 0.01,
         "months_checked": 3,
-        "max_abs_difference": 0.0083,
+        "max_abs_difference": 0.0084,
         "months": [
           {
             "month": "2026-08",
@@ -1128,9 +1133,9 @@
           {
             "month": "2026-10",
             "hours": 744,
-            "computed": 54.7383,
+            "computed": 54.7384,
             "published": 54.73,
-            "difference": 0.0083,
+            "difference": 0.0084,
             "da_ozp": "pass",
             "lfda": "pass"
           }
@@ -1188,7 +1193,8 @@
           "2026-08": "PUB_GlobalAdjustment_202608_v3.xml",
           "2026-09": "PUB_GlobalAdjustment_202609_v3.xml",
           "2026-10": "PUB_GlobalAdjustment_202610_v3.xml",
-          "2026-11": "PUB_GlobalAdjustment_202611_v1.xml"
+          "2026-11": "PUB_GlobalAdjustment_202611_v2.xml",
+          "2026-12": "PUB_GlobalAdjustment_202612_v1.xml"
         }
       }
     },
@@ -6680,7 +6686,7 @@
       "day_type": "weekday",
       "hour": 6,
       "hours_count": 88,
-      "avg_energy_price": 0.068557,
+      "avg_energy_price": 0.068558,
       "avg_ga_class_b": 0.070715,
       "combined": 0.139272,
       "hours_hoep": 66,
@@ -6814,7 +6820,7 @@
       "hours_count": 88,
       "avg_energy_price": 0.054661,
       "avg_ga_class_b": 0.070715,
-      "combined": 0.125375,
+      "combined": 0.125376,
       "hours_hoep": 66,
       "hours_oemp": 22
     },
