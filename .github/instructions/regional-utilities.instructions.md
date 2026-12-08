@@ -157,12 +157,15 @@ known copies, decided 2026-11-18, have a note but no review date.)
 - **Naka Power** (formerly Northland Utilities; batch 18 continued, 2026-11-19): the PUB-approved Rate
   Schedule linked from the rates page once per zone tab. Both links must name the same document, and
   its date must equal the newest date printed in the schedule.
-  - Base rows must add up to each printed Total. Thermal Zone General Service fails closed: it prints
-    a $14.00/kW demand charge with a $10.00/kW total.
+  - Base rows must add up to each printed Total. Thermal Zone General Service failed closed until the
+    October 1, 2026 edition (a $14.00/kW demand charge with a $10.00/kW total); that edition prints a
+    $14.00/kW total, so it is stored and maps to the NT small-commercial model as one of Naka's zones.
   - Each rider a class lists comes from its zone's table: cents-per-kWh riders per kWh (credits as
     rebates); percentage riders and the Yellowknife franchise tax as `%` components.
   - The rate-update notice for the same date decides confidence: interim rider changes are medium
-    confidence, with a ledger monitor for the final 2026-2028 GRA.
+    confidence, with a ledger monitor for the final 2026-2028 GRA. A later edition without its own
+    notice keeps the interim label on records that still bill riders dated on the older interim notice
+    (the October 1, 2026 edition changed only the GREP and TPSP pages).
   - The TPSP first-block price and the GREP reference rates are conditional alternatives; the Cost of
     Living Subsidy publishes no value.
   - No seed fallback and no last-known copy: riders change several times a year.

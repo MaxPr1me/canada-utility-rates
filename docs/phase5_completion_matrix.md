@@ -354,7 +354,7 @@ and stored live on November 19:
 
 | Utility | Prov. | Stored (Nov 19) | Classes | Held back or excluded |
 |---|---|---|---|---|
-| Naka Power Utilities (NWT) | NT | 6 live (interim riders, medium) | Snare residential and GS; Taltson residential, GS and LGS; Thermal residential | Thermal GS source-blocked ($14.00/kW demand vs $10.00/kW total); lighting, Taltson interruptible, Hay River wheeling |
+| Naka Power Utilities (NWT) | NT | 6 live (interim riders, medium); 7 since December 2 | Snare residential and GS; Taltson residential, GS and LGS; Thermal residential; Thermal GS from the October 1, 2026 edition | Thermal GS was source-blocked until that edition ($14.00/kW demand vs a $10.00/kW total); lighting, Taltson interruptible, Hay River wheeling |
 | City of Medicine Hat Electric Utility | AB | 5 live | 1.1, 3.1, 3.3 (monthly default rate), 4.1, 5.1 (fixed rate to December 31, 2026) | Farm, temporary, irrigation, unmetered, lighting; MCAF a note |
 | City of Lethbridge Electric Utility | AB | 8 live | 991, 992, 994, 995, 996, 997; City Rate of Last Resort (RoLR-Res, RoLR-SB) | 998-1000; Rider A a note; undefined "RDS" price source-blocked |
 | City of Red Deer Electric Light & Power | AB | 8 live | 61, 63, 64, 78; Rate of Last Resort RRT-61/63/64/78 | 81-83; Local Access Fee a note |

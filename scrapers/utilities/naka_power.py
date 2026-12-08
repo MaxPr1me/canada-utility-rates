@@ -12,15 +12,18 @@ https://www.nakapower.com/en-ca/customer-billing-rates/rates-regulations.html as
 newest date printed in the schedule. The schedule prints each class's base rates (dated 2012 or 2016) and the
 riders as dated zone tables. Every component keeps its own date; a record takes its latest component's date.
 
-- Base rows must add up to each printed Total, column by column. The Thermal Zone General Service schedule has
-  printed a $14.00/kW demand charge with a $10.00/kW total since at least January 2026, so it fails closed.
+- Base rows must add up to each printed Total, column by column. Until the October 1, 2026 edition the Thermal
+  Zone General Service schedule printed a $14.00/kW demand charge with a $10.00/kW total, so it failed closed; the
+  October edition prints a $14.00/kW total and the class is stored.
 - Riders: every rider a class lists is looked up in its zone's table. Cents-per-kWh riders are stored per kWh
   (credits as rebates, as for NL Hydro); percentage riders and the Snare Zone franchise tax are stored as
   percentages of the revenue the schedule names, never converted to per-unit prices. Riders printed at zero or
   without a rate are named in the notes only.
 - Confidence: Naka's rate-update notice linked from the same page says whether the edition's rider changes
   are interim. The July 1, 2026 changes are "interim refundable rates" pending the 2026-2028 GRA, so records are
-  medium confidence; when the notice is missing or names another date, they stay medium with a note.
+  medium confidence; when the notice is missing or names another date, they stay medium with a note. A later
+  edition that still bills riders dated on an older interim notice keeps the interim label (the October 1, 2026
+  edition kept every July 1 rider).
 - GNWT programs for non-government customers are conditional alternatives, never folded into the base price
   (as for NTPC): the Territorial Power Subsidy Program first-block price (Taltson and Thermal residential) and
   the GNWT Rate Equalization Program reference rates (Thermal Zone). The Cost of Living Subsidy publishes no
@@ -30,7 +33,7 @@ Scope: residential and general service in each zone, plus Taltson Large General 
 sentinel lighting, Taltson interruptible service (priced case by case under contract) and the Hay River
 transmission wheeling charge (a wholesale charge to NTPC). No seed fallback: a failed source returns no
 records. No last-known copy either: riders change several times a year, so a stale copy would misstate prices.
-Territories are not modelled yet.
+The territorial models (method 7T-1) read these records through data/models/crosswalk.json.
 """
 
 from __future__ import annotations
@@ -411,6 +414,14 @@ def parse_schedule(pages: list[DocumentPage], source_url: str, today: Optional[d
                   "rider changes are interim was not confirmed.")
     else:
         status = ""
+    # A later edition can keep an interim notice's riders unchanged (the October 1, 2026 edition changed only the
+    # GREP and TPSP pages and kept every July 1 rider), so a record still billing riders dated on an older interim
+    # notice stays labelled interim; its own edition's changes remain unconfirmed.
+    carried = update[0] if update and update[1] and interim is None and update[0] < edition else None
+    carried_status = (f"Interim: Naka's rate-update notice for {carried} calls that date's rider changes interim "
+                      "refundable rates approved by the Public Utilities Board pending its final decision, and this "
+                      f"edition (effective {edition}) still bills the riders dated {carried}; no notice was found "
+                      "for the edition's own changes (medium confidence).") if carried else ""
     communities = _communities(pages)
     rejections: dict[str, str] = {}
     records: list[TariffRecord] = []
@@ -445,9 +456,11 @@ def parse_schedule(pages: list[DocumentPage], source_url: str, today: Optional[d
         zone = section["zone"]
         places = communities.get(zone, [])
         application = _between(section["text"], "Application", ("\nRates",))
+        record_status = carried_status if carried and any(
+            c.effective_date == carried for c in rider_parts) else status
         notes = [f"NWT Public Utilities Board-approved Naka Power Utilities (NWT) rate schedule (edition effective "
                  f"{edition}), {ZONE_LABELS[zone]}" + (f": {', '.join(places)}." if places else "."),
-                 f"Base rates effective {section['date']}; each rider keeps its own date.", status, *base_notes,
+                 f"Base rates effective {section['date']}; each rider keeps its own date.", record_status, *base_notes,
                  *rider_notes]
         if "minimum monthly charge is the Customer Charge" in " ".join(section["text"].split()):
             notes.append("The minimum monthly charge is the Customer Charge (a floor, not an additional charge).")

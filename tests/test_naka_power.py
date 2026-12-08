@@ -72,6 +72,44 @@ def test_thermal_general_service_fails_closed_on_its_printed_total():
     assert rejections == {"THERMAL-GS": "Demand Charge $14.00 / kW does not equal the printed total $10.00 / kW"}
 
 
+OCTOBER = json.loads((Path(__file__).parent / "fixtures" / "naka_power_schedule_2026-10-01.json")
+                     .read_text(encoding="utf-8"))
+
+
+def _october(update=INTERIM):
+    pages = [DocumentPage(p["page_number"], p["text"]) for p in OCTOBER["pages"]]
+    records, rejections = nk.parse_schedule(pages, OCTOBER["source_url"], today=date(2026, 12, 8),
+                                            label_date="2026-10-01", update=update)
+    return {r.tariff_code: r for r in records}, rejections
+
+
+def test_october_edition_stores_thermal_general_service_once_its_total_matches():
+    records, rejections = _october()
+    assert rejections == {}
+    assert list(records)[-1] == "THERMAL-GS" and records["THERMAL-GS"].effective_date == "2026-10-01"
+    thermal = records["THERMAL-GS"]
+    assert [(c.component_name, c.charge_value, c.charge_unit) for c in thermal.components[:5]] == [
+        ("Demand Charge", 14.0, "$/kW/month"),
+        ("Supply Charge — First 200 kWh/kW", 0.3694, "$/kWh"), ("Supply Charge — Balance", 0.2615, "$/kWh"),
+        ("Fuel Charge — First 200 kWh/kW", 0.3165, "$/kWh"), ("Fuel Charge — Balance", 0.3165, "$/kWh")]
+    assert "loads over 50 kW" in thermal.notes
+    grep = [c for c in thermal.components if "GREP" in c.component_name]
+    assert [(c.charge_value, c.charge_unit) for c in grep] == [(8.0, "$/kW/month"), (0.7275, "$/kWh")]
+
+
+def test_a_later_edition_keeps_the_interim_label_of_the_riders_it_still_bills():
+    records, _ = _october()
+    assert len(records) == 7
+    for record in records.values():
+        assert record.confidence == "medium"
+        assert "interim refundable rates" in record.notes
+        assert "this edition (effective 2026-10-01) still bills the riders dated 2026-07-01" in record.notes
+    final, _ = _october(update=("2026-07-01", False))
+    assert all("not confirmed" in r.notes and "interim refundable" not in r.notes for r in final.values())
+    assert nk.find_schedule(OCTOBER["rates_page_html"], OCTOBER["rates_page_url"]) == (OCTOBER["source_url"],
+                                                                                        "2026-10-01")
+
+
 def test_gnwt_programs_are_conditional_alternatives_for_non_government_customers():
     records, _ = _parse()
     assert not any("TPSP" in c.component_name for c in records["SNARE-RES"].components)

@@ -42,7 +42,11 @@ def test_every_record_is_mapped_or_excluded_with_the_owner_decisions():
     assert {key for key, reason in excluded.items() if reason == "territory_planned_later"} == {
         ("Naka Power Utilities (NWT)", "TALTSON-LGS")}
     assert {code for (utility, code), o in outcomes.items() if utility == "Naka Power Utilities (NWT)" and o["model"]} \
-        == {"SNARE-RES", "TALTSON-RES", "THERMAL-RES", "SNARE-GS", "TALTSON-GS"}
+        == {"SNARE-RES", "TALTSON-RES", "THERMAL-RES", "SNARE-GS", "TALTSON-GS", "THERMAL-GS"}
+    # Thermal general service (October 1, 2026 edition) is one of Naka's zones in the small-commercial model.
+    thermal = outcomes[("Naka Power Utilities (NWT)", "THERMAL-GS")]
+    assert (thermal["rule_id"], thermal["zone"], thermal["model"]["size_band"]) == (
+        "nt-naka-gs-thermal", "other", ["commercial_small"])
     assert excluded[(MEDICINE_HAT, "3.1")] == excluded[(MEDICINE_HAT, "3.3")] == "eligibility_unpublished"
     assert excluded[(LETHBRIDGE, "992")] == excluded[(LETHBRIDGE, "995")] == "no_reference_level"
     assert {key for key, reason in excluded.items() if reason == "paired_retail_component"} == {
