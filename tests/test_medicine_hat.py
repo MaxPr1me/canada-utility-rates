@@ -70,6 +70,19 @@ def test_large_customers_use_the_fixed_term_rate_and_fail_closed_after_it():
     assert rejections["4.1"] == "no Large Commercial/Industrial default energy rate in effect today"
 
 
+def test_a_next_fixed_term_printed_beside_the_current_one_is_taken_from_its_start():
+    # Owner decision 41 (find new terms by themselves); every printed row must still be readable.
+    row = ('<tr><td>2027-2028 (Under the new ROLR Regulation, this fixed rate is expected to remain in place '
+           'until December 31, 2028.)</td><td>$0.10850/kWh</td></tr>\n</tbody>')
+    two_terms = HTML.replace("$0.12025/kWh</td>\n</tr>\n</tbody>", "$0.12025/kWh</td>\n</tr>\n" + row, 1)
+    assert two_terms != HTML
+    assert mh.parse_energy_page(two_terms, TODAY)["large"]["rate"] == 0.12025
+    january = two_terms.replace("November 2026", "January 2027", 1)
+    large = mh.parse_energy_page(january, date(2027, 1, 2))["large"]
+    assert (large["rate"], large["start"], large["end"]) == (0.1085, "2027-01-01", "2028-12-31")
+    assert mh.parse_energy_page(two_terms.replace("$0.10850/kWh", "to be announced", 1), TODAY)["large"] is None
+
+
 def test_current_rate_must_equal_the_month_row():
     with pytest.raises(ValueError, match="does not equal"):
         mh.parse_energy_page(HTML.replace("$0.07000 / kWh", "$0.07500 / kWh", 1), TODAY)

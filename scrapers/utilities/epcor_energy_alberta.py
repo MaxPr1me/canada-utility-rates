@@ -42,6 +42,7 @@ from scrapers.utils.alberta_rolr import (
     DATE_PATTERN,
     UCA_DEFAULT_RATES_URL,
     RolrError,
+    RolrPeriod,
     energy_component,
     html_text,
     make_period,
@@ -51,6 +52,7 @@ from scrapers.utils.alberta_rolr import (
     parse_uca_table,
     require_current,
     rolr_record,
+    select_current,
     uca_detail,
 )
 from scrapers.utils.parsing import DocumentPage, extract_pdf_pages, parse_html
@@ -136,29 +138,40 @@ SEED_COMMERCIAL = {
 }
 
 
-def parse_home_page(html: str):
-    """Return (cents, term, quote) from an EPCOR residential RoLR page."""
+def parse_home_page(html: str, today: Optional[date] = None):
+    """Return (cents, term, quote) from an EPCOR residential RoLR page.
+
+    The page prints its term and its price in separate places, so a page that announces more than one term
+    gives the one covering ``today`` only while it still prints a single price (the caller checks that price
+    against the UCA table for that term); two different prices cannot be paired with their terms and fail closed.
+    """
     text = html_text(html)
     term_hits = list(_HOME_TERM.finditer(text))
     price_hits = list(_HOME_PRICE.finditer(text))
-    terms = {make_period(m.group(1), m.group(2)) for m in term_hits}
+    terms: dict[RolrPeriod, str] = {}
+    for m in term_hits:
+        terms.setdefault(make_period(m.group(1), m.group(2)), m.group(0))
     prices = {parse_cents(m.group(1), m.group(2)) for m in price_hits}
-    if len(terms) != 1 or len(prices) != 1:
+    if not terms or len(prices) != 1:
         raise RolrError(f"EPCOR RoLR page term/price missing or inconsistent ({len(terms)} terms, {len(prices)} prices)")
-    quote = f"'{term_hits[0].group(0)}'; '{price_hits[0].group(0)}'"
-    return prices.pop(), terms.pop(), quote
+    period = select_current(list(terms), today, lambda term: term, "EPCOR RoLR term sentence")
+    quote = f"'{terms[period]}'; '{price_hits[0].group(0)}'"
+    return prices.pop(), period, quote
 
 
-def parse_business_page(html: str):
-    """Return (cents, term, quote, small-business kWh/year limit or None) from an EPCOR business page."""
+def parse_business_page(html: str, today: Optional[date] = None):
+    """Return (cents, term, quote, small-business kWh/year limit or None) from an EPCOR business page.
+
+    Each card prints its own rate period beside its price, so a page with more than one card gives the card
+    whose period covers ``today``.
+    """
     text = html_text(html)
-    hits = list(_BUSINESS_CARD.finditer(text))
-    cards = {(parse_cents(m["value"], m["unit"]), make_period(m["start"], m["end"])) for m in hits}
-    if len(cards) != 1:
-        raise RolrError(f"EPCOR Small commercial RoLR card missing or inconsistent ({len(cards)} variants)")
-    cents, period = cards.pop()
+    cards: dict[tuple, str] = {}
+    for m in _BUSINESS_CARD.finditer(text):
+        cards.setdefault((parse_cents(m["value"], m["unit"]), make_period(m["start"], m["end"])), m.group(0))
+    cents, period = select_current(list(cards), today, lambda card: card[1], "EPCOR Small commercial RoLR card")
     limit = _SMALL_BUSINESS_LIMIT.search(text)
-    return cents, period, f"'{hits[0].group(0)}'", int(limit.group(1).replace(",", "")) if limit else None
+    return cents, period, f"'{cards[(cents, period)]}'", int(limit.group(1).replace(",", "")) if limit else None
 
 
 def schedule_candidates(html: str, area_key: str, today: date) -> list[str]:
@@ -267,10 +280,10 @@ def parse_sources(sources: dict, today: date) -> tuple[list[TariffRecord], list[
                 if not html:
                     raise RolrError(f"EPCOR {page_key} page unavailable")
                 if page_key == "home":
-                    cents, period, quote = parse_home_page(html)
+                    cents, period, quote = parse_home_page(html, today)
                     limit = None
                 else:
-                    cents, period, quote, limit = parse_business_page(html)
+                    cents, period, quote, limit = parse_business_page(html, today)
                 if period != uca.period:
                     raise RolrError(f"EPCOR term {period.label()} differs from UCA term {uca.period.label()}")
                 require_current(period, today)

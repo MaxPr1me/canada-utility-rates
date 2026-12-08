@@ -20,10 +20,12 @@ import re
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation
-from typing import Optional
+from typing import Callable, Optional, Sequence, TypeVar
 
 from scrapers.base import RateComponent, TariffRecord
 from scrapers.utils.parsing import parse_html
+
+T = TypeVar("T")
 
 UCA_DEFAULT_RATES_URL = (
     "https://ucahelps.alberta.ca/utility-choices/current-rates-and-pricing/default-rates/"
@@ -133,6 +135,28 @@ def require_current(period: RolrPeriod, today: date) -> None:
         raise RolrError(f"RoLR term {period.label()} has not started on {today.isoformat()}")
     if today > period.end:
         raise RolrError(f"RoLR term {period.label()} ended before {today.isoformat()}; no newer price published")
+
+
+def select_current(items: Sequence[T], today: Optional[date], period_of: Callable[[T], RolrPeriod],
+                   what: str) -> T:
+    """The one published item (a term, or a price with its term) whose term covers ``today``.
+
+    A page may announce the next term beside the current one (Lethbridge's did in December 2026), and owner
+    decision 41 (2026-11-23) asks scrapers to find new terms by themselves. One item is returned as it is, so
+    ``require_current`` names a term that has ended or not started; several items need exactly one whose term
+    covers today (two prices for the same term, or no covering term, fail closed). Without ``today`` exactly one
+    item is required. The caller still checks the selected price against the UCA table for that term.
+    """
+    unique = list(dict.fromkeys(items))
+    if len(unique) == 1:
+        return unique[0]
+    terms = "; ".join(sorted({period_of(item).label() for item in unique}))
+    if not unique or today is None:
+        raise RolrError(f"{what} missing or inconsistent ({len(unique)} variants: {terms or 'none'})")
+    covering = [item for item in unique if period_of(item).covers(today)]
+    if len(covering) != 1:
+        raise RolrError(f"{what}: {len(covering)} of the published variants cover {today.isoformat()} ({terms})")
+    return covering[0]
 
 
 def parse_cents(value: str, unit: str) -> Decimal:

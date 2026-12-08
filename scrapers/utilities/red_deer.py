@@ -147,12 +147,19 @@ def parse_delivery_page(html: str) -> dict:
 
 
 def parse_rolr_page(html: str, today: date) -> Optional[dict]:
-    """The current term's Rate of Last Resort energy price and the page's administration charge, or None."""
+    """The current term's Rate of Last Resort energy price and the page's administration charge, or None.
+
+    A page may print the next term beside the current one (owner decision 41, 2026-11-23: find new terms by
+    themselves): exactly one printed term must cover today, and the price row must fall inside that term, so a
+    term is never extended with the previous term's price.
+    """
     soup = parse_html(html or "")
     text = _flat(soup)
-    term = re.search(r"effective (January 1, \d{4}) - (December 31, \d{4})", text)
-    if not term or not _iso(term.group(1)) <= today.isoformat() <= _iso(term.group(2)):
+    terms = {(start, end) for start, end in re.findall(r"effective (January 1, \d{4}) - (December 31, \d{4})", text)}
+    covering = [(start, end) for start, end in terms if _iso(start) <= today.isoformat() <= _iso(end)]
+    if len(covering) != 1:
         return None
+    term_start, term_end = _iso(covering[0][0]), _iso(covering[0][1])
     for table in soup.find_all("table"):
         rows = [[_flat(cell) for cell in row.find_all(["td", "th"])] for row in table.find_all("tr")]
         if not rows or rows[0][:2] != ["Month", "Energy Price ($/kWh) Residential"]:
@@ -168,8 +175,10 @@ def parse_rolr_page(html: str, today: date) -> Optional[dict]:
                 dated.append((when, float(price.group(1)), row[3]))
         if dated:
             when, price, admin = max(dated)
+            if when.isoformat() < term_start:
+                return None
             return {"price": price, "row": when.strftime("%B %Y"), "start": when.isoformat(),
-                    "end": _iso(term.group(2)), "page_admin": admin}
+                    "end": term_end, "page_admin": admin}
     return None
 
 

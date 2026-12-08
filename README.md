@@ -244,7 +244,7 @@ More commands: [Common Commands](#common-commands). If something goes wrong:
   published in its October 2026 schedule, now counts in the Northwest Territories small-business
   model, and its records keep the interim label of the July 2026 riders they still bill. Yukon's two
   utilities stay live after their Affordability Rate Relief ends on March 31, 2027, without the relief.
-- **Validation:** all 2,789 tests passed on Python 3.11 using `pytest tests`.
+- **Validation:** all 2,795 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the
 [parser gap report](docs/live_parser_gap_report.md) lists class-level gaps and exclusions.

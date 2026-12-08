@@ -57,6 +57,12 @@ Decisions marked 2026-10-09 are the owner's.
   default-rates table (`scrapers/utils/alberta_rolr.py`); without a match the records fail closed.
 - RoLR prices are fixed for a two-year term (January 1, 2025 to December 31, 2026). After the term
   ends, the records stop counting as live until the next term's price is published.
+- A provider or city page may print the next term beside the current one (Lethbridge's did in
+  December 2026). The parsers then take the price whose printed term covers the run date
+  (`alberta_rolr.select_current`; owner decision 41 of 2026-11-23: find new terms by themselves); two
+  prices for the term in force, or no covering term, fail closed. EPCOR's residential page prints its
+  term and its price apart, so it accepts several terms only while it prints one price. The selected
+  price must still match the UCA table for that term.
 - **Direct Energy Regulated Services** (ATCO Electric area): energy price for residential and small
   business. Its daily administration charge is not emitted: the website value is undated and the last
   dated schedule differs.
@@ -100,10 +106,11 @@ Decisions marked 2026-11-04 and 2026-11-19 are the owner's.
   spaces.
 - **Red Deer** (61, 63, 64, 78): Schedule A values must equal the Delivery Rates and Charges page,
   whose date label may lag the schedule. That page's quarterly Transmission Rider is stored for the
-  current quarter. The Rate of Last Resort records (RRT-61/63/64/78) take the term's energy price
-  from the Rate of Last Resort page for every rate and Schedule D's administration charge, noting
-  the page's older $0.2498/day (2026-11-19). Pages are fetched over plain HTTP, with headless
-  Chromium only when the expected content is missing.
+  current quarter. The Rate of Last Resort records (RRT-61/63/64/78) take the energy price of the
+  printed term covering today (its newest monthly row, which must fall inside that term, so a term is
+  never extended) from the Rate of Last Resort page for every rate and Schedule D's administration
+  charge, noting the page's older $0.2498/day (2026-11-19). Pages are fetched over plain HTTP, with
+  headless Chromium only when the expected content is missing.
 - **Medicine Hat** (1.1, 3.1, 3.3, 4.1, 5.1): bundled records (delivery plus the City's energy
   price).
   - The brochure is read one page column at a time.
@@ -115,7 +122,8 @@ Decisions marked 2026-11-04 and 2026-11-19 are the owner's.
     starts a Medicine Hat run only when the City posts later, likely when the rate is recalculated on
     the first business day of a quarter (Monday January 4, 2027).
   - 4.1 and 5.1 use the fixed default rate for its term (to December 31, 2026) and fail closed after
-    it (2026-11-19).
+    it (2026-11-19). If the table prints the next term beside it, every row must be readable and the
+    row whose term covers today is used (2026-12-08, decision 41).
   - Each record ends with its shortest-lived price (the month for 1.1/3.1/3.3, the fixed rate's term
     for 4.1/5.1), so models and the coverage gate stop using it until a newer record is stored
     (2026-11-19).

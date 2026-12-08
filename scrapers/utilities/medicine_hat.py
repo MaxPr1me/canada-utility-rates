@@ -142,14 +142,24 @@ def parse_energy_page(html: str, today: date) -> dict:
     large = [table for table in _tables(html) if table and table[0][:1]
              and table[0][0].startswith("for Large Commercial, Industrial and Street Lighting")
              and "Electricity (per kWh)" in table[0]]
-    if len(large) == 1 and len(large[0]) == 2 and len(large[0][1]) == 2:
-        period, price = large[0][1]
-        years = re.match(r"(\d{4})-(\d{4})\b", period)
-        until = re.search(r"until (" + _LONG_DATE + r")", period)
-        value = re.fullmatch(r"\$(\d+\.\d+)/kWh", price)
-        if years and until and value and _iso(until.group(1))[:4] == years.group(2):
-            result["large"] = {"rate": float(value.group(1)), "start": f"{years.group(1)}-01-01",
-                               "end": _iso(until.group(1)), "period": period}
+    if len(large) == 1 and len(large[0]) >= 2 and all(len(row) == 2 for row in large[0][1:]):
+        terms = []
+        for period, price in large[0][1:]:
+            years = re.match(r"(\d{4})-(\d{4})\b", period)
+            until = re.search(r"until (" + _LONG_DATE + r")", period)
+            value = re.fullmatch(r"\$(\d+\.\d+)/kWh", price)
+            if not (years and until and value and _iso(until.group(1))[:4] == years.group(2)):
+                terms = []  # one unreadable row: the table changed shape, so no fixed rate is taken
+                break
+            terms.append({"rate": float(value.group(1)), "start": f"{years.group(1)}-01-01",
+                          "end": _iso(until.group(1)), "period": period})
+        # One printed term is kept (parse_rates checks that it covers today). When the City prints the next term
+        # beside it, the one covering today is taken (owner decision 41, 2026-11-23: find new terms by themselves).
+        covering = [term for term in terms if term["start"] <= today.isoformat() <= term["end"]]
+        if len(terms) == 1:
+            result["large"] = terms[0]
+        elif len(covering) == 1:
+            result["large"] = covering[0]
     green = re.search(r"Going Green.{0,300}?for residential, farm, small and medium commercial customers\. "
                       r"The Going Green surcharge is \$(\d+\.\d+) per kilowatt hour", text)
     if green:

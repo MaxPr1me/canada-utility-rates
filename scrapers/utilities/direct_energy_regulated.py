@@ -41,6 +41,7 @@ from scrapers.utils.alberta_rolr import (
     parse_uca_table,
     require_current,
     rolr_record,
+    select_current,
     uca_detail,
 )
 
@@ -95,8 +96,11 @@ SEED_COMMERCIAL = {
 }
 
 
-def parse_ders_page(html: str, kind: str):
-    """Return (cents, term, quoted sentence) from a DERS regulated electricity page."""
+def parse_ders_page(html: str, kind: str, today: Optional[date] = None):
+    """Return (cents, term, quoted sentence) from a DERS regulated electricity page.
+
+    A page that states a price for more than one term gives the one whose term covers ``today``.
+    """
     text = html_text(html)
     label = CLASSES[kind][3]
     if label.casefold() not in text.casefold():
@@ -104,11 +108,11 @@ def parse_ders_page(html: str, kind: str):
     hits = list(_SENTENCE.finditer(text))
     if not hits:
         raise RolrError("DERS RoLR price sentence missing")
-    offers = {(parse_cents(h["value"], h["unit"]), make_period(h["start"], h["end"])) for h in hits}
-    if len(offers) != 1:
-        raise RolrError("DERS page states conflicting RoLR prices or terms")
-    cents, period = offers.pop()
-    return cents, period, hits[0].group(0)
+    offers: dict[tuple, str] = {}
+    for h in hits:
+        offers.setdefault((parse_cents(h["value"], h["unit"]), make_period(h["start"], h["end"])), h.group(0))
+    cents, period = select_current(list(offers), today, lambda offer: offer[1], "DERS RoLR price sentences")
+    return cents, period, offers[(cents, period)]
 
 
 def parse_sources(sources: dict[str, str], today: date) -> tuple[list[TariffRecord], list[str]]:
@@ -127,7 +131,7 @@ def parse_sources(sources: dict[str, str], today: date) -> tuple[list[TariffReco
         try:
             if not sources.get(kind):
                 raise RolrError("DERS page unavailable")
-            cents, period, sentence = parse_ders_page(sources[kind], kind)
+            cents, period, sentence = parse_ders_page(sources[kind], kind, today)
             if period != uca.period:
                 raise RolrError(f"DERS term {period.label()} differs from UCA term {uca.period.label()}")
             require_current(period, today)

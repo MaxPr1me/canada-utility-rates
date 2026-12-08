@@ -54,6 +54,7 @@ from scrapers.utils.alberta_rolr import (
     parse_uca_table,
     require_current,
     rolr_record,
+    select_current,
     uca_detail,
 )
 from scrapers.utils.parsing import DocumentPage, extract_pdf_pages, parse_html
@@ -136,13 +137,15 @@ def _next_data_strings(html: str) -> list[str]:
     return strings
 
 
-def parse_enmax_page(html: str) -> tuple[RolrPeriod, str, bool]:
-    """Return (term, rate schedule URL, municipal-areas notice present) from the RoLR page."""
+def parse_enmax_page(html: str, today: Optional[date] = None) -> tuple[RolrPeriod, str, bool]:
+    """Return (term, rate schedule URL, municipal-areas notice present) from the RoLR page.
+
+    A page that announces more than one term gives the one covering ``today``.
+    """
     blocks = [s for s in _next_data_strings(html) if "Last Resort" in s or "View the rate schedule" in s]
     text = " \n ".join([html_text(html)] + [html_text(s) for s in blocks])
-    terms = {make_period(start, end) for start, end in _TERM.findall(text)}
-    if len(terms) != 1:
-        raise RolrError(f"ENMAX RoLR term sentence missing or inconsistent ({len(terms)} terms)")
+    terms = [make_period(start, end) for start, end in _TERM.findall(text)]
+    term = select_current(terms, today, lambda period: period, "ENMAX RoLR term sentence")
     links = set()
     for doc in [html] + blocks:
         for anchor in parse_html(doc).find_all("a", href=True):
@@ -154,7 +157,7 @@ def parse_enmax_page(html: str) -> tuple[RolrPeriod, str, bool]:
         r"Rate of Last Resort in Red Deer, Cardston,? and Ponoka is set by the applicable municipal government",
         text,
     ))
-    return terms.pop(), links.pop(), municipal
+    return term, links.pop(), municipal
 
 
 def parse_rate_schedule(pages: list[DocumentPage]) -> dict[str, dict]:
@@ -211,7 +214,7 @@ def parse_sources(sources: dict, today: date) -> tuple[list[TariffRecord], list[
     try:
         uca = parse_uca_table(sources.get("uca") or "", today)
         uca_cents = uca.price(UCA_RETAILER, UCA_DISTRIBUTOR)
-        period, schedule_url, municipal = parse_enmax_page(sources.get("page") or "")
+        period, schedule_url, municipal = parse_enmax_page(sources.get("page") or "", today)
         if period != uca.period:
             raise RolrError(f"ENMAX term {period.label()} differs from UCA term {uca.period.label()}")
         require_current(period, today)
@@ -329,7 +332,7 @@ class ENMAXEnergyScraper(BaseScraper):
                 "uca": self.fetch_page(UCA_DEFAULT_RATES_URL),
                 "page": self.fetch_page(ROLR_URL),
             }
-            _, schedule_url, _ = parse_enmax_page(sources["page"])
+            _, schedule_url, _ = parse_enmax_page(sources["page"], self._today())
             sources["schedule_pages"] = self._pdf_pages(self.fetch_bytes(schedule_url))
         except Exception as exc:
             self.logger.warning("ENMAX RoLR sources unavailable: %s", exc)

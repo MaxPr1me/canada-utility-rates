@@ -73,6 +73,24 @@ def test_rate_of_last_resort_uses_schedule_d_administration_and_one_energy_price
     assert rejections["RRT-61"] == "no Rate of Last Resort energy price in effect on the City's page"
 
 
+def test_rate_of_last_resort_follows_the_printed_term_in_force_and_never_extends_one():
+    # A page announcing the next term beside the current one (decision 41: find new terms by themselves).
+    page = FIXTURE["rolr_page_html"]
+    announced = page.replace("effective January 1, 2025 - December 31, 2026",
+                             "effective January 1, 2025 - December 31, 2026. The next Rate of Last Resort is "
+                             "effective January 1, 2027 - December 31, 2028", 1)
+    assert announced != page
+    with_row = announced.replace("<tr>\n<th>January 2026</th>", "<tr>\n<th>January 2027</th>\n<td>*0.10850</td>\n"
+                                 "<td>-</td>\n<td>0.3035</td>\n</tr>\n<tr>\n<th>January 2026</th>", 1)
+    assert with_row != announced
+    december = rd.parse_rolr_page(with_row, date(2026, 12, 15))
+    assert (december["price"], december["end"]) == (0.1206, "2026-12-31")
+    january = rd.parse_rolr_page(with_row, date(2027, 1, 4))
+    assert (january["price"], january["start"], january["end"]) == (0.1085, "2027-01-01", "2028-12-31")
+    # Without a row inside the new term, the 2026 price is never carried into 2027.
+    assert rd.parse_rolr_page(announced, date(2027, 1, 4)) is None
+
+
 def test_future_schedule_fails_closed():
     pages = _pages("schedule_a_pages", "effective on March 1, 2026", "effective on December 1, 2026")
     with pytest.raises(ValueError, match="Schedule A takes effect 2026-12-01"):
