@@ -31,9 +31,9 @@
 - [parse_tariff_pages](parse_tariff_pages.md) (4 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (2 shared connections)
 - [class_loss_factors](class_loss_factors.md) (2 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (1 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (1 shared connections)
 - [._energy_entries](_energy_entries.md) (1 shared connections)
-- [TariffRecord](TariffRecord.md) (1 shared connections)
+- [BCHydroScraper](BCHydroScraper.md) (1 shared connections)
 - [ontario_ldc.py](ontario_ldc.py.md) (1 shared connections)
 
 ## Source Files

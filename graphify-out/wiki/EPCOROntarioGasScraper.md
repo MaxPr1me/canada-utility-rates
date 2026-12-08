@@ -1,10 +1,9 @@
 # EPCOROntarioGasScraper
 
-> 61 nodes
+> 52 nodes
 
 ## Key Concepts
 
-- **epcor_gas_ontario.py** (39 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **EPCOROntarioGasScraper** (25 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._build()** (22 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._zone_context()** (13 connections) — `scrapers/utilities/epcor_gas_ontario.py`
@@ -28,22 +27,19 @@
 - **._fetch_pdf_pages()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._fetch_text()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._require_effective()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- **._seasons()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- *... and 36 more nodes in this community*
+- **notice_case()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
+- **notice_url()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (10 shared connections)
-- [re](re.md) (9 shared connections)
-- [TariffRecord](TariffRecord.md) (5 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (5 shared connections)
+- [BaseScraper](BaseScraper.md) (24 shared connections)
+- [re](re.md) (11 shared connections)
+- [BCHydroScraper](BCHydroScraper.md) (4 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (4 shared connections)
 - [.fetch_page](fetch_page.md) (4 shared connections)
-- [DocumentPage](DocumentPage.md) (3 shared connections)
+- [DocumentPage](DocumentPage.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [io](io.md) (1 shared connections)
-- [argparse](argparse.md) (1 shared connections)
-- [run_scrape.py](run_scrape.py.md) (1 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 183 (98%)
+- EXTRACTED: 156 (98%)
 - INFERRED: 4 (2%)
 - AMBIGUOUS: 0 (0%)
 

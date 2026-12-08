@@ -1,6 +1,6 @@
 # ATCOGasScraper
 
-> 52 nodes
+> 49 nodes
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **._uca_rate()** (8 connections) — `scrapers/utilities/atco_gas.py`
 - **._rider_table()** (7 connections) — `scrapers/utilities/atco_gas.py`
 - **._carbon()** (7 connections) — `scrapers/utilities/atco_gas.py`
-- **_flat()** (6 connections) — `scrapers/utilities/atco_gas.py`
 - **._rider_e()** (5 connections) — `scrapers/utilities/atco_gas.py`
 - **_amount()** (5 connections) — `scrapers/utilities/atco_gas.py`
 - **._pdf_pages()** (5 connections) — `scrapers/utilities/atco_gas.py`
@@ -26,21 +25,20 @@
 - **RiderTable** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **._seed_data()** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **._today()** (4 connections) — `scrapers/utilities/atco_gas.py`
-- **_soup_text()** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **ClassSpec** (3 connections) — `scrapers/utilities/atco_gas.py`
 - **Commodity** (3 connections) — `scrapers/utilities/atco_gas.py`
-- *... and 27 more nodes in this community*
+- **DeemedValue** (3 connections) — `scrapers/utilities/atco_gas.py`
+- **RiderRow** (3 connections) — `scrapers/utilities/atco_gas.py`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (24 shared connections)
-- [TariffRecord](TariffRecord.md) (6 shared connections)
+- [BaseScraper](BaseScraper.md) (26 shared connections)
+- [BCHydroScraper](BCHydroScraper.md) (6 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (5 shared connections)
 - [DocumentPage](DocumentPage.md) (4 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (4 shared connections)
 - [.fetch_page](fetch_page.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [YukonEnergyScraper](YukonEnergyScraper.md) (1 shared connections)
-- [re](re.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 141 (98%)
+- EXTRACTED: 135 (98%)
 - INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 

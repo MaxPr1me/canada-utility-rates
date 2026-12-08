@@ -1,10 +1,9 @@
 # YukonEnergyScraper
 
-> 31 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **.mark_fallback()** (44 connections) — `scrapers/base.py`
 - **YukonEnergyScraper** (20 connections) — `scrapers/utilities/yukon_energy.py`
 - **._parse_residential_pdfs()** (15 connections) — `scrapers/utilities/yukon_energy.py`
 - **.live_records()** (12 connections) — `scrapers/utilities/yukon_energy.py`
@@ -20,7 +19,7 @@
 - **._seed_data()** (6 connections) — `scrapers/utilities/yukon_energy.py`
 - **._page_of()** (4 connections) — `scrapers/utilities/yukon_energy.py`
 - **._residential_base_values()** (3 connections) — `scrapers/utilities/yukon_energy.py`
-- **Label seed output conservatively and visibly. A fallback is useful historical…** (1 connections) — `scrapers/base.py`
+- **.__init__()** (2 connections) — `scrapers/utilities/yukon_electrical.py`
 - **Return seed/fallback data based on known published rates.** (1 connections) — `scrapers/utilities/yukon_electrical.py`
 - **Scrape Yukon Electrical Company electricity rates.** (1 connections) — `scrapers/utilities/yukon_electrical.py`
 - **Attempt to scrape live Yukon Electrical rates. Falls back to seed data if the…** (1 connections) — `scrapers/utilities/yukon_electrical.py`
@@ -29,33 +28,30 @@
 - **Attempt to scrape live Yukon Energy rates. Falls back to seed data if the live…** (1 connections) — `scrapers/utilities/yukon_energy.py`
 - **Parse live residential/general-service schedules; unparsed seed classes stay…** (1 connections) — `scrapers/utilities/yukon_energy.py`
 - **Return only live-parsed records (no seeds), or None when 1160 cannot be proven.** (1 connections) — `scrapers/utilities/yukon_energy.py`
-- *... and 6 more nodes in this community*
+- **Return the newest model-JSON book link not later than the current UTC month;…** (1 connections) — `scrapers/utilities/yukon_energy.py`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (19 shared connections)
-- [BaseScraper](BaseScraper.md) (14 shared connections)
-- [.fetch_page](fetch_page.md) (10 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (7 shared connections)
-- [DocumentPage](DocumentPage.md) (6 shared connections)
-- [.now_iso](now_iso.md) (4 shared connections)
-- [.__init__](__init__.md) (3 shared connections)
-- [BCHydroScraper](BCHydroScraper.md) (2 shared connections)
-- [._try_live_scrape](_try_live_scrape.md) (2 shared connections)
-- [NBPowerScraper](NBPowerScraper.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (12 shared connections)
+- [BCHydroScraper](BCHydroScraper.md) (11 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (10 shared connections)
+- [.fetch_page](fetch_page.md) (7 shared connections)
+- [DocumentPage](DocumentPage.md) (4 shared connections)
+- [.__init__](__init__.md) (2 shared connections)
+- [.now_iso](now_iso.md) (2 shared connections)
 - [re](re.md) (2 shared connections)
-- [ATCOElectricScraper](ATCOElectricScraper.md) (1 shared connections)
+- [._log_response](_log_response.md) (1 shared connections)
 
 ## Source Files
 
-- `scrapers/base.py`
 - `scrapers/utilities/yukon_electrical.py`
 - `scrapers/utilities/yukon_energy.py`
 
 ## Audit Trail
 
-- EXTRACTED: 128 (95%)
-- INFERRED: 7 (5%)
+- EXTRACTED: 89 (93%)
+- INFERRED: 7 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

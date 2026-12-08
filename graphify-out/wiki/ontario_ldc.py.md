@@ -35,16 +35,14 @@
 
 - [OntarioLDCScraper](OntarioLDCScraper.md) (13 shared connections)
 - [._energy_entries](_energy_entries.md) (10 shared connections)
-- [BaseScraper](BaseScraper.md) (8 shared connections)
+- [BaseScraper](BaseScraper.md) (10 shared connections)
 - [re](re.md) (3 shared connections)
 - [oeb_tariff.py](oeb_tariff.py.md) (2 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (2 shared connections)
 - [build_demand_records](build_demand_records.md) (1 shared connections)
-- [argparse](argparse.md) (1 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (1 shared connections)
-- [TariffRecord](TariffRecord.md) (1 shared connections)
-- [run_scrape.py](run_scrape.py.md) (1 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (1 shared connections)
+- [BCHydroScraper](BCHydroScraper.md) (1 shared connections)
 - [class_loss_factors](class_loss_factors.md) (1 shared connections)
-- [parse_hoep_averages](parse_hoep_averages.md) (1 shared connections)
 
 ## Source Files
 

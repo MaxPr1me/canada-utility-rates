@@ -9,10 +9,10 @@
 ### calls
 - ._try_live_scrape() `EXTRACTED`
 - parse_uca_table() `EXTRACTED`
+- parse_enmax_page() `EXTRACTED`
 - ._try_live_scrape() `EXTRACTED`
 - ._try_live_scrape() `EXTRACTED`
 - detect_js_rendered() `EXTRACTED`
-- parse_enmax_page() `EXTRACTED`
 - parse_rates_page() `EXTRACTED`
 - parse_rpp_page() `EXTRACTED`
 - .live_records() `EXTRACTED`
@@ -43,15 +43,15 @@
 - atco_electric.py `EXTRACTED`
 - enbridge_gas.py `EXTRACTED`
 - [epcor_energy_alberta.py](epcor_energy_alberta.py.md) `EXTRACTED`
-- atco_gas.py `EXTRACTED`
 - enmax_energy.py `EXTRACTED`
+- atco_gas.py `EXTRACTED`
 - alberta_rolr.py `EXTRACTED`
 - [lethbridge.py](lethbridge.py.md) `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
-- [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
+- maritime_electric.py `EXTRACTED`
 - yukon_energy.py `EXTRACTED`
-- grand_forks.py `EXTRACTED`
+- [grand_forks.py](grand_forks.py.md) `EXTRACTED`
 - [medicine_hat.py](medicine_hat.py.md) `EXTRACTED`
 - *…and 17 more `imports` connection(s) not listed (lowest-degree first to go)*
 

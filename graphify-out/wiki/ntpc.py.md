@@ -33,18 +33,15 @@
 
 ## Relationships
 
+- [BaseScraper](BaseScraper.md) (13 shared connections)
 - [re](re.md) (12 shared connections)
-- [BaseScraper](BaseScraper.md) (10 shared connections)
-- [TariffRecord](TariffRecord.md) (9 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (7 shared connections)
+- [BCHydroScraper](BCHydroScraper.md) (9 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (8 shared connections)
 - [DocumentPage](DocumentPage.md) (6 shared connections)
 - [.fetch_page](fetch_page.md) (4 shared connections)
-- [run_scrape.py](run_scrape.py.md) (3 shared connections)
+- [run_scrape.py](run_scrape.py.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [YukonEnergyScraper](YukonEnergyScraper.md) (1 shared connections)
 - [.now_iso](now_iso.md) (1 shared connections)
-- [argparse](argparse.md) (1 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
 
 ## Source Files
 

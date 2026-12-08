@@ -1,71 +1,108 @@
 # TariffRecord
 
-> 46 nodes
+> God node · 423 connections · `scrapers/base.py`
 
-## Key Concepts
+**Community:** [BCHydroScraper](BCHydroScraper.md)
 
-- **TariffRecord** (423 connections) — `scrapers/base.py`
-- **AESOScraper** (10 connections) — `scrapers/utilities/aeso.py`
-- **EPCORGasScraper** (9 connections) — `scrapers/utilities/epcor_gas.py`
-- **TorontoHydroScraper** (9 connections) — `scrapers/utilities/toronto_hydro.py`
-- **SaintJohnEnergyScraper** (8 connections) — `scrapers/utilities/saint_john_energy.py`
-- **SummersideElectricScraper** (8 connections) — `scrapers/utilities/summerside_electric.py`
-- **._try_live_scrape()** (8 connections) — `scrapers/utilities/saint_john_energy.py`
-- **._try_live_scrape()** (8 connections) — `scrapers/utilities/summerside_electric.py`
-- **.scrape()** (7 connections) — `scrapers/utilities/ontario_ldc.py`
-- **._try_live_scrape()** (6 connections) — `scrapers/utilities/epcor_gas.py`
-- **._seed_data()** (6 connections) — `scrapers/utilities/maritime_electric.py`
-- **.scrape()** (5 connections) — `scrapers/utilities/aeso.py`
-- **.scrape()** (5 connections) — `scrapers/utilities/enbridge_gas.py`
-- **.scrape()** (5 connections) — `scrapers/utilities/epcor_gas.py`
-- **._seed_data()** (5 connections) — `scrapers/utilities/epcor_gas.py`
-- **._seed_data()** (5 connections) — `scrapers/utilities/fortisalberta.py`
-- **.scrape()** (5 connections) — `scrapers/utilities/heritage_gas.py`
-- **.scrape()** (5 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- **.scrape()** (5 connections) — `scrapers/utilities/toronto_hydro.py`
-- **._market_reference()** (4 connections) — `scrapers/utilities/aeso.py`
-- **._seed_data()** (4 connections) — `scrapers/utilities/aeso.py`
-- **._seed_data()** (4 connections) — `scrapers/utilities/enbridge_gas.py`
-- **._seed_data()** (4 connections) — `scrapers/utilities/heritage_gas.py`
-- **._seed_data()** (4 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- **._discover()** (4 connections) — `scrapers/utilities/summerside_electric.py`
-- *... and 21 more nodes in this community*
+## Connections by Relation
 
-## Relationships
+### calls
+- build_demand_records() `EXTRACTED`
+- _parse_class() `EXTRACTED`
+- _build_record() `EXTRACTED`
+- _build_record() `EXTRACTED`
+- _tariff() `EXTRACTED`
+- parse_manual() `EXTRACTED`
+- parse_schedule() `EXTRACTED`
+- parse_schedule() `EXTRACTED`
+- parse_schedule() `EXTRACTED`
+- parse_rates() `EXTRACTED`
+- parse_manual() `EXTRACTED`
+- rolr_record() `EXTRACTED`
+- parse_rates() `EXTRACTED`
+- parse_appendix() `EXTRACTED`
+- parse_tariff() `EXTRACTED`
+- parse_bylaw() `EXTRACTED`
+- build_interruptible_record() `EXTRACTED`
+- _record() `EXTRACTED`
+- build_records() `EXTRACTED`
+- finish() `EXTRACTED`
+- *…and 5 more `calls` connection(s) not listed (lowest-degree first to go)*
 
-- [.fetch_page](fetch_page.md) (41 shared connections)
-- [BaseScraper](BaseScraper.md) (38 shared connections)
-- [DocumentPage](DocumentPage.md) (36 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (24 shared connections)
-- [NBPowerScraper](NBPowerScraper.md) (23 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (21 shared connections)
-- [YukonEnergyScraper](YukonEnergyScraper.md) (19 shared connections)
-- [._try_live_scrape](_try_live_scrape.md) (16 shared connections)
-- [BCHydroScraper](BCHydroScraper.md) (16 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (15 shared connections)
-- [.__init__](__init__.md) (13 shared connections)
-- [SaskEnergyScraper](SaskEnergyScraper.md) (13 shared connections)
+### contains
+- base.py `EXTRACTED`
 
-## Source Files
+### imports
+- [oeb_tariff.py](oeb_tariff.py.md) `EXTRACTED`
+- enmax_power.py `EXTRACTED`
+- [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
+- fortisbc_electric.py `EXTRACTED`
+- [ntpc.py](ntpc.py.md) `EXTRACTED`
+- [ontario_ldc.py](ontario_ldc.py.md) `EXTRACTED`
+- [run_scrape.py](run_scrape.py.md) `EXTRACTED`
+- [fortisalberta.py](fortisalberta.py.md) `EXTRACTED`
+- epcor_gas_ontario.py `EXTRACTED`
+- [nl_hydro.py](nl_hydro.py.md) `EXTRACTED`
+- atco_electric.py `EXTRACTED`
+- enbridge_gas.py `EXTRACTED`
+- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) `EXTRACTED`
+- enmax_energy.py `EXTRACTED`
+- atco_gas.py `EXTRACTED`
+- alberta_rolr.py `EXTRACTED`
+- [lethbridge.py](lethbridge.py.md) `EXTRACTED`
+- manitoba_hydro.py `EXTRACTED`
+- [naka_power.py](naka_power.py.md) `EXTRACTED`
+- nb_power.py `EXTRACTED`
+- *…and 30 more `imports` connection(s) not listed (lowest-degree first to go)*
 
-- `scrapers/base.py`
-- `scrapers/utilities/aeso.py`
-- `scrapers/utilities/enbridge_gas.py`
-- `scrapers/utilities/epcor_gas.py`
-- `scrapers/utilities/fortisalberta.py`
-- `scrapers/utilities/heritage_gas.py`
-- `scrapers/utilities/liberty_gas_nb.py`
-- `scrapers/utilities/maritime_electric.py`
-- `scrapers/utilities/ontario_ldc.py`
-- `scrapers/utilities/saint_john_energy.py`
-- `scrapers/utilities/summerside_electric.py`
-- `scrapers/utilities/toronto_hydro.py`
+### rationale_for
+- A complete tariff / rate plan scraped from a utility. Contains one or more… `EXTRACTED`
 
-## Audit Trail
+### references
+- .mark_live_parsed() `EXTRACTED`
+- .mark_fallback() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._build() `EXTRACTED`
+- .parse_pages() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._pdf_records() `EXTRACTED`
+- ._parse_building_extras() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._schedule_record() `EXTRACTED`
+- ._build_egd_contract() `EXTRACTED`
+- ._build_m4() `EXTRACTED`
+- ._build_un_contract() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._parse_spec() `EXTRACTED`
+- ._build_general() `EXTRACTED`
+- ._build_m5() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- .parse_documents() `EXTRACTED`
+- *…and 249 more `references` connection(s) not listed (lowest-degree first to go)*
 
-- EXTRACTED: 454 (85%)
-- INFERRED: 80 (15%)
-- AMBIGUOUS: 0 (0%)
+### uses
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) `INFERRED`
+- [EnbridgeGasScraper](EnbridgeGasScraper.md) `INFERRED`
+- [CentraGasScraper](CentraGasScraper.md) `INFERRED`
+- [OntarioLDCScraper](OntarioLDCScraper.md) `INFERRED`
+- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) `INFERRED`
+- [EnergirScraper](EnergirScraper.md) `INFERRED`
+- [BCHydroScraper](BCHydroScraper.md) `INFERRED`
+- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) `INFERRED`
+- [NBPowerScraper](NBPowerScraper.md) `INFERRED`
+- NewfoundlandPowerScraper `INFERRED`
+- main() `INFERRED`
+- [ATCOGasScraper](ATCOGasScraper.md) `INFERRED`
+- HydroQuebecScraper `INFERRED`
+- NLHydroScraper `INFERRED`
+- MaritimeElectricScraper `INFERRED`
+- [SaskEnergyScraper](SaskEnergyScraper.md) `INFERRED`
+- [YukonEnergyScraper](YukonEnergyScraper.md) `INFERRED`
+- [HeritageGasScraper](HeritageGasScraper.md) `INFERRED`
+- LibertyGasNBScraper `INFERRED`
+- parse_sources() `INFERRED`
+- *…and 57 more `uses` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

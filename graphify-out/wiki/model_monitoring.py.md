@@ -1,41 +1,49 @@
 # model_monitoring.py
 
-> 18 nodes
+> 30 nodes
 
 ## Key Concepts
 
 - **model_monitoring.py** (75 connections) — `pipeline/model_monitoring.py`
-- **calendar** (14 connections)
-- **datetime** (11 connections)
-- **_monthly_occurrences()** (6 connections) — `pipeline/model_monitoring.py`
-- **_report_run()** (6 connections) — `pipeline/model_monitoring.py`
-- **freshness_report()** (5 connections) — `pipeline/model_monitoring.py`
-- **next_scheduled()** (5 connections) — `pipeline/model_monitoring.py`
-- **scheduled_due()** (5 connections) — `pipeline/model_monitoring.py`
-- **_monthly_price_check()** (4 connections) — `pipeline/model_monitoring.py`
-- **_quarter_end()** (4 connections) — `pipeline/model_monitoring.py`
-- **_evidence()** (3 connections) — `pipeline/model_monitoring.py`
+- **semantic_models()** (11 connections) — `pipeline/model_monitoring.py`
+- **fingerprint()** (10 connections) — `pipeline/model_monitoring.py`
+- **record_refresh()** (10 connections) — `pipeline/model_monitoring.py`
+- **_normalize()** (8 connections) — `pipeline/model_monitoring.py`
+- **generation_receipt()** (8 connections) — `pipeline/model_monitoring.py`
+- **_json()** (8 connections) — `pipeline/model_monitoring.py`
+- **copy** (8 connections)
+- **input_fingerprints()** (7 connections) — `pipeline/model_monitoring.py`
+- **validate_history()** (7 connections) — `pipeline/model_monitoring.py`
+- **Any** (7 connections)
+- **compare_models()** (6 connections) — `pipeline/model_monitoring.py`
+- **_median()** (5 connections) — `pipeline/model_monitoring.py`
+- **_pick()** (5 connections) — `pipeline/model_monitoring.py`
+- **run_identity()** (5 connections) — `pipeline/model_monitoring.py`
+- **save_generation_receipt()** (5 connections) — `pipeline/model_monitoring.py`
+- **_level_summary()** (4 connections) — `pipeline/model_monitoring.py`
+- **utc_now()** (4 connections) — `pipeline/model_monitoring.py`
+- **_check_benchmark()** (3 connections) — `pipeline/model_monitoring.py`
+- **_cost_change()** (3 connections) — `pipeline/model_monitoring.py`
+- **_model_view()** (3 connections) — `pipeline/model_monitoring.py`
 - **Model change history, explicit refresh receipts and read-only health checks.…** (1 connections) — `pipeline/model_monitoring.py`
-- **Whether this monitoring job belongs to a successful full Monthly Scrape in a…** (1 connections) — `pipeline/model_monitoring.py`
-- **The data for the quarterly "Rates not updated in a year" issue (owner decisions…** (1 connections) — `pipeline/model_monitoring.py`
-- **Occurrences in one month of the repository's fixed UTC day-of-month schedules,…** (1 connections) — `pipeline/model_monitoring.py`
-- **The latest occurrence at or before ``now`` of a fixed UTC day-of-month schedule.** (1 connections) — `pipeline/model_monitoring.py`
-- **The first occurrence strictly after ``after`` of a fixed UTC day-of-month…** (1 connections) — `pipeline/model_monitoring.py`
-- **The monthly-price schedule's own cadence: met by a successful full or monthly-…** (1 connections) — `pipeline/model_monitoring.py`
+- **Fingerprint calculation inputs, preserving first-match rules but not synthetic…** (1 connections) — `pipeline/model_monitoring.py`
+- **The part of an input the models read. The heating-oil tax lines serve only the…** (1 connections) — `pipeline/model_monitoring.py`
+- **Project the supported export, not its timestamps, machine paths or opt-in…** (1 connections) — `pipeline/model_monitoring.py`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [workflow_checks](workflow_checks.md) (16 shared connections)
-- [semantic_models](semantic_models.md) (13 shared connections)
-- [main](main.md) (12 shared connections)
-- [model_cost_quarterly](model_cost_quarterly.md) (7 shared connections)
-- [argparse](argparse.md) (5 shared connections)
-- [compare_models](compare_models.md) (4 shared connections)
+- [main](main.md) (23 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (19 shared connections)
+- [model_cost_quarterly](model_cost_quarterly.md) (11 shared connections)
+- [run_scrape.py](run_scrape.py.md) (7 shared connections)
+- [math](math.md) (4 shared connections)
+- [representative_models.py](representative_models.py.md) (4 shared connections)
+- [spark_gap.py](spark_gap.py.md) (4 shared connections)
+- [json](json.md) (3 shared connections)
 - [BaseScraper](BaseScraper.md) (3 shared connections)
-- [re](re.md) (3 shared connections)
-- [representative_models.py](representative_models.py.md) (3 shared connections)
-- [run_scrape.py](run_scrape.py.md) (2 shared connections)
-- [market_pricing.py](market_pricing.py.md) (2 shared connections)
+- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (2 shared connections)
+- [argparse](argparse.md) (2 shared connections)
 - [coverage_gate.py](coverage_gate.py.md) (2 shared connections)
 
 ## Source Files
@@ -44,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 116 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 150 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

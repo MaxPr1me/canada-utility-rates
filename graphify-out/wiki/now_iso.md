@@ -24,14 +24,12 @@
 
 ## Relationships
 
+- [BCHydroScraper](BCHydroScraper.md) (13 shared connections)
 - [BaseScraper](BaseScraper.md) (12 shared connections)
-- [TariffRecord](TariffRecord.md) (9 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (7 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (12 shared connections)
 - [DocumentPage](DocumentPage.md) (5 shared connections)
 - [.fetch_page](fetch_page.md) (5 shared connections)
-- [BCHydroScraper](BCHydroScraper.md) (4 shared connections)
-- [YukonEnergyScraper](YukonEnergyScraper.md) (4 shared connections)
-- [._try_live_scrape](_try_live_scrape.md) (3 shared connections)
+- [YukonEnergyScraper](YukonEnergyScraper.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 - [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (1 shared connections)
 - [ntpc.py](ntpc.py.md) (1 shared connections)

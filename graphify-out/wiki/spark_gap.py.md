@@ -1,6 +1,6 @@
 # spark_gap.py
 
-> 65 nodes
+> 61 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **electricity_region()** (12 connections) — `pipeline/spark_gap.py`
 - **gas_region()** (12 connections) — `pipeline/spark_gap.py`
 - **spark_gap_problems()** (12 connections) — `pipeline/spark_gap.py`
-- **statistics** (11 connections)
 - **config_problems()** (10 connections) — `pipeline/spark_gap.py`
 - **gas_runs()** (10 connections) — `pipeline/spark_gap.py`
 - **Any** (10 connections)
@@ -18,7 +17,6 @@
 - **date** (7 connections)
 - **_oil_tax_factor()** (6 connections) — `pipeline/spark_gap.py`
 - **_positive()** (6 connections) — `pipeline/spark_gap.py`
-- **_region_prices()** (6 connections) — `pipeline/spark_gap.py`
 - **electricity_levels()** (5 connections) — `pipeline/spark_gap.py`
 - **latest_oil_month()** (5 connections) — `pipeline/spark_gap.py`
 - **oil_price_problems()** (5 connections) — `pipeline/spark_gap.py`
@@ -29,22 +27,24 @@
 - **gas_levels()** (4 connections) — `pipeline/spark_gap.py`
 - **heating_value()** (4 connections) — `pipeline/spark_gap.py`
 - **_models()** (4 connections) — `pipeline/spark_gap.py`
-- *... and 40 more nodes in this community*
+- **months_between()** (4 connections) — `pipeline/spark_gap.py`
+- **_same_number()** (4 connections) — `pipeline/spark_gap.py`
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
 - [write_spark_gap](write_spark_gap.md) (12 shared connections)
-- [_build_model](_build_model.md) (9 shared connections)
-- [argparse](argparse.md) (6 shared connections)
-- [market_pricing.py](market_pricing.py.md) (4 shared connections)
-- [_prepare](_prepare.md) (3 shared connections)
-- [representative_models.py](representative_models.py.md) (3 shared connections)
-- [io](io.md) (3 shared connections)
+- [_build_model](_build_model.md) (7 shared connections)
+- [representative_models.py](representative_models.py.md) (5 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (4 shared connections)
+- [math](math.md) (4 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
+- [argparse](argparse.md) (3 shared connections)
+- [Any](Any.md) (2 shared connections)
 - [re](re.md) (2 shared connections)
-- [BaseScraper](BaseScraper.md) (2 shared connections)
-- [Any](Any.md) (1 shared connections)
+- [_prepare](_prepare.md) (1 shared connections)
 - [main](main.md) (1 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 185 (100%)
+- EXTRACTED: 174 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

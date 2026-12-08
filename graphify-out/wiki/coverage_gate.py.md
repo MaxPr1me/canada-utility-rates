@@ -1,12 +1,11 @@
 # coverage_gate.py
 
-> 44 nodes
+> 43 nodes
 
 ## Key Concepts
 
 - **coverage_gate.py** (30 connections) — `scripts/coverage_gate.py`
 - **evaluate()** (14 connections) — `scripts/coverage_gate.py`
-- **collections** (12 connections)
 - **date** (10 connections)
 - **main()** (8 connections) — `scripts/coverage_gate.py`
 - **manual_update_review_by()** (8 connections) — `scripts/coverage_gate.py`
@@ -29,22 +28,19 @@
 - **resolve_entry()** (3 connections) — `scripts/coverage_gate.py`
 - **active_utilities()** (2 connections) — `scripts/coverage_gate.py`
 - **_escape()** (2 connections) — `scripts/coverage_gate.py`
-- *... and 19 more nodes in this community*
+- **add()** (1 connections) — `scripts/coverage_gate.py`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [argparse](argparse.md) (5 shared connections)
 - [json](json.md) (3 shared connections)
 - [main](main.md) (2 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
+- [run_scrape.py](run_scrape.py.md) (2 shared connections)
+- [argparse](argparse.md) (2 shared connections)
+- [export_ontario_totals.py](export_ontario_totals.py.md) (1 shared connections)
 - [BaseScraper](BaseScraper.md) (1 shared connections)
-- [export_packages.py](export_packages.py.md) (1 shared connections)
-- [_build_model](_build_model.md) (1 shared connections)
-- [spark_gap.py](spark_gap.py.md) (1 shared connections)
-- [re](re.md) (1 shared connections)
-- [oeb_tariff.py](oeb_tariff.py.md) (1 shared connections)
-- [archive_ontario_price.py](archive_ontario_price.py.md) (1 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
+- [os](os.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 106 (100%)
+- EXTRACTED: 95 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

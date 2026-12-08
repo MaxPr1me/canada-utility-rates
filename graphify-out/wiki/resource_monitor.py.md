@@ -33,16 +33,15 @@
 
 ## Relationships
 
-- [argparse](argparse.md) (6 shared connections)
 - [json](json.md) (4 shared connections)
-- [os](os.md) (3 shared connections)
+- [graphify_hook.py](graphify_hook.py.md) (3 shared connections)
+- [argparse](argparse.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
+- [os](os.md) (2 shared connections)
 - [archive_ontario_price.py](archive_ontario_price.py.md) (2 shared connections)
-- [BaseScraper](BaseScraper.md) (2 shared connections)
-- [export_views](export_views.md) (1 shared connections)
-- [coverage_gate.py](coverage_gate.py.md) (1 shared connections)
-- [run_scrape.py](run_scrape.py.md) (1 shared connections)
-- [main](main.md) (1 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
+- [run_scrape.py](run_scrape.py.md) (2 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (2 shared connections)
+- [export_ontario_totals.py](export_ontario_totals.py.md) (1 shared connections)
 
 ## Source Files
 

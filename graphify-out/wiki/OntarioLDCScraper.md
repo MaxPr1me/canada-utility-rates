@@ -34,9 +34,9 @@
 ## Relationships
 
 - [ontario_ldc.py](ontario_ldc.py.md) (13 shared connections)
-- [TariffRecord](TariffRecord.md) (10 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (9 shared connections)
 - [._energy_entries](_energy_entries.md) (6 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (5 shared connections)
+- [BCHydroScraper](BCHydroScraper.md) (6 shared connections)
 - [BaseScraper](BaseScraper.md) (2 shared connections)
 - [.fetch_page](fetch_page.md) (2 shared connections)
 - [build_demand_records](build_demand_records.md) (2 shared connections)

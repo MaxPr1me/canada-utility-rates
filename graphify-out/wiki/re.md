@@ -33,18 +33,15 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (9 shared connections)
+- [BaseScraper](BaseScraper.md) (11 shared connections)
 - [re](re.md) (7 shared connections)
 - [DocumentPage](DocumentPage.md) (5 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (3 shared connections)
-- [TariffRecord](TariffRecord.md) (3 shared connections)
+- [BCHydroScraper](BCHydroScraper.md) (4 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (3 shared connections)
 - [ATCOElectricScraper](ATCOElectricScraper.md) (3 shared connections)
 - [.fetch_page](fetch_page.md) (2 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
-- [BCHydroScraper](BCHydroScraper.md) (1 shared connections)
 - [json](json.md) (1 shared connections)
-- [argparse](argparse.md) (1 shared connections)
-- [run_scrape.py](run_scrape.py.md) (1 shared connections)
 
 ## Source Files
 

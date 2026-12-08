@@ -2,7 +2,7 @@
 
 > God node · 288 connections · `scrapers/base.py`
 
-**Community:** [FortisBCEnergyScraper](FortisBCEnergyScraper.md)
+**Community:** [._try_live_scrape](_try_live_scrape.md)
 
 ## Connections by Relation
 
@@ -45,14 +45,14 @@
 - atco_electric.py `EXTRACTED`
 - enbridge_gas.py `EXTRACTED`
 - [epcor_energy_alberta.py](epcor_energy_alberta.py.md) `EXTRACTED`
-- atco_gas.py `EXTRACTED`
 - enmax_energy.py `EXTRACTED`
+- atco_gas.py `EXTRACTED`
 - alberta_rolr.py `EXTRACTED`
 - [lethbridge.py](lethbridge.py.md) `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
 - nb_power.py `EXTRACTED`
-- [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
+- maritime_electric.py `EXTRACTED`
 - *…and 28 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ### rationale_for
@@ -96,7 +96,7 @@
 - _build_record() `INFERRED`
 - [SaskEnergyScraper](SaskEnergyScraper.md) `INFERRED`
 - [YukonEnergyScraper](YukonEnergyScraper.md) `INFERRED`
-- HeritageGasScraper `INFERRED`
+- [HeritageGasScraper](HeritageGasScraper.md) `INFERRED`
 - LibertyGasNBScraper `INFERRED`
 - _tariff() `INFERRED`
 - *…and 28 more `uses` connection(s) not listed (lowest-degree first to go)*

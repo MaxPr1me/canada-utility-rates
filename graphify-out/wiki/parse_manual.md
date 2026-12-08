@@ -1,46 +1,39 @@
 # parse_manual
 
-> 19 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **saint_john_energy.py** (23 connections) — `scrapers/utilities/saint_john_energy.py`
-- **parse_manual()** (15 connections) — `scrapers/utilities/saint_john_energy.py`
-- **manual_revision()** (6 connections) — `scrapers/utilities/saint_john_energy.py`
-- **_class_blocks()** (5 connections) — `scrapers/utilities/saint_john_energy.py`
-- **_energy_rows()** (5 connections) — `scrapers/utilities/saint_john_energy.py`
-- **_iso()** (4 connections) — `scrapers/utilities/saint_john_energy.py`
-- **_applicability()** (3 connections) — `scrapers/utilities/saint_john_energy.py`
-- **find_manual_url()** (3 connections) — `scrapers/utilities/saint_john_energy.py`
-- **_cents()** (2 connections) — `scrapers/utilities/saint_john_energy.py`
-- **_minimum_kw()** (2 connections) — `scrapers/utilities/saint_john_energy.py`
-- **add()** (2 connections) — `scrapers/utilities/saint_john_energy.py`
-- **_Class** (1 connections) — `scrapers/utilities/saint_john_energy.py`
+- **parse_manual()** (11 connections) — `scrapers/utilities/summerside_electric.py`
+- **SummersideElectricScraper** (8 connections) — `scrapers/utilities/summerside_electric.py`
+- **._try_live_scrape()** (8 connections) — `scrapers/utilities/summerside_electric.py`
+- **._discover()** (4 connections) — `scrapers/utilities/summerside_electric.py`
+- **.scrape()** (3 connections) — `scrapers/utilities/summerside_electric.py`
+- **record()** (2 connections) — `scrapers/utilities/summerside_electric.py`
+- **.__init__()** (2 connections) — `scrapers/utilities/summerside_electric.py`
+- **where()** (1 connections) — `scrapers/utilities/summerside_electric.py`
 - **date** (1 connections)
-- **saint_john_energy.py — Scraper for Saint John Energy electricity rates (New…** (1 connections) — `scrapers/utilities/saint_john_energy.py`
-- **(base, rider, total) in $/kWh for each printed energy block, in order.** (1 connections) — `scrapers/utilities/saint_john_energy.py`
-- **Build every in-scope schedule from the manual's Section 9 pages; raise…** (1 connections) — `scrapers/utilities/saint_john_energy.py`
-- **The rates page's current manual link (the first S3 manual PDF it names).** (1 connections) — `scrapers/utilities/saint_john_energy.py`
-- **ISO date of the manual's 'Document revised as of <date>' cover line.** (1 connections) — `scrapers/utilities/saint_john_energy.py`
-- **Text of each in-scope schedule (its first page plus a '... continued' page), by…** (1 connections) — `scrapers/utilities/saint_john_energy.py`
+- **Parse Summerside Electric's building-service rate schedules.** (1 connections) — `scrapers/utilities/summerside_electric.py`
+- **Build the in-scope Section N schedules; raise ValueError (fail closed) on a…** (1 connections) — `scrapers/utilities/summerside_electric.py`
 
 ## Relationships
 
-- [re](re.md) (7 shared connections)
-- [BaseScraper](BaseScraper.md) (6 shared connections)
-- [TariffRecord](TariffRecord.md) (5 shared connections)
-- [DocumentPage](DocumentPage.md) (4 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (3 shared connections)
-- [run_scrape.py](run_scrape.py.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (5 shared connections)
+- [BCHydroScraper](BCHydroScraper.md) (5 shared connections)
+- [.fetch_page](fetch_page.md) (3 shared connections)
+- [re](re.md) (2 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (1 shared connections)
+- [DocumentPage](DocumentPage.md) (1 shared connections)
+- [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
 
-- `scrapers/utilities/saint_john_energy.py`
+- `scrapers/utilities/summerside_electric.py`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (94%)
-- INFERRED: 3 (6%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

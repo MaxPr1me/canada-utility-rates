@@ -33,13 +33,12 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (13 shared connections)
+- [BCHydroScraper](BCHydroScraper.md) (13 shared connections)
 - [DocumentPage](DocumentPage.md) (11 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (9 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (10 shared connections)
 - [BaseScraper](BaseScraper.md) (7 shared connections)
 - [.fetch_page](fetch_page.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [YukonEnergyScraper](YukonEnergyScraper.md) (1 shared connections)
 
 ## Source Files
 
