@@ -28,7 +28,9 @@ Market history: [market-data.instructions.md](market-data.instructions.md).
   number to `OEB_TARIFF_DOCUMENTS` as an extra entry as soon as the OEB publishes it. Until its date it
   is logged as the next edition (`pending_editions`; a rejection only when nothing else is in effect for
   its zone); from its date the newest edition in effect per rate zone is used (`_newest_per_zone`), so
-  the Monthly Scrape on that date switches by itself. Dry-run the distributor after adding it, and remove
+  the Monthly Scrape on that date switches by itself. Check it before its date with
+  `python -m scrapers.utilities.ontario_ldc --utility "NAME" --as-of YYYY-MM-DD` (`preview()`: the run as
+  of that date, writing nothing; a normal dry run cannot read an edition before its date), and remove
   the superseded entry after the switch (left in place, it is rejected as stale after 500 days).
 - Each rate zone gets its own records: the legacy codes (`TOU-R`, `GS-TOU-S`, ...) in the default
   zone and "[zone]" names elsewhere.

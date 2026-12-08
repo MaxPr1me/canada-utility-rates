@@ -453,6 +453,7 @@ use `--dry-run` and get the history with `python scripts/pull_history_db.py`.
 | Test-scrape all active utilities (nothing saved) | `python -m pipeline.run_scrape --dry-run` |
 | Test-scrape one utility (nothing saved) | `python -m pipeline.run_scrape --utility "BC Hydro" --dry-run` |
 | Test-scrape all utilities in a province (nothing saved) | `python -m pipeline.run_scrape --province ON --dry-run` |
+| Preview an Ontario distributor on a future date, for example a configured 2027 tariff (nothing saved) | `python -m scrapers.utilities.ontario_ldc --utility "Toronto Hydro-Electric System Ltd." --as-of 2027-01-01` |
 | Export JSON for the website | `python -m pipeline.export_json` |
 | Validate data quality | `python -m pipeline.validate` |
 | Compare two scrape runs (default the two latest; only the utilities the newer run scraped) | `python -m pipeline.diff_report [--run1 ID --run2 ID]` |

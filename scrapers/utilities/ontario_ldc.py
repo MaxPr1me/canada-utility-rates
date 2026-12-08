@@ -2762,3 +2762,34 @@ class OntarioLDCScraper(BaseScraper):
         ))
 
         return records
+
+
+def preview(name: str, as_of: date) -> tuple[list[TariffRecord], dict[str, str]]:
+    """Scrape one distributor as if it were ``as_of`` and return (records, rejections); nothing is written.
+
+    Checks a next edition configured ahead of its effective date (owner decision 41), which a normal dry run
+    cannot read before that date.
+    """
+    global _today
+    saved = _today
+    _today = lambda: as_of  # noqa: E731 - every date check of this module reads _today()
+    try:
+        scraper = OntarioLDCScraper(registry_entry={"name": name})
+        return scraper.scrape(), dict(scraper.tariff_rejections)
+    finally:
+        _today = saved
+        clear_oeb_cache()
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Preview one Ontario distributor on a given date (writes nothing).")
+    parser.add_argument("--utility", required=True, help="registry name, for example 'Toronto Hydro-Electric System Ltd.'")
+    parser.add_argument("--as-of", required=True, type=date.fromisoformat, help="YYYY-MM-DD, for example 2027-01-01")
+    args = parser.parse_args()
+    found, rejected = preview(args.utility, args.as_of)
+    live = [record for record in found if "live_parsed" in (record.notes or "")]
+    print(f"{args.utility} as of {args.as_of}: {len(live)} live, {len(found) - len(live)} estimated")
+    for key, reason in sorted(rejected.items()):
+        print(f"  rejected {key}: {reason}")
