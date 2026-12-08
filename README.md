@@ -244,7 +244,7 @@ More commands: [Common Commands](#common-commands). If something goes wrong:
   published in its October 2026 schedule, now counts in the Northwest Territories small-business
   model, and its records keep the interim label of the July 2026 riders they still bill. Yukon's two
   utilities stay live after their Affordability Rate Relief ends on March 31, 2027, without the relief.
-- **Validation:** all 2,774 tests passed on Python 3.11 using `pytest tests`.
+- **Validation:** all 2,789 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the
 [parser gap report](docs/live_parser_gap_report.md) lists class-level gaps and exclusions.
@@ -420,6 +420,7 @@ canada-utility-costs/
 │   ├── coverage_gate.py           ← Live-rate coverage gate: live output, audit ledger, deferred and monitored items (Monthly Scrape reports it)
 │   ├── pull_history_db.py         ← Downloads the CI history database into a read-only local mirror
 │   ├── fetch_heating_oil.py       ← Statistics Canada heating-oil prices for the spark gap (Monthly Scrape)
+│   ├── resource_monitor.py        ← Optional: start heavy local jobs only when CPU and memory allow (developer helper, never used by CI)
 │   └── graphify_hook.py           ← Optional graphify post-commit hook helper (see Graphify below)
 │
 ├── tests/                    ← Regression tests (run them with: pytest tests)
@@ -468,6 +469,8 @@ use `--dry-run` and get the history with `python scripts/pull_history_db.py`.
 | Check raw IESO preservation without writing | `python scripts/preserve_ieso_reports.py --dry-run` |
 | Check the Alberta market history without publishing (downloads AESO files) | `python scripts/build_alberta_market.py --dry-run` |
 | Record database statistics (the Monthly Scrape history check) | `python scripts/check_db_history.py stats --db data/db/rates.db --out stats.json` |
+| Optional: run a heavy job only when this computer has spare CPU and memory | `python scripts/resource_monitor.py run --estimate-gib 6 -- python -m pytest tests` |
+| Optional: pause or resume new heavy jobs (for example during a call) | `python scripts/resource_monitor.py pause` / `resume` |
 | Check live-rate coverage (the coverage gate) | `python scripts/coverage_gate.py` |
 | Run tests | `pytest tests` |
 | Serve the website locally | `python -m http.server --directory site 8000` |

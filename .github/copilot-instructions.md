@@ -78,6 +78,13 @@ run `graphify vscode install`, restore this file afterwards with
   `python -m pipeline.run_scrape --init-db` only creates an empty practice database.
 - Market scripts that download official files support `--dry-run`; use it unless the owner
   asks for written output.
+- Optional on a shared workstation (owner policy of 2026-12-08, brief section 6): start heavy local
+  jobs (full suite, all-utility dry runs, model builds) through
+  `python scripts/resource_monitor.py run --estimate-gib N -- <command>`. It admits a job only while the
+  60-second CPU average is under 80% (resuming below 65% held 60 s) and 8 GiB stays free after every
+  reservation (resuming at 10 GiB), pauses on unknown telemetry or `pause`, and controls only the child
+  it starts. It is a ceiling for starting work, not a cap; never require it in CI or for contributors,
+  and give a failing task at most two recovery attempts (`attempt TASK`) before parking it.
 
 ## Conventions
 
