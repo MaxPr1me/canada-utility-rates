@@ -33,18 +33,17 @@
 
 ## Relationships
 
+- [re](re.md) (8 shared connections)
 - [generate_market_pricing.py](generate_market_pricing.py.md) (7 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
-- [lethbridge.py](lethbridge.py.md) (4 shared connections)
-- [re](re.md) (4 shared connections)
-- [BaseScraper](BaseScraper.md) (4 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (5 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (4 shared connections)
 - [argparse](argparse.md) (3 shared connections)
-- [run_scrape.py](run_scrape.py.md) (2 shared connections)
+- [os](os.md) (3 shared connections)
 - [json](json.md) (2 shared connections)
-- [export_ontario_totals.py](export_ontario_totals.py.md) (2 shared connections)
 - [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
-- [os](os.md) (2 shared connections)
 - [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
+- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
+- [hashlib](hashlib.md) (1 shared connections)
 
 ## Source Files
 

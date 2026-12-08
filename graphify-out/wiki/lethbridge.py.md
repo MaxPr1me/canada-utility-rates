@@ -1,62 +1,51 @@
 # lethbridge.py
 
-> 46 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **io** (43 connections)
 - **lethbridge.py** (30 connections) — `scrapers/utilities/lethbridge.py`
-- **._try_live_scrape()** (12 connections) — `scrapers/utilities/lethbridge.py`
 - **parse_rates_page()** (12 connections) — `scrapers/utilities/lethbridge.py`
 - **parse_tariff()** (9 connections) — `scrapers/utilities/lethbridge.py`
-- **LethbridgeScraper** (8 connections) — `scrapers/utilities/lethbridge.py`
-- **extract_handbook_pages()** (7 connections) — `scrapers/utilities/enbridge_gas.py`
 - **find_link()** (6 connections) — `scrapers/utilities/lethbridge.py`
 - **parse_bylaw()** (6 connections) — `scrapers/utilities/lethbridge.py`
-- **extract_brochure_columns()** (6 connections) — `scrapers/utilities/medicine_hat.py`
 - **_amount()** (5 connections) — `scrapers/utilities/lethbridge.py`
-- **read_xlsx_tables()** (5 connections) — `scrapers/utils/parsing.py`
 - **_iso()** (4 connections) — `scrapers/utilities/lethbridge.py`
-- **._discover()** (4 connections) — `scrapers/utilities/lethbridge.py`
 - **parse_rate_table()** (4 connections) — `scrapers/utilities/lethbridge.py`
-- **rate_table_words()** (4 connections) — `scrapers/utilities/lethbridge.py`
 - **_rolr_components()** (4 connections) — `scrapers/utilities/lethbridge.py`
-- **read_csv_rows()** (4 connections) — `scrapers/utils/parsing.py`
 - **_component()** (3 connections) — `scrapers/utilities/lethbridge.py`
-- **blank_overlap_indexes()** (3 connections) — `scrapers/utilities/enbridge_gas.py`
 - **_flat()** (3 connections) — `scrapers/utilities/lethbridge.py`
-- **.scrape()** (3 connections) — `scrapers/utilities/lethbridge.py`
 - **parse_price()** (3 connections) — `scrapers/utilities/lethbridge.py`
 - **parse_term()** (3 connections) — `scrapers/utilities/lethbridge.py`
-- **extract_pdf_tables()** (3 connections) — `scrapers/utils/parsing.py`
-- *... and 21 more nodes in this community*
+- **date** (2 connections)
+- **Decimal** (2 connections)
+- **lethbridge.py — Scraper for the City of Lethbridge Electric Utility (Alberta).…** (1 connections) — `scrapers/utilities/lethbridge.py`
+- **A Rate of Last Resort cell: a bare $/kWh price, or energy and non-energy costs…** (1 connections) — `scrapers/utilities/lethbridge.py`
+- **The number of a rider-table cell such as "$-0.0140 ($/kWh)" or "15.50% (% X…** (1 connections) — `scrapers/utilities/lethbridge.py`
+- **(URL, link text) of the first PDF link whose text fully matches ``pattern``.** (1 connections) — `scrapers/utilities/lethbridge.py`
+- **(rate year, {(row label, rate code): value}) from positioned words; ValueError…** (1 connections) — `scrapers/utilities/lethbridge.py`
+- **Rate year, effective date, on-peak hours and the in-scope rate code sections of…** (1 connections) — `scrapers/utilities/lethbridge.py`
+- **The Rate of Last Resort price whose term covers today and the dated City riders…** (1 connections) — `scrapers/utilities/lethbridge.py`
+- **The City's Rate of Last Resort price as one per-kWh charge, as through 2026 and…** (1 connections) — `scrapers/utilities/lethbridge.py`
+- **Wires records for each in-scope rate code plus the Rate of Last Resort records;…** (1 connections) — `scrapers/utilities/lethbridge.py`
+- **(start, end) ISO dates of a printed term such as "Jan. 1 - Dec. 31, 2026" or…** (1 connections) — `scrapers/utilities/lethbridge.py`
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (20 shared connections)
-- [re](re.md) (11 shared connections)
-- [DocumentPage](DocumentPage.md) (8 shared connections)
-- [.fetch_page](fetch_page.md) (7 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (6 shared connections)
-- [BCHydroScraper](BCHydroScraper.md) (5 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (5 shared connections)
-- [._try_live_scrape](_try_live_scrape.md) (4 shared connections)
-- [archive_ontario_price.py](archive_ontario_price.py.md) (4 shared connections)
-- [EnbridgeGasScraper](EnbridgeGasScraper.md) (3 shared connections)
-- [export_packages.py](export_packages.py.md) (3 shared connections)
-- [export_ontario_totals.py](export_ontario_totals.py.md) (3 shared connections)
+- [re](re.md) (17 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (9 shared connections)
+- [RateComponent](RateComponent.md) (6 shared connections)
+- [json](json.md) (2 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (2 shared connections)
 
 ## Source Files
 
-- `scrapers/utilities/enbridge_gas.py`
 - `scrapers/utilities/lethbridge.py`
-- `scrapers/utilities/medicine_hat.py`
-- `scrapers/utils/parsing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 151 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 70 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

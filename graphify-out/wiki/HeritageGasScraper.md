@@ -1,6 +1,6 @@
 # HeritageGasScraper
 
-> 22 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -14,9 +14,7 @@
 - **._long_date()** (5 connections) — `scrapers/utilities/heritage_gas.py`
 - **._money()** (5 connections) — `scrapers/utilities/heritage_gas.py`
 - **._rc3()** (5 connections) — `scrapers/utilities/heritage_gas.py`
-- **.scrape()** (5 connections) — `scrapers/utilities/heritage_gas.py`
 - **._summary()** (5 connections) — `scrapers/utilities/heritage_gas.py`
-- **._seed_data()** (4 connections) — `scrapers/utilities/heritage_gas.py`
 - **._row()** (3 connections) — `scrapers/utilities/heritage_gas.py`
 - **_month_end()** (3 connections) — `scrapers/utilities/heritage_gas.py`
 - **comp()** (2 connections) — `scrapers/utilities/heritage_gas.py`
@@ -29,10 +27,10 @@
 
 ## Relationships
 
-- [._try_live_scrape](_try_live_scrape.md) (6 shared connections)
-- [BCHydroScraper](BCHydroScraper.md) (6 shared connections)
-- [BaseScraper](BaseScraper.md) (4 shared connections)
-- [.fetch_page](fetch_page.md) (3 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (6 shared connections)
+- [re](re.md) (4 shared connections)
+- [RateComponent](RateComponent.md) (4 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
@@ -41,8 +39,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 60 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 54 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

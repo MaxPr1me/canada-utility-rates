@@ -2,7 +2,7 @@
 
 > God node · 100 connections · `scrapers/utils/parsing.py`
 
-**Community:** [BaseScraper](BaseScraper.md)
+**Community:** [re](re.md)
 
 ## Connections by Relation
 
@@ -34,7 +34,7 @@
 
 ### imports
 - base.py `EXTRACTED`
-- enmax_power.py `EXTRACTED`
+- [enmax_power.py](enmax_power.py.md) `EXTRACTED`
 - [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
 - [ontario_ldc.py](ontario_ldc.py.md) `EXTRACTED`
 - [fortisalberta.py](fortisalberta.py.md) `EXTRACTED`
@@ -49,9 +49,9 @@
 - [lethbridge.py](lethbridge.py.md) `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
-- maritime_electric.py `EXTRACTED`
+- [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
 - yukon_energy.py `EXTRACTED`
-- [grand_forks.py](grand_forks.py.md) `EXTRACTED`
+- grand_forks.py `EXTRACTED`
 - [medicine_hat.py](medicine_hat.py.md) `EXTRACTED`
 - *…and 17 more `imports` connection(s) not listed (lowest-degree first to go)*
 

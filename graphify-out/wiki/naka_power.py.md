@@ -33,12 +33,10 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (13 shared connections)
-- [re](re.md) (9 shared connections)
-- [DocumentPage](DocumentPage.md) (7 shared connections)
-- [BCHydroScraper](BCHydroScraper.md) (5 shared connections)
-- [._try_live_scrape](_try_live_scrape.md) (4 shared connections)
-- [.fetch_page](fetch_page.md) (3 shared connections)
+- [re](re.md) (20 shared connections)
+- [RateComponent](RateComponent.md) (11 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (5 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (5 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files

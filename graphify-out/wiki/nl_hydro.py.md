@@ -1,6 +1,6 @@
 # nl_hydro.py
 
-> 51 nodes
+> 55 nodes
 
 ## Key Concepts
 
@@ -29,16 +29,14 @@
 - **._audit_island_industrial_other()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **_option_components()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **_verify_nonfirm_formula()** (7 connections) — `scrapers/utilities/nl_hydro.py`
-- *... and 26 more nodes in this community*
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [._try_live_scrape](_try_live_scrape.md) (17 shared connections)
-- [BaseScraper](BaseScraper.md) (15 shared connections)
-- [re](re.md) (15 shared connections)
-- [BCHydroScraper](BCHydroScraper.md) (13 shared connections)
-- [DocumentPage](DocumentPage.md) (13 shared connections)
-- [.fetch_page](fetch_page.md) (6 shared connections)
+- [RateComponent](RateComponent.md) (28 shared connections)
+- [re](re.md) (25 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (16 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (11 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
@@ -47,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 218 (99%)
+- EXTRACTED: 225 (99%)
 - INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 

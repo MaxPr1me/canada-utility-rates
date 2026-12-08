@@ -1,26 +1,25 @@
 # model_cost_quarterly
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **model_cost_quarterly()** (10 connections) — `pipeline/model_monitoring.py`
-- **_break_reasons()** (6 connections) — `pipeline/model_monitoring.py`
-- **_quarter_values()** (6 connections) — `pipeline/model_monitoring.py`
-- **history_states()** (5 connections) — `pipeline/model_monitoring.py`
-- **_example_customer()** (3 connections) — `pipeline/model_monitoring.py`
+- **validate_history()** (7 connections) — `pipeline/model_monitoring.py`
+- **manual_update_reviews()** (5 connections) — `pipeline/model_monitoring.py`
+- **date** (5 connections)
+- **_quarter_end()** (4 connections) — `pipeline/model_monitoring.py`
 - **_quarter()** (3 connections) — `pipeline/model_monitoring.py`
-- **_usage_text()** (3 connections) — `pipeline/model_monitoring.py`
-- **A level's published availability, medians and example customer, copied from a…** (1 connections) — `pipeline/model_monitoring.py`
-- **Level summaries of a validated history after each recorded event, oldest first.…** (1 connections) — `pipeline/model_monitoring.py`
-- **The example customer as a reader sees it, e.g. "40 kW and 10,000 kWh" or "200…** (1 connections) — `pipeline/model_monitoring.py`
-- **Why a series breaks between two points (owner decisions 80 and 84, 2026-11-24).…** (1 connections) — `pipeline/model_monitoring.py`
+- **Corrupt or incompatible history cannot be silently reset or extended.** (1 connections) — `pipeline/model_monitoring.py`
 - **Quarter-end costs of every recorded model level, rebuilt only from the recorded…** (1 connections) — `pipeline/model_monitoring.py`
+- **Review dates of the ledger's manual-update utilities; malformed decisions are…** (1 connections) — `pipeline/model_monitoring.py`
 
 ## Relationships
 
-- [model_monitoring.py](model_monitoring.py.md) (14 shared connections)
-- [main](main.md) (1 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (13 shared connections)
+- [main](main.md) (4 shared connections)
+- [coverage_gate.py](coverage_gate.py.md) (1 shared connections)
+- [re](re.md) (1 shared connections)
 
 ## Source Files
 

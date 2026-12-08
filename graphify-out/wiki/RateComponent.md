@@ -1,105 +1,68 @@
 # RateComponent
 
-> God node · 288 connections · `scrapers/base.py`
+> 133 nodes
 
-**Community:** [._try_live_scrape](_try_live_scrape.md)
+## Key Concepts
 
-## Connections by Relation
+- **RateComponent** (288 connections) — `scrapers/base.py`
+- **DocumentPage** (241 connections) — `scrapers/utils/parsing.py`
+- **extract_effective_date()** (26 connections) — `scrapers/utils/parsing.py`
+- **BCHydroScraper** (25 connections) — `scrapers/utilities/bc_hydro.py`
+- **NewfoundlandPowerScraper** (24 connections) — `scrapers/utilities/newfoundland_power.py`
+- **HydroQuebecScraper** (22 connections) — `scrapers/utilities/hydro_quebec.py`
+- **.now_iso()** (19 connections) — `scrapers/base.py`
+- **._try_live_scrape()** (19 connections) — `scrapers/utilities/bc_hydro.py`
+- **._parse_building_extras()** (19 connections) — `scrapers/utilities/hydro_quebec.py`
+- **._try_live_scrape()** (17 connections) — `scrapers/utilities/saskpower.py`
+- **SaskPowerScraper** (16 connections) — `scrapers/utilities/saskpower.py`
+- **._parse_optional_domestic_rates()** (12 connections) — `scrapers/utilities/hydro_quebec.py`
+- **._parse_large_power_rates()** (11 connections) — `scrapers/utilities/hydro_quebec.py`
+- **._parse_pages()** (11 connections) — `scrapers/utilities/newfoundland_power.py`
+- **._parse_business_tariff()** (10 connections) — `scrapers/utilities/bc_hydro.py`
+- **parse_appendix()** (10 connections) — `scrapers/utilities/penticton.py`
+- **._find_page()** (9 connections) — `scrapers/utilities/newfoundland_power.py`
+- **._numbered_section()** (9 connections) — `scrapers/utilities/bc_hydro.py`
+- **._page_date()** (9 connections) — `scrapers/utilities/newfoundland_power.py`
+- **._parse_residential_schedules()** (9 connections) — `scrapers/utilities/saskpower.py`
+- **._parse_transformation()** (9 connections) — `scrapers/utilities/saskpower.py`
+- **._parse_residential_pdf()** (8 connections) — `scrapers/utilities/saskpower.py`
+- **._parse_farm_rates()** (8 connections) — `scrapers/utilities/saskpower.py`
+- **._parse_supplied_services()** (8 connections) — `scrapers/utilities/saskpower.py`
+- **._net_metering_domestic()** (7 connections) — `scrapers/utilities/newfoundland_power.py`
+- *... and 108 more nodes in this community*
 
-### calls
-- ._build() `EXTRACTED`
-- _parse_class() `EXTRACTED`
-- ._schedule_record() `EXTRACTED`
-- ._parse_building_extras() `EXTRACTED`
-- parse_sources() `EXTRACTED`
-- parse_sources() `EXTRACTED`
-- parse_manual() `EXTRACTED`
-- ._parse_residential_pdfs() `EXTRACTED`
-- _parse_interruptible() `EXTRACTED`
-- parse_schedule() `EXTRACTED`
-- ._build() `EXTRACTED`
-- _component() `EXTRACTED`
-- energy_component() `EXTRACTED`
-- make() `EXTRACTED`
-- parse_schedule() `EXTRACTED`
-- ._parse_optional_domestic_rates() `EXTRACTED`
-- parse_rates() `EXTRACTED`
-- ._parse_labrador_nonfirm() `EXTRACTED`
-- _base_rider() `EXTRACTED`
-- _charge() `EXTRACTED`
-- *…and 152 more `calls` connection(s) not listed (lowest-degree first to go)*
+## Relationships
 
-### contains
-- base.py `EXTRACTED`
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (122 shared connections)
+- [re](re.md) (100 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (44 shared connections)
+- [fortisbc_electric.py](fortisbc_electric.py.md) (32 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (28 shared connections)
+- [epcor_distribution.py](epcor_distribution.py.md) (20 shared connections)
+- [enmax_power.py](enmax_power.py.md) (18 shared connections)
+- [EnbridgeGasScraper](EnbridgeGasScraper.md) (15 shared connections)
+- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (14 shared connections)
+- [fortisalberta.py](fortisalberta.py.md) (14 shared connections)
+- [ntpc.py](ntpc.py.md) (14 shared connections)
+- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (13 shared connections)
 
-### imports
-- [oeb_tariff.py](oeb_tariff.py.md) `EXTRACTED`
-- enmax_power.py `EXTRACTED`
-- [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
-- fortisbc_electric.py `EXTRACTED`
-- [ntpc.py](ntpc.py.md) `EXTRACTED`
-- [ontario_ldc.py](ontario_ldc.py.md) `EXTRACTED`
-- [fortisalberta.py](fortisalberta.py.md) `EXTRACTED`
-- epcor_gas_ontario.py `EXTRACTED`
-- [nl_hydro.py](nl_hydro.py.md) `EXTRACTED`
-- atco_electric.py `EXTRACTED`
-- enbridge_gas.py `EXTRACTED`
-- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) `EXTRACTED`
-- enmax_energy.py `EXTRACTED`
-- atco_gas.py `EXTRACTED`
-- alberta_rolr.py `EXTRACTED`
-- [lethbridge.py](lethbridge.py.md) `EXTRACTED`
-- manitoba_hydro.py `EXTRACTED`
-- [naka_power.py](naka_power.py.md) `EXTRACTED`
-- nb_power.py `EXTRACTED`
-- maritime_electric.py `EXTRACTED`
-- *…and 28 more `imports` connection(s) not listed (lowest-degree first to go)*
+## Source Files
 
-### rationale_for
-- One individual charge line within a tariff. `EXTRACTED`
+- `scrapers/base.py`
+- `scrapers/utilities/bc_hydro.py`
+- `scrapers/utilities/hydro_quebec.py`
+- `scrapers/utilities/newfoundland_power.py`
+- `scrapers/utilities/nova_scotia_power.py`
+- `scrapers/utilities/ontario_ldc.py`
+- `scrapers/utilities/penticton.py`
+- `scrapers/utilities/saskpower.py`
+- `scrapers/utils/parsing.py`
 
-### references
-- ._rider_components() `EXTRACTED`
-- ._record() `EXTRACTED`
-- ._rider() `EXTRACTED`
-- ._business_rider_components() `EXTRACTED`
-- ._shared_components() `EXTRACTED`
-- ._new_record() `EXTRACTED`
-- ._nonfirm_record() `EXTRACTED`
-- ._murb_rider_components() `EXTRACTED`
-- ._rtp_rider_components() `EXTRACTED`
-- ._general_service_records() `EXTRACTED`
-- ._supply() `EXTRACTED`
-- ._pdf_parts() `EXTRACTED`
-- ._parse_component_line() `EXTRACTED`
-- ._parse_components() `EXTRACTED`
-- ._rpp_components() `EXTRACTED`
-- ._page_component() `EXTRACTED`
-- ._tariff_component() `EXTRACTED`
-- ._copy_components() `EXTRACTED`
+## Audit Trail
 
-### uses
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) `INFERRED`
-- [EnbridgeGasScraper](EnbridgeGasScraper.md) `INFERRED`
-- [CentraGasScraper](CentraGasScraper.md) `INFERRED`
-- [OntarioLDCScraper](OntarioLDCScraper.md) `INFERRED`
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) `INFERRED`
-- [EnergirScraper](EnergirScraper.md) `INFERRED`
-- [BCHydroScraper](BCHydroScraper.md) `INFERRED`
-- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) `INFERRED`
-- [NBPowerScraper](NBPowerScraper.md) `INFERRED`
-- NewfoundlandPowerScraper `INFERRED`
-- [ATCOGasScraper](ATCOGasScraper.md) `INFERRED`
-- HydroQuebecScraper `INFERRED`
-- NLHydroScraper `INFERRED`
-- MaritimeElectricScraper `INFERRED`
-- _build_record() `INFERRED`
-- [SaskEnergyScraper](SaskEnergyScraper.md) `INFERRED`
-- [YukonEnergyScraper](YukonEnergyScraper.md) `INFERRED`
-- [HeritageGasScraper](HeritageGasScraper.md) `INFERRED`
-- LibertyGasNBScraper `INFERRED`
-- _tariff() `INFERRED`
-- *…and 28 more `uses` connection(s) not listed (lowest-degree first to go)*
+- EXTRACTED: 702 (81%)
+- INFERRED: 162 (19%)
+- AMBIGUOUS: 0 (0%)
 
 ---
 

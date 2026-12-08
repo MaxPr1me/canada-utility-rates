@@ -2,7 +2,7 @@
 
 > God node · 423 connections · `scrapers/base.py`
 
-**Community:** [BCHydroScraper](BCHydroScraper.md)
+**Community:** [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md)
 
 ## Connections by Relation
 
@@ -34,9 +34,9 @@
 
 ### imports
 - [oeb_tariff.py](oeb_tariff.py.md) `EXTRACTED`
-- enmax_power.py `EXTRACTED`
+- [enmax_power.py](enmax_power.py.md) `EXTRACTED`
 - [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
-- fortisbc_electric.py `EXTRACTED`
+- [fortisbc_electric.py](fortisbc_electric.py.md) `EXTRACTED`
 - [ntpc.py](ntpc.py.md) `EXTRACTED`
 - [ontario_ldc.py](ontario_ldc.py.md) `EXTRACTED`
 - [run_scrape.py](run_scrape.py.md) `EXTRACTED`
@@ -70,13 +70,13 @@
 - ._try_live_scrape() `EXTRACTED`
 - ._schedule_record() `EXTRACTED`
 - ._build_egd_contract() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
 - ._build_m4() `EXTRACTED`
 - ._build_un_contract() `EXTRACTED`
 - ._try_live_scrape() `EXTRACTED`
 - ._parse_spec() `EXTRACTED`
 - ._build_general() `EXTRACTED`
 - ._build_m5() `EXTRACTED`
-- ._try_live_scrape() `EXTRACTED`
 - ._try_live_scrape() `EXTRACTED`
 - .parse_documents() `EXTRACTED`
 - *…and 249 more `references` connection(s) not listed (lowest-degree first to go)*
@@ -88,7 +88,7 @@
 - [OntarioLDCScraper](OntarioLDCScraper.md) `INFERRED`
 - [FortisBCEnergyScraper](FortisBCEnergyScraper.md) `INFERRED`
 - [EnergirScraper](EnergirScraper.md) `INFERRED`
-- [BCHydroScraper](BCHydroScraper.md) `INFERRED`
+- BCHydroScraper `INFERRED`
 - [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) `INFERRED`
 - [NBPowerScraper](NBPowerScraper.md) `INFERRED`
 - NewfoundlandPowerScraper `INFERRED`

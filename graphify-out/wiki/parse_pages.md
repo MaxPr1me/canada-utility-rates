@@ -1,47 +1,53 @@
 # .parse_pages
 
-> 21 nodes
+> 39 nodes
 
 ## Key Concepts
 
 - **LibertyGasNBScraper** (19 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **QulliqScraper** (15 connections) — `scrapers/utilities/qulliq.py`
 - **.parse_pages()** (12 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **.parse_pages()** (9 connections) — `scrapers/utilities/qulliq.py`
+- **._try_live_scrape()** (8 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **._build()** (7 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._try_live_scrape()** (7 connections) — `scrapers/utilities/qulliq.py`
 - **date** (6 connections)
+- **._build()** (5 connections) — `scrapers/utilities/qulliq.py`
 - **._carbon()** (5 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **._class_values()** (5 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **._ops_values()** (5 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **.scrape()** (5 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **.scrape()** (5 connections) — `scrapers/utilities/qulliq.py`
 - **._commodity()** (4 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **._long_date()** (4 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._seed_data()** (4 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._seed_data()** (4 connections) — `scrapers/utilities/qulliq.py`
 - **._detail()** (3 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **._num()** (3 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **_month_end()** (3 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._page_text()** (3 connections) — `scrapers/utilities/qulliq.py`
+- **._parse_interim()** (3 connections) — `scrapers/utilities/qulliq.py`
 - **comp()** (2 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- **.__init__()** (2 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **._norm()** (2 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- **Explicit federal zero fuel charge, with New Brunswick's charge period ending…** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- **Current month's Liberty Utility Gas rate from the year-column history table.** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- **Summary-table values for one class, confirmed by its own rate-schedule section.** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- **Off-Peak summary row, confirmed by its own rate-schedule section (which may be…** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- **Build SGS/MGS/LGS/OPS from texts keyed…** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- **Scrape Liberty Utilities natural gas rates for New Brunswick.** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [._try_live_scrape](_try_live_scrape.md) (5 shared connections)
-- [BaseScraper](BaseScraper.md) (3 shared connections)
-- [BCHydroScraper](BCHydroScraper.md) (3 shared connections)
-- [.fetch_page](fetch_page.md) (2 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (14 shared connections)
+- [re](re.md) (8 shared connections)
+- [RateComponent](RateComponent.md) (6 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (4 shared connections)
+- [.__init__](__init__.md) (2 shared connections)
 
 ## Source Files
 
 - `scrapers/utilities/liberty_gas_nb.py`
+- `scrapers/utilities/qulliq.py`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 96 (96%)
+- INFERRED: 4 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

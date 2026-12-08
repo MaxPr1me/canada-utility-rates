@@ -12,7 +12,7 @@
 ## Relationships
 
 - [oeb_tariff.py](oeb_tariff.py.md) (2 shared connections)
-- [DocumentPage](DocumentPage.md) (1 shared connections)
+- [RateComponent](RateComponent.md) (1 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (1 shared connections)
 
 ## Source Files

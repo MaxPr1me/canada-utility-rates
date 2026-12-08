@@ -1,10 +1,11 @@
 # generate_market_pricing.py
 
-> 84 nodes
+> 85 nodes
 
 ## Key Concepts
 
 - **generate_market_pricing.py** (71 connections) — `scripts/generate_market_pricing.py`
+- **math** (47 connections)
 - **MarketDataError** (27 connections) — `scripts/generate_market_pricing.py`
 - **build_document()** (24 connections) — `scripts/generate_market_pricing.py`
 - **ReportSource** (19 connections) — `scripts/generate_market_pricing.py`
@@ -28,23 +29,22 @@
 - **_month_columns()** (6 connections) — `scripts/generate_market_pricing.py`
 - **month_dates()** (6 connections) — `scripts/generate_market_pricing.py`
 - **parse_listing()** (6 connections) — `scripts/generate_market_pricing.py`
-- **read_workbook()** (6 connections) — `scripts/generate_market_pricing.py`
-- *... and 59 more nodes in this community*
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
+- [re](re.md) (9 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (8 shared connections)
 - [archive_ontario_price.py](archive_ontario_price.py.md) (7 shared connections)
-- [math](math.md) (6 shared connections)
-- [re](re.md) (5 shared connections)
-- [os](os.md) (3 shared connections)
-- [lethbridge.py](lethbridge.py.md) (3 shared connections)
-- [argparse](argparse.md) (3 shared connections)
-- [ontario_ldc.py](ontario_ldc.py.md) (2 shared connections)
-- [run_scrape.py](run_scrape.py.md) (2 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (2 shared connections)
-- [json](json.md) (2 shared connections)
-- [BaseScraper](BaseScraper.md) (2 shared connections)
+- [argparse](argparse.md) (6 shared connections)
+- [os](os.md) (6 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (5 shared connections)
+- [market_pricing.py](market_pricing.py.md) (5 shared connections)
+- [math](math.md) (4 shared connections)
+- [spark_gap.py](spark_gap.py.md) (4 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (3 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (3 shared connections)
+- [Any](Any.md) (3 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 249 (98%)
+- EXTRACTED: 290 (98%)
 - INFERRED: 6 (2%)
 - AMBIGUOUS: 0 (0%)
 

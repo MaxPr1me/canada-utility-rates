@@ -1,6 +1,6 @@
 # fortisalberta.py
 
-> 50 nodes
+> 46 nodes
 
 ## Key Concepts
 
@@ -9,7 +9,6 @@
 - **_date()** (17 connections) — `scrapers/utilities/fortisalberta.py`
 - **_Section** (12 connections) — `scrapers/utilities/fortisalberta.py`
 - **_Document** (11 connections) — `scrapers/utilities/fortisalberta.py`
-- **FortisAlbertaScraper** (11 connections) — `scrapers/utilities/fortisalberta.py`
 - **_charge()** (11 connections) — `scrapers/utilities/fortisalberta.py`
 - **_balancing_pool_rider()** (11 connections) — `scrapers/utilities/fortisalberta.py`
 - **_base_rider()** (11 connections) — `scrapers/utilities/fortisalberta.py`
@@ -29,17 +28,16 @@
 - **document_edition_date()** (6 connections) — `scrapers/utilities/fortisalberta.py`
 - **_document()** (6 connections) — `scrapers/utilities/fortisalberta.py`
 - **Match** (6 connections)
-- *... and 25 more nodes in this community*
+- **.one()** (5 connections) — `scrapers/utilities/fortisalberta.py`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (13 shared connections)
-- [._try_live_scrape](_try_live_scrape.md) (11 shared connections)
-- [BCHydroScraper](BCHydroScraper.md) (7 shared connections)
-- [DocumentPage](DocumentPage.md) (7 shared connections)
-- [re](re.md) (7 shared connections)
-- [.fetch_page](fetch_page.md) (4 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
+- [re](re.md) (17 shared connections)
+- [RateComponent](RateComponent.md) (14 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (5 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (5 shared connections)
+- [.__init__](__init__.md) (4 shared connections)
 
 ## Source Files
 
@@ -47,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 174 (92%)
-- INFERRED: 16 (8%)
+- EXTRACTED: 165 (93%)
+- INFERRED: 13 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

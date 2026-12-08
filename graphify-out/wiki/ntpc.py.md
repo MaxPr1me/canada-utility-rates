@@ -1,6 +1,6 @@
 # ntpc.py
 
-> 59 nodes
+> 58 nodes
 
 ## Key Concepts
 
@@ -29,19 +29,16 @@
 - **parse_tpsp()** (6 connections) — `scrapers/utilities/ntpc.py`
 - **_ResidentialPage** (5 connections) — `scrapers/utilities/ntpc.py`
 - **_schedule_component()** (5 connections) — `scrapers/utilities/ntpc.py`
-- *... and 34 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (13 shared connections)
-- [re](re.md) (12 shared connections)
-- [BCHydroScraper](BCHydroScraper.md) (9 shared connections)
-- [._try_live_scrape](_try_live_scrape.md) (8 shared connections)
-- [DocumentPage](DocumentPage.md) (6 shared connections)
-- [.fetch_page](fetch_page.md) (4 shared connections)
-- [run_scrape.py](run_scrape.py.md) (2 shared connections)
+- [re](re.md) (22 shared connections)
+- [RateComponent](RateComponent.md) (14 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (10 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (7 shared connections)
+- [registry.py](registry.py.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [.now_iso](now_iso.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 178 (96%)
+- EXTRACTED: 176 (96%)
 - INFERRED: 8 (4%)
 - AMBIGUOUS: 0 (0%)
 

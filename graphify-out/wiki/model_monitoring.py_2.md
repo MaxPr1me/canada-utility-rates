@@ -1,10 +1,9 @@
 # model_monitoring.py
 
-> 26 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **calendar** (14 connections)
 - **workflow_checks()** (12 connections) — `pipeline/model_monitoring.py`
 - **timestamp()** (11 connections) — `pipeline/model_monitoring.py`
 - **datetime** (11 connections)
@@ -15,9 +14,7 @@
 - **freshness_report()** (5 connections) — `pipeline/model_monitoring.py`
 - **next_scheduled()** (5 connections) — `pipeline/model_monitoring.py`
 - **scheduled_due()** (5 connections) — `pipeline/model_monitoring.py`
-- **date** (5 connections)
 - **_monthly_price_check()** (4 connections) — `pipeline/model_monitoring.py`
-- **_quarter_end()** (4 connections) — `pipeline/model_monitoring.py`
 - **source_checks()** (4 connections) — `pipeline/model_monitoring.py`
 - **_evidence()** (3 connections) — `pipeline/model_monitoring.py`
 - **Whether this monitoring job belongs to a successful full Monthly Scrape in a…** (1 connections) — `pipeline/model_monitoring.py`
@@ -29,21 +26,15 @@
 - **The monthly-price schedule's own cadence: met by a successful full or monthly-…** (1 connections) — `pipeline/model_monitoring.py`
 - **Hold a monthly-price utility's failure seen between the full run and the next…** (1 connections) — `pipeline/model_monitoring.py`
 - **Use completed-step evidence, including source provenance; a green badge alone…** (1 connections) — `pipeline/model_monitoring.py`
-- *... and 1 more nodes in this community*
+- **Reject ambiguous clocks instead of treating a local time as UTC.** (1 connections) — `pipeline/model_monitoring.py`
 
 ## Relationships
 
-- [model_monitoring.py](model_monitoring.py.md) (19 shared connections)
-- [main](main.md) (4 shared connections)
-- [model_cost_quarterly](model_cost_quarterly.md) (3 shared connections)
-- [re](re.md) (3 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (2 shared connections)
-- [medicine_hat.py](medicine_hat.py.md) (2 shared connections)
-- [BaseScraper](BaseScraper.md) (1 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
-- [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (16 shared connections)
+- [model_cost_quarterly](model_cost_quarterly.md) (4 shared connections)
+- [main](main.md) (2 shared connections)
+- [re](re.md) (2 shared connections)
+- [json](json.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,7 +42,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 78 (100%)
+- EXTRACTED: 60 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
