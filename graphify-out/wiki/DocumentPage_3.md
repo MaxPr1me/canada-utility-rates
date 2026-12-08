@@ -2,7 +2,7 @@
 
 > God node · 241 connections · `scrapers/utils/parsing.py`
 
-**Community:** [DocumentPage](DocumentPage.md)
+**Community:** [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md)
 
 ## Connections by Relation
 

@@ -1,10 +1,10 @@
 # app.js
 
-> 106 nodes
+> 107 nodes
 
 ## Key Concepts
 
-- **app.js** (105 connections) — `site/js/app.js`
+- **app.js** (106 connections) — `site/js/app.js`
 - **renderRollingMethodology()** (26 connections) — `site/js/app.js`
 - **renderMarketPricing()** (17 connections) — `site/js/app.js`
 - **renderAlbertaMarket()** (16 connections) — `site/js/app.js`
@@ -29,7 +29,7 @@
 - **formatCount()** (7 connections) — `site/js/app.js`
 - **renderHeatmapBasis()** (7 connections) — `site/js/app.js`
 - **renderRollingHeadline()** (7 connections) — `site/js/app.js`
-- *... and 81 more nodes in this community*
+- *... and 82 more nodes in this community*
 
 ## Relationships
 
@@ -41,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 332 (98%)
+- EXTRACTED: 333 (98%)
 - INFERRED: 6 (2%)
 - AMBIGUOUS: 0 (0%)
 

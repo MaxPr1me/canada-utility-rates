@@ -1,6 +1,6 @@
 # ATCOElectricScraper
 
-> 14 nodes
+> 15 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **.scrape()** (6 connections) — `scrapers/utilities/atco_electric.py`
 - **._discover()** (5 connections) — `scrapers/utilities/atco_electric.py`
 - **._seed_data()** (5 connections) — `scrapers/utilities/atco_electric.py`
+- **_schedule_pages()** (4 connections) — `scrapers/utilities/atco_electric.py`
 - **.__init__()** (2 connections) — `scrapers/utilities/atco_electric.py`
 - **date** (1 connections)
 - **Scrape ATCO Electric distribution rates for Alberta.** (1 connections) — `scrapers/utilities/atco_electric.py`
@@ -21,11 +22,10 @@
 
 ## Relationships
 
-- [re](re.md) (6 shared connections)
-- [TariffRecord](TariffRecord.md) (6 shared connections)
-- [BaseScraper](BaseScraper.md) (2 shared connections)
-- [DocumentPage](DocumentPage.md) (2 shared connections)
-- [RateComponent](RateComponent.md) (2 shared connections)
+- [TariffRecord](TariffRecord.md) (8 shared connections)
+- [re](re.md) (5 shared connections)
+- [BaseScraper](BaseScraper.md) (4 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (3 shared connections)
 - [.fetch_page](fetch_page.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
@@ -36,8 +36,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 38 (90%)
+- INFERRED: 4 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

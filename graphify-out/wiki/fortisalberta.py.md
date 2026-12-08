@@ -1,6 +1,6 @@
 # fortisalberta.py
 
-> 51 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -29,19 +29,17 @@
 - **document_edition_date()** (6 connections) — `scrapers/utilities/fortisalberta.py`
 - **_document()** (6 connections) — `scrapers/utilities/fortisalberta.py`
 - **Match** (6 connections)
-- *... and 26 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [RateComponent](RateComponent.md) (11 shared connections)
-- [BaseScraper](BaseScraper.md) (10 shared connections)
-- [TariffRecord](TariffRecord.md) (7 shared connections)
-- [DocumentPage](DocumentPage.md) (7 shared connections)
+- [TariffRecord](TariffRecord.md) (18 shared connections)
+- [BaseScraper](BaseScraper.md) (12 shared connections)
 - [re](re.md) (7 shared connections)
-- [parse_html](parse_html.md) (3 shared connections)
-- [.fetch_page](fetch_page.md) (2 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (6 shared connections)
+- [.fetch_page](fetch_page.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [extract_effective_date](extract_effective_date.md) (1 shared connections)
+- [.fetch_rendered_page](fetch_rendered_page.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files
@@ -50,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 176 (92%)
+- EXTRACTED: 173 (92%)
 - INFERRED: 16 (8%)
 - AMBIGUOUS: 0 (0%)
 

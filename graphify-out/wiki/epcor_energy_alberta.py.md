@@ -1,6 +1,6 @@
 # epcor_energy_alberta.py
 
-> 69 nodes
+> 65 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **parse_ders_page()** (7 connections) — `scrapers/utilities/direct_energy_regulated.py`
 - **parse_schedule_charges()** (7 connections) — `scrapers/utilities/enmax_energy.py`
 - **parse_business_page()** (7 connections) — `scrapers/utilities/epcor_energy_alberta.py`
-- *... and 44 more nodes in this community*
+- *... and 40 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (24 shared connections)
-- [re](re.md) (15 shared connections)
-- [RateComponent](RateComponent.md) (8 shared connections)
-- [TariffRecord](TariffRecord.md) (8 shared connections)
-- [parse_html](parse_html.md) (8 shared connections)
-- [EPCOREnergyAlbertaScraper](EPCOREnergyAlbertaScraper.md) (5 shared connections)
-- [ENMAXEnergyScraper](ENMAXEnergyScraper.md) (4 shared connections)
-- [DocumentPage](DocumentPage.md) (4 shared connections)
-- [DirectEnergyRegulatedScraper](DirectEnergyRegulatedScraper.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (31 shared connections)
+- [TariffRecord](TariffRecord.md) (16 shared connections)
+- [re](re.md) (13 shared connections)
+- [.__init__](__init__.md) (6 shared connections)
+- [.fetch_page](fetch_page.md) (4 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (4 shared connections)
+- [schedule_candidates](schedule_candidates.md) (3 shared connections)
 - [parse_pool_price_csv](parse_pool_price_csv.md) (3 shared connections)
-- [write_spark_gap](write_spark_gap.md) (2 shared connections)
+- [_next_data_strings](_next_data_strings.md) (2 shared connections)
+- [json](json.md) (1 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
+- [epcor_distribution.py](epcor_distribution.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 277 (96%)
+- EXTRACTED: 269 (96%)
 - INFERRED: 11 (4%)
 - AMBIGUOUS: 0 (0%)
 

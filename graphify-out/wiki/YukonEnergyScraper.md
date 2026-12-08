@@ -1,6 +1,6 @@
 # YukonEnergyScraper
 
-> 38 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -23,26 +23,24 @@
 - **rider_a_terms()** (5 connections) — `scrapers/utilities/yukon_energy.py`
 - **._page_of()** (4 connections) — `scrapers/utilities/yukon_energy.py`
 - **._residential_base_values()** (3 connections) — `scrapers/utilities/yukon_energy.py`
+- **.__init__()** (2 connections) — `scrapers/utilities/yukon_electrical.py`
 - **Any** (2 connections)
 - **Return seed/fallback data based on known published rates.** (1 connections) — `scrapers/utilities/yukon_electrical.py`
 - **Scrape Yukon Electrical Company electricity rates.** (1 connections) — `scrapers/utilities/yukon_electrical.py`
 - **Attempt to scrape live Yukon Electrical rates. Falls back to seed data if the…** (1 connections) — `scrapers/utilities/yukon_electrical.py`
 - **Reuse the joint-schedule parser; unproven seed classes stay labelled estimates.** (1 connections) — `scrapers/utilities/yukon_electrical.py`
-- **Return {absolute link: "YYYY-MM" edition} for joint-book PDFs named anywhere in…** (1 connections) — `scrapers/utilities/yukon_energy.py`
-- *... and 13 more nodes in this community*
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (15 shared connections)
-- [BaseScraper](BaseScraper.md) (13 shared connections)
-- [RateComponent](RateComponent.md) (6 shared connections)
-- [DocumentPage](DocumentPage.md) (6 shared connections)
-- [.fetch_page](fetch_page.md) (4 shared connections)
-- [extract_effective_date](extract_effective_date.md) (4 shared connections)
+- [TariffRecord](TariffRecord.md) (24 shared connections)
+- [BaseScraper](BaseScraper.md) (15 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (6 shared connections)
+- [.fetch_page](fetch_page.md) (5 shared connections)
 - [.__init__](__init__.md) (2 shared connections)
 - [re](re.md) (2 shared connections)
-- [parse_html](parse_html.md) (2 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (2 shared connections)
+- [.fetch_rendered_page](fetch_rendered_page.md) (1 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 102 (92%)
+- EXTRACTED: 103 (92%)
 - INFERRED: 9 (8%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # NBPowerScraper
 
-> 49 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -29,17 +29,16 @@
 - **._seed_data_gs1()** (5 connections) — `scrapers/utilities/nb_power.py`
 - **._seed_data_residential()** (5 connections) — `scrapers/utilities/nb_power.py`
 - **._seed_data_small_industrial()** (5 connections) — `scrapers/utilities/nb_power.py`
-- *... and 24 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (20 shared connections)
-- [BaseScraper](BaseScraper.md) (19 shared connections)
-- [RateComponent](RateComponent.md) (8 shared connections)
+- [TariffRecord](TariffRecord.md) (28 shared connections)
+- [BaseScraper](BaseScraper.md) (21 shared connections)
 - [re](re.md) (7 shared connections)
-- [.fetch_page](fetch_page.md) (3 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [parse_html](parse_html.md) (1 shared connections)
+- [.fetch_page](fetch_page.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 146 (99%)
+- EXTRACTED: 148 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

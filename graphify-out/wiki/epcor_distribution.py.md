@@ -33,15 +33,13 @@
 
 ## Relationships
 
-- [DocumentPage](DocumentPage.md) (15 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (15 shared connections)
+- [BaseScraper](BaseScraper.md) (13 shared connections)
+- [TariffRecord](TariffRecord.md) (13 shared connections)
 - [re](re.md) (12 shared connections)
-- [BaseScraper](BaseScraper.md) (10 shared connections)
-- [TariffRecord](TariffRecord.md) (8 shared connections)
-- [RateComponent](RateComponent.md) (5 shared connections)
-- [parse_html](parse_html.md) (3 shared connections)
 - [.fetch_page](fetch_page.md) (2 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 - [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (1 shared connections)
 
 ## Source Files

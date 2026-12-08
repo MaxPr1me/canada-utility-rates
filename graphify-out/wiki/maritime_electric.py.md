@@ -1,10 +1,11 @@
 # maritime_electric.py
 
-> 32 nodes
+> 43 nodes
 
 ## Key Concepts
 
-- **.fetch_bytes()** (44 connections) — `scrapers/base.py`
+- **.mark_live_parsed()** (49 connections) — `scrapers/base.py`
+- **maritime_electric.py** (25 connections) — `scrapers/utilities/maritime_electric.py`
 - **MaritimeElectricScraper** (21 connections) — `scrapers/utilities/maritime_electric.py`
 - **._try_live_scrape()** (14 connections) — `scrapers/utilities/maritime_electric.py`
 - **._apply_large_industrial()** (8 connections) — `scrapers/utilities/maritime_electric.py`
@@ -21,30 +22,29 @@
 - **._parse_component_line()** (5 connections) — `scrapers/utilities/maritime_electric.py`
 - **_expect_amounts()** (5 connections) — `scrapers/utilities/maritime_electric.py`
 - **._cross_checked()** (5 connections) — `scrapers/utilities/maritime_electric.py`
+- **_schedule_date()** (5 connections) — `scrapers/utilities/maritime_electric.py`
+- **_schedule_sections()** (5 connections) — `scrapers/utilities/maritime_electric.py`
 - **._page_component()** (4 connections) — `scrapers/utilities/maritime_electric.py`
+- **_amounts()** (4 connections) — `scrapers/utilities/maritime_electric.py`
+- **_parse_date()** (4 connections) — `scrapers/utilities/maritime_electric.py`
 - **_require()** (4 connections) — `scrapers/utilities/maritime_electric.py`
 - **_section()** (4 connections) — `scrapers/utilities/maritime_electric.py`
-- **component()** (2 connections) — `scrapers/utilities/maritime_electric.py`
-- **record()** (2 connections) — `scrapers/utilities/maritime_electric.py`
-- **GET a URL and return raw bytes (for PDFs, spreadsheets).** (1 connections) — `scrapers/base.py`
-- **Raw per-page text; the shared normalizer drops repeated rows, which this…** (1 connections) — `scrapers/utilities/maritime_electric.py`
-- **Scrape Maritime Electric electricity rates.** (1 connections) — `scrapers/utilities/maritime_electric.py`
-- *... and 7 more nodes in this community*
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (17 shared connections)
-- [.fetch_page](fetch_page.md) (11 shared connections)
-- [BaseScraper](BaseScraper.md) (10 shared connections)
-- [RateComponent](RateComponent.md) (7 shared connections)
-- [DocumentPage](DocumentPage.md) (5 shared connections)
-- [re](re.md) (3 shared connections)
-- [extract_effective_date](extract_effective_date.md) (3 shared connections)
-- [.__init__](__init__.md) (2 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (2 shared connections)
-- [ntpc.py](ntpc.py.md) (2 shared connections)
-- [YukonEnergyScraper](YukonEnergyScraper.md) (2 shared connections)
-- [parse_html](parse_html.md) (2 shared connections)
+- [TariffRecord](TariffRecord.md) (28 shared connections)
+- [BaseScraper](BaseScraper.md) (13 shared connections)
+- [.fetch_page](fetch_page.md) (10 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (5 shared connections)
+- [re](re.md) (5 shared connections)
+- [.__init__](__init__.md) (3 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (3 shared connections)
+- [.fetch_rendered_page](fetch_rendered_page.md) (2 shared connections)
+- [DocumentPage](DocumentPage.md) (2 shared connections)
+- [grand_forks.py](grand_forks.py.md) (2 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (2 shared connections)
+- [parse_manual](parse_manual.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 136 (98%)
+- EXTRACTED: 172 (98%)
 - INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 

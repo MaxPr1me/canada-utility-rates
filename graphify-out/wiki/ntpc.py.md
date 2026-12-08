@@ -33,17 +33,15 @@
 
 ## Relationships
 
+- [TariffRecord](TariffRecord.md) (18 shared connections)
 - [BaseScraper](BaseScraper.md) (12 shared connections)
 - [re](re.md) (12 shared connections)
-- [TariffRecord](TariffRecord.md) (10 shared connections)
-- [RateComponent](RateComponent.md) (7 shared connections)
-- [DocumentPage](DocumentPage.md) (6 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (2 shared connections)
-- [run_scrape.py](run_scrape.py.md) (2 shared connections)
-- [.fetch_page](fetch_page.md) (2 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (6 shared connections)
+- [.fetch_page](fetch_page.md) (3 shared connections)
+- [registry.py](registry.py.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [extract_effective_date](extract_effective_date.md) (1 shared connections)
-- [parse_html](parse_html.md) (1 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
+- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (1 shared connections)
 
 ## Source Files
 

@@ -29,7 +29,8 @@
 - [.price_fuel](price_fuel.md) (14 shared connections)
 - [archetype_costs.py](archetype_costs.py.md) (5 shared connections)
 - [archetype_profiles.py](archetype_profiles.py.md) (3 shared connections)
-- [representative_models.py](representative_models.py.md) (3 shared connections)
+- [representative_models.py](representative_models.py.md) (2 shared connections)
+- [_build_model](_build_model.md) (1 shared connections)
 - [market_pricing.py](market_pricing.py.md) (1 shared connections)
 - [os](os.md) (1 shared connections)
 

@@ -33,14 +33,12 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (12 shared connections)
-- [DocumentPage](DocumentPage.md) (10 shared connections)
-- [BaseScraper](BaseScraper.md) (9 shared connections)
-- [RateComponent](RateComponent.md) (6 shared connections)
+- [TariffRecord](TariffRecord.md) (18 shared connections)
+- [BaseScraper](BaseScraper.md) (11 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (10 shared connections)
 - [re](re.md) (6 shared connections)
 - [.fetch_page](fetch_page.md) (4 shared connections)
-- [export_ontario_totals.py](export_ontario_totals.py.md) (2 shared connections)
-- [parse_html](parse_html.md) (2 shared connections)
+- [io](io.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files

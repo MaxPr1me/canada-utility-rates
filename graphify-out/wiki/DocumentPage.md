@@ -1,17 +1,13 @@
 # DocumentPage
 
-> 107 nodes
+> 57 nodes
 
 ## Key Concepts
 
-- **DocumentPage** (241 connections) — `scrapers/utils/parsing.py`
-- **enmax_power.py** (52 connections) — `scrapers/utilities/enmax_power.py`
 - **fortisbc_electric.py** (49 connections) — `scrapers/utilities/fortisbc_electric.py`
-- **_build_record()** (20 connections) — `scrapers/utilities/enmax_power.py`
 - **_flatten()** (19 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_page_source()** (19 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_schedule_page()** (18 connections) — `scrapers/utilities/fortisbc_electric.py`
-- **_Reject** (16 connections) — `scrapers/utilities/enmax_power.py`
 - **_tariff()** (16 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_require()** (16 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_commercial()** (14 connections) — `scrapers/utilities/fortisbc_electric.py`
@@ -21,41 +17,40 @@
 - **_parse_industrial_transmission()** (13 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_large_commercial_primary()** (13 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_PageSource** (12 connections) — `scrapers/utilities/fortisbc_electric.py`
-- **_flat()** (12 connections) — `scrapers/utilities/enmax_power.py`
-- **_parse_bpa()** (12 connections) — `scrapers/utilities/enmax_power.py`
-- **_parse_deferral()** (12 connections) — `scrapers/utilities/enmax_power.py`
-- **_parse_quarterly()** (12 connections) — `scrapers/utilities/enmax_power.py`
-- **parse_schedule_pages()** (12 connections) — `scrapers/utilities/enmax_power.py`
 - **_parse_green_power()** (11 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_industrial_transmission_tou()** (11 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_large_commercial_primary_tou()** (11 connections) — `scrapers/utilities/fortisbc_electric.py`
-- *... and 82 more nodes in this community*
+- **_parse_primary_tou()** (11 connections) — `scrapers/utilities/fortisbc_electric.py`
+- **_parse_secondary_tou()** (11 connections) — `scrapers/utilities/fortisbc_electric.py`
+- **FortisBCElectricScraper** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
+- **_customer_charge_component()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
+- **_parse_residential_tou()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
+- **_adopted_customer_charge()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
+- **_tou_rates()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
+- **_parse_residential()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
+- **_parse_small_commercial()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
+- *... and 32 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (50 shared connections)
-- [TariffRecord](TariffRecord.md) (36 shared connections)
-- [BaseScraper](BaseScraper.md) (29 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (22 shared connections)
-- [RateComponent](RateComponent.md) (21 shared connections)
-- [epcor_distribution.py](epcor_distribution.py.md) (15 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (13 shared connections)
-- [DocumentPage](DocumentPage.md) (11 shared connections)
-- [EnbridgeGasScraper](EnbridgeGasScraper.md) (10 shared connections)
-- [parse_html](parse_html.md) (9 shared connections)
-- [extract_effective_date](extract_effective_date.md) (8 shared connections)
-- [fortisalberta.py](fortisalberta.py.md) (7 shared connections)
+- [TariffRecord](TariffRecord.md) (29 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (24 shared connections)
+- [re](re.md) (17 shared connections)
+- [BaseScraper](BaseScraper.md) (10 shared connections)
+- [io](io.md) (2 shared connections)
+- [.__init__](__init__.md) (1 shared connections)
+- [.fetch_page](fetch_page.md) (1 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files
 
-- `scrapers/utilities/enmax_power.py`
 - `scrapers/utilities/fortisbc_electric.py`
 - `scrapers/utils/parsing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 510 (78%)
-- INFERRED: 143 (22%)
+- EXTRACTED: 225 (81%)
+- INFERRED: 52 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

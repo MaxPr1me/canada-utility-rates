@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [representative_models.py](representative_models.py.md) (8 shared connections)
 - [market_pricing.py](market_pricing.py.md) (5 shared connections)
+- [representative_models.py](representative_models.py.md) (4 shared connections)
+- [_build_model](_build_model.md) (4 shared connections)
 - [holiday_dates](holiday_dates.md) (4 shared connections)
 - [ArchetypeRun](ArchetypeRun.md) (3 shared connections)
 - [archetype_costs.py](archetype_costs.py.md) (2 shared connections)
-- [export_ontario_totals.py](export_ontario_totals.py.md) (2 shared connections)
+- [io](io.md) (2 shared connections)
 - [BaseScraper](BaseScraper.md) (2 shared connections)
 - [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
 - [.price_fuel](price_fuel.md) (1 shared connections)
-- [graphify_hook.py](graphify_hook.py.md) (1 shared connections)
-- [write_spark_gap](write_spark_gap.md) (1 shared connections)
-- [argparse](argparse.md) (1 shared connections)
+- [hashlib](hashlib.md) (1 shared connections)
+- [json](json.md) (1 shared connections)
 
 ## Source Files
 
