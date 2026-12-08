@@ -237,10 +237,13 @@ More commands: [Common Commands](#common-commands). If something goes wrong:
 - **December 8 (owner decisions of December 8):** the Rate Browser, its details and Compare show
   only live rates (990 current tariffs from 89 utilities; estimates stay in the database), and each
   tariff card and detail window has a Copy button for the whole tariff as plain text. Download
-  packages (JSONL and CSV) are built and published by the new Data Exports workflow; where the site
-  links to them awaits the owner's navigation decision. Naka Power's Thermal general service, first
+  packages (JSONL and CSV) are built by the new Data Exports workflow; its first publication failed
+  (GitHub refuses an empty file, fixed the same day), so the first package is published after the next
+  data run (the Ontario Price Archive on December 15) or when the owner starts Data Exports. Where the
+  site links to them awaits the owner's navigation decision. Naka Power's Thermal general service, first
   published in its October 2026 schedule, now counts in the Northwest Territories small-business
-  model, and its records keep the interim label of the July 2026 riders they still bill.
+  model, and its records keep the interim label of the July 2026 riders they still bill. Yukon's two
+  utilities stay live after their Affordability Rate Relief ends on March 31, 2027, without the relief.
 - **Validation:** all 2,774 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the

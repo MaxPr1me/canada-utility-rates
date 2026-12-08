@@ -15,7 +15,7 @@ Contents (schema version 1):
   an estimate the tariff has no current version here, exactly as on the site and in the models.
 - ``tariffs-history.jsonl.gz`` / ``.csv.gz``: every stored live version with its ``version_status`` (current,
   ended, superseded or future). Same-date corrections, which ``rates.json`` cannot show, are in
-  ``tariff-corrections.jsonl`` / ``.csv`` (from the Monthly Scrape's revisions export).
+  ``tariff-corrections.jsonl.gz`` / ``.csv.gz`` (from the Monthly Scrape's revisions export).
 - ``models.jsonl`` / ``models.csv`` and ``model-contributors.csv``: the representative models, one row per model
   level, labelled ``provenance: "modeled"`` (comparison aids, never tariffs or bills; estimated market energy and
   interim rates flagged). Simulated building archetypes are never included.
@@ -455,7 +455,9 @@ def build_files(inputs: dict, as_of: str) -> dict[str, dict]:
 
     current_rows = list(component_rows(current))
     history_rows = list(component_rows(tariffs))
-    # Tariff files repeat long eligibility and note text, so they are gzipped (about 20 times smaller).
+    # Tariff files repeat long eligibility and note text, so they are gzipped (about 20 times smaller). The
+    # corrections are gzipped too: with no corrections their JSONL would be empty, and GitHub refuses an empty
+    # release asset (the first publication failed on it, 2026-12-08), while a gzip stream is never empty.
     return {
         "tariffs-current.jsonl.gz": entry(_jsonl(current), len(current), "jsonl",
                                           "Live tariff versions in effect on as_of, one per line, components nested.",
@@ -466,10 +468,11 @@ def build_files(inputs: dict, as_of: str) -> dict[str, dict]:
                                           "Every stored live tariff version with its version_status.", True),
         "tariffs-history.csv.gz": entry(_csv(TARIFF_FIELDS + COMPONENT_FIELDS, history_rows), len(history_rows), "csv",
                                         "The same versions, one row per component.", True),
-        "tariff-corrections.jsonl": entry(_jsonl(corrections), len(corrections), "jsonl",
-                                          "Same-date corrections: a stored line whose value was later corrected."),
-        "tariff-corrections.csv": entry(_csv(CORRECTION_FIELDS, corrections), len(corrections), "csv",
-                                        "The same corrections; earlier_values is a JSON list."),
+        "tariff-corrections.jsonl.gz": entry(_jsonl(corrections), len(corrections), "jsonl",
+                                             "Same-date corrections: a stored line whose value was later corrected.",
+                                             True),
+        "tariff-corrections.csv.gz": entry(_csv(CORRECTION_FIELDS, corrections), len(corrections), "csv",
+                                           "The same corrections; earlier_values is a JSON list.", True),
         "models.jsonl": entry(_jsonl(models), len(models), "jsonl",
                               "Representative model levels (modeled comparison aids, not tariffs or bills)."),
         "models.csv": entry(_csv(MODEL_FIELDS, model_rows), len(model_rows), "csv", "The same model levels."),
@@ -505,13 +508,16 @@ def build_package(site_data: Path, out_dir: Path, *, as_of: Optional[str] = None
     inputs = load_inputs(site_data)
     generation = check_generation(inputs)
     files = build_files(inputs, as_of)
+    empty = [name for name, f in files.items() if not f["data"]]
+    if empty:
+        raise PackageError(f"{', '.join(empty)} would be empty, and GitHub refuses an empty release asset")
     digest = content_digest(files)
     tag = package_tag(as_of, digest)
     counts = {
         "tariff_versions": files["tariffs-history.jsonl.gz"]["records"],
         "current_tariffs": files["tariffs-current.jsonl.gz"]["records"],
         "current_components": files["tariffs-current.csv.gz"]["records"],
-        "corrections": files["tariff-corrections.jsonl"]["records"],
+        "corrections": files["tariff-corrections.jsonl.gz"]["records"],
         "model_levels": files["models.jsonl"]["records"],
         "models": len({json.loads(line)["model_id"] for line in files["models.jsonl"]["content"].splitlines()}),
     }
@@ -590,8 +596,8 @@ def schema_document() -> dict:
             "tariffs-current.csv.gz": {"row": "component (tariff fields repeated)",
                                        "columns": columns(TARIFF_FIELDS + COMPONENT_FIELDS)},
             "tariffs-history.csv.gz": {"row": "component (tariff fields repeated)", "same_as": "tariffs-current.csv.gz"},
-            "tariff-corrections.jsonl": {"record": "same-date correction", "fields": columns(CORRECTION_FIELDS)},
-            "tariff-corrections.csv": {"row": "same-date correction", "columns": columns(CORRECTION_FIELDS)},
+            "tariff-corrections.jsonl.gz": {"record": "same-date correction", "fields": columns(CORRECTION_FIELDS)},
+            "tariff-corrections.csv.gz": {"row": "same-date correction", "columns": columns(CORRECTION_FIELDS)},
             "models.jsonl": {"record": "model level (a model without a priced level appears once, level_id null)",
                              "fields": columns(MODEL_FIELDS), "contributors": columns(CONTRIBUTOR_FIELDS[2:])},
             "models.csv": {"row": "model level", "columns": columns(MODEL_FIELDS)},
@@ -614,7 +620,7 @@ generation it came from and the SHA-256 of every file.
 - `tariffs-current.jsonl.gz` / `.csv.gz`: live tariff versions in effect on the package date (`as_of`).
 - `tariffs-history.jsonl.gz` / `.csv.gz`: every stored live tariff version, with `version_status`
   (`current`, `ended`, `superseded`, `future`).
-- `tariff-corrections.jsonl` / `.csv`: same-date corrections (a stored value later corrected for the same date).
+- `tariff-corrections.jsonl.gz` / `.csv.gz`: same-date corrections (a stored value later corrected for the same date).
 - `models.jsonl` / `.csv`, `model-contributors.csv`: representative models, one row per model level (a model
   without a priced level appears once, with `level_id` empty).
 - `schema.json`: every field; `manifest.json`: source generation, counts and digests.
@@ -636,7 +642,7 @@ génération de données d'origine et l'empreinte SHA-256 de chaque fichier.
 - `tariffs-current.jsonl.gz` / `.csv.gz` : versions de tarifs en direct en vigueur à la date de l'ensemble (`as_of`).
 - `tariffs-history.jsonl.gz` / `.csv.gz` : toutes les versions en direct enregistrées, avec `version_status`
   (`current` en vigueur, `ended` terminée, `superseded` remplacée, `future` à venir).
-- `tariff-corrections.jsonl` / `.csv` : corrections à même date (valeur enregistrée corrigée plus tard).
+- `tariff-corrections.jsonl.gz` / `.csv.gz` : corrections à même date (valeur enregistrée corrigée plus tard).
 - `models.jsonl` / `.csv`, `model-contributors.csv` : modèles représentatifs, une ligne par niveau (un modèle
   sans niveau chiffré figure une fois, avec `level_id` vide).
 - `schema.json` : tous les champs; `manifest.json` : génération source, nombres et empreintes.

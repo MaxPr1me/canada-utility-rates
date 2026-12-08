@@ -195,11 +195,20 @@ def test_csv_rows_match_the_jsonl_documents_field_for_field(tmp_path):
 
 def test_corrections_point_to_their_tariff_version(tmp_path):
     _, out = build(tmp_path)
-    (correction,) = jsonl(out / "tariff-corrections.jsonl")
+    (correction,) = jsonl(out / "tariff-corrections.jsonl.gz")
     assert (correction["tariff_version_id"], correction["value"], correction["revised_on"]) == (2, 0.11, "2026-11-20")
     assert correction["earlier_values"] == [{"value": 0.111, "first_stored": "2026-11-02", "last_stored": "2026-11-04"}]
-    (row,) = csv_rows(out / "tariff-corrections.csv")
+    (row,) = csv_rows(out / "tariff-corrections.csv.gz")
     assert json.loads(row["earlier_values"]) == correction["earlier_values"]
+
+
+def test_a_package_without_corrections_has_no_empty_file(tmp_path):
+    # GitHub refuses an empty release asset: the first publication failed on an empty corrections JSONL.
+    manifest, out = build(tmp_path, site=write_site(tmp_path, revisions={**REVISIONS, "revisions": []}))
+    assert manifest["counts"]["corrections"] == 0
+    assert all((out / entry["name"]).stat().st_size > 0 for entry in manifest["files"])
+    assert jsonl(out / "tariff-corrections.jsonl.gz") == []
+    assert lines(out / "tariff-corrections.csv.gz").splitlines() == [",".join(ep.CORRECTION_FIELDS)]
 
 
 def test_models_are_labelled_modeled_and_a_model_without_levels_is_kept(tmp_path):
@@ -293,6 +302,10 @@ def test_the_workflow_publishes_after_each_data_publication_without_writing_data
     assert steps["Checkout repository"]["with"]["ref"] == "${{ github.event.repository.default_branch }}"
     script = steps["Publish the release"]["run"]
     assert script.index("--draft") < script.index("gh release edit") and "--latest=false" in script
+    # Failed runs' drafts (any tag) are removed before the new draft; a published release never is.
+    assert 'select(.isDraft and (.tagName | startswith("data-exports-")))' in script
+    assert script.count("gh release delete") == 1 and script.index("gh release delete") < script.index(
+        "gh release create")
     for step in job["steps"]:
         assert "${{" not in step.get("run", "")
         assert "git push" not in step.get("run", "") and "rates.db" not in step.get("run", "")

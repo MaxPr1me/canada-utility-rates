@@ -744,7 +744,9 @@ same run (for example new rates with models not yet refreshed) or one was missin
 nothing was published.
 
 **What to do:** read the error. A mixed-run error clears itself when the next Market Benchmarks run
-refreshes the models; otherwise start **Data Exports** by hand after the next successful data run. On
+refreshes the models; otherwise start **Data Exports** by hand after the next successful data run. If
+the "Publish the release" step failed, start it again by hand: it first removes the unfinished draft the
+failed run left (drafts are never public). On
 your computer, `python -m pipeline.export_packages --dry-run` names the problem and keeps nothing.
 Never delete a published `data-exports-...` release: people may rely on it.
 

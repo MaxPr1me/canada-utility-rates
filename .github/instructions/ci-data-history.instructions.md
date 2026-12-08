@@ -96,8 +96,11 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   and `latest_record_created_at` must match `latest_live_records(rates.json)`, and the revisions' newest
   snapshot run must be the summary's last scrape run). The tag `data-exports-<as_of>-<content digest>`
   comes from the uncompressed file contents, so unchanged data publishes nothing. The release is created
-  as a draft with every asset, then published with `--latest=false`; an unpublished draft from a failed
-  run is replaced; published versions are never deleted (no retention policy is approved).
+  as a draft with every asset, then published with `--latest=false`. Unpublished `data-exports-` drafts
+  (only failed runs leave them, whatever their tag) are removed first; published versions are never
+  deleted (no retention policy is approved). GitHub refuses an empty release asset (the first run, on
+  2026-12-08, failed on an empty corrections JSONL), so every tariff file, the corrections included, is
+  gzipped and the builder refuses to write an empty file.
   `tests/test_export_packages.py` covers the package and the workflow's shape.
 - Known harmless warning: "git ... exit code 128" in the checkout post-step, because
   `.claude/worktrees/agent-*` are committed gitlinks without `.gitmodules`.

@@ -7,8 +7,9 @@
 # The build refuses inputs from mixed data generations (for example new rates with older models); the
 # next successful publication then exports. The tag comes from the package contents, so a rebuild of
 # unchanged data publishes nothing. The release is created as a draft with every file attached and only
-# then published, so a package is never visible half-uploaded; an unpublished draft left by a failed run
-# is replaced. Published versions are never deleted (no retention policy has been approved). Releases are
+# then published, so a package is never visible half-uploaded; unpublished drafts left by failed runs are
+# removed first. GitHub refuses empty assets, so the builder never writes an empty file. Published versions
+# are never deleted (no retention policy has been approved). Releases are
 # not marked "latest", so the data-history release keeps its place.
 
 name: Data Exports
@@ -79,10 +80,14 @@ jobs:
             echo "::notice title=Data exports::$TAG is already published; this data is unchanged"
             exit 0
           fi
-          if [ "$state" = "true" ]; then
-            echo "Replacing the unpublished draft $TAG left by an earlier failed run"
-            gh release delete "$TAG" --yes
-          fi
+          # Only a failed run leaves an unpublished draft (each draft is published once every file is attached,
+          # and runs never overlap), whatever its tag: remove them all. Published versions are never touched.
+          gh release list --limit 100 --json tagName,isDraft \
+            --jq '.[] | select(.isDraft and (.tagName | startswith("data-exports-"))) | .tagName' |
+          while read -r draft; do
+            echo "Removing the unpublished draft $draft left by an earlier failed run"
+            gh release delete "$draft" --yes
+          done
           gh release create "$TAG" dist/data-exports/* --draft --target "$(git rev-parse HEAD)" \
             --title "Data exports $AS_OF" --notes-file release-notes.md
           gh release edit "$TAG" --draft=false --latest=false
