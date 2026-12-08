@@ -1,6 +1,6 @@
 # archive_ontario_price.py
 
-> 71 nodes
+> 69 nodes
 
 ## Key Concepts
 
@@ -29,20 +29,21 @@
 - **_by_month()** (5 connections) — `scripts/archive_ontario_price.py`
 - **_check_days()** (5 connections) — `scripts/archive_ontario_price.py`
 - **_hour()** (5 connections) — `scripts/archive_ontario_price.py`
-- *... and 46 more nodes in this community*
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [build_ontario_market.py](build_ontario_market.py.md) (9 shared connections)
 - [_yearly_files](_yearly_files.md) (7 shared connections)
+- [BaseScraper](BaseScraper.md) (7 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
 - [re](re.md) (4 shared connections)
 - [run_scrape.py](run_scrape.py.md) (4 shared connections)
-- [write_spark_gap](write_spark_gap.md) (4 shared connections)
-- [BaseScraper](BaseScraper.md) (4 shared connections)
+- [os](os.md) (3 shared connections)
 - [json](json.md) (2 shared connections)
-- [graphify_hook.py](graphify_hook.py.md) (2 shared connections)
+- [export_ontario_totals.py](export_ontario_totals.py.md) (2 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (2 shared connections)
 - [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 213 (100%)
+- EXTRACTED: 210 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

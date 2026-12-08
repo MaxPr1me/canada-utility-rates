@@ -1,6 +1,6 @@
 # epcor_distribution.py
 
-> 59 nodes
+> 55 nodes
 
 ## Key Concepts
 
@@ -28,20 +28,19 @@
 - **Edition** (6 connections) — `scrapers/utilities/epcor_distribution.py`
 - **_Tariff** (6 connections) — `scrapers/utilities/epcor_distribution.py`
 - **._fetch_pdf_pages()** (6 connections) — `scrapers/utilities/epcor_distribution.py`
-- **.scrape()** (6 connections) — `scrapers/utilities/epcor_distribution.py`
-- *... and 34 more nodes in this community*
+- **_parse_date()** (6 connections) — `scrapers/utilities/epcor_distribution.py`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
 - [DocumentPage](DocumentPage.md) (15 shared connections)
+- [BaseScraper](BaseScraper.md) (13 shared connections)
 - [re](re.md) (12 shared connections)
-- [BaseScraper](BaseScraper.md) (9 shared connections)
 - [TariffRecord](TariffRecord.md) (8 shared connections)
-- [RateComponent](RateComponent.md) (5 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (4 shared connections)
-- [parse_html](parse_html.md) (2 shared connections)
+- [RateComponent](RateComponent.md) (4 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [ENMAXEnergyScraper](ENMAXEnergyScraper.md) (1 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 - [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (1 shared connections)
 
 ## Source Files
@@ -50,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 192 (93%)
+- EXTRACTED: 185 (93%)
 - INFERRED: 14 (7%)
 - AMBIGUOUS: 0 (0%)
 

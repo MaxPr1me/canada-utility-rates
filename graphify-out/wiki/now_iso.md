@@ -24,18 +24,17 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (15 shared connections)
-- [BaseScraper](BaseScraper.md) (10 shared connections)
-- [RateComponent](RateComponent.md) (9 shared connections)
+- [TariffRecord](TariffRecord.md) (13 shared connections)
+- [BaseScraper](BaseScraper.md) (12 shared connections)
+- [RateComponent](RateComponent.md) (10 shared connections)
 - [DocumentPage](DocumentPage.md) (5 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (3 shared connections)
-- [YukonEnergyScraper](YukonEnergyScraper.md) (2 shared connections)
+- [YukonEnergyScraper](YukonEnergyScraper.md) (4 shared connections)
+- [.fetch_rendered_page](fetch_rendered_page.md) (2 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [ENMAXPowerScraper](ENMAXPowerScraper.md) (1 shared connections)
-- [._parse_optional_domestic_rates](_parse_optional_domestic_rates.md) (1 shared connections)
 - [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (1 shared connections)
 - [ntpc.py](ntpc.py.md) (1 shared connections)
-- [ENMAXEnergyScraper](ENMAXEnergyScraper.md) (1 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files
 

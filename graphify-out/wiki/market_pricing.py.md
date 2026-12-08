@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **math** (45 connections)
+- **math** (47 connections)
 - **market_pricing.py** (19 connections) — `scrapers/utils/market_pricing.py`
 - **historical_market_price()** (12 connections) — `scrapers/utils/market_pricing.py`
 - **load_shape_price()** (12 connections) — `scrapers/utils/market_pricing.py`
@@ -32,17 +32,17 @@
 ## Relationships
 
 - [representative_models.py](representative_models.py.md) (5 shared connections)
+- [json](json.md) (5 shared connections)
 - [archetype_costs.py](archetype_costs.py.md) (5 shared connections)
 - [archetype_profiles.py](archetype_profiles.py.md) (5 shared connections)
 - [BaseScraper](BaseScraper.md) (4 shared connections)
 - [spark_gap.py](spark_gap.py.md) (4 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (4 shared connections)
+- [export_json.py](export_json.py.md) (3 shared connections)
 - [build_alberta_market.py](build_alberta_market.py.md) (3 shared connections)
-- [json](json.md) (3 shared connections)
 - [re](re.md) (2 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
-- [write_spark_gap](write_spark_gap.md) (2 shared connections)
 - [_energy_estimate](_energy_estimate.md) (2 shared connections)
+- [export_packages.py](export_packages.py.md) (2 shared connections)
 
 ## Source Files
 
@@ -50,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 99 (100%)
+- EXTRACTED: 101 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

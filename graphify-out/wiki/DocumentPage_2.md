@@ -36,9 +36,9 @@
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
 - [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
 - yukon_energy.py `EXTRACTED`
-- grand_forks.py `EXTRACTED`
+- [grand_forks.py](grand_forks.py.md) `EXTRACTED`
 - [lethbridge.py](lethbridge.py.md) `EXTRACTED`
-- medicine_hat.py `EXTRACTED`
+- [medicine_hat.py](medicine_hat.py.md) `EXTRACTED`
 - *…and 12 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ### method

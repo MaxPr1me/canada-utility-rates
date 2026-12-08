@@ -34,13 +34,11 @@
 ## Relationships
 
 - [DocumentPage](DocumentPage.md) (20 shared connections)
-- [TariffRecord](TariffRecord.md) (18 shared connections)
+- [TariffRecord](TariffRecord.md) (17 shared connections)
 - [re](re.md) (16 shared connections)
+- [BaseScraper](BaseScraper.md) (9 shared connections)
 - [RateComponent](RateComponent.md) (8 shared connections)
-- [BaseScraper](BaseScraper.md) (7 shared connections)
-- [FortisBCElectricScraper](FortisBCElectricScraper.md) (3 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (1 shared connections)
+- [FortisBCElectricScraper](FortisBCElectricScraper.md) (4 shared connections)
 
 ## Source Files
 

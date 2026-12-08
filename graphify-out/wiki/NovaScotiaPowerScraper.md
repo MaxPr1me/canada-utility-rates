@@ -1,6 +1,6 @@
 # NovaScotiaPowerScraper
 
-> 65 nodes
+> 66 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **._parse_business_tariffs()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._parse_industrial_tariffs()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._parse_rtp_tariffs()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
+- **._try_live_residential()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._parse_community_solar_rider()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._parse_murb_tariff()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._parse_solar_garden_rider()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
@@ -28,22 +29,21 @@
 - **._parse_building_option_tariffs()** (6 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **.scrape()** (6 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._seed_data_rate10()** (5 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._seed_data_rate11()** (5 connections) — `scrapers/utilities/nova_scotia_power.py`
-- *... and 40 more nodes in this community*
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (23 shared connections)
+- [TariffRecord](TariffRecord.md) (22 shared connections)
 - [DocumentPage](DocumentPage.md) (21 shared connections)
 - [RateComponent](RateComponent.md) (18 shared connections)
-- [parse_html](parse_html.md) (5 shared connections)
-- [BaseScraper](BaseScraper.md) (4 shared connections)
+- [BaseScraper](BaseScraper.md) (12 shared connections)
 - [find_text_near_label](find_text_near_label.md) (3 shared connections)
 - [extract_pdf_pages](extract_pdf_pages.md) (3 shared connections)
 - [._parse_residential_tariffs](_parse_residential_tariffs.md) (2 shared connections)
+- [YukonEnergyScraper](YukonEnergyScraper.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 - [.now_iso](now_iso.md) (1 shared connections)
-- [ENMAXEnergyScraper](ENMAXEnergyScraper.md) (1 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 182 (98%)
+- EXTRACTED: 188 (98%)
 - INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 

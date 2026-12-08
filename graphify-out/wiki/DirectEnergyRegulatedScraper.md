@@ -15,13 +15,14 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (5 shared connections)
+- [TariffRecord](TariffRecord.md) (4 shared connections)
 - [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (3 shared connections)
 - [RateComponent](RateComponent.md) (2 shared connections)
 - [BaseScraper](BaseScraper.md) (1 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [YukonEnergyScraper](YukonEnergyScraper.md) (1 shared connections)
 - [extract_pdf_pages](extract_pdf_pages.md) (1 shared connections)
-- [ENMAXEnergyScraper](ENMAXEnergyScraper.md) (1 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files
 

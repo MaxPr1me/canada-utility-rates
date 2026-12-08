@@ -1,6 +1,6 @@
 # ManitobaHydroScraper
 
-> 37 nodes
+> 35 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **_mb_component()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **_mb_stamp()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **._parse_diesel_commercial()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
-- **.scrape()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **._seed_data()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **_mb_pairs()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **_mb_schedule_effective()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
@@ -29,19 +28,21 @@
 - **Build a RateComponent from a label line and the value line that follows it.** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **Turn the parsed energy block rows into 1..n tiers with cumulative upper bounds…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **Pair the zero-priced first kVA block with its balance row (both carry the same…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
-- *... and 12 more nodes in this community*
+- **First 'Rates effective <date>' line ahead of the electricity tables -> (iso,…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
+- *... and 10 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (17 shared connections)
-- [TariffRecord](TariffRecord.md) (12 shared connections)
+- [BaseScraper](BaseScraper.md) (16 shared connections)
+- [TariffRecord](TariffRecord.md) (9 shared connections)
 - [RateComponent](RateComponent.md) (7 shared connections)
 - [re](re.md) (6 shared connections)
+- [YukonEnergyScraper](YukonEnergyScraper.md) (4 shared connections)
 - [DocumentPage](DocumentPage.md) (3 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (3 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (3 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [ENMAXEnergyScraper](ENMAXEnergyScraper.md) (1 shared connections)
-- [parse_html](parse_html.md) (1 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 94 (93%)
+- EXTRACTED: 91 (93%)
 - INFERRED: 7 (7%)
 - AMBIGUOUS: 0 (0%)
 

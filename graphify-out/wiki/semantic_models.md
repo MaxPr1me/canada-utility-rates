@@ -28,8 +28,8 @@
 - [run_scrape.py](run_scrape.py.md) (4 shared connections)
 - [model_cost_quarterly](model_cost_quarterly.md) (3 shared connections)
 - [market_pricing.py](market_pricing.py.md) (1 shared connections)
-- [check_db_history.py](check_db_history.py.md) (1 shared connections)
-- [write_spark_gap](write_spark_gap.md) (1 shared connections)
+- [os](os.md) (1 shared connections)
+- [json](json.md) (1 shared connections)
 
 ## Source Files
 

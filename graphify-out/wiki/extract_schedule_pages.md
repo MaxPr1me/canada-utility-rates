@@ -15,8 +15,8 @@
 ## Relationships
 
 - [enmax_power.py](enmax_power.py.md) (4 shared connections)
-- [ENMAXPowerScraper](ENMAXPowerScraper.md) (1 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
+- [.fetch_rendered_page](fetch_rendered_page.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (1 shared connections)
 - [re](re.md) (1 shared connections)
 - [DocumentPage](DocumentPage.md) (1 shared connections)
 

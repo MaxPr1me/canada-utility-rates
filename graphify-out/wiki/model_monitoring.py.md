@@ -38,13 +38,13 @@
 - [semantic_models](semantic_models.md) (11 shared connections)
 - [record_refresh](record_refresh.md) (9 shared connections)
 - [re](re.md) (4 shared connections)
-- [representative_models.py](representative_models.py.md) (4 shared connections)
 - [coverage_gate.py](coverage_gate.py.md) (3 shared connections)
-- [BaseScraper](BaseScraper.md) (3 shared connections)
 - [run_scrape.py](run_scrape.py.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
+- [representative_models.py](representative_models.py.md) (3 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (3 shared connections)
 - [build_ontario_market.py](build_ontario_market.py.md) (2 shared connections)
-- [registry.py](registry.py.md) (2 shared connections)
-- [write_spark_gap](write_spark_gap.md) (2 shared connections)
+- [os](os.md) (2 shared connections)
 
 ## Source Files
 

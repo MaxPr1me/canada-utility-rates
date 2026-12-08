@@ -26,18 +26,15 @@
 
 ## Relationships
 
-- [._energy_entries](_energy_entries.md) (11 shared connections)
+- [._energy_entries](_energy_entries.md) (12 shared connections)
 - [ontario_ldc.py](ontario_ldc.py.md) (11 shared connections)
-- [BaseScraper](BaseScraper.md) (7 shared connections)
+- [BaseScraper](BaseScraper.md) (9 shared connections)
 - [re](re.md) (6 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (4 shared connections)
 - [RateComponent](RateComponent.md) (2 shared connections)
-- [parse_html](parse_html.md) (1 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (1 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
+- [parse_hoep_averages](parse_hoep_averages.md) (1 shared connections)
 - [TariffRecord](TariffRecord.md) (1 shared connections)
 - [oeb_tariff.py](oeb_tariff.py.md) (1 shared connections)
-- [class_loss_factors](class_loss_factors.md) (1 shared connections)
 
 ## Source Files
 
