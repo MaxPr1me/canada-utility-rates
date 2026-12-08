@@ -39,7 +39,7 @@ OEB-approved tariff sheets (batch 2 = scrape run 26, which re-stored all 46). To
 
 **Provenance:** complete fresh extraction uses `mark_live_parsed()`; contextual
 verification of known values uses `verify_official_records()`. Seed fallbacks remain
-unverified and hidden by default. Several utilities now have multiple live classes,
+unverified and are not shown in the site's rate views. Several utilities now have multiple live classes,
 but **none should be called building-coverage-complete without an audit of the
 relevant published building-service schedules**. Non-building services are explicit
 exclusions, not required gaps. Cent glyph variation must be handled without accepting dollars

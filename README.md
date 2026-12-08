@@ -82,8 +82,10 @@ Compare. Opening the HTML file directly (`file://`) does not load the data relia
 
 - **Only the Monthly Scrape on GitHub stores data.** Your database is a read-only copy: never
   store scrapes locally or upload a database (see [How Monthly Updates Work](#how-monthly-updates-work)).
-- **Estimated values are hidden by default.** Fallback (seed) values are shown only when you
-  tick **"Show estimated (not live-verified) rates"** on the site.
+- **Estimated values are not shown.** Fallback (seed) values stay in the database, labelled as
+  estimates, but the Rate Browser, its details and Compare show only rates read from an official
+  source. Each tariff card and its details have a **Copy** button that copies the whole tariff as
+  plain text (every charge as published; never a bill total).
 - Representative models, building archetype costs and market charts are comparison aids, never
   bills or forecasts.
 
@@ -261,7 +263,7 @@ Record counts include reference-only records, not just building tariffs.
 
 Two rules govern every change to this project:
 
-1. **Never display default values as if they were live.** Only rate values pulled from (or verified against) a live official web source are shown as current. Hardcoded seed/fallback values are a safety net only — they are marked `provenance: "seed"` (with `confidence: unverified`), hidden by default on the site, and revealed only via the labelled **"Show estimated (not live-verified) rates"** toggle. Never present a static default as a live-scraped rate.
+1. **Never display default values as if they were live.** Only rate values pulled from (or verified against) a live official web source are shown as current. Hardcoded seed/fallback values are a safety net only — they are marked `provenance: "seed"` (with `confidence: unverified`) and kept in the database, but never shown in the site's rate views (owner decision, December 8, 2026). Never present a static default as a live-scraped rate.
 2. **Do not assume scope.** If a requirement is unclear or has more than one reasonable interpretation, stop and ask which path to take before proceeding.
 
 The full list of project safeguards is in [AGENTS.md — Project safeguards](AGENTS.md#project-safeguards).

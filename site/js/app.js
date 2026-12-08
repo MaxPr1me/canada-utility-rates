@@ -25,7 +25,6 @@
     let marketChart = null;
     let currentView = "rates";
     let utilityProvinceMap = {};
-    let showEstimated = false;
     const comparison = [];
     // Every stored tariff version as exported (before the newest-only deduplication), for the Rate History view
     // (owner decision 48, 2026-11-23). It always resolves, with an empty array when rates.json cannot be read.
@@ -84,14 +83,17 @@
             if (currentView === "market") renderMarketPricing();
             resolveRawRates(Array.isArray(allRates) ? allRates : []);
 
-            // Deduplicate: keep only the most recent effective_date per utility+tariff
-            allRates = deduplicateRates(allRates);
+            // Keep the newest effective_date per utility+tariff, then only live records. Estimates (seed fallbacks)
+            // stay in the database and its exports but never appear in the public rate views (owner decision of
+            // 2026-12-08). The order matches the representative models ("the site's dedupe, then live"), so a tariff
+            // whose newest stored version is an estimate is not shown at all.
+            allRates = deduplicateRates(allRates).filter(isLiveRate);
 
             sourceLookup = buildSourceLookup();
 
             if (allRates.length === 0) {
                 document.getElementById("results-count").textContent =
-                    "No rate data loaded yet. Run the scraper and export JSON first.";
+                    "No live-verified rate data loaded yet. Run the scraper and export JSON first.";
                 return;
             }
 
@@ -133,6 +135,12 @@
         return Object.values(latest);
     }
 
+    // Live = read from, or checked against, the official source (export_json.derive_provenance); anything else,
+    // including a record without a provenance label, is an estimate.
+    function isLiveRate(rate) {
+        return Boolean(rate) && rate.provenance === "live";
+    }
+
     function buildSourceLookup() {
         const map = {};
         sourceReviewData.forEach(entry => {
@@ -159,14 +167,13 @@
 
     // ── Summary stats ─────────────────────────────────────────
 
+    // Counts describe what the Rate Browser shows: the newest live version of each tariff (summary.json counts every
+    // stored version and registered utility, estimates included).
     function updateSummary() {
         const el = (id) => document.getElementById(id);
-        el("stat-utilities").textContent = summaryData.total_utilities || allRates.length;
-        el("stat-tariffs").textContent = summaryData.total_tariffs || allRates.length;
-        el("stat-provinces").textContent =
-            summaryData.provinces_covered
-                ? summaryData.provinces_covered.length
-                : new Set(allRates.map(r => r.province)).size;
+        el("stat-utilities").textContent = new Set(allRates.map(r => r.utility_name)).size;
+        el("stat-tariffs").textContent = allRates.length;
+        el("stat-provinces").textContent = new Set(allRates.map(r => r.province)).size;
         if (summaryData.last_updated) {
             const d = new Date(summaryData.last_updated);
             el("stat-updated").textContent = d.toLocaleDateString("en-CA");
@@ -354,16 +361,19 @@
 
     function renderRates() {
         const container = document.getElementById("rates-container");
-        const filtered = getFilteredRates();
-        const seedCount = filtered.filter(r => (r.provenance || "seed") !== "live").length;
-        const visible = showEstimated ? filtered : filtered.filter(r => (r.provenance || "seed") === "live");
+        const visible = getFilteredRates();
 
         document.getElementById("results-count").textContent =
-            `Showing ${visible.length} of ${allRates.length} tariffs`;
-
-        renderEstimatedBanner(seedCount);
+            `Showing ${visible.length} of ${allRates.length} live-verified tariffs`;
 
         container.innerHTML = "";
+        if (!visible.length) {
+            const empty = document.createElement("p");
+            empty.className = "rates-empty";
+            empty.textContent = "No live-verified tariffs match these filters.";
+            container.appendChild(empty);
+            return;
+        }
 
         visible.forEach((rate, idx) => {
             const card = document.createElement("div");
@@ -376,9 +386,6 @@
                 : `<span class="card-badge badge-electricity">Elec</span>`;
 
             const confDot = `<span class="conf-dot conf-dot-${rate.confidence || 'high'}" title="Confidence: ${capitalize(rate.confidence || 'high')}"></span>`;
-            const seedBadge = (rate.provenance || "seed") !== "live"
-                ? `<span class="seed-badge" title="Not verified against a live source; shown for reference only">Estimated</span>`
-                : "";
 
             const components = (rate.components || []).slice(0, 4);
             const moreCount = (rate.components || []).length - 4;
@@ -400,7 +407,7 @@
                     ${fuelBadge}
                 </div>
                 <div class="card-meta">
-                    ${confDot}${seedBadge}
+                    ${confDot}
                     <span>${escapeHtml(rate.utility_name || "")}</span>
                     <span>${PROVINCE_NAMES[rate.province] || rate.province || ""}</span>
                     <span>${capitalize(rate.customer_class || "")}</span>
@@ -410,37 +417,18 @@
                     ${compRows}
                     ${moreText}
                 </div>
-                <button type="button" class="btn-secondary compare-add">Compare</button>
+                <div class="card-actions">
+                    <button type="button" class="btn-secondary compare-add">Compare</button>
+                </div>
             `;
 
             card.querySelector(".compare-add").addEventListener("click", (event) => {
                 event.stopPropagation();
                 addToComparison(rate);
             });
+            card.querySelector(".card-actions").append(copyButton(rate));
 
             container.appendChild(card);
-        });
-    }
-
-    function renderEstimatedBanner(seedCount) {
-        const banner = document.getElementById("estimated-banner");
-        if (!banner) return;
-        if (showEstimated || seedCount === 0) {
-            banner.classList.add("hidden");
-            banner.innerHTML = "";
-            return;
-        }
-        banner.classList.remove("hidden");
-        const label = seedCount === 1 ? "estimated rate is" : "estimated rates are";
-        banner.innerHTML = `
-            <span><strong>${seedCount}</strong> ${label} hidden because ${seedCount === 1 ? "it has" : "they have"} not been verified against a live source.</span>
-            <button type="button" id="btn-show-estimated" class="btn-secondary">Show estimated rates</button>
-        `;
-        banner.querySelector("#btn-show-estimated").addEventListener("click", () => {
-            showEstimated = true;
-            const toggle = document.getElementById("toggle-estimated");
-            if (toggle) toggle.checked = true;
-            renderRates();
         });
     }
 
@@ -449,6 +437,7 @@
     }
 
     function addToComparison(rate) {
+        if (!isLiveRate(rate)) return;
         const existing = comparison.findIndex(item => tariffIdentity(item) === tariffIdentity(rate));
         if (existing >= 0) comparison.splice(existing, 1);
         else {
@@ -550,18 +539,15 @@
         // Market callout
         const marketCallout = buildMarketCallout(components);
 
-        const estimatedNotice = (rate.provenance || "seed") !== "live"
-            ? `<div class="modal-estimated-callout"><strong>Estimated \u2014 not live-verified.</strong> These values are reference defaults that could not be confirmed against a live official source. Verify with the utility before relying on them.</div>`
-            : "";
-        // Owner decision 48 (2026-11-23): every live tariff opens its price history; estimates are never charted.
-        const historyButton = (rate.provenance || "seed") === "live"
+        // Owner decision 48 (2026-11-23): every live tariff opens its price history (only live tariffs reach the modal).
+        const historyButton = isLiveRate(rate)
             ? `<button type="button" class="btn-secondary btn-rate-history" title="Open this tariff's price lines in the Rate History view">History</button>`
             : "";
 
         content.innerHTML = `
             <h2>${escapeHtml(rate.name || rate.tariff_name || "Tariff Details")}</h2>
             <p class="modal-subtitle">${escapeHtml(rate.utility_name || "")} \u2014 ${PROVINCE_NAMES[rate.province] || rate.province || ""}</p>
-            ${historyButton}
+            <div class="modal-actions">${historyButton}</div>
 
             <div class="meta-grid">
                 <span class="meta-label">Fuel Type</span>
@@ -610,6 +596,7 @@
                 if (window.CanadaUtilityRateHistory) window.CanadaUtilityRateHistory.openTariff(rate);
             });
         }
+        content.querySelector(".modal-actions").append(copyButton(rate));
 
         overlay.classList.remove("hidden");
     }
@@ -695,6 +682,342 @@
 
     function hideModal() {
         document.getElementById("modal-overlay").classList.add("hidden");
+    }
+
+    // ── Copy tariff details ───────────────────────────────────
+
+    // Owner decision of 2026-12-08: a Copy control on every Rate Browser card and in its details copies the whole
+    // selected tariff as readable plain text (never JSON or HTML): every stored field that qualifies it and every
+    // charge as published, with its unit, scope, dates and notes. Nothing is totalled; a market-linked "Variable"
+    // charge, a published zero and a charge without a stored value stay distinct, and the copy date is labelled as
+    // such, never as a verification date. "Copied" is shown only after the browser confirms the copy; otherwise the
+    // text is offered for manual copying. Labels and feedback follow the page language (English or French).
+    const COPY_UI = {
+        en: {
+            button: "Copy",
+            label: (name, utility) => `Copy all details of ${name} (${utility}) as text`,
+            copied: "Copied",
+            announceCopied: name => `Copied the details of ${name}.`,
+            failed: "Automatic copy did not work: this browser blocked or does not offer clipboard access. The text "
+                + "is selected below; press Ctrl+C (\u2318C on a Mac) to copy it.",
+            announceFailed: "Copy did not work. The text is shown for manual copying.",
+            dialogTitle: "Copy tariff details",
+            close: "Close",
+        },
+        fr: {
+            button: "Copier",
+            label: (name, utility) => `Copier tous les détails de ${name} (${utility}) en texte`,
+            copied: "Copié",
+            announceCopied: name => `Les détails de ${name} ont été copiés.`,
+            failed: "La copie automatique n\u2019a pas fonctionné : ce navigateur a bloqué l\u2019accès au "
+                + "presse-papiers ou ne l\u2019offre pas. Le texte est sélectionné ci-dessous; appuyez sur Ctrl+C "
+                + "(\u2318C sur Mac) pour le copier.",
+            announceFailed: "La copie n\u2019a pas fonctionné. Le texte est affiché pour une copie manuelle.",
+            dialogTitle: "Copier les détails du tarif",
+            close: "Fermer",
+        },
+    };
+    const COPY_TEXT = {
+        en: {
+            heading: "Tariff details from Canada Utility Rates (published charges only; not a bill)",
+            sep: ": ",
+            tariff: "Tariff", utility: "Utility", province: "Province or territory", fuel: "Fuel",
+            customerClass: "Customer class", subClass: "Subclass", structure: "Rate structure", code: "Tariff code",
+            description: "Description", eligibility: "Eligibility and service conditions",
+            demandLimits: "Stored demand limits", usageLimits: "Stored usage limits", minimum: "minimum",
+            maximum: "maximum", effective: "Effective date", end: "End date", noEnd: "none stored",
+            endedTariff: "ended; a newer version has not been stored yet", confidence: "Confidence",
+            provenance: "Provenance", live: "live: read from the official source by this project's scraper",
+            firstStored: "First stored", lastStored: "Last stored by", run: "scrape run", on: "on",
+            source: "Source", notes: "Notes",
+            currency: "Currency: Canadian dollars (CAD) unless a charge says otherwise.",
+            charges: count => `Charges (${count}), each as published; no total is calculated:`,
+            noCharges: "No charges are stored for this tariff.",
+            unnamed: "Unnamed charge",
+            variable: reference => `Variable: follows ${reference}; no fixed value is published`,
+            noValue: "No value stored (see the notes)",
+            subComponent: "Subcomponent", tier: "Tier", threshold: "threshold", touPeriod: "Time-of-use period",
+            hours: "hours", season: "Season", months: "months", demandAbove: "Applies above",
+            demandUnit: "Demand unit", marketSource: "Market source", effectiveFrom: "Effective", ends: "ends",
+            ended: "ended", noEndStored: "no end date stored",
+            copied: (url, date) => `Copied from ${url} on ${date}. This is the copy date, not a verification date.`,
+            caveat: "Charges are listed one by one as published. A bill also depends on usage, conditions, taxes "
+                + "and rebates.",
+        },
+        fr: {
+            heading: "Détails du tarif de Canada Utility Rates (frais publiés seulement; pas une facture)",
+            sep: " : ",
+            tariff: "Tarif", utility: "Distributeur", province: "Province ou territoire", fuel: "Énergie",
+            customerClass: "Catégorie de clients", subClass: "Sous-catégorie", structure: "Structure tarifaire",
+            code: "Code du tarif", description: "Description", eligibility: "Admissibilité et conditions de service",
+            demandLimits: "Limites de puissance enregistrées", usageLimits: "Limites de consommation enregistrées",
+            minimum: "minimum", maximum: "maximum", effective: "Date d\u2019entrée en vigueur", end: "Date de fin",
+            noEnd: "aucune enregistrée",
+            endedTariff: "terminé; aucune version plus récente n\u2019est encore enregistrée",
+            confidence: "Confiance", provenance: "Provenance",
+            live: "en direct : lu à la source officielle par l\u2019outil de collecte du projet",
+            firstStored: "Enregistré pour la première fois", lastStored: "Dernier enregistrement par",
+            run: "la collecte no", on: "le", source: "Source", notes: "Notes",
+            currency: "Devise : dollars canadiens (CAD), sauf indication contraire pour un frais.",
+            charges: count => `Frais (${count}), chacun tel que publié; aucun total n\u2019est calculé :`,
+            noCharges: "Aucun frais n\u2019est enregistré pour ce tarif.",
+            unnamed: "Frais sans nom",
+            variable: reference => `Variable : suit ${reference}; aucune valeur fixe n\u2019est publiée`,
+            noValue: "Aucune valeur enregistrée (voir les notes)",
+            subComponent: "Sous-composante", tier: "Palier", threshold: "seuil", touPeriod: "Période tarifaire",
+            hours: "heures", season: "Saison", months: "mois", demandAbove: "S\u2019applique au-delà de",
+            demandUnit: "Unité de puissance", marketSource: "Source du marché", effectiveFrom: "En vigueur le",
+            ends: "se termine le", ended: "terminé le", noEndStored: "aucune date de fin enregistrée",
+            copied: (url, date) => `Copié de ${url} le ${date}. Il s\u2019agit de la date de copie, pas d\u2019une `
+                + "date de vérification.",
+            caveat: "Les frais sont énumérés un par un, tels que publiés. Une facture dépend aussi de la consommation, "
+                + "des conditions, des taxes et des remises.",
+        },
+    };
+    const PROVINCE_NAMES_FR = {
+        BC: "Colombie-Britannique", AB: "Alberta", SK: "Saskatchewan", MB: "Manitoba", ON: "Ontario",
+        QC: "Québec", NB: "Nouveau-Brunswick", NS: "Nouvelle-Écosse", PE: "Île-du-Prince-Édouard",
+        NL: "Terre-Neuve-et-Labrador", YT: "Yukon", NT: "Territoires du Nord-Ouest", NU: "Nunavut",
+    };
+    const FUEL_NAMES = {
+        en: { electricity: "Electricity", gas: "Natural gas" },
+        fr: { electricity: "Électricité", gas: "Gaz naturel" },
+    };
+    const CLASS_NAMES = {
+        en: {},
+        fr: { residential: "Résidentiel", commercial: "Commercial", industrial: "Industriel",
+              institutional: "Institutionnel", agricultural: "Agricole", general: "Général" },
+    };
+    const STRUCTURE_NAMES = {
+        en: { flat: "Flat", tiered: "Tiered", tou: "Time-of-use", demand: "Demand", market: "Market", mixed: "Mixed",
+              seasonal: "Seasonal" },
+        fr: { flat: "Uniforme", tiered: "Par paliers", tou: "Selon l\u2019heure", demand: "Avec frais de puissance",
+              market: "Lié au marché", mixed: "Mixte", seasonal: "Saisonnier" },
+    };
+    const CONFIDENCE_NAMES_FR = { high: "Élevée", medium: "Moyenne", low: "Faible", unverified: "Non vérifiée" };
+    const CONFIDENCE_DESC_FR = {
+        high: "Tarifs officiels publiés par le distributeur ou l\u2019organisme de réglementation.",
+        medium: "Source réglementaire ou liée au marché; les valeurs peuvent changer périodiquement.",
+        low: "Données approximatives, limitées ou dérivées indirectement.",
+        unverified: "Les données n\u2019ont pas encore été vérifiées de façon indépendante auprès de la source.",
+    };
+
+    function copyLanguage() {
+        return /^fr\b/i.test(document.documentElement.lang || "") ? "fr" : "en";
+    }
+
+    // The stored notes begin with an internal provenance marker; the copy states provenance once instead.
+    function cleanNotes(text) {
+        return String(text || "").replace(/^\s*Provenance:\s*[a-z_]+\.\s*/i, "").replace(/\s+/g, " ").trim();
+    }
+
+    function storedLimits(t, min, max, unit) {
+        const has = value => value !== null && value !== undefined && value !== "";
+        const suffix = unit ? ` ${unit}` : "";
+        return [has(min) ? `${t.minimum} ${min}${suffix}` : "", has(max) ? `${t.maximum} ${max}${suffix}` : ""]
+            .filter(Boolean).join(", ");
+    }
+
+    // A readable label for a stored identifier, keeping the identifier itself when the label differs from it, so
+    // the copied text stays unambiguous in both languages ("Time-of-use (tou)", "Résidentiel (residential)").
+    function codeLabel(names, value) {
+        if (!value) return "";
+        const label = names[value] || capitalize(value);
+        return label.toLowerCase() === String(value).replace(/_/g, " ").toLowerCase() ? label : `${label} (${value})`;
+    }
+
+    function tariffCopyText(rate, language = copyLanguage(), copiedOn = localToday(),
+                            pageUrl = location.origin + location.pathname) {
+        const t = COPY_TEXT[language] || COPY_TEXT.en;
+        const lines = [t.heading, ""];
+        const add = (label, value) => {
+            if (value !== null && value !== undefined && String(value).trim() !== "") lines.push(`${label}${t.sep}${value}`);
+        };
+        const provinceNames = language === "fr" ? PROVINCE_NAMES_FR : PROVINCE_NAMES;
+        const conf = rate.confidence || "high";
+        add(t.tariff, rate.name || rate.tariff_name);
+        add(t.utility, rate.utility_name);
+        add(t.province, rate.province ? `${provinceNames[rate.province] || rate.province} (${rate.province})` : "");
+        add(t.fuel, codeLabel(FUEL_NAMES[language] || FUEL_NAMES.en, rate.utility_type));
+        add(t.customerClass, codeLabel(CLASS_NAMES[language] || CLASS_NAMES.en, rate.customer_class));
+        add(t.subClass, rate.sub_class);
+        add(t.structure, codeLabel(STRUCTURE_NAMES[language] || STRUCTURE_NAMES.en, rate.rate_structure));
+        add(t.code, rate.tariff_code);
+        add(t.description, rate.description);
+        add(t.eligibility, rate.eligibility);
+        add(t.demandLimits, storedLimits(t, rate.demand_min_kw, rate.demand_max_kw, "kW"));
+        add(t.usageLimits, storedLimits(t, rate.usage_min, rate.usage_max, rate.usage_unit));
+        add(t.effective, rate.effective_date);
+        const tariffEnd = isoParts(rate.end_date) ? String(rate.end_date).slice(0, 10) : "";
+        add(t.end, !tariffEnd ? t.noEnd : tariffEnd < copiedOn ? `${tariffEnd} (${t.endedTariff})` : tariffEnd);
+        add(t.confidence, language === "fr"
+            ? `${CONFIDENCE_NAMES_FR[conf] || conf} (${CONFIDENCE_DESC_FR[conf] || ""})`
+            : `${capitalize(conf)} (${CONFIDENCE_DESC[conf] || ""})`);
+        add(t.provenance, t.live);
+        if (rate.created_at) add(t.firstStored, `${String(rate.created_at).slice(0, 16)} UTC`);
+        if (rate.scrape_run_id !== null && rate.scrape_run_id !== undefined) {
+            const run = summaryData.last_scrape_run || {};
+            const runDate = run.id === rate.scrape_run_id && run.started_at ? ` ${t.on} ${String(run.started_at).slice(0, 10)}` : "";
+            add(t.lastStored, `${t.run} ${rate.scrape_run_id}${runDate}`);
+        }
+        add(t.source, rate.source_url ? `${rate.source_url}${rate.source_page ? ` (${rate.source_page})` : ""}` : "");
+        add(t.notes, cleanNotes(rate.notes));
+        lines.push(t.currency, "");
+
+        const components = rate.components || [];
+        lines.push(components.length ? t.charges(components.length) : t.noCharges);
+        components.forEach((c, index) => {
+            const currency = c.charge_currency && c.charge_currency !== "CAD" ? ` ${c.charge_currency}` : "";
+            const value = c.charge_value === null || c.charge_value === undefined
+                ? (c.market_reference ? t.variable(c.market_reference) : t.noValue)
+                : `${formatCharge(c, true)}${currency}`;
+            lines.push(`${index + 1}. ${c.component_name || t.unnamed} (${c.component_type || "?"})${t.sep}${value}`);
+            const details = [];
+            if (c.sub_component) details.push(`${t.subComponent}${t.sep}${String(c.sub_component).replace(/_/g, " ")}`);
+            const tier = [c.tier_number !== null && c.tier_number !== undefined ? `${t.tier} ${c.tier_number}` : "",
+                c.tier_threshold !== null && c.tier_threshold !== undefined
+                    ? `${t.threshold} ${c.tier_threshold}${c.tier_unit ? ` ${c.tier_unit}` : ""}` : ""].filter(Boolean);
+            if (tier.length) details.push(tier.join("; "));
+            if (c.tou_period || c.tou_hours) {
+                details.push([c.tou_period ? `${t.touPeriod}${t.sep}${c.tou_period}` : "",
+                    c.tou_hours ? `${t.hours}${t.sep}${c.tou_hours}` : ""].filter(Boolean).join("; "));
+            }
+            if (c.season) details.push(`${t.season}${t.sep}${c.season}${c.season_months ? ` (${t.months} ${c.season_months})` : ""}`);
+            if (c.demand_threshold_kw !== null && c.demand_threshold_kw !== undefined) {
+                details.push(`${t.demandAbove} ${c.demand_threshold_kw} kW`);
+            }
+            if (c.demand_unit) details.push(`${t.demandUnit}${t.sep}${c.demand_unit}`);
+            if (c.market_source_url) details.push(`${t.marketSource}${t.sep}${c.market_source_url}`);
+            const end = isoParts(c.end_date) ? String(c.end_date).slice(0, 10) : "";
+            details.push([c.effective_date ? `${t.effectiveFrom} ${String(c.effective_date).slice(0, 10)}` : "",
+                end ? `${end < copiedOn ? t.ended : t.ends} ${end}` : t.noEndStored].filter(Boolean).join("; "));
+            if ((c.source_url && c.source_url !== rate.source_url) || (c.source_detail && c.source_detail !== rate.source_page)) {
+                details.push(`${t.source}${t.sep}${c.source_url || rate.source_url || ""}${c.source_detail ? ` (${c.source_detail})` : ""}`.trim());
+            }
+            const notes = cleanNotes(c.notes);
+            if (notes) details.push(`${t.notes}${t.sep}${notes}`);
+            details.forEach(detail => lines.push(`   ${detail}`));
+        });
+        lines.push("", t.copied(pageUrl, copiedOn), t.caveat);
+        return lines.join("\n");
+    }
+
+    function copyButton(rate) {
+        const ui = COPY_UI[copyLanguage()];
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn-secondary copy-tariff";
+        button.textContent = ui.button;
+        button.setAttribute("aria-label", ui.label(rate.name || rate.tariff_name || "", rate.utility_name || ""));
+        button.addEventListener("click", (event) => {
+            event.stopPropagation();
+            copyTariff(rate, button);
+        });
+        return button;
+    }
+
+    function announceCopy(text) {
+        const region = document.getElementById("copy-status");
+        if (!region) return;
+        region.textContent = "";
+        // A new text node after clearing makes screen readers announce a repeated message.
+        setTimeout(() => { region.textContent = text; }, 50);
+    }
+
+    async function copyTariff(rate, button) {
+        const ui = COPY_UI[copyLanguage()];
+        const text = tariffCopyText(rate);
+        let copied = false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            try {
+                await navigator.clipboard.writeText(text);
+                copied = true;
+            } catch (err) {
+                console.warn("Clipboard write refused; offering the text for manual copying.", err);
+            }
+        }
+        if (!copied) {
+            announceCopy(ui.announceFailed);
+            showCopyDialog(text, button);
+            return;
+        }
+        announceCopy(ui.announceCopied(rate.name || rate.tariff_name || ""));
+        button.textContent = ui.copied;
+        button.classList.add("copied");
+        clearTimeout(button._copyTimer);
+        button._copyTimer = setTimeout(() => {
+            button.textContent = COPY_UI[copyLanguage()].button;
+            button.classList.remove("copied");
+        }, 2500);
+    }
+
+    let copyReturnFocus = null;
+
+    function copyDialogOpen() {
+        const overlay = document.getElementById("copy-overlay");
+        return Boolean(overlay) && !overlay.classList.contains("hidden");
+    }
+
+    function showCopyDialog(text, trigger) {
+        const ui = COPY_UI[copyLanguage()];
+        let overlay = document.getElementById("copy-overlay");
+        if (!overlay) {
+            overlay = document.createElement("div");
+            overlay.id = "copy-overlay";
+            overlay.className = "modal-overlay copy-overlay hidden";
+            const dialog = document.createElement("div");
+            dialog.className = "modal copy-modal";
+            dialog.setAttribute("role", "dialog");
+            dialog.setAttribute("aria-modal", "true");
+            dialog.setAttribute("aria-labelledby", "copy-title");
+            dialog.setAttribute("aria-describedby", "copy-message");
+            const title = document.createElement("h2");
+            title.id = "copy-title";
+            const message = document.createElement("p");
+            message.id = "copy-message";
+            message.className = "copy-message";
+            const area = document.createElement("textarea");
+            area.id = "copy-text";
+            area.readOnly = true;
+            area.rows = 14;
+            area.spellcheck = false;
+            const close = document.createElement("button");
+            close.type = "button";
+            close.id = "copy-close";
+            close.className = "btn-secondary";
+            close.addEventListener("click", hideCopyDialog);
+            dialog.append(title, message, area, close);
+            overlay.append(dialog);
+            overlay.addEventListener("click", (event) => {
+                if (event.target === overlay) hideCopyDialog();
+            });
+            // Keep keyboard focus inside the dialog while it is open (its only controls: the text and Close).
+            dialog.addEventListener("keydown", (event) => {
+                if (event.key !== "Tab") return;
+                const first = area, last = close;
+                if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+                else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+            });
+            document.body.append(overlay);
+        }
+        overlay.querySelector("#copy-title").textContent = ui.dialogTitle;
+        overlay.querySelector("#copy-message").textContent = ui.failed;
+        overlay.querySelector("#copy-close").textContent = ui.close;
+        const area = overlay.querySelector("#copy-text");
+        area.setAttribute("aria-label", ui.dialogTitle);
+        area.value = text;
+        copyReturnFocus = trigger || null;
+        overlay.classList.remove("hidden");
+        area.focus();
+        area.select();
+    }
+
+    function hideCopyDialog() {
+        const overlay = document.getElementById("copy-overlay");
+        if (!overlay) return;
+        overlay.classList.add("hidden");
+        if (copyReturnFocus && document.contains(copyReturnFocus)) copyReturnFocus.focus();
+        copyReturnFocus = null;
     }
 
     // ── Missing data ──────────────────────────────────────────
@@ -1888,22 +2211,16 @@
     // Clear filters button
     document.getElementById("btn-clear-filters").addEventListener("click", clearAllFilters);
 
-    // Show/hide estimated (non-live-verified) rates
-    const estimatedToggle = document.getElementById("toggle-estimated");
-    if (estimatedToggle) {
-        estimatedToggle.addEventListener("change", (e) => {
-            showEstimated = e.target.checked;
-            renderRates();
-        });
-    }
-
     // Modal
     document.getElementById("modal-close").addEventListener("click", hideModal);
     document.getElementById("modal-overlay").addEventListener("click", (e) => {
         if (e.target === e.currentTarget) hideModal();
     });
     document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") hideModal();
+        if (e.key !== "Escape") return;
+        // The manual-copy dialog sits above the details window: Escape closes only the dialog first.
+        if (copyDialogOpen()) hideCopyDialog();
+        else hideModal();
     });
 
     // Navigation tabs

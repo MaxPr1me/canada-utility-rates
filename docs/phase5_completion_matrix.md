@@ -892,7 +892,7 @@ showed typical monthly delivery varying about 15-20% (CV ~0.18) for Residential,
 (published for Ontario since October 9 and for all ten provinces since October 16).
 
 Rejected classes get no new estimate (decision October 7: follow live sources); older estimates
-stored earlier remain in history, labelled as estimates and hidden by default. Every failure is
+stored earlier remain in history, labelled as estimates and not shown in the rate views. Every failure is
 per class (fail-closed).
 
 **Confirmed decisions (October 7):** the open-GS rule above. Hydro One Seasonal: the R2 page

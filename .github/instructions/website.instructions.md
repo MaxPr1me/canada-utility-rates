@@ -1,5 +1,5 @@
 ---
-description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History) and the site/data/ JSON it reads. Covers the seven views, hiding seed (estimated) rates by default, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare never totalling, the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, and offline browser tests."
+description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History) and the site/data/ JSON it reads. Covers the seven views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare never totalling, the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, and offline browser tests."
 applyTo: "site/**"
 ---
 # Static website
@@ -21,8 +21,12 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
 
 ## Provenance display
 
-- Records with `provenance: "seed"` are hidden by default behind the labelled "Show estimated (not
-  live-verified) rates" toggle and are labelled "Estimated" when shown (AGENTS.md safeguard).
+- Records with `provenance: "seed"` (or no provenance label) never appear in the public rate views:
+  Rate Browser cards, filters and counts, the details window and Compare (owner decision of
+  2026-12-08, which replaced the "Show estimated (not live-verified) rates" toggle). The Rate Browser
+  keeps the newest version of each tariff, then only live ones (the representative models' order),
+  so a tariff whose newest stored version is an estimate is not shown. Estimates stay in the
+  database, its history and `rates.json`; this is a presentation rule, never a deletion.
 - Cards show confidence indicators; details show source attribution. `.estimated-banner.hidden` hides
   empty notices.
 
@@ -40,6 +44,31 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
   the card, in the details and in Compare once the end date is before the visitor's own date (the end
   date is the last day the price applies). Ended prices are never hidden: they stay until a newer
   record is stored.
+- The summary counts (utilities, tariffs, provinces) describe the cards the Rate Browser can show,
+  not `summary.json`'s totals (every stored version and registered utility). No match shows
+  "No live-verified tariffs match these filters."
+
+## Copy (owner decision 2026-12-08)
+
+- Every card and its details window have a **Copy** `<button>` (`.copy-tariff`, keyboard operable,
+  aria-label naming the tariff and utility; it never opens the details). It copies
+  `tariffCopyText(rate)`: readable plain text, never JSON, HTML or one flattened rate. It holds every
+  qualifying field (utility, province, fuel, class, subclass, structure, code, description,
+  eligibility, stored limits, effective and end dates, confidence, provenance, first stored, last
+  storing scrape run, source and page, notes without the internal provenance marker) and every
+  charge as published: value and unit, subcomponent, tier and threshold, time-of-use period and
+  hours, season and months, demand threshold and unit, market reference and source, its own dates
+  (an ended charge says "ended") and its own source and notes when they differ.
+- Value-less market charges say "Variable: follows ..."; a value-less charge without a market
+  reference says "No value stored"; a zero stays zero. Nothing is totalled. The footer gives the page
+  address and the copy date, labelled "the copy date, not a verification date"; an ended tariff is
+  labelled ended, never current.
+- Labels and feedback follow `document.documentElement.lang` (English, or French for `fr`, with
+  French spacing before colons); identifiers, values, units, source text and dates stay as stored.
+- "Copied" (button text, `#copy-status` live region) appears only after `navigator.clipboard.writeText`
+  resolves. If the API is missing (insecure contexts) or refuses, a dialog (`#copy-overlay`,
+  `role="dialog"`, focus kept inside, Escape or Close returns focus to the control) shows the text
+  selected for manual copying with a failure message. Copy never includes anything a visitor typed.
 
 ## Compare
 
@@ -246,3 +275,5 @@ Owner decisions 44-57 (2026-11-23) and 80-84 (2026-11-24).
 - Browser tests run offline: every request is routed to frozen or synthetic local data.
 - A new view must be added to the navigation list and the views loop of `tests/test_rate_history_site.py`.
   The Building Archetypes tab has its own tests at 1280 and 390 px in `tests/test_archetypes_site.py`.
+- `tests/test_rate_browser_site.py` covers the live-only rate views and the Copy control: exact copied
+  text, keyboard use, French labels, a refused or missing clipboard, and the phone layout.

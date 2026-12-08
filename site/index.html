@@ -105,14 +105,8 @@
             <!-- Results count -->
             <section class="results-info">
                 <span id="results-count">Loading&hellip;</span>
-                <label class="estimated-toggle">
-                    <input type="checkbox" id="toggle-estimated">
-                    Show estimated (not live-verified) rates
-                </label>
+                <span class="results-note">Only rates read from an official source are shown.</span>
             </section>
-
-            <!-- Estimated-data banner -->
-            <section id="estimated-banner" class="estimated-banner hidden"></section>
 
             <!-- Rate cards -->
             <section id="rates-container" class="rates-container">
@@ -427,6 +421,8 @@
                 <div id="modal-content"></div>
             </div>
         </div>
+        <!-- Announces tariff Copy results to screen readers (cards and details) -->
+        <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
     </main>
 
     <footer>

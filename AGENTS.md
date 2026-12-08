@@ -45,11 +45,11 @@ These rules apply to every change. They matter more than any single feature.
 1. **Never show "default" numbers as if they were real.** Some rates in the code are *seed
    values* — hand-entered fallback numbers used only when the live official website can't be
    read. These are estimates, not live data. The website must never present them as current
-   rates. They are labelled **"Estimated"**, hidden by default, and only appear if the visitor
-   ticks **"Show estimated (not live-verified) rates."** Only numbers pulled from (or checked
-   against) a live official source are shown by default. If you add or change a scraper, make
-   sure real live data is marked live and fallbacks stay marked as estimates — never dress up a
-   default value as the real thing.
+   rates. Since December 8, 2026 (owner decision) they never appear in the public rate views
+   (Rate Browser cards, details and Compare); they stay in the database and its history, labelled
+   as estimates. Only numbers pulled from (or checked against) a live official source are shown.
+   If you add or change a scraper, make sure real live data is marked live and fallbacks stay
+   marked as estimates — never dress up a default value as the real thing.
 2. **When unsure, ask — don't assume.** If a task is unclear, or there is more than one sensible
    way to do it, stop and ask which path to take before making changes. Give concrete options,
    their trade-offs and your recommendation. Guessing wastes effort and can hide problems; a
@@ -223,7 +223,7 @@ Power) are labelled.
 | File | What it does |
 |---|---|
 | `site/index.html` | The page and its views: **Rate Browser**, **Rate History**, **Market Pricing**, **Representative Models**, **Building Archetypes**, **Across-Canada** and **Compare** (two tariffs side by side, never a bill total). |
-| `site/js/app.js` | The main logic: loads the data, shows the newest version of each tariff, and runs the filters, rate cards, detail windows and the Market Pricing page (Ontario or Alberta). A price with an end date shows its period, and an "Ended" tag once that date has passed. A live tariff's detail window has a "History" button that opens it in Rate History. |
+| `site/js/app.js` | The main logic: loads the data, shows the newest version of each tariff when it is live (estimates are never shown), and runs the filters, rate cards, detail windows and the Market Pricing page (Ontario or Alberta). A price with an end date shows its period, and an "Ended" tag once that date has passed. A tariff's detail window has a "History" button that opens it in Rate History, and each card and detail window has a "Copy" button that copies the whole tariff as plain text (English or French labels by page language; a manual-copy box if the browser refuses). |
 | `site/js/rate-history.js` | The Rate History page: the recent price changes, then bar charts of each stored price period (as wide as the period lasts), of the regulated and default prices, of quarterly market averages and of quarterly model costs, each with a table, a CSV download and a shareable link. It charts only live prices collected since September 29, 2026 (the market history goes back further), never estimates, never adds charges together and never extends a price that has ended. |
 | `site/js/models.js` | The Representative Models page: typical monthly costs without and with tax, the method, the contributing utilities and the example customer's assumptions; for the territories, the cost after automatic subsidies (before tax) and an "Interim rates" label; and, for the larger Ontario and Alberta businesses, an "Estimated energy" tag in the table and an always-visible note on their estimated market energy: the price used, its assumptions, the same-use-every-hour comparison (the historical market benchmark) and the simulated buildings behind it. |
 | `site/js/across-canada.js` | Residential electricity across Canada at 500, 1,000 or 2,000 kWh (default 1,000), with tax by default. It reuses the model file, never recalculates bills or uses estimated, synthetic or simulated values, and never turns a missing model into a zero bar. Territorial bars are labelled "before subsidies"; each territory's row gives its cost after automatic subsidies, before tax. |
@@ -917,7 +917,7 @@ The detailed rules are in the area files: [all scrapers](.github/instructions/sc
 |---|---|
 | **Scraper** | A program that visits a website and extracts data from it automatically. |
 | **Dry run** | A trial scrape that reads the official sources but saves nothing. |
-| **Seed value (estimate)** | A hand-entered fallback rate, used only when the official source cannot be read. It is labelled "Estimated" and hidden on the website by default. |
+| **Seed value (estimate)** | A hand-entered fallback rate, used only when the official source cannot be read. It is stored labelled as an estimate and never shown in the website's rate views. |
 | **Same-date correction** | A stored price that was fixed later for the same effective date (for example after a scraper fix). Rate History shows the latest value with a "revised on" note; it never counts as a price change. |
 | **Fail closed** | When a source is doubtful, reject it instead of guessing. |
 | **Fixture** | A small saved excerpt of an official page or file that the tests read instead of going online. |

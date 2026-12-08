@@ -718,12 +718,10 @@ def test_history_button_in_the_rate_browser_opens_the_tariff(open_site):
     expect(page.locator("#rh-lines")).to_have_value("")
     lines = len([c for c in _fixture(TORONTO, TOU)["components"]])
     expect(page.locator("#rh-chart .rh-legend-btn")).to_have_count(lines)
-    # Estimates have no History button.
+    # Estimates are not shown in the rate views at all (owner decision 2026-12-08), so no card can open one.
     page.locator('[data-view="rates"]').click()
-    page.locator("#toggle-estimated").check()
-    page.locator(".rate-card").filter(has_text="ATCO Electric").locator(".card-title").click()
-    expect(page.locator("#modal-content")).to_contain_text("Large General Service Distribution")
-    expect(page.locator("#modal-content .btn-rate-history")).to_have_count(0)
+    expect(page.locator("#toggle-estimated")).to_have_count(0)
+    expect(page.locator(".rate-card").filter(has_text="Large General Service Distribution")).to_have_count(0)
     assert not errors
 
 

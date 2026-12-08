@@ -39,8 +39,8 @@ historical checkpoint instructions it retains. To add a utility, follow
   class; model monitoring ignores exactly that label and treats every other estimate as a source
   problem.
 - `pipeline/export_json.py:derive_provenance()` exports `provenance: "live"` only for the
-  `officially_verified` and `live_parsed` markers; everything else is `"seed"`, which the site hides
-  by default.
+  `officially_verified` and `live_parsed` markers; everything else is `"seed"`, which the site's
+  rate views never show.
 - `confidence` on tariffs and components is `high`, `medium`, `low` or `unverified`.
 - A class that was read completely can stay live when another class of the same utility fails, but
   never label a mixed list of live and estimated records entirely live.
