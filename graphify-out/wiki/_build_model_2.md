@@ -30,7 +30,7 @@
 - *…and 22 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
-- [representative_models.py](representative_models.py.md) `EXTRACTED`
+- representative_models.py `EXTRACTED`
 
 ### rationale_for
 - One model: per-utility costs at each usage level, statistics, buckets, energy… `EXTRACTED`

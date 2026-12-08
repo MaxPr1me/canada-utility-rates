@@ -31,12 +31,14 @@
 ## Relationships
 
 - [generate_market_pricing.py](generate_market_pricing.py.md) (5 shared connections)
-- [_build_model](_build_model.md) (5 shared connections)
 - [json](json.md) (4 shared connections)
-- [re](re.md) (4 shared connections)
+- [_build_model](_build_model.md) (4 shared connections)
 - [archetype_costs.py](archetype_costs.py.md) (3 shared connections)
+- [re](re.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (2 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
-- [os](os.md) (1 shared connections)
+- [math](math.md) (1 shared connections)
+- [argparse](argparse.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,6 +1,6 @@
 # fortisalberta.py
 
-> 46 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -13,12 +13,10 @@
 - **_balancing_pool_rider()** (11 connections) — `scrapers/utilities/fortisalberta.py`
 - **_base_rider()** (11 connections) — `scrapers/utilities/fortisalberta.py`
 - **_schedule()** (11 connections) — `scrapers/utilities/fortisalberta.py`
-- **._current_schedule()** (10 connections) — `scrapers/utilities/fortisalberta.py`
 - **_option_a()** (10 connections) — `scrapers/utilities/fortisalberta.py`
 - **_option_i()** (10 connections) — `scrapers/utilities/fortisalberta.py`
 - **_quarterly_rider()** (10 connections) — `scrapers/utilities/fortisalberta.py`
 - **_ClassSpec** (9 connections) — `scrapers/utilities/fortisalberta.py`
-- **.scrape()** (9 connections) — `scrapers/utilities/fortisalberta.py`
 - **parse_schedule_pages()** (9 connections) — `scrapers/utilities/fortisalberta.py`
 - **_kw_kva_pair()** (8 connections) — `scrapers/utilities/fortisalberta.py`
 - **_rider_row()** (8 connections) — `scrapers/utilities/fortisalberta.py`
@@ -29,15 +27,19 @@
 - **_document()** (6 connections) — `scrapers/utilities/fortisalberta.py`
 - **Match** (6 connections)
 - **.one()** (5 connections) — `scrapers/utilities/fortisalberta.py`
-- *... and 21 more nodes in this community*
+- **_demand_rules()** (4 connections) — `scrapers/utilities/fortisalberta.py`
+- **_link_date()** (4 connections) — `scrapers/utilities/fortisalberta.py`
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (17 shared connections)
-- [RateComponent](RateComponent.md) (14 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (5 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (5 shared connections)
-- [.__init__](__init__.md) (4 shared connections)
+- [BaseScraper](BaseScraper.md) (10 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (9 shared connections)
+- [re](re.md) (7 shared connections)
+- [FortisAlbertaScraper](FortisAlbertaScraper.md) (6 shared connections)
+- [DocumentPage](DocumentPage.md) (4 shared connections)
+- [TariffRecord](TariffRecord.md) (3 shared connections)
+- [new_westminster.py](new_westminster.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 165 (93%)
-- INFERRED: 13 (7%)
+- EXTRACTED: 152 (92%)
+- INFERRED: 13 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

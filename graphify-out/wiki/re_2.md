@@ -1,60 +1,68 @@
 # re
 
-> 42 nodes
+> 67 nodes
 
 ## Key Concepts
 
-- **atco_electric.py** (37 connections) — `scrapers/utilities/atco_electric.py`
-- **._schedule_record()** (19 connections) — `scrapers/utilities/atco_electric.py`
-- **calendar** (14 connections)
-- **ATCOElectricScraper** (13 connections) — `scrapers/utilities/atco_electric.py`
-- **_parse_rider_page()** (11 connections) — `scrapers/utilities/atco_electric.py`
-- **_Reject** (10 connections) — `scrapers/utilities/atco_electric.py`
-- **.parse_schedule_pages()** (9 connections) — `scrapers/utilities/atco_electric.py`
-- **discover_documents()** (8 connections) — `scrapers/utilities/atco_electric.py`
-- **.scrape()** (6 connections) — `scrapers/utilities/atco_electric.py`
-- **_reconcile()** (6 connections) — `scrapers/utilities/atco_electric.py`
-- **_row()** (6 connections) — `scrapers/utilities/atco_electric.py`
-- **_Cell** (5 connections) — `scrapers/utilities/atco_electric.py`
-- **_RiderDoc** (5 connections) — `scrapers/utilities/atco_electric.py`
-- **._seed_data()** (5 connections) — `scrapers/utilities/atco_electric.py`
-- **_flat()** (5 connections) — `scrapers/utilities/atco_electric.py`
-- **_html_fragments()** (5 connections) — `scrapers/utilities/atco_electric.py`
-- **_select_rider()** (5 connections) — `scrapers/utilities/atco_electric.py`
-- **_rider_component()** (4 connections) — `scrapers/utilities/atco_electric.py`
-- **_billing_demand_rules()** (4 connections) — `scrapers/utilities/atco_electric.py`
-- **_footer_date()** (4 connections) — `scrapers/utilities/atco_electric.py`
-- **_parse_cells()** (4 connections) — `scrapers/utilities/atco_electric.py`
+- **re** (289 connections)
+- **saint_john_energy.py** (23 connections) — `scrapers/utilities/saint_john_energy.py`
+- **parse_manual()** (15 connections) — `scrapers/utilities/saint_john_energy.py`
+- **parse_rates()** (12 connections) — `scrapers/utilities/nelson_hydro.py`
+- **parse_bylaw()** (9 connections) — `scrapers/utilities/summerland.py`
+- **parse_rates_page()** (7 connections) — `scrapers/utilities/nelson_hydro.py`
+- **_mb_schedule_effective()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
+- **manual_revision()** (6 connections) — `scrapers/utilities/saint_john_energy.py`
+- **_schedule_date()** (5 connections) — `scrapers/utilities/maritime_electric.py`
+- **_schedule_sections()** (5 connections) — `scrapers/utilities/maritime_electric.py`
+- **_schedule_years()** (5 connections) — `scrapers/utilities/nelson_hydro.py`
+- **find_bylaw_url()** (5 connections) — `scrapers/utilities/penticton.py`
+- **_class_blocks()** (5 connections) — `scrapers/utilities/saint_john_energy.py`
+- **_energy_rows()** (5 connections) — `scrapers/utilities/saint_john_energy.py`
+- **find_bylaw_url()** (5 connections) — `scrapers/utilities/summerland.py`
+- **schedule_a_effective()** (5 connections) — `scrapers/utilities/summerland.py`
+- **parse_joint_schedules()** (5 connections) — `scrapers/utilities/yukon_energy.py`
+- **rider_a_terms()** (5 connections) — `scrapers/utilities/yukon_energy.py`
 - **_schedule_pages()** (4 connections) — `scrapers/utilities/atco_electric.py`
-- **_tou_hours()** (4 connections) — `scrapers/utilities/atco_electric.py`
-- **_Column** (3 connections) — `scrapers/utilities/atco_electric.py`
-- **_days()** (3 connections) — `pipeline/archetype_costs.py`
-- *... and 17 more nodes in this community*
+- **_mb_flat()** (4 connections) — `scrapers/utilities/manitoba_hydro.py`
+- **_amounts()** (4 connections) — `scrapers/utilities/maritime_electric.py`
+- **_parse_date()** (4 connections) — `scrapers/utilities/maritime_electric.py`
+- **_tier_from_label()** (4 connections) — `scrapers/utilities/maritime_electric.py`
+- **_schedule()** (4 connections) — `scrapers/utilities/nelson_hydro.py`
+- **_iso()** (4 connections) — `scrapers/utilities/saint_john_energy.py`
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (19 shared connections)
-- [RateComponent](RateComponent.md) (12 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (7 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (6 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (3 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
-- [medicine_hat.py](medicine_hat.py.md) (2 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
-- [json](json.md) (1 shared connections)
-- [model_cost_quarterly](model_cost_quarterly.md) (1 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (60 shared connections)
+- [enmax_power.py](enmax_power.py.md) (18 shared connections)
+- [fortisbc_electric.py](fortisbc_electric.py.md) (16 shared connections)
+- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (15 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (15 shared connections)
+- [DocumentPage](DocumentPage.md) (14 shared connections)
+- [epcor_distribution.py](epcor_distribution.py.md) (12 shared connections)
+- [ntpc.py](ntpc.py.md) (12 shared connections)
+- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (9 shared connections)
+- [naka_power.py](naka_power.py.md) (9 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (8 shared connections)
+- [.fetch_page](fetch_page.md) (8 shared connections)
 
 ## Source Files
 
-- `pipeline/archetype_costs.py`
 - `scrapers/utilities/atco_electric.py`
+- `scrapers/utilities/manitoba_hydro.py`
+- `scrapers/utilities/maritime_electric.py`
+- `scrapers/utilities/nb_power.py`
+- `scrapers/utilities/nelson_hydro.py`
+- `scrapers/utilities/penticton.py`
+- `scrapers/utilities/saint_john_energy.py`
+- `scrapers/utilities/summerland.py`
+- `scrapers/utilities/yukon_energy.py`
+- `scrapers/utils/parsing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 134 (96%)
-- INFERRED: 6 (4%)
+- EXTRACTED: 414 (97%)
+- INFERRED: 11 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

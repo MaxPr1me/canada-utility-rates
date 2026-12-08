@@ -1,6 +1,6 @@
 # archive_ontario_price.py
 
-> 69 nodes
+> 63 nodes
 
 ## Key Concepts
 
@@ -25,25 +25,26 @@
 - **serialize()** (6 connections) — `scripts/archive_ontario_price.py`
 - **MonthStatus** (5 connections) — `scripts/archive_ontario_price.py`
 - **Row** (5 connections) — `scripts/archive_ontario_price.py`
-- **SiteApiSource** (5 connections) — `scripts/archive_ontario_price.py`
 - **_by_month()** (5 connections) — `scripts/archive_ontario_price.py`
 - **_check_days()** (5 connections) — `scripts/archive_ontario_price.py`
 - **_hour()** (5 connections) — `scripts/archive_ontario_price.py`
-- *... and 44 more nodes in this community*
+- **load_lfda()** (5 connections) — `scripts/archive_ontario_price.py`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (8 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (7 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (5 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (4 shared connections)
-- [argparse](argparse.md) (3 shared connections)
-- [os](os.md) (3 shared connections)
+- [ReportSource](ReportSource.md) (9 shared connections)
+- [io](io.md) (6 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
+- [re](re.md) (4 shared connections)
+- [argparse](argparse.md) (4 shared connections)
+- [hashlib](hashlib.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
 - [json](json.md) (2 shared connections)
 - [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
 - [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
-- [hashlib](hashlib.md) (1 shared connections)
+- [new_westminster.py](new_westminster.py.md) (1 shared connections)
+- [_load_generator](_load_generator.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 210 (100%)
+- EXTRACTED: 205 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

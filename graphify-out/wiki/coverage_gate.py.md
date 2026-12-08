@@ -34,12 +34,12 @@
 ## Relationships
 
 - [json](json.md) (4 shared connections)
-- [argparse](argparse.md) (3 shared connections)
+- [argparse](argparse.md) (4 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
-- [os](os.md) (2 shared connections)
 - [model_cost_quarterly](model_cost_quarterly.md) (1 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
-- [re](re.md) (1 shared connections)
+- [hashlib](hashlib.md) (1 shared connections)
+- [io](io.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (1 shared connections)
 
 ## Source Files
 

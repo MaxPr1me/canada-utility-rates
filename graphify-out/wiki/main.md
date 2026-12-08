@@ -35,13 +35,11 @@
 
 - [model_monitoring.py](model_monitoring.py.md) (28 shared connections)
 - [json](json.md) (7 shared connections)
-- [run_scrape.py](run_scrape.py.md) (5 shared connections)
+- [run_scrape.py](run_scrape.py.md) (7 shared connections)
 - [model_cost_quarterly](model_cost_quarterly.md) (4 shared connections)
 - [generate_market_pricing.py](generate_market_pricing.py.md) (2 shared connections)
+- [hashlib](hashlib.md) (2 shared connections)
 - [argparse](argparse.md) (2 shared connections)
-- [registry.py](registry.py.md) (2 shared connections)
-- [hashlib](hashlib.md) (1 shared connections)
-- [os](os.md) (1 shared connections)
 
 ## Source Files
 

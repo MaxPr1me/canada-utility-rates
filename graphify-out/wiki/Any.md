@@ -1,6 +1,6 @@
 # Any
 
-> 84 nodes
+> 86 nodes
 
 ## Key Concepts
 
@@ -29,27 +29,29 @@
 - **_variant_rule_applies()** (6 connections) — `pipeline/representative_models.py`
 - **_clean()** (5 connections) — `pipeline/representative_models.py`
 - **_compiled()** (5 connections) — `pipeline/representative_models.py`
-- *... and 59 more nodes in this community*
+- *... and 61 more nodes in this community*
 
 ## Relationships
 
-- [_build_model](_build_model.md) (68 shared connections)
-- [representative_models.py](representative_models.py.md) (12 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (7 shared connections)
+- [_build_model](_build_model.md) (67 shared connections)
+- [json](json.md) (12 shared connections)
 - [re](re.md) (6 shared connections)
 - [_energy_tier_scale](_energy_tier_scale.md) (6 shared connections)
-- [json](json.md) (5 shared connections)
+- [apply_usage_bounds](apply_usage_bounds.md) (5 shared connections)
+- [spark_gap.py](spark_gap.py.md) (4 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (4 shared connections)
 - [generate_market_pricing.py](generate_market_pricing.py.md) (3 shared connections)
-- [spark_gap.py](spark_gap.py.md) (3 shared connections)
-- [_fixed_variant_groups](_fixed_variant_groups.md) (1 shared connections)
+- [build_archetype_costs](build_archetype_costs.md) (3 shared connections)
+- [math](math.md) (2 shared connections)
 
 ## Source Files
 
 - `pipeline/representative_models.py`
+- `pipeline/spark_gap.py`
 
 ## Audit Trail
 
-- EXTRACTED: 256 (100%)
+- EXTRACTED: 259 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,9 +1,10 @@
 # EPCOROntarioGasScraper
 
-> 52 nodes
+> 60 nodes
 
 ## Key Concepts
 
+- **epcor_gas_ontario.py** (39 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **EPCOROntarioGasScraper** (25 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._build()** (22 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._zone_context()** (13 connections) — `scrapers/utilities/epcor_gas_ontario.py`
@@ -24,20 +25,22 @@
 - **_page_classes()** (6 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **_cell_values()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **_display()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- **._fetch_pdf_pages()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._fetch_text()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._require_effective()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
+- **._seasons()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **notice_case()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- **notice_url()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- *... and 27 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (35 shared connections)
-- [RateComponent](RateComponent.md) (6 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (4 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (4 shared connections)
+- [BaseScraper](BaseScraper.md) (13 shared connections)
+- [re](re.md) (9 shared connections)
+- [TariffRecord](TariffRecord.md) (5 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (5 shared connections)
+- [DocumentPage](DocumentPage.md) (4 shared connections)
+- [.fetch_page](fetch_page.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [io](io.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 156 (98%)
+- EXTRACTED: 181 (98%)
 - INFERRED: 4 (2%)
 - AMBIGUOUS: 0 (0%)
 

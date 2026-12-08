@@ -12,8 +12,8 @@
 
 ## Relationships
 
-- [re](re.md) (2 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (2 shared connections)
+- [YukonEnergyScraper](YukonEnergyScraper.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,6 +1,6 @@
 # epcor_energy_alberta.py
 
-> 81 nodes
+> 73 nodes
 
 ## Key Concepts
 
@@ -24,24 +24,27 @@
 - **rolr_record()** (11 connections) — `scrapers/utils/alberta_rolr.py`
 - **html_text()** (11 connections) — `scrapers/utils/alberta_rolr.py`
 - **require_current()** (11 connections) — `scrapers/utils/alberta_rolr.py`
-- **DirectEnergyRegulatedScraper** (10 connections) — `scrapers/utilities/direct_energy_regulated.py`
 - **parse_home_page()** (10 connections) — `scrapers/utilities/epcor_energy_alberta.py`
 - **parse_price_schedule()** (10 connections) — `scrapers/utilities/epcor_energy_alberta.py`
 - **uca_detail()** (10 connections) — `scrapers/utils/alberta_rolr.py`
 - **parse_ders_page()** (9 connections) — `scrapers/utilities/direct_energy_regulated.py`
-- *... and 56 more nodes in this community*
+- **_parse_uca_grid()** (8 connections) — `scrapers/utils/alberta_rolr.py`
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (46 shared connections)
-- [RateComponent](RateComponent.md) (14 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (13 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (13 shared connections)
+- [BaseScraper](BaseScraper.md) (31 shared connections)
+- [re](re.md) (15 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (8 shared connections)
+- [TariffRecord](TariffRecord.md) (8 shared connections)
+- [.__init__](__init__.md) (5 shared connections)
+- [ENMAXEnergyScraper](ENMAXEnergyScraper.md) (4 shared connections)
+- [DocumentPage](DocumentPage.md) (4 shared connections)
 - [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
+- [DirectEnergyRegulatedScraper](DirectEnergyRegulatedScraper.md) (3 shared connections)
 - [json](json.md) (2 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
+- [new_westminster.py](new_westminster.py.md) (1 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
-- [epcor_distribution.py](epcor_distribution.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 314 (96%)
-- INFERRED: 14 (4%)
+- EXTRACTED: 295 (96%)
+- INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

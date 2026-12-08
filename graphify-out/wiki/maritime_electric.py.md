@@ -1,13 +1,11 @@
 # maritime_electric.py
 
-> 35 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **maritime_electric.py** (25 connections) — `scrapers/utilities/maritime_electric.py`
 - **MaritimeElectricScraper** (21 connections) — `scrapers/utilities/maritime_electric.py`
 - **._apply_large_industrial()** (8 connections) — `scrapers/utilities/maritime_electric.py`
-- **._parse_pages()** (8 connections) — `scrapers/utilities/maritime_electric.py`
 - **._apply_small_industrial()** (7 connections) — `scrapers/utilities/maritime_electric.py`
 - **._apply_wholesale()** (7 connections) — `scrapers/utilities/maritime_electric.py`
 - **._build_record()** (6 connections) — `scrapers/utilities/maritime_electric.py`
@@ -17,27 +15,27 @@
 - **._parse_component_line()** (5 connections) — `scrapers/utilities/maritime_electric.py`
 - **_expect_amounts()** (5 connections) — `scrapers/utilities/maritime_electric.py`
 - **._cross_checked()** (5 connections) — `scrapers/utilities/maritime_electric.py`
-- **_schedule_date()** (5 connections) — `scrapers/utilities/maritime_electric.py`
-- **_schedule_sections()** (5 connections) — `scrapers/utilities/maritime_electric.py`
 - **._page_component()** (4 connections) — `scrapers/utilities/maritime_electric.py`
-- **_amounts()** (4 connections) — `scrapers/utilities/maritime_electric.py`
-- **_parse_date()** (4 connections) — `scrapers/utilities/maritime_electric.py`
 - **_require()** (4 connections) — `scrapers/utilities/maritime_electric.py`
 - **_section()** (4 connections) — `scrapers/utilities/maritime_electric.py`
-- **_tier_from_label()** (4 connections) — `scrapers/utilities/maritime_electric.py`
 - **component()** (2 connections) — `scrapers/utilities/maritime_electric.py`
 - **record()** (2 connections) — `scrapers/utilities/maritime_electric.py`
-- **requests_exceptions** (2 connections)
-- **maritime_electric.py — Scraper for Maritime Electric electricity rates (Prince…** (1 connections) — `scrapers/utilities/maritime_electric.py`
-- *... and 10 more nodes in this community*
+- **Scrape Maritime Electric electricity rates.** (1 connections) — `scrapers/utilities/maritime_electric.py`
+- **Attempt to scrape live Maritime Electric rates. Falls back to seed data if the…** (1 connections) — `scrapers/utilities/maritime_electric.py`
+- **Build one record; None unless the class has exactly its expected components.** (1 connections) — `scrapers/utilities/maritime_electric.py`
+- **Turn one '... Charge ... $ value' schedule line into a RateComponent.** (1 connections) — `scrapers/utilities/maritime_electric.py`
+- **Estimates mirroring the N-28 Rate 110 and Rate 232 components (see SEED_NOTE).…** (1 connections) — `scrapers/utilities/maritime_electric.py`
 
 ## Relationships
 
-- [re](re.md) (15 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (14 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (10 shared connections)
-- [RateComponent](RateComponent.md) (10 shared connections)
+- [TariffRecord](TariffRecord.md) (11 shared connections)
+- [.fetch_page](fetch_page.md) (6 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (6 shared connections)
+- [BaseScraper](BaseScraper.md) (5 shared connections)
+- [re](re.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [DocumentPage](DocumentPage.md) (1 shared connections)
+- [YukonEnergyScraper](YukonEnergyScraper.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +43,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 105 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 65 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---
