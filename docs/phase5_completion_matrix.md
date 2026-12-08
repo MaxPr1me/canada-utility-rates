@@ -223,15 +223,20 @@ so every registered utility has stored live output:
 - December 1: the scheduled Monthly Scrape; Medicine Hat is expected to fail closed until the City
   posts December's default rate, and monitoring holds it for the next run.
 - December 4: the first monthly-price run (Énergir, Eastward, Liberty, Medicine Hat and ATCO Gas).
-- December 15: twelve ledger monitor reviews (Yukon Energy, ATCO Electric Yukon, NTPC, Qulliq, EPCOR
-  Distribution, the three Rate of Last Resort providers, Naka Power, Medicine Hat, Lethbridge and
-  Red Deer). The strict gate fails from December 16 for any not reviewed.
-- December 31: the Alberta Rate of Last Resort term ends (no 2027 term published yet), with the
-  Lethbridge and Red Deer city prices and Medicine Hat's large-customer fixed rate.
+- December 15 (reviewed December 8; findings in the coverage ledger notes): the twelve monitor reviews.
+  Next: January 8 for the three Rate of Last Resort providers and Medicine Hat; January 15 for EPCOR
+  Distribution, Lethbridge and Red Deer; March 15 for Qulliq and Naka Power; March 25 and April 15 for
+  both Yukon utilities (the relief that ends March 31, 2027, then the rate book); June 15 for NTPC. The
+  strict gate fails the day after any review date passes.
+- December 31: the Alberta Rate of Last Resort term ends, with the Lethbridge and Red Deer city prices
+  and Medicine Hat's large-customer fixed rate. The UCA table lists the 2027-2028 prices (checked
+  December 8: DERS 10.82, ENMAX 10.85, EPCOR 10.81 cents/kWh) and Lethbridge's page prints its own
+  ($0.10756/kWh), but the providers', Red Deer's and Medicine Hat's pages do not yet, so those records
+  fail closed from January 1 until each posts the new term.
 - January: other January editions, and the Ontario January rate orders (added once in effect, then
   one Ontario Monthly Scrape). NS Power is expected to return estimates from January 1 until it posts
   a complete 2027 book; Penticton's 2027 prices count once its fees bylaw prints a 2027 column.
-- Ledger audits expire February 4 (14) and February 27 (62) under the gate's 120-day rule.
+- Ledger audits expire February 4 (14) and February 27 (61) under the gate's 120-day rule.
 
 ## Completed - source reliability and Batch 18 publication (November 17-19)
 
@@ -373,7 +378,7 @@ Owner decisions (November 19):
 - Lethbridge 991 is used at every residential level, and Lethbridge is not computable at s1 (994 is
   three-phase only).
 - Alberta model contributors are called "service areas"; the method version stays 7D-1.
-- Naka's interim monitor is reviewed December 15.
+- Naka's interim monitor was reviewed December 8 (still interim; next review March 15, 2027).
 
 Model preview with the frozen parser records (`tests/fixtures/rm_records_b18_ab.json`) added to the
 November 19 export:
@@ -399,7 +404,8 @@ Remaining:
   January row (and the City's 2027 rate) is stored Medicine Hat has no live record and the strict
   gate fails for it. The City recalculates on Monday January 4, probably after the run that morning.
 - Lethbridge and Red Deer Rate of Last Resort records end December 31, 2026 with the provincial
-  term; the next term is a December 15 ledger review.
+  term. Lethbridge's page already prints the 2027-2028 price in a new term table (stored as one total,
+  parser fixed December 8); Red Deer's does not yet (ledger reviews January 15).
 
 ## Previous checkpoint - November 4, 2026
 
@@ -653,7 +659,7 @@ building coverage; counts include optional adjustments and reference records.
 | Open defaults (the user may change them) | Market history: GA for April-June 2020 (published capped 115 $/MWh, not the unadjusted values); the separate 2021 Class B recovery rates (5.01-7.09 $/MWh, excluded); statutory holidays counted as weekdays. Models: each utility counts once as the median of its standard zones. | Both market builds use the same GA values and day-type rule; after a change, the archive workflow (or `python scripts/build_ontario_market.py`) rebuilds the rolling history. Known deviation: April 2025 uses the IESO HOEP monthly report value (the yearly hourly file's April mean, 39.181 $/MWh, disagrees with the report's 39.22), so it has no observed hours |
 | Planned (order decided November 20, updated November 23 and 24) | Commercial gas models (done November 23 as method 7D-2, with 6E gas supply-price freshness); January 1 readiness (published November 23); the one-year check (built November 24, first review round done the same day); then territorial models (built November 24, method 7T-1); then the Rate History tab (moved ahead of the coverage claim, November 23; built November 24); then the building archetype costs (planned November 24 ahead of the coverage claim, built November 26 as method AC-1; the archetype replacement of the illustrative estimate's profile was done first, November 25, at the owner's request, and became the models' estimated market energy the same day, method 7S-2); then the rest of the Phase 9 product follow-up (the residential Across-Canada comparison is done and never uses estimated or illustrative values; the spark gap comparison of heating fuels by region was built November 26, method SG-1) | See the current milestone above and Next Batches items 7-10; Phase 8 is completed above |
 | Maintain | Centra Gas Mainline Interruptible | Hash-gated reviewed transcription (batch 11) while the rate pages show August 1, 2026 rates; from the November 1, 2026 rates the v1126 text Appendix A is parsed at high confidence (batch 16, row 1b) |
-| Monitor | Qulliq final GRA instruction; NTPC Snare TPSP saving mismatch; Centra Appendix A editions; Yukon joint-book file name; EPCOR Distribution final 2026 rates; Oakville GS<50 rejection; Alberta RoLR term end (December 31, 2026) | Checked October 30 (ledger notes): Qulliq, NTPC Snare, EPCOR Distribution (2026 tariffs still interim) and the next Rate of Last Resort term (the UCA table shows only the 2025-2026 term) unchanged, next review December 15; Centra and Yukon changed (row 1b); the Centra monitor was closed November 18 (owner decision) and Yukon's review is December 15. Interim rates stay medium confidence (Qulliq: URRC recommended approval); Snare TPSP omitted until the source reconciles; Oakville GS<50 stays rejected (fail-closed) until its tariff is reissued; RoLR records fail closed after the term until the next term is published. Dates are in the calendar below |
+| Monitor | Qulliq final GRA instruction; NTPC Snare TPSP saving mismatch; Centra Appendix A editions; Yukon joint-book file name; EPCOR Distribution final 2026 rates; Oakville GS<50 rejection; Alberta RoLR term end (December 31, 2026) | Checked December 8 (ledger notes): Qulliq, Naka Power and EPCOR Distribution still interim, NTPC Snare unchanged, Yukon's October 2026 book still the newest (the page model lists no later edition); the UCA table now lists the 2027-2028 Rate of Last Resort prices but the providers' pages do not yet (next reviews January 8-15 and March 15-June 15, calendar below). The Centra monitor was closed November 18 (owner decision). Interim rates stay medium confidence (Qulliq: URRC recommended approval); Snare TPSP omitted until the source reconciles; Oakville GS<50 stays rejected (fail-closed) until its tariff is reissued; RoLR records fail closed after the term until the next term is published. Dates are in the calendar below |
 | Source-blocked | See the reconciliation table below, plus ENMAX D700 | Published without printed, dated prices; re-check periodically |
 
 **Calendar:**
@@ -673,8 +679,8 @@ building coverage; counts include optional adjustments and reference records.
   authoritative.
 - **December 1:** Monthly Scrape; the coverage gate warns `live_expiring` for the eight Alberta
   Rate of Last Resort records.
-- **December 15:** monitor reviews for both Yukon utilities, Qulliq, NTPC Snare, EPCOR Distribution and the next Rate of
-  Last Resort term.
+- **December 15 (reviewed December 8):** monitor reviews for both Yukon utilities, Qulliq, NTPC Snare,
+  EPCOR Distribution and the next Rate of Last Resort term; next dates in the calendar at the top.
 - **December 31, 2026:** the Alberta Rate of Last Resort fixed term ends; its records fail closed
   until the 2027-2028 term is published and appears in the UCA table.
 - **January 1, 2027:** Alberta quarterly riders; Enbridge and EPCOR Ontario QRAM; 2027 tariffs for
@@ -1013,7 +1019,7 @@ Observed counts below use the latest tariff versions from the batch 10 store.
 | Yukon Electrical Company (ATCO Electric Yukon) | 20 / Oct 7 | Same joint parser and evidence as Yukon Energy for ATCO service areas; old rates.html 404 replaced | Same 20 schedules as Yukon Energy, not additional classes; renderer stalls on ATCO's JS page so the book URL is static |
 | Northwest Territories Power Corporation | 63 / Oct 7 | PUB June 1, 2026 schedule via node/796: residential/GS by zone (Taltson split) and government per community; riders separate; GNWT Cost of Living Subsidy conditional credit and TPSP printed first-block price as conditional alternative, only when the residential page reconciles; batch 11 conditional Taltson retail interruptible heating (6.30 cents/kWh, Fort Smith/Fort Resolution GS/industrial, T&C Schedule D) | Snare TPSP saving does not reconcile (omitted); no published GS/government subsidy amounts; Yellowknife is Naka Power |
 | Qulliq Energy Corporation | 6 / Oct 7 | April 1, 2025 interim rates for non-government, government and municipal residential/commercial; NESP seasonal allowances conditional and unpriced; medium confidence | Final GRA decision; government/municipal commercial base charges and fuel rider unpublished |
-| Naka Power Utilities (NWT) | 6 / Nov 19 | PUB July 1, 2026 Rate Schedule found from both zone tabs: Snare residential/GS, Taltson residential/GS/LGS, Thermal residential; base rows reconciled to each total; dated riders per zone (percentages and the Yellowknife franchise tax as `%`); TPSP and GREP conditional alternatives; interim riders at medium confidence | Thermal GS source-blocked (printed demand charge and total disagree); Cost of Living Subsidy has no published value; final 2026-2028 GRA rates (review December 15) |
+| Naka Power Utilities (NWT) | 6 / Nov 19; 7 / Dec 2 | PUB Rate Schedule found from both zone tabs (July 1, 2026 edition, then October 1, 2026): Snare residential/GS, Taltson residential/GS/LGS, Thermal residential and, from the October edition, Thermal GS; base rows reconciled to each total; dated riders per zone (percentages and the Yellowknife franchise tax as `%`); TPSP and GREP conditional alternatives; interim riders at medium confidence | Cost of Living Subsidy has no published value; final 2026-2028 GRA rates (reviewed December 8: written argument and reply due December 11 and 18, 2026; next review March 15, 2027) |
 
 Yukon Energy's own detailed schedule PDFs remain image-only and are never read into live
 values. If the joint book is missing, renamed or disagrees with the cross-reference, only

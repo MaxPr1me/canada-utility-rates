@@ -59,7 +59,37 @@ def test_rate_of_last_resort_runs_for_the_current_year_and_skips_the_undefined_r
         (0.09975, "2026-01-01", "2026-12-31")]
     assert "'RDS' price (0.10388 $/kWh) without defining it" in rolr.notes
     _, rejections = _parse(today=date(2027, 1, 4))
-    assert rejections["RoLR"].startswith("no 2027 Rate of Last Resort price")
+    assert rejections["RoLR"] == "no Rate of Last Resort price whose term covers 2027-01-04 on the rates page"
+
+
+DECEMBER = json.loads((Path(__file__).parent / "fixtures" / "lethbridge_rates_page_2026-12-08.json")
+                      .read_text(encoding="utf-8"))["rates_page_html"]
+
+
+def test_the_term_table_gives_the_price_whose_term_covers_today_and_december_riders():
+    page = lb.parse_rates_page(DECEMBER, date(2026, 12, 8))
+    assert page["riders"] == {"date": "2026-12-01", "A": 15.5, "B": 0.00126, "C": -0.014}
+    assert (page["rolr"]["rate"], page["rolr"]["start"], page["rolr"]["end"], page["rolr"]["label"],
+            page["rds"]) == (0.09975, "2026-01-01", "2026-12-31", "Jan. 1 - Dec. 31, 2026", "0.10388")
+    records, rejections = _parse(html=DECEMBER, today=date(2026, 12, 8))
+    assert not rejections and len(records) == 8
+    assert _values(records["991"])["Rider C - AESO DTS Rider"] == ("rebate", -0.014, "$/kWh")
+    assert "Term on the City's page: Jan. 1 - Dec. 31, 2026 (2026-01-01 to 2026-12-31)" in records["RoLR-SB"].notes
+
+
+def test_the_2027_2028_price_is_its_printed_total_checked_against_its_parts():
+    january = lb.parse_rates_page(DECEMBER, date(2027, 1, 4))["rolr"]
+    assert (january["rate"], january["parts"], january["start"], january["end"]) == (
+        0.10756, {"energy": 0.09281, "non_energy": 0.01475}, "2027-01-01", "2028-12-31")
+    components, note = lb._rolr_components(january)
+    assert [(c.component_name, c.charge_value, c.effective_date, c.end_date) for c in components] == [
+        ("RoLR Energy Charge", 0.10756, "2027-01-01", "2028-12-31")]
+    assert "energy costs $0.09281 and non-energy costs $0.01475 per kWh, a total of $0.10756" in note
+    assert lb.parse_rates_page(DECEMBER.replace("Total: $0.10756", "Total: $0.10757"), date(2027, 1, 4))["rolr"] is None
+    assert lb.parse_rates_page(DECEMBER, date(2029, 1, 2))["rolr"] is None
+    assert [lb.parse_term(text) for text in ("Jan. 1 - Dec. 31, 2026", "Jan. 1, 2027 - Dec. 31, 2028",
+                                             "Feb. 30 - Mar. 1, 2026", "2026")] == [
+        ("2026-01-01", "2026-12-31"), ("2027-01-01", "2028-12-31"), None, None]
 
 
 def test_bylaw_and_rate_table_must_agree():

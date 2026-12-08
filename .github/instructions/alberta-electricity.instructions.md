@@ -88,9 +88,15 @@ Decisions marked 2026-11-04 and 2026-11-19 are the owner's.
 - **Lethbridge** (991, 992, 994, 995, 996, 997): values come from the consolidated Electric
   Distribution Tariff bylaw linked on the Electric page. Each must equal the year's Rate Table, read
   by column position, and both documents must name the same rate year. Riders B and C are dated
-  per-kWh components that must match the Utility Rates page's rider table (Rider C is a credit,
-  stored as `rebate`). The page's "RDS" price is defined nowhere and is not stored. The City's one
-  Rate of Last Resort price is stored as RoLR-Res and RoLR-SB. The page text contains zero-width
+  per-kWh components that must match the Utility Rates page's rider table, compared as numbers (the
+  table may print fewer decimals than the sentence, and a dated row may start with an empty cell)
+  (Rider C is a credit, stored as `rebate`). The page's "RDS" price is defined nowhere and is not
+  stored. The City's one Rate of Last Resort price is stored as RoLR-Res and RoLR-SB: the price whose
+  printed term covers today, from the "Term" table (since December 2026) or the older year table;
+  different candidates fail closed. The 2027-2028 price is printed as energy plus non-energy costs
+  and their total: the parts must add up to the total, which is stored as the one charge with the
+  parts in the notes (provisional choice of 2026-12-08, made while the owner was unavailable; it keeps
+  the Rate History line comparable with 2026's single price). The page text contains zero-width
   spaces.
 - **Red Deer** (61, 63, 64, 78): Schedule A values must equal the Delivery Rates and Charges page,
   whose date label may lag the schedule. That page's quarterly Transmission Rider is stored for the

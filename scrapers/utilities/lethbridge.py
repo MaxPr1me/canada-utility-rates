@@ -13,10 +13,12 @@ Official sources:
 - The 2026 Rate Table (linked from https://www.lethbridge.ca/utilities/utility-rates/ as "<year> Rate Table"):
   every bylaw value must equal the table's value for its rate code and row, read by column position. The two
   documents must name the same rate year.
-- The Utility Rates page: the current year's Rate of Last Resort price and the dated City riders. Rider A (the
-  15.50% Local Access Fee) stays a note, as for Alberta's other municipal access fees; Riders B (Balancing Pool)
-  and C (AESO DTS) are dated per-kWh charges and must match the page's rider table. The page also lists an
-  undefined "RDS" price, which is not stored.
+- The Utility Rates page: the Rate of Last Resort price whose printed term covers today and the dated City riders.
+  Rider A (the 15.50% Local Access Fee) stays a note, as for Alberta's other municipal access fees; Riders B
+  (Balancing Pool) and C (AESO DTS) are dated per-kWh charges and must match the page's rider table (compared as
+  numbers). Since December 2026 the page lists each term in a "Term" table ("Jan. 1 - Dec. 31, 2026", "Jan. 1, 2027 -
+  Dec. 31, 2028"); the 2027-2028 price is printed as energy and non-energy costs and their total. The page also lists
+  an undefined "RDS" price, which is not stored.
 
 Scope: rate codes 991, 992, 994, 995, 996 and 997. Excluded: public lighting (998), unmetered service (999) and
 distributed generation (1000). No seed fallback: a failed source returns no records; when a page links no
@@ -26,8 +28,10 @@ document, the last known copy is read with a note.
 from __future__ import annotations
 
 import io
+import json
 import re
 from datetime import date, datetime
+from decimal import Decimal
 from typing import Optional
 from urllib.parse import urljoin
 
@@ -66,11 +70,54 @@ _CHARGE = re.compile(r"(?:^|\s)[a-c]\)\s*(On-Peak System Usage Charge|Off-Peak S
 
 
 def _iso(text: str) -> str:
-    return datetime.strptime(text, "%B %d, %Y").date().isoformat()
+    # The page sometimes drops the space after the comma ("Effective December 1,2026", December 2026).
+    return datetime.strptime(re.sub(r",\s*(\d{4})$", r", \1", text), "%B %d, %Y").date().isoformat()
 
 
 def _flat(node) -> str:
     return " ".join(node.get_text(" ", strip=True).replace("\u200b", "").split())
+
+
+_MONTHS = {name[:3].lower(): number for number, name in enumerate(
+    ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
+     "December"), 1)}
+_TERM = re.compile(r"^(?P<m1>[A-Z][a-z]+)\.? (?P<d1>\d{1,2})(?:, ?(?P<y1>\d{4}))? ?[-\u2013] ?"
+                   r"(?P<m2>[A-Z][a-z]+)\.? (?P<d2>\d{1,2}), ?(?P<y2>\d{4})$")
+_PRICE = re.compile(r"\d+\.\d{4,5}")
+_SPLIT_PRICE = re.compile(r"Energy costs: \$(?P<energy>\d+\.\d{4,5}) Non energy costs: \$(?P<other>\d+\.\d{4,5}) "
+                          r"Total: \$(?P<total>\d+\.\d{4,5})", re.I)
+_EFFECTIVE = re.compile(r"Effective (" + r"[A-Z][a-z]+ \d{1,2}, ?\d{4}" + ")")
+
+
+def parse_term(text: str) -> Optional[tuple[str, str]]:
+    """(start, end) ISO dates of a printed term such as "Jan. 1 - Dec. 31, 2026" or "Jan. 1, 2027 - Dec. 31, 2028"."""
+    match = _TERM.fullmatch(text or "")
+    if not match:
+        return None
+    try:
+        end = date(int(match["y2"]), _MONTHS[match["m2"][:3].lower()], int(match["d2"]))
+        start = date(int(match["y1"] or match["y2"]), _MONTHS[match["m1"][:3].lower()], int(match["d1"]))
+    except (KeyError, ValueError):
+        return None
+    return (start.isoformat(), end.isoformat()) if start <= end else None
+
+
+def parse_price(text: str) -> Optional[dict]:
+    """A Rate of Last Resort cell: a bare $/kWh price, or energy and non-energy costs that must add up to the
+    printed total (the 2027-2028 term, first printed in December 2026); None for anything else."""
+    if _PRICE.fullmatch(text or ""):
+        return {"rate": float(text), "parts": None}
+    split = _SPLIT_PRICE.fullmatch(text or "")
+    if not split or Decimal(split["energy"]) + Decimal(split["other"]) != Decimal(split["total"]):
+        return None
+    return {"rate": float(split["total"]), "parts": {"energy": float(split["energy"]),
+                                                    "non_energy": float(split["other"])}}
+
+
+def _amount(cell: str) -> Optional[Decimal]:
+    """The number of a rider-table cell such as "$-0.0140 ($/kWh)" or "15.50% (% X Total DT)"."""
+    match = re.match(r"\$?(-?\d+\.\d+)\s*(?:%|\(\$/kWh\))", cell or "")
+    return Decimal(match.group(1)) if match else None
 
 
 def find_link(html: str, pattern: str, base_url: str) -> Optional[tuple[str, str]]:
@@ -166,22 +213,45 @@ def parse_bylaw(pages: list[DocumentPage]) -> dict:
 
 
 def parse_rates_page(html: str, today: date) -> dict:
-    """The current year's Rate of Last Resort price and the dated City riders (either may be None)."""
+    """The Rate of Last Resort price whose term covers today and the dated City riders (either may be None).
+
+    The City printed one table per year ("2026 | RoLR ($/kWh)", row "January-December") until December 2026, when it
+    added a "Term | RoLR ($/kWh)" table with one row per term ("Jan. 1 - Dec. 31, 2026", "Jan. 1, 2027 - Dec. 31,
+    2028"). Both layouts are read; the price is the single one whose term covers today, and differing candidates fail
+    closed. A term is never extended (alberta-electricity rules).
+    """
     soup = parse_html(html or "")
     tables = [[[_flat(cell) for cell in row.find_all(["td", "th"])] for row in table.find_all("tr")]
               for table in soup.find_all("table")]
     result: dict = {"rolr": None, "riders": None, "rds": None}
-    current = [table for table in tables if table and len(table[0]) >= 2 and table[0][0] == str(today.year)
-               and re.fullmatch(r"(?i)rolr \(\$/kwh\)", table[0][1])]
-    if len(current) == 1:
-        header = current[0][0]
-        rows = [row for row in current[0][1:] if row and row[0] == "January-December"]
-        value = re.fullmatch(r"\d+\.\d{4,5}", rows[0][1]) if len(rows) == 1 and len(rows[0]) > 1 else None
-        if value:
-            result["rolr"] = {"rate": float(value.group(0)), "start": f"{today.year}-01-01",
-                              "end": f"{today.year}-12-31"}
-            if len(header) > 2 and header[2].upper().startswith("RDS") and len(rows[0]) > 2:
-                result["rds"] = rows[0][2]
+    day = today.isoformat()
+    candidates = []
+    for table in tables:
+        if not table or len(table[0]) < 2 or not re.fullmatch(r"(?i)rolr \(\$/kwh\)", table[0][1]):
+            continue
+        has_rds = len(table[0]) > 2 and table[0][2].upper().startswith("RDS")
+        if table[0][0] == "Term":
+            rows = [(row, parse_term(row[0])) for row in table[1:] if row and len(row) > 1]
+            rows = [(row, term) for row, term in rows if term and term[0] <= day <= term[1]]
+            labels = [row[0] for row, _ in rows]
+        elif table[0][0] == str(today.year):
+            rows = [(row, (f"{today.year}-01-01", f"{today.year}-12-31")) for row in table[1:]
+                    if row and row[0] == "January-December" and len(row) > 1]
+            labels = [f"{today.year}, January-December" for _ in rows]
+        else:
+            continue
+        for (row, term), label in zip(rows, labels):
+            price = parse_price(row[1])
+            if price is None:
+                candidates.append(None)
+                continue
+            candidates.append({**price, "start": term[0], "end": term[1], "label": label,
+                               "rds": row[2] if has_rds and len(row) > 2 else None})
+    distinct = {json.dumps({k: v for k, v in c.items() if k not in ("label", "rds")}, sort_keys=True) if c else None
+                for c in candidates}
+    if len(distinct) == 1 and None not in distinct:
+        result["rolr"] = candidates[0]
+        result["rds"] = candidates[0]["rds"]
     text = _flat(soup)
     sentence = re.search(r"Effective (" + _LONG_DATE + r") the following City of Lethbridge Riders are as follows: "
                          r"Rider A: (\d+\.\d+) % of DT charges Rider B: \$(-?\d+\.\d+)/kWh Rider C: \$(-?\d+\.\d+)/kWh",
@@ -189,12 +259,19 @@ def parse_rates_page(html: str, today: date) -> dict:
     rider_rows = next((table for table in tables if table and table[0][:1] == ["Rider A"]), None)
     if sentence and rider_rows:
         by_name = {row[0]: row for row in rider_rows if row and row[0] in ("Rider A", "Rider B")}
-        dated = [(_iso(found.group(1)), row[1]) for row in rider_rows
-                 if row and (found := re.fullmatch(r"Effective (" + _LONG_DATE + ")", row[0])) and len(row) > 1]
-        in_effect = [value for when, value in sorted(dated) if when <= today.isoformat()]
+        # A dated Rider C row may start with an empty cell (December 2026), so its date is looked for in any cell.
+        dated = []
+        for row in rider_rows:
+            found = next(((i, match) for i, cell in enumerate(row[:-1]) if (match := _EFFECTIVE.fullmatch(cell))),
+                         None)
+            if found:
+                dated.append((_iso(found[1].group(1)), row[found[0] + 1]))
+        in_effect = [value for when, value in sorted(dated) if when <= day]
         a, b, c = sentence.group(2), sentence.group(3), sentence.group(4)
-        if (by_name.get("Rider A", [""] * 3)[2].startswith(f"{a}%") and by_name.get("Rider B", [""] * 3)[2]
-                .startswith(f"${b} ") and in_effect and in_effect[-1].startswith(f"${c} ")):
+        # Compared as numbers: the table may print fewer decimals than the sentence ($-0.0140 and $-0.01400).
+        if (_amount(by_name.get("Rider A", [""] * 3)[2]) == Decimal(a)
+                and _amount(by_name.get("Rider B", [""] * 3)[2]) == Decimal(b)
+                and in_effect and _amount(in_effect[-1]) == Decimal(c)):
             result["riders"] = {"date": _iso(sentence.group(1)), "A": float(a), "B": float(b), "C": float(c)}
     return result
 
@@ -215,6 +292,27 @@ def _component(access: str, charge: str, value: float, unit: str, code: str, on_
     elif charge.startswith("Off-Peak"):
         component.tou_period, component.tou_hours = "off-peak", "All hours outside On-Peak"
     return component
+
+
+def _rolr_components(rolr: dict) -> tuple[list[RateComponent], str]:
+    """The City's Rate of Last Resort price as one per-kWh charge, as through 2026 and as UCA prints every provider's
+    price; (components, note sentence).
+
+    From the 2027-2028 term the page prints the price as energy costs plus non-energy costs and their total. The
+    total is stored as the charge, after parse_price() checked that the parts add up to it, and the parts are kept in
+    the note (provisional choice of 2026-12-08, made while the owner was unavailable). Storing the energy part alone
+    under the same name would chart a false drop in Rate History (9.975 to 9.281 cents/kWh while the price rose).
+    """
+    detail = f"Utility Rates page, RoLR ($/kWh), {rolr['label']}"
+    note = ""
+    if rolr["parts"]:
+        note = (f" The page prints this term's price as energy costs ${rolr['parts']['energy']:.5f} and non-energy "
+                f"costs ${rolr['parts']['non_energy']:.5f} per kWh, a total of ${rolr['rate']:.5f}, which is the "
+                "charge stored.")
+        detail += ", total of the energy and non-energy costs"
+    return [RateComponent(component_type="energy", component_name="RoLR Energy Charge", charge_value=rolr["rate"],
+                          charge_unit="$/kWh", effective_date=rolr["start"], end_date=rolr["end"],
+                          source_url=RATES_PAGE_URL, source_detail=detail)], note
 
 
 def parse_tariff(bylaw: dict, table: tuple[int, dict], page: dict, bylaw_url: str, table_url: str,
@@ -303,27 +401,25 @@ def parse_tariff(bylaw: dict, table: tuple[int, dict], page: dict, bylaw_url: st
             components=components))
     rolr = page["rolr"]
     if rolr is None:
-        rejections["RoLR"] = f"no {today.year} Rate of Last Resort price for January-December on the rates page"
+        rejections["RoLR"] = f"no Rate of Last Resort price whose term covers {today.isoformat()} on the rates page"
     else:
         for code, customer_class, label in (("RoLR-Res", "residential", "residential"),
                                             ("RoLR-SB", "commercial", "small business")):
             notes = (f"City of Lethbridge Rate of Last Resort for {label} sites using less than 250,000 kWh a year: "
                      "the City publishes one price for all eligible customers. It includes energy-related charges and "
-                     "the 0.1 cents/kWh consumer awareness surcharge (the City's page). Fixed for the two-year term "
-                     "(2025-2026); wires charges are billed separately.")
+                     "the 0.1 cents/kWh consumer awareness surcharge (the City's page). Term on the City's page: "
+                     f"{rolr['label']} ({rolr['start']} to {rolr['end']}); wires charges are billed separately.")
             if page["rds"]:
                 notes += (f" The page also lists an 'RDS' price ({page['rds']} $/kWh) without defining it; it is not "
                           "stored.")
+            components, split_note = _rolr_components(rolr)
             records.append(TariffRecord(
                 utility_name=UTILITY, province="AB", utility_type="electricity",
                 tariff_name=f"Rate of Last Resort — {label.title()}", tariff_code=code, customer_class=customer_class,
                 sub_class=f"rate of last resort {label}", rate_structure="flat", pricing_method="regulated",
                 effective_date=rolr["start"], end_date=rolr["end"],
                 source_url=RATES_PAGE_URL, source_page="Utility Rates page, Electric rates, Current rates table",
-                confidence="high", notes=notes, components=[RateComponent(
-                    component_type="energy", component_name="RoLR Energy Charge", charge_value=rolr["rate"],
-                    charge_unit="$/kWh", effective_date=rolr["start"], end_date=rolr["end"], source_url=RATES_PAGE_URL,
-                    source_detail=f"Utility Rates page, {today.year} RoLR ($/kWh), January-December")]))
+                confidence="high", notes=notes + split_note, components=components))
     return records, rejections
 
 

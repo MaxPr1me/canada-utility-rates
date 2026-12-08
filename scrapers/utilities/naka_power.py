@@ -415,8 +415,8 @@ def parse_schedule(pages: list[DocumentPage], source_url: str, today: Optional[d
     else:
         status = ""
     # A later edition can keep an interim notice's riders unchanged (the October 1, 2026 edition changed only the
-    # GREP and TPSP pages and kept every July 1 rider), so a record still billing riders dated on an older interim
-    # notice stays labelled interim; its own edition's changes remain unconfirmed.
+    # GREP and NWT Cost of Living pages and kept every July 1 rider), so a record still billing riders dated on an
+    # older interim notice stays labelled interim; its own edition's changes remain unconfirmed.
     carried = update[0] if update and update[1] and interim is None and update[0] < edition else None
     carried_status = (f"Interim: Naka's rate-update notice for {carried} calls that date's rider changes interim "
                       "refundable rates approved by the Public Utilities Board pending its final decision, and this "

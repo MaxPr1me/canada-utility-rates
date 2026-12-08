@@ -214,9 +214,11 @@ More commands: [Common Commands](#common-commands). If something goes wrong:
   then. Locally Maritime stays fully live (10 records).
 - **"Coverage complete" is not claimed yet:** the scoped wording will be drafted for the owner's
   approval after the January renewals (owner decision November 19; the four new utilities are now
-  stored). Dated checks ahead: twelve ledger reviews fall due December 15 (the strict gate
-  fails from December 16 unless they are done); the Alberta Rate of Last Resort term ends
-  December 31 and no 2027 term is published yet; 14 ledger audits expire on February 4 and 62 on
+  stored). Dated checks ahead: the twelve December 15 ledger reviews were done on December 8 (next
+  ones January 8 and 15, then March 15 to June 15); the Alberta Rate of Last Resort term ends
+  December 31 and the UCA table lists the 2027-2028 prices, but until the providers, Red Deer and
+  Medicine Hat post them on their own pages their records fail closed from January 1 (Lethbridge
+  already prints its price); 14 ledger audits expire on February 4 and 61 on
   February 27 under the gate's 120-day rule.
 - **Phase 8 monitoring:** implemented, published and verified through the existing market workflows
   and deployment. The change log starts from its first verified baseline. Source checks ignore only

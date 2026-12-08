@@ -165,7 +165,7 @@ known copies, decided 2026-11-18, have a note but no review date.)
   - The rate-update notice for the same date decides confidence: interim rider changes are medium
     confidence, with a ledger monitor for the final 2026-2028 GRA. A later edition without its own
     notice keeps the interim label on records that still bill riders dated on the older interim notice
-    (the October 1, 2026 edition changed only the GREP and TPSP pages).
+    (the October 1, 2026 edition changed only the GREP and NWT Cost of Living pages).
   - The TPSP first-block price and the GREP reference rates are conditional alternatives; the Cost of
     Living Subsidy publishes no value.
   - No seed fallback and no last-known copy: riders change several times a year.
