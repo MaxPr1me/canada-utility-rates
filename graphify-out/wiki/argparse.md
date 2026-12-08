@@ -1,16 +1,19 @@
 # argparse
 
-> 53 nodes
+> 60 nodes
 
 ## Key Concepts
 
-- **argparse** (41 connections)
+- **logging** (54 connections)
+- **argparse** (43 connections)
+- **os** (34 connections)
 - **export_json.py** (33 connections) — `pipeline/export_json.py`
-- **pathlib** (25 connections)
-- **sys** (23 connections)
+- **pathlib** (26 connections)
+- **sys** (24 connections)
 - **validate.py** (14 connections) — `pipeline/validate.py`
 - **export_all()** (13 connections) — `pipeline/export_json.py`
 - **diff_report.py** (13 connections) — `pipeline/diff_report.py`
+- **export_representative_models()** (12 connections) — `pipeline/export_json.py`
 - **setup_logging()** (11 connections) — `scrapers/utils/logging_config.py`
 - **sqlite3** (11 connections)
 - **logging_config.py** (10 connections) — `scrapers/utils/logging_config.py`
@@ -18,6 +21,7 @@
 - **export_rate_history_revisions()** (9 connections) — `pipeline/export_json.py`
 - **main()** (9 connections) — `pipeline/validate.py`
 - **main()** (8 connections) — `pipeline/diff_report.py`
+- **start_model_receipt()** (8 connections) — `pipeline/export_json.py`
 - **Path** (7 connections)
 - **write_json()** (6 connections) — `pipeline/export_json.py`
 - **generate_missing_classes_report()** (6 connections) — `pipeline/validate.py`
@@ -25,26 +29,22 @@
 - **get_snapshots_for_run()** (5 connections) — `pipeline/diff_report.py`
 - **export_archetype_costs()** (5 connections) — `pipeline/export_json.py`
 - **export_spark_gap()** (5 connections) — `pipeline/export_json.py`
-- **_number_or_none()** (4 connections) — `pipeline/export_json.py`
-- **_same_value()** (4 connections) — `pipeline/export_json.py`
-- **run_validation()** (4 connections) — `pipeline/validate.py`
-- **contextlib** (4 connections)
-- *... and 28 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [run_scrape.py](run_scrape.py.md) (15 shared connections)
-- [json](json.md) (12 shared connections)
+- [run_scrape.py](run_scrape.py.md) (22 shared connections)
+- [BaseScraper](BaseScraper.md) (20 shared connections)
+- [json](json.md) (17 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (11 shared connections)
 - [write_spark_gap](write_spark_gap.md) (9 shared connections)
-- [check_db_history.py](check_db_history.py.md) (7 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (6 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (6 shared connections)
-- [BaseScraper](BaseScraper.md) (6 shared connections)
-- [os](os.md) (5 shared connections)
-- [market_pricing.py](market_pricing.py.md) (4 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (4 shared connections)
-- [spark_gap.py](spark_gap.py.md) (4 shared connections)
-- [export_packages.py](export_packages.py.md) (4 shared connections)
+- [os](os.md) (9 shared connections)
+- [check_db_history.py](check_db_history.py.md) (8 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (7 shared connections)
+- [_build_model](_build_model.md) (6 shared connections)
+- [spark_gap.py](spark_gap.py.md) (6 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (6 shared connections)
+- [graphify_hook.py](graphify_hook.py.md) (6 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 219 (100%)
+- EXTRACTED: 317 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

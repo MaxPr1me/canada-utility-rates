@@ -38,11 +38,12 @@
 - [re](re.md) (6 shared connections)
 - [representative_models.py](representative_models.py.md) (4 shared connections)
 - [_energy_tier_scale](_energy_tier_scale.md) (4 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (3 shared connections)
 - [spark_gap.py](spark_gap.py.md) (3 shared connections)
 - [.price_fuel](price_fuel.md) (3 shared connections)
 - [_price](_price.md) (2 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (2 shared connections)
 - [market_pricing.py](market_pricing.py.md) (1 shared connections)
+- [archetype_costs_problems](archetype_costs_problems.md) (1 shared connections)
 - [_fixed_variant_groups](_fixed_variant_groups.md) (1 shared connections)
 
 ## Source Files

@@ -39,7 +39,7 @@
 - [OntarioLDCScraper](OntarioLDCScraper.md) `EXTRACTED`
 - [FortisBCEnergyScraper](FortisBCEnergyScraper.md) `EXTRACTED`
 - [EnergirScraper](EnergirScraper.md) `EXTRACTED`
-- BCHydroScraper `EXTRACTED`
+- [BCHydroScraper](BCHydroScraper.md) `EXTRACTED`
 - [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) `EXTRACTED`
 - [NBPowerScraper](NBPowerScraper.md) `EXTRACTED`
 - NewfoundlandPowerScraper `EXTRACTED`
@@ -49,7 +49,7 @@
 - MaritimeElectricScraper `EXTRACTED`
 - [SaskEnergyScraper](SaskEnergyScraper.md) `EXTRACTED`
 - [YukonEnergyScraper](YukonEnergyScraper.md) `EXTRACTED`
-- [HeritageGasScraper](HeritageGasScraper.md) `EXTRACTED`
+- HeritageGasScraper `EXTRACTED`
 - LibertyGasNBScraper `EXTRACTED`
 - SaskPowerScraper `EXTRACTED`
 - [ManitobaHydroScraper](ManitobaHydroScraper.md) `EXTRACTED`

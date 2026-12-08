@@ -25,7 +25,7 @@
 - [oeb_tariff.py](oeb_tariff.py.md) (17 shared connections)
 - [build_demand_records](build_demand_records.md) (4 shared connections)
 - [class_loss_factors](class_loss_factors.md) (1 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (1 shared connections)
+- [DocumentPage](DocumentPage.md) (1 shared connections)
 
 ## Source Files
 

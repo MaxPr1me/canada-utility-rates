@@ -16,8 +16,9 @@
 
 ## Relationships
 
-- [archetype_profiles.py](archetype_profiles.py.md) (4 shared connections)
+- [archetype_profiles.py](archetype_profiles.py.md) (3 shared connections)
 - [archetype_costs.py](archetype_costs.py.md) (2 shared connections)
+- [_aeso_bin_moment](_aeso_bin_moment.md) (1 shared connections)
 - [representative_models.py](representative_models.py.md) (1 shared connections)
 
 ## Source Files

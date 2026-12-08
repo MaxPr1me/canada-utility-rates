@@ -33,14 +33,16 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (18 shared connections)
-- [BaseScraper](BaseScraper.md) (12 shared connections)
+- [BaseScraper](BaseScraper.md) (11 shared connections)
+- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (10 shared connections)
+- [TariffRecord](TariffRecord.md) (7 shared connections)
+- [DocumentPage](DocumentPage.md) (7 shared connections)
 - [re](re.md) (7 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (6 shared connections)
-- [.fetch_page](fetch_page.md) (3 shared connections)
+- [.fetch_page](fetch_page.md) (4 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [.fetch_rendered_page](fetch_rendered_page.md) (1 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
+- [YukonEnergyScraper](YukonEnergyScraper.md) (1 shared connections)
+- [argparse](argparse.md) (1 shared connections)
+- [run_scrape.py](run_scrape.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 173 (92%)
+- EXTRACTED: 174 (92%)
 - INFERRED: 16 (8%)
 - AMBIGUOUS: 0 (0%)
 

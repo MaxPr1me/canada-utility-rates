@@ -1,60 +1,51 @@
 # maritime_electric.py
 
-> 43 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **.mark_live_parsed()** (49 connections) — `scrapers/base.py`
 - **maritime_electric.py** (25 connections) — `scrapers/utilities/maritime_electric.py`
-- **MaritimeElectricScraper** (21 connections) — `scrapers/utilities/maritime_electric.py`
-- **._try_live_scrape()** (14 connections) — `scrapers/utilities/maritime_electric.py`
-- **._apply_large_industrial()** (8 connections) — `scrapers/utilities/maritime_electric.py`
-- **._parse_pages()** (8 connections) — `scrapers/utilities/maritime_electric.py`
-- **._try_last_known_schedule()** (8 connections) — `scrapers/utilities/maritime_electric.py`
-- **._apply_small_industrial()** (7 connections) — `scrapers/utilities/maritime_electric.py`
-- **._apply_wholesale()** (7 connections) — `scrapers/utilities/maritime_electric.py`
-- **._build_record()** (6 connections) — `scrapers/utilities/maritime_electric.py`
-- **_extract_pages()** (6 connections) — `scrapers/utilities/maritime_electric.py`
-- **._apply_schedules()** (6 connections) — `scrapers/utilities/maritime_electric.py`
-- **._pdf_parts()** (6 connections) — `scrapers/utilities/maritime_electric.py`
-- **.scrape()** (6 connections) — `scrapers/utilities/maritime_electric.py`
-- **._seed_data()** (6 connections) — `scrapers/utilities/maritime_electric.py`
-- **._parse_component_line()** (5 connections) — `scrapers/utilities/maritime_electric.py`
-- **_expect_amounts()** (5 connections) — `scrapers/utilities/maritime_electric.py`
-- **._cross_checked()** (5 connections) — `scrapers/utilities/maritime_electric.py`
+- **grand_forks.py** (24 connections) — `scrapers/utilities/grand_forks.py`
+- **newest_document_url()** (6 connections) — `scrapers/utilities/grand_forks.py`
+- **amendment_pattern()** (5 connections) — `scrapers/utilities/grand_forks.py`
+- **amendment_effective()** (5 connections) — `scrapers/utilities/grand_forks.py`
+- **newest_media_url()** (5 connections) — `scrapers/utilities/grand_forks.py`
 - **_schedule_date()** (5 connections) — `scrapers/utilities/maritime_electric.py`
 - **_schedule_sections()** (5 connections) — `scrapers/utilities/maritime_electric.py`
-- **._page_component()** (4 connections) — `scrapers/utilities/maritime_electric.py`
-- **_amounts()** (4 connections) — `scrapers/utilities/maritime_electric.py`
 - **_parse_date()** (4 connections) — `scrapers/utilities/maritime_electric.py`
-- **_require()** (4 connections) — `scrapers/utilities/maritime_electric.py`
-- **_section()** (4 connections) — `scrapers/utilities/maritime_electric.py`
-- *... and 18 more nodes in this community*
+- **Pattern** (4 connections)
+- **_iso()** (3 connections) — `scrapers/utilities/grand_forks.py`
+- **requests_exceptions** (2 connections)
+- **grand_forks.py — Scraper for the City of Grand Forks electrical utility…** (1 connections) — `scrapers/utilities/grand_forks.py`
+- **source_url of the most recent media item whose URL matches ``pattern``…** (1 connections) — `scrapers/utilities/grand_forks.py`
+- **Choose a matching library document by publication date, never by its position…** (1 connections) — `scrapers/utilities/grand_forks.py`
+- **Media URL pattern of an amending bylaw such as '1958-A19' (consolidations…** (1 connections) — `scrapers/utilities/grand_forks.py`
+- **maritime_electric.py — Scraper for Maritime Electric electricity rates (Prince…** (1 connections) — `scrapers/utilities/maritime_electric.py`
+- **Rate-column header date; must agree with the date in the document URL when…** (1 connections) — `scrapers/utilities/maritime_electric.py`
+- **Rates-page effective date and whitespace-normalized <details> sections by title.** (1 connections) — `scrapers/utilities/maritime_electric.py`
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (28 shared connections)
-- [BaseScraper](BaseScraper.md) (13 shared connections)
+- [BaseScraper](BaseScraper.md) (17 shared connections)
+- [re](re.md) (11 shared connections)
 - [.fetch_page](fetch_page.md) (10 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (5 shared connections)
-- [re](re.md) (5 shared connections)
-- [.__init__](__init__.md) (3 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (3 shared connections)
-- [.fetch_rendered_page](fetch_rendered_page.md) (2 shared connections)
-- [DocumentPage](DocumentPage.md) (2 shared connections)
-- [grand_forks.py](grand_forks.py.md) (2 shared connections)
-- [NBPowerScraper](NBPowerScraper.md) (2 shared connections)
-- [parse_manual](parse_manual.md) (2 shared connections)
+- [DocumentPage](DocumentPage.md) (3 shared connections)
+- [._apply_large_industrial](_apply_large_industrial.md) (3 shared connections)
+- [json](json.md) (2 shared connections)
+- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (2 shared connections)
+- [TariffRecord](TariffRecord.md) (2 shared connections)
+- [io](io.md) (1 shared connections)
+- [argparse](argparse.md) (1 shared connections)
 
 ## Source Files
 
-- `scrapers/base.py`
+- `scrapers/utilities/grand_forks.py`
 - `scrapers/utilities/maritime_electric.py`
 
 ## Audit Trail
 
-- EXTRACTED: 172 (98%)
-- INFERRED: 3 (2%)
+- EXTRACTED: 75 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -29,10 +29,11 @@
 
 - [oeb_tariff.py](oeb_tariff.py.md) (28 shared connections)
 - [parse_tariff_pages](parse_tariff_pages.md) (4 shared connections)
-- [TariffRecord](TariffRecord.md) (2 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (2 shared connections)
 - [class_loss_factors](class_loss_factors.md) (2 shared connections)
+- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (1 shared connections)
 - [._energy_entries](_energy_entries.md) (1 shared connections)
+- [TariffRecord](TariffRecord.md) (1 shared connections)
 - [ontario_ldc.py](ontario_ldc.py.md) (1 shared connections)
 
 ## Source Files

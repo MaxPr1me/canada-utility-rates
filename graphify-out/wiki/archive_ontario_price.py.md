@@ -1,6 +1,6 @@
 # archive_ontario_price.py
 
-> 71 nodes
+> 63 nodes
 
 ## Key Concepts
 
@@ -25,26 +25,26 @@
 - **serialize()** (6 connections) — `scripts/archive_ontario_price.py`
 - **MonthStatus** (5 connections) — `scripts/archive_ontario_price.py`
 - **Row** (5 connections) — `scripts/archive_ontario_price.py`
-- **SiteApiSource** (5 connections) — `scripts/archive_ontario_price.py`
 - **_by_month()** (5 connections) — `scripts/archive_ontario_price.py`
 - **_check_days()** (5 connections) — `scripts/archive_ontario_price.py`
 - **_hour()** (5 connections) — `scripts/archive_ontario_price.py`
-- *... and 46 more nodes in this community*
+- **load_lfda()** (5 connections) — `scripts/archive_ontario_price.py`
+- *... and 38 more nodes in this community*
 
 ## Relationships
 
-- [io](io.md) (8 shared connections)
-- [_yearly_files](_yearly_files.md) (7 shared connections)
+- [argparse](argparse.md) (6 shared connections)
+- [_yearly_files](_yearly_files.md) (6 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (5 shared connections)
+- [io](io.md) (4 shared connections)
 - [re](re.md) (4 shared connections)
-- [argparse](argparse.md) (4 shared connections)
-- [BaseScraper](BaseScraper.md) (3 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (2 shared connections)
-- [os](os.md) (2 shared connections)
+- [SiteApiSource](SiteApiSource.md) (3 shared connections)
 - [json](json.md) (2 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (2 shared connections)
-- [export_ontario_totals.py](export_ontario_totals.py.md) (2 shared connections)
+- [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (2 shared connections)
 - [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
-- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (1 shared connections)
+- [export_ontario_totals.py](export_ontario_totals.py.md) (1 shared connections)
+- [os](os.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 213 (100%)
+- EXTRACTED: 205 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

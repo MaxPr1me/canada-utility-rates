@@ -1,6 +1,6 @@
 # build_ontario_market.py
 
-> 52 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -29,21 +29,21 @@
 - **_shift()** (5 connections) — `scripts/build_ontario_market.py`
 - **.total_arithmetic()** (4 connections) — `scripts/build_ontario_market.py`
 - **_mean()** (4 connections) — `scripts/build_ontario_market.py`
-- *... and 27 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [io](io.md) (18 shared connections)
-- [load_ga_reports](load_ga_reports.md) (3 shared connections)
-- [argparse](argparse.md) (3 shared connections)
+- [io](io.md) (15 shared connections)
+- [argparse](argparse.md) (4 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (3 shared connections)
 - [re](re.md) (2 shared connections)
-- [export_ontario_totals.py](export_ontario_totals.py.md) (2 shared connections)
 - [archetype_profiles.py](archetype_profiles.py.md) (1 shared connections)
+- [export_ontario_totals.py](export_ontario_totals.py.md) (1 shared connections)
 - [json](json.md) (1 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
+- [coverage_gate.py](coverage_gate.py.md) (1 shared connections)
 - [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
-- [BaseScraper](BaseScraper.md) (1 shared connections)
+- [run_scrape.py](run_scrape.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 159 (98%)
+- EXTRACTED: 162 (98%)
 - INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 

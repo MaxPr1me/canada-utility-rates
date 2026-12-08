@@ -1,6 +1,6 @@
 # ntpc.py
 
-> 58 nodes
+> 59 nodes
 
 ## Key Concepts
 
@@ -29,19 +29,22 @@
 - **parse_tpsp()** (6 connections) — `scrapers/utilities/ntpc.py`
 - **_ResidentialPage** (5 connections) — `scrapers/utilities/ntpc.py`
 - **_schedule_component()** (5 connections) — `scrapers/utilities/ntpc.py`
-- *... and 33 more nodes in this community*
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (18 shared connections)
-- [BaseScraper](BaseScraper.md) (12 shared connections)
 - [re](re.md) (12 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (6 shared connections)
-- [.fetch_page](fetch_page.md) (3 shared connections)
-- [registry.py](registry.py.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (10 shared connections)
+- [TariffRecord](TariffRecord.md) (9 shared connections)
+- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (7 shared connections)
+- [DocumentPage](DocumentPage.md) (6 shared connections)
+- [.fetch_page](fetch_page.md) (4 shared connections)
+- [run_scrape.py](run_scrape.py.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
-- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (1 shared connections)
+- [YukonEnergyScraper](YukonEnergyScraper.md) (1 shared connections)
+- [.now_iso](now_iso.md) (1 shared connections)
+- [argparse](argparse.md) (1 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 176 (96%)
+- EXTRACTED: 178 (96%)
 - INFERRED: 8 (4%)
 - AMBIGUOUS: 0 (0%)
 

@@ -88,7 +88,7 @@
 - [OntarioLDCScraper](OntarioLDCScraper.md) `INFERRED`
 - [FortisBCEnergyScraper](FortisBCEnergyScraper.md) `INFERRED`
 - [EnergirScraper](EnergirScraper.md) `INFERRED`
-- BCHydroScraper `INFERRED`
+- [BCHydroScraper](BCHydroScraper.md) `INFERRED`
 - [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) `INFERRED`
 - [NBPowerScraper](NBPowerScraper.md) `INFERRED`
 - NewfoundlandPowerScraper `INFERRED`
@@ -99,7 +99,7 @@
 - MaritimeElectricScraper `INFERRED`
 - [SaskEnergyScraper](SaskEnergyScraper.md) `INFERRED`
 - [YukonEnergyScraper](YukonEnergyScraper.md) `INFERRED`
-- [HeritageGasScraper](HeritageGasScraper.md) `INFERRED`
+- HeritageGasScraper `INFERRED`
 - LibertyGasNBScraper `INFERRED`
 - parse_sources() `INFERRED`
 - *…and 57 more `uses` connection(s) not listed (lowest-degree first to go)*

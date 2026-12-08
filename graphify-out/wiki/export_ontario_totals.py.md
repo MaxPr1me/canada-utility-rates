@@ -1,11 +1,10 @@
 # export_ontario_totals.py
 
-> 15 nodes
+> 14 nodes
 
 ## Key Concepts
 
 - **export_ontario_totals.py** (20 connections) — `scripts/export_ontario_totals.py`
-- **collections** (11 connections)
 - **main()** (7 connections) — `scripts/export_ontario_totals.py`
 - **build()** (5 connections) — `scripts/export_ontario_totals.py`
 - **check_no_loss()** (5 connections) — `scripts/export_ontario_totals.py`
@@ -22,18 +21,15 @@
 
 ## Relationships
 
-- [io](io.md) (6 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
 - [argparse](argparse.md) (4 shared connections)
-- [hashlib](hashlib.md) (2 shared connections)
+- [io](io.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
 - [json](json.md) (2 shared connections)
-- [archive_ontario_price.py](archive_ontario_price.py.md) (2 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (2 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (2 shared connections)
-- [BaseScraper](BaseScraper.md) (1 shared connections)
-- [export_packages.py](export_packages.py.md) (1 shared connections)
-- [_build_model](_build_model.md) (1 shared connections)
-- [spark_gap.py](spark_gap.py.md) (1 shared connections)
-- [re](re.md) (1 shared connections)
+- [coverage_gate.py](coverage_gate.py.md) (1 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (1 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
+- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,7 +37,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 50 (100%)
+- EXTRACTED: 40 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -33,11 +33,9 @@
 
 ## Relationships
 
-- [argparse](argparse.md) (7 shared connections)
+- [argparse](argparse.md) (8 shared connections)
+- [BaseScraper](BaseScraper.md) (4 shared connections)
 - [json](json.md) (4 shared connections)
-- [hashlib](hashlib.md) (3 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
-- [BaseScraper](BaseScraper.md) (1 shared connections)
 
 ## Source Files
 

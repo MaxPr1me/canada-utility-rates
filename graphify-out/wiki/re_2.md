@@ -1,10 +1,9 @@
 # re
 
-> 50 nodes
+> 49 nodes
 
 ## Key Concepts
 
-- **re** (295 connections)
 - **enmax_power.py** (52 connections) — `scrapers/utilities/enmax_power.py`
 - **_build_record()** (20 connections) — `scrapers/utilities/enmax_power.py`
 - **_Reject** (16 connections) — `scrapers/utilities/enmax_power.py`
@@ -15,6 +14,7 @@
 - **parse_schedule_pages()** (12 connections) — `scrapers/utilities/enmax_power.py`
 - **_date()** (11 connections) — `scrapers/utilities/enmax_power.py`
 - **_rider_page()** (9 connections) — `scrapers/utilities/enmax_power.py`
+- **extract_schedule_pages()** (8 connections) — `scrapers/utilities/enmax_power.py`
 - **_parse_riders()** (8 connections) — `scrapers/utilities/enmax_power.py`
 - **_class_pages()** (7 connections) — `scrapers/utilities/enmax_power.py`
 - **_class_values()** (7 connections) — `scrapers/utilities/enmax_power.py`
@@ -23,39 +23,37 @@
 - **_long()** (6 connections) — `scrapers/utilities/enmax_power.py`
 - **_money()** (6 connections) — `scrapers/utilities/enmax_power.py`
 - **_table_rows()** (6 connections) — `scrapers/utilities/enmax_power.py`
-- **parse_bylaw()** (6 connections) — `scrapers/utilities/lethbridge.py`
 - **_Rider** (5 connections) — `scrapers/utilities/enmax_power.py`
-- **current_tariff_link()** (5 connections) — `scrapers/utilities/enmax_power.py`
 - **_log_exclusions()** (5 connections) — `scrapers/utilities/enmax_power.py`
 - **_page_with()** (5 connections) — `scrapers/utilities/enmax_power.py`
 - **_split_footer()** (5 connections) — `scrapers/utilities/enmax_power.py`
-- *... and 25 more nodes in this community*
+- **_Riders** (4 connections) — `scrapers/utilities/enmax_power.py`
+- **_component()** (4 connections) — `scrapers/utilities/enmax_power.py`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (49 shared connections)
-- [DocumentPage](DocumentPage.md) (17 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (16 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (15 shared connections)
-- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (13 shared connections)
-- [epcor_distribution.py](epcor_distribution.py.md) (12 shared connections)
-- [ntpc.py](ntpc.py.md) (12 shared connections)
-- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (9 shared connections)
-- [naka_power.py](naka_power.py.md) (9 shared connections)
-- [parse_manual](parse_manual.md) (8 shared connections)
-- [TariffRecord](TariffRecord.md) (7 shared connections)
-- [lethbridge.py](lethbridge.py.md) (7 shared connections)
+- [re](re.md) (18 shared connections)
+- [DocumentPage](DocumentPage.md) (15 shared connections)
+- [BaseScraper](BaseScraper.md) (7 shared connections)
+- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (3 shared connections)
+- [TariffRecord](TariffRecord.md) (3 shared connections)
+- [.fetch_page](fetch_page.md) (2 shared connections)
+- [io](io.md) (2 shared connections)
+- [argparse](argparse.md) (1 shared connections)
+- [os](os.md) (1 shared connections)
+- [coverage_gate.py](coverage_gate.py.md) (1 shared connections)
+- [run_scrape.py](run_scrape.py.md) (1 shared connections)
+- [.fetch_rendered_page](fetch_rendered_page.md) (1 shared connections)
 
 ## Source Files
 
 - `scrapers/utilities/enmax_power.py`
-- `scrapers/utilities/lethbridge.py`
-- `scrapers/utils/parsing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 443 (97%)
-- INFERRED: 16 (3%)
+- EXTRACTED: 163 (92%)
+- INFERRED: 15 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

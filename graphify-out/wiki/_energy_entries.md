@@ -27,7 +27,7 @@
 - [ontario_ldc.py](ontario_ldc.py.md) (10 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (6 shared connections)
 - [re](re.md) (3 shared connections)
-- [TariffRecord](TariffRecord.md) (1 shared connections)
+- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (1 shared connections)
 - [class_loss_factors](class_loss_factors.md) (1 shared connections)
 - [build_demand_records](build_demand_records.md) (1 shared connections)
 - [oeb_tariff.py](oeb_tariff.py.md) (1 shared connections)

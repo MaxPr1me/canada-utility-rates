@@ -33,15 +33,15 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (15 shared connections)
 - [ontario_ldc.py](ontario_ldc.py.md) (13 shared connections)
+- [TariffRecord](TariffRecord.md) (10 shared connections)
 - [._energy_entries](_energy_entries.md) (6 shared connections)
+- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (5 shared connections)
 - [BaseScraper](BaseScraper.md) (2 shared connections)
+- [.fetch_page](fetch_page.md) (2 shared connections)
 - [build_demand_records](build_demand_records.md) (2 shared connections)
-- [.fetch_page](fetch_page.md) (1 shared connections)
 - [extract_tariff_pages](extract_tariff_pages.md) (1 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 - [re](re.md) (1 shared connections)
 
 ## Source Files
