@@ -59,6 +59,23 @@ jobs:
         with:
           ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref }}
 
+      # The footer links name the repository being published (fork portability, 2026-12-08); the tracked
+      # site/js/site-config.js names none, so a copy deployed elsewhere never points at this repository.
+      - name: Write the deployment settings
+        env:
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          url = os.environ["REPOSITORY_URL"]
+          config = {"repositoryUrl": url, "licenceUrl": url + "/blob/HEAD/LICENSE"}
+          with open("site/js/site-config.js", "w", encoding="utf-8") as handle:
+              handle.write("// Written by the Deploy Site workflow for the repository it publishes.\n"
+                           "window.CUC_SITE_CONFIG = " + json.dumps(config) + ";\n")
+          PY
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

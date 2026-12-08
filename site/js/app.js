@@ -2241,6 +2241,24 @@
     // The Rate History view (site/js/rate-history.js) reads every stored version and switches views through this API.
     window.CanadaUtilitySite = Object.freeze({ rates: () => rawRatesPromise, switchView });
 
+    // Footer links come from js/site-config.js, which Deploy Site writes for the repository it publishes (fork
+    // portability, 2026-12-08). Without a setting the repository link stays hidden and the licence name stays
+    // plain text: the site never points at a repository it cannot confirm.
+    function applySiteConfig() {
+        const config = window.CUC_SITE_CONFIG || {};
+        const https = url => (typeof url === "string" && /^https:\/\/[^\s"<>]+$/i.test(url) ? url : null);
+        const repository = https(config.repositoryUrl);
+        const repositoryLink = document.getElementById("repository-link");
+        if (repositoryLink && repository) {
+            repositoryLink.href = repository;
+            repositoryLink.hidden = false;
+        }
+        const licence = https(config.licenceUrl);
+        const licenceLink = document.getElementById("licence-link");
+        if (licenceLink && licence) licenceLink.href = licence;
+    }
+
     // ── Initialize ────────────────────────────────────────────
+    applySiteConfig();
     loadData();
 })();

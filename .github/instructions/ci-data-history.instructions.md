@@ -85,7 +85,14 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   deploying in the upload's own job intermittently found no artifact ("No artifacts named
   github-pages", actions/deploy-pages#451; three failures on AWS-hosted runners from 2026-11-20). A
   failed `deploy` job can be re-run on its own within a day, reusing the build job's artifact
-  (`upload-pages-artifact` keeps it one day); later, dispatch Deploy Site.
+  (`upload-pages-artifact` keeps it one day); later, dispatch Deploy Site. Before the upload, the build
+  job writes `site/js/site-config.js` from `github.server_url`/`github.repository` (through `env`), so
+  the footer links name the repository being published (fork portability, 2026-12-08).
+- **Default branch (classified 2026-12-08, not changed):** the `on.push.branches: [main]` filters cannot
+  use expressions, and removing them would let pushes to other branches queue skipped runs that can
+  replace a pending run in the shared `utility-data-updates` group. A destination repository therefore
+  keeps `main` as its default branch until the owner approves a tested change with non-production smoke
+  runs; the checkout refs, `git pull origin main` steps and the monitoring branch filter go with it.
 - The three data writers take turns through the `utility-data-updates` concurrency group (rules in
   the market-data instructions).
 - **Data Exports** (`data-exports.yml`, owner decision 2026-12-08): `workflow_run` after the same three

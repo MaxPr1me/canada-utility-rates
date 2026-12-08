@@ -175,11 +175,14 @@ def _route(request):
 def open_site(browser):
     contexts = []
 
-    def open_page(width=1280, clipboard=None):
+    def open_page(width=1280, clipboard=None, site_config=None):
         context = browser.new_context(viewport={"width": width, "height": 900}, timezone_id="America/Toronto")
         contexts.append(context)
         context.clock.set_fixed_time(NOW)
         context.route("**/*", _route)
+        if site_config is not None:  # what Deploy Site writes for the repository it publishes
+            context.route("**/js/site-config.js",
+                          lambda request: request.fulfill(content_type="application/javascript", body=site_config))
         if clipboard:
             context.add_init_script(clipboard)
         page = context.new_page()
@@ -317,4 +320,28 @@ def test_card_actions_fit_a_phone_screen(open_site):
     boxes = [actions.nth(i).bounding_box() for i in range(2)]
     assert boxes[0]["y"] == boxes[1]["y"] and boxes[0]["x"] + boxes[0]["width"] <= boxes[1]["x"]
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    assert not errors
+
+
+@pytest.mark.parametrize(("site_config", "repository", "licence"), [
+    # The tracked js/site-config.js names no repository: no repository link, the licence name stays plain text.
+    (None, None, None),
+    ('window.CUC_SITE_CONFIG = {"repositoryUrl": "https://github.com/fork-owner/fork-rates", '
+     '"licenceUrl": "https://github.com/fork-owner/fork-rates/blob/HEAD/LICENSE"};',
+     "https://github.com/fork-owner/fork-rates", "https://github.com/fork-owner/fork-rates/blob/HEAD/LICENSE"),
+    ('window.CUC_SITE_CONFIG = {"repositoryUrl": "javascript:alert(1)", "licenceUrl": "http://example.org/l"};',
+     None, None),
+])
+def test_footer_links_follow_the_deployment_settings_only(open_site, site_config, repository, licence):
+    page, errors = open_site(site_config=site_config)
+    link, licence_link = page.locator("#repository-link"), page.locator("#licence-link")
+    if repository:
+        expect(link).to_be_visible()
+        expect(link).to_have_attribute("href", repository)
+    else:
+        expect(link).to_be_hidden()
+        assert link.get_attribute("href") is None
+    assert licence_link.get_attribute("href") == licence
+    expect(licence_link).to_have_text("NRCan End-User Licence Agreement")
+    assert "MaxPr1me" not in page.locator("footer").inner_html()
     assert not errors

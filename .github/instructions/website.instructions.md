@@ -18,6 +18,11 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
   (two tariffs). Across-Canada and Compare stay separate.
 - Test over HTTP (`python -m http.server --directory site 8000`); opening the HTML file directly does
   not reliably load the JSON.
+- **Deployment settings (fork portability, 2026-12-08):** the footer's "View on GitHub" and licence
+  links come from `site/js/site-config.js` (`window.CUC_SITE_CONFIG`), loaded before `app.js` and
+  applied by `applySiteConfig()`. The tracked copy names no repository (`null`); Deploy Site rewrites it
+  in the build job for the repository it publishes. Without an `https` address the repository link stays
+  hidden and the licence name stays plain text: never hard-code an owner's address in `site/`.
 
 ## Provenance display
 

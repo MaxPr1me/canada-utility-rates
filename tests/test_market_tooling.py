@@ -98,6 +98,27 @@ def test_deploy_runs_only_after_successful_runs_and_checks_out_main():
     assert f"\n          {MAIN_CHECKOUT}\n" in text
 
 
+def test_deploy_writes_the_footer_settings_for_the_repository_it_publishes(tmp_path, monkeypatch):
+    yaml = pytest.importorskip("yaml")
+    steps = yaml.safe_load(DEPLOY_WORKFLOW.read_text(encoding="utf-8"))["jobs"]["build"]["steps"]
+    names = [step["name"] for step in steps]
+    step = steps[names.index("Write the deployment settings")]
+    assert names.index("Write the deployment settings") < names.index("Upload site artifact")
+    assert step["env"] == {"REPOSITORY_URL": "${{ github.server_url }}/${{ github.repository }}"}
+    assert "${{" not in step["run"]
+    script = step["run"].split("<<'PY'\n", 1)[1].rsplit("PY\n", 1)[0]
+    (tmp_path / "site" / "js").mkdir(parents=True)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("REPOSITORY_URL", "https://github.com/fork-owner/fork-rates")
+    exec(compile(script, "deploy.yml", "exec"), {})
+    written = (tmp_path / "site" / "js" / "site-config.js").read_text(encoding="utf-8")
+    config = json.loads(written.split("window.CUC_SITE_CONFIG = ", 1)[1].rstrip().rstrip(";"))
+    assert config == {"repositoryUrl": "https://github.com/fork-owner/fork-rates",
+                      "licenceUrl": "https://github.com/fork-owner/fork-rates/blob/HEAD/LICENSE"}
+    tracked = (WORKFLOWS.parents[1] / "site" / "js" / "site-config.js").read_text(encoding="utf-8")
+    assert "repositoryUrl: null, licenceUrl: null" in tracked and "github.com" not in tracked
+
+
 def test_deploy_publishes_the_artifact_in_a_later_job_than_the_upload():
     # actions/deploy-pages#451: deploying in the upload's own job intermittently found no artifact.
     yaml = pytest.importorskip("yaml")

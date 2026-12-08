@@ -382,6 +382,7 @@ canada-utility-costs/
 │   ├── css/spark-gap.css     ← Across-Canada spark gap sub-tab
 │   ├── css/archetypes.css    ← Building Archetypes table, detail panel and phone cards
 │   ├── js/app.js             ← SPA logic: filters, cards, modal, market viz
+│   ├── js/site-config.js     ← Footer links for the deployed repository (written by Deploy Site; the saved copy names none)
 │   ├── js/models.js          ← Representative Models, assumptions and shared lazy data loader
 │   ├── js/across-canada.js   ← Residential comparisons using published model totals only
 │   ├── js/rate-history.js    ← Rate History: recent changes and hand-built SVG history charts
