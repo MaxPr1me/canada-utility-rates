@@ -1997,7 +1997,7 @@ class TestYukonEnergyBuildingRates:
         return json.loads(fixture.read_text(encoding="utf-8"))["documents"]
 
     @staticmethod
-    def scrape_documents(documents):
+    def scrape_documents(documents, now="2026-10-01T00:00:00+00:00"):
         from scrapers.utilities.yukon_energy import YukonEnergyScraper
         from scrapers.utils.parsing import DocumentPage
 
@@ -2010,7 +2010,7 @@ class TestYukonEnergyBuildingRates:
 
         with patch.object(scraper, "fetch_page", return_value=html), \
              patch.object(scraper, "fetch_bytes", side_effect=lambda url: url.encode("utf-8")), \
-             patch.object(scraper, "now_iso", return_value="2026-10-01T00:00:00+00:00"), \
+             patch.object(scraper, "now_iso", return_value=now), \
              patch("scrapers.utilities.yukon_energy.extract_pdf_text", side_effect=lambda data: '\n'.join(page.text for page in pages(data)), create=True), \
              patch("scrapers.utilities.yukon_energy.extract_pdf_pages", side_effect=pages, create=True):
             return scraper.scrape()
@@ -2046,6 +2046,16 @@ class TestYukonEnergyBuildingRates:
         assert len(records) == 3
         assert all(record.confidence == "unverified" and "seed_fallback" in record.notes for record in records)
         assert all(component.confidence == "unverified" for record in records for component in record.components)
+
+    def test_an_ended_relief_is_left_out_and_the_schedules_stay_live(self, documents):
+        current = next(record for record in self.scrape_documents(documents) if record.tariff_code == "1160")
+        ended = next(record for record in self.scrape_documents(documents, now="2027-04-01T00:00:00+00:00")
+                     if record.tariff_code == "1160")
+        assert "live_parsed" in ended.notes
+        assert [c.component_name for c in ended.components] == [
+            c.component_name for c in current.components if c.component_type != "rebate"]
+        assert "Affordability Rate Relief ended on 2027-03-31" in ended.notes
+        assert documents["relief"]["source_url"] in ended.notes
 
     @pytest.mark.parametrize(("document", "old", "new"), [
         ("cross_reference", "12.14 1.75 12.17 26.05", "-12.14 1.75 12.17 26.05"),

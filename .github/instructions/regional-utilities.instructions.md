@@ -173,7 +173,9 @@ known copies, decided 2026-11-18, have a note but no review date.)
   against the R/J cross-reference: the same 20 schedules, not 40 classes.
 - **Yukon Energy Rate 1160:** take the base column, then the separate R/J/J1 percentage riders, fuel
   Rider F and dated energy-only residential relief. Never add riders to a price that already
-  includes them.
+  includes them. Once the period printed in the relief document has ended, only the relief is left
+  out and the records name its document and end date; a missing, changed or incoherent relief
+  document still fails the residential schedules closed (2026-12-08).
 - The other Yukon classes (1180-2480) come only from the text joint book and must reconcile with the
   cross-reference. Yukon Energy's own schedule PDFs are image-only: never read them into live values.
 - The joint book gets a new address every month. Find it through ATCO's

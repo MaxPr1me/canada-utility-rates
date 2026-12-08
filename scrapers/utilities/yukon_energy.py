@@ -324,7 +324,12 @@ class YukonEnergyScraper(BaseScraper):
         return url, pages
 
     def _parse_residential_pdfs(self, pdf_links: list[str]) -> Optional[list[TariffRecord]]:
-        """Return residential schedules only when 1160, percentage riders, fuel and relief are proven."""
+        """Return residential schedules only when 1160, percentage riders, fuel and relief are proven.
+
+        The relief document must be readable and coherent; once the period it states has ended, only the relief
+        is left out (an expired rider is excluded by its date; 2026-12-08) and the records say so, so the
+        published schedules stay live after the relief's last day.
+        """
         tokens = {
             "base": "cross-reference", "j1": "rider_j1.pdf",
             "fuel": "rider_f_rate_schedule.pdf", "relief": "affordability_rate_relief.pdf",
@@ -358,6 +363,7 @@ class YukonEnergyScraper(BaseScraper):
                                              source_detail=f"PDF page {self._page_of(base_pages, label)}; Rider R/J effective-date header",
                                              notes="Applies to base fixed and energy charges, not to other riders."))
         shared: dict[str, RateComponent] = {}
+        relief_ended: Optional[str] = None
 
         for kind, title in (("j1", "RIDER J1"), ("fuel", "FUEL ADJUSTMENT RIDER"), ("relief", "AFFORDABILITY RATE RELIEF REBATE")):
             source_url, pages = documents[kind]
@@ -392,8 +398,12 @@ class YukonEnergyScraper(BaseScraper):
                 start = extract_effective_date("Effective " + period.group(1))
                 end = extract_effective_date("Effective " + period.group(2))
                 threshold_kwh = float(threshold.group(1).replace(",", ""))
-                if start != effective or not end or not effective <= self.now_iso()[:10] <= end or threshold_kwh <= 0:
+                if start != effective or not end or end < start or threshold_kwh <= 0:
                     return None
+                if end < self.now_iso()[:10]:
+                    self.logger.info("Yukon Affordability Rate Relief ended %s (%s); left out", end, source_url)
+                    relief_ended = f"the non-government Affordability Rate Relief ended on {end} ({source_url}) and is left out"
+                    continue
                 component = RateComponent("rebate", "Affordability Rate Relief", float(amount.group(1)), "%",
                                           tier_threshold=threshold_kwh, tier_unit="kWh", end_date=end,
                                           notes=("Non-government residential only. Applies to eligible energy charges (base, J, J1, R and R1 where applicable) "
@@ -445,7 +455,7 @@ class YukonEnergyScraper(BaseScraper):
                     component.source_detail = f"PDF page {page}; Rate {code} base-rate column" + (
                         f"; matches joint schedule page {terms['page']}" if terms else "")
                     component.notes = "Published base rate before the separately listed percentage riders."
-                extras = rate_riders + [shared["j1"], shared["fuel"]] + ([] if government else [shared["relief"]])
+                extras = rate_riders + [shared["j1"], shared["fuel"]] + ([] if government or relief_ended else [shared["relief"]])
                 components.extend(copy.deepcopy(component) for component in extras)
                 name = "Residential Service Hydro (Rate 1160)" if code == "1160" else f"Residential Service {title} (Rate {code})"
                 if terms:
@@ -466,6 +476,7 @@ class YukonEnergyScraper(BaseScraper):
                     eligibility=eligibility,
                     notes=("Base rates, Riders R/J/J1 and current Rider F are separate components"
                            + ("; the non-government affordability relief does not apply" if government
+                              else f"; {relief_ended}" if relief_ended
                               else ", with dated non-government residential relief")
                            + "; no bill total is calculated. Joint YEC/ATCO Electric Yukon schedule; the serving utility "
                            "depends on location." + conditions),
