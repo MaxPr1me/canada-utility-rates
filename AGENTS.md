@@ -254,6 +254,7 @@ The comparison policy is in the
 | `.github/workflows/market-benchmarks.yml` | **Market Benchmarks**: publishes the Alberta market history and refreshes the models, the spark gap and the archetype costs, without touching the database. |
 | `.github/workflows/model-monitoring.yml`, `scripts/model_monitoring_issue.js` | A shared follow-up check called by the existing data workflows and Source Health. It reports input/refresh problems and manages its own issue; it has no daily schedule and does not block valid publication. |
 | `.github/workflows/deploy.yml` | **Deploy Site**: publishes the website on push, by hand, and by itself after each successful Monthly Scrape, Ontario Price Archive or Market Benchmarks run. |
+| `.github/workflows/data-exports.yml`, `pipeline/export_packages.py` | **Data Exports** (owner decision, December 8, 2026): after each successful Monthly Scrape, Ontario Price Archive or Market Benchmarks run (or by hand), builds download packages for people and AI tools from the published site files (current and past live tariffs in JSONL and CSV, same-date corrections and a separate, labelled representative-model package) and publishes them as a GitHub release named `data-exports-<date>-<code>`. It never touches the database, never includes estimates, and publishes nothing when the data is unchanged or its files come from different runs. `python -m pipeline.export_packages --dry-run` builds one on your computer and keeps nothing. |
 | `scripts/check_db_history.py` | The Monthly Scrape's safety check: the database is not damaged, and nothing old was lost or changed. |
 | `scripts/coverage_gate.py`, `data/sources/coverage_ledger.json` | The coverage gate (see the glossary) and the audit ledger it reads: audit dates, exclusions, deferred and monitored items, manual-update decisions, and the "not updated in a year" exemptions and review notes for each utility. The ledger records decisions; it never changes a rate. |
 | `scripts/pull_history_db.py` | Downloads the newest database to your computer, checks it, and keeps your old copy. It never uploads anything. |
@@ -730,6 +731,18 @@ that records the model change log, and the correction notes after the next Month
 **What to do:** wait for that run (or start it by hand on GitHub). The other parts of the tab keep
 working. If the note stays after a successful run, read that run's log: a failed quarterly file is
 logged there and the previous file is kept.
+
+### The Data Exports workflow failed or published nothing
+
+**What happened:** "already published; this data is unchanged" is normal: the package for that data
+already exists. A red run with a "Data exports" error means the published files did not belong to the
+same run (for example new rates with models not yet refreshed) or one was missing or broken, so
+nothing was published.
+
+**What to do:** read the error. A mixed-run error clears itself when the next Market Benchmarks run
+refreshes the models; otherwise start **Data Exports** by hand after the next successful data run. On
+your computer, `python -m pipeline.export_packages --dry-run` names the problem and keeps nothing.
+Never delete a published `data-exports-...` release: people may rely on it.
 
 ### Building Archetypes says the costs are not available, or a building is "Not computable"
 

@@ -230,7 +230,14 @@ More commands: [Common Commands](#common-commands). If something goes wrong:
   are now modelled too. Small businesses are modelled at 2,000 kWh with 14 kW and 10,000 kWh with
   40 kW, and every usage level records its decision, what it represents and its sources. The Rate
   Browser shows a dated price's period and tags it "Ended" once that date has passed.
-- **Validation:** all 2,748 tests passed on Python 3.11 using `pytest tests`.
+- **December 8 (owner decisions of December 8):** the Rate Browser, its details and Compare show
+  only live rates (990 current tariffs from 89 utilities; estimates stay in the database), and each
+  tariff card and detail window has a Copy button for the whole tariff as plain text. Download
+  packages (JSONL and CSV) are built and published by the new Data Exports workflow; where the site
+  links to them awaits the owner's navigation decision. Naka Power's Thermal general service, first
+  published in its October 2026 schedule, now counts in the Northwest Territories small-business
+  model, and its records keep the interim label of the July 2026 riders they still bill.
+- **Validation:** all 2,769 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the
 [parser gap report](docs/live_parser_gap_report.md) lists class-level gaps and exclusions.
@@ -320,6 +327,7 @@ canada-utility-costs/
 │   ├── archetype_profiles.py ← Reads and checks the simulated BTAP buildings (monthly use, peaks, hourly use with clock times and holidays, market-hour load shapes)
 │   ├── archetype_costs.py    ← Building Archetypes costs (method AC-1): each simulated building priced at today's stored tariffs
 │   ├── spark_gap.py          ← Spark gap comparison: electricity vs the usual heating fuel, break-even heat pump COP
+│   ├── export_packages.py    ← Download packages (JSONL and CSV) of live tariffs and the models, published as data-exports releases
 │   ├── diff_report.py        ← Compare two scrape runs to see changes
 │   └── validate.py           ← Data quality checks
 │
@@ -442,6 +450,7 @@ use `--dry-run` and get the history with `python scripts/pull_history_db.py`.
 | Build the representative models (summary; `--output PATH` writes the JSON) | `python -m pipeline.representative_models --build` |
 | Check the spark gap comparison without writing | `python -m pipeline.spark_gap --dry-run` |
 | Check the building archetype costs without writing | `python -m pipeline.archetype_costs --dry-run` |
+| Build the download package (JSONL and CSV) without keeping it | `python -m pipeline.export_packages --dry-run` |
 | Check Statistics Canada's heating-oil prices without writing | `python scripts/fetch_heating_oil.py --dry-run` |
 | Rebuild the rolling Ontario market history (downloads IESO files) | `python scripts/build_ontario_market.py` |
 | Rebuild the legacy 2020-2024 market surface (Phase 6A, manual; writes `logs/market_pricing_legacy_2020_2024.json` by default) | `python scripts/generate_market_pricing.py [--output PATH]` |
@@ -562,6 +571,12 @@ entries. **Risk:** deleting the `data-history` release deletes `rates.db` and ev
   deploy. A build job uploads the site and a separate deploy job publishes it (GitHub's own
   layout; deploying in the upload's job sometimes found no upload, November 20-23), so a failed
   deploy can be fixed with "Re-run failed jobs" within a day.
+- [Data Exports](.github/workflows/data-exports.yml) runs after the same three workflows (or by
+  hand) and publishes the download packages as a `data-exports-<date>-<code>` release: current
+  and past live tariffs (JSONL and CSV, every charge as its own row), same-date corrections, and a
+  separate, labelled representative-model package, with a bilingual README, a schema and SHA-256
+  digests. It reads only the committed site files, never the database, never includes estimates,
+  and publishes nothing when the data is unchanged or its files come from different runs.
 - [Source Health](.github/workflows/source-health.yml) runs a non-blocking dry run on the 15th
   and uploads its log without publishing; it installs Playwright Chromium. Read the
   [source-health troubleshooting note](AGENTS.md#source-health-is-green-but-a-source-failed)

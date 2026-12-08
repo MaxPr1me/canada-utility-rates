@@ -1,0 +1,89 @@
+# Data Exports: AI-ready download packages (owner decision 2026-12-08).
+#
+# After each successful data publication (Monthly Scrape, Ontario Price Archive, Market Benchmarks) and on
+# manual dispatch, builds the JSONL and CSV packages from the committed site/data/ files with
+# pipeline/export_packages.py and publishes them as a GitHub release named data-exports-<date>-<digest>.
+# It never reads or writes the history database (only the Monthly Scrape writes it) and commits nothing.
+# The build refuses inputs from mixed data generations (for example new rates with older models); the
+# next successful publication then exports. The tag comes from the package contents, so a rebuild of
+# unchanged data publishes nothing. The release is created as a draft with every file attached and only
+# then published, so a package is never visible half-uploaded; an unpublished draft left by a failed run
+# is replaced. Published versions are never deleted (no retention policy has been approved). Releases are
+# not marked "latest", so the data-history release keeps its place.
+
+name: Data Exports
+
+on:
+  # Each name must equal the name: line of that workflow file.
+  workflow_run:
+    workflows: ["Monthly Scrape", "Ontario Price Archive", "Market Benchmarks"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-exports
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          # The default branch holds the data the triggering run committed (a workflow_run event carries the
+          # commit that started that run, not its bot commit).
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Test the package builder
+        run: python -m pytest tests/test_export_packages.py -q
+
+      - name: Build the download package
+        id: build
+        run: |
+          python -m pipeline.export_packages --out dist/data-exports
+          python -m pipeline.export_packages --release-notes dist/data-exports/manifest.json > release-notes.md
+          python - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          manifest = json.load(open("dist/data-exports/manifest.json", encoding="utf-8"))
+          print(f"tag={manifest['version']}")
+          print(f"as_of={manifest['as_of']}")
+          PY
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.build.outputs.tag }}
+          AS_OF: ${{ steps.build.outputs.as_of }}
+        run: |
+          state=$(gh release view "$TAG" --json isDraft --jq '.isDraft' 2>/dev/null || echo missing)
+          if [ "$state" = "false" ]; then
+            echo "::notice title=Data exports::$TAG is already published; this data is unchanged"
+            exit 0
+          fi
+          if [ "$state" = "true" ]; then
+            echo "Replacing the unpublished draft $TAG left by an earlier failed run"
+            gh release delete "$TAG" --yes
+          fi
+          gh release create "$TAG" dist/data-exports/* --draft --target "$(git rev-parse HEAD)" \
+            --title "Data exports $AS_OF" --notes-file release-notes.md
+          gh release edit "$TAG" --draft=false --latest=false
+          echo "::notice title=Data exports::Published $TAG"

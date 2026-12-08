@@ -1,6 +1,6 @@
 ---
 description: "Use when changing GitHub Actions workflows, the scrape pipeline or the database tooling: .github/workflows/ (scrape.yml, source-health.yml, deploy.yml), pipeline/run_scrape.py, pipeline/export_json.py, pipeline/validate.py, pipeline/diff_report.py, scripts/check_db_history.py, scripts/pull_history_db.py, scripts/coverage_gate.py, data/sources/coverage_ledger.json and schema/. Covers the single-writer SQLite history in the data-history release, restore and SHA-256 digest checks, history verification, upload order and backups, dispatch inputs, pipefail and runner pins, the public provenance notice, the coverage gate and its ledger, upserts and workflow_run deployment chaining."
-applyTo: ".github/workflows/**, scripts/check_db_history.py, scripts/pull_history_db.py, scripts/coverage_gate.py, scripts/model_monitoring_issue.js, pipeline/model_monitoring.py, tests/test_model_monitoring.py, data/sources/coverage_ledger.json, pipeline/run_scrape.py, pipeline/export_json.py, pipeline/validate.py, pipeline/diff_report.py, schema/**"
+applyTo: ".github/workflows/**, scripts/check_db_history.py, scripts/pull_history_db.py, scripts/coverage_gate.py, scripts/model_monitoring_issue.js, pipeline/model_monitoring.py, tests/test_model_monitoring.py, data/sources/coverage_ledger.json, pipeline/run_scrape.py, pipeline/export_json.py, pipeline/export_packages.py, tests/test_export_packages.py, pipeline/validate.py, pipeline/diff_report.py, schema/**"
 ---
 # CI, database history and the coverage gate
 
@@ -85,6 +85,17 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   (`upload-pages-artifact` keeps it one day); later, dispatch Deploy Site.
 - The three data writers take turns through the `utility-data-updates` concurrency group (rules in
   the market-data instructions).
+- **Data Exports** (`data-exports.yml`, owner decision 2026-12-08): `workflow_run` after the same three
+  workflows as Deploy Site (and dispatch), checking out the default branch. Not a data writer: its own
+  `data-exports` concurrency group, `contents: write` only for releases, no commit and no database
+  access. `pipeline/export_packages.py` builds the package from the committed `site/data/` files and
+  fails closed on missing or malformed inputs and on mixed generations (the models' `records_considered`
+  and `latest_record_created_at` must match `latest_live_records(rates.json)`, and the revisions' newest
+  snapshot run must be the summary's last scrape run). The tag `data-exports-<as_of>-<content digest>`
+  comes from the uncompressed file contents, so unchanged data publishes nothing. The release is created
+  as a draft with every asset, then published with `--latest=false`; an unpublished draft from a failed
+  run is replaced; published versions are never deleted (no retention policy is approved).
+  `tests/test_export_packages.py` covers the package and the workflow's shape.
 - Known harmless warning: "git ... exit code 128" in the checkout post-step, because
   `.claude/worktrees/agent-*` are committed gitlinks without `.gitmodules`.
 - The owner dispatches workflows from the GitHub web UI; there is no local `gh` CLI.
