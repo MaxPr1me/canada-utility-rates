@@ -156,7 +156,9 @@ Owner decisions 2026-11-23:
   (`describe_response()`): status, final URL, content type, size, server, `cf-ray` and HTML title, at
   WARNING for HTTP 400 or more. `fetch_rendered_page()` logs status, final URL, size and title the same
   way. This shows why a runner was refused (for example Cloudflare). Never log bodies or other headers.
-  The `User-Agent` names the project and its repository URL (owner decision 2026-11-19).
+  The `User-Agent` names the project and the URL of the repository running the scrape, resolved by
+  `pipeline/repository.py` and left out when it cannot be told (owner decision 2026-11-19; fork
+  portability 2026-12-08: never a fixed owner in the code).
 - `scrapers/utils/parsing.py` provides `DocumentPage`, page-aware fail-closed PDF extraction and
   section selection, CSV/XLSX readers, content hashing, effective-date/unit/currency normalization
   and contextual verification, plus `find_text_near_label()`, `extract_rate_from_text()`,

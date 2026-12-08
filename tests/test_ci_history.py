@@ -252,7 +252,11 @@ def test_verify_rejects_unusable_earlier_statistics(history_db, tmp_path, capsys
 
 OLD_DB = b"SQLite format 3\x00" + b"old local history " * 50
 NEW_DB = b"SQLite format 3\x00" + b"new release history " * 60
-DOWNLOAD_URL = pull.DOWNLOAD_PREFIX + "rates.db"
+# A neutral identity: nothing in the downloader may assume the original upstream repository.
+REPO = "example-org/example-rates"
+RELEASE_API = pull.release_api(REPO)
+DOWNLOAD_PREFIX = pull.download_prefix(REPO)
+DOWNLOAD_URL = DOWNLOAD_PREFIX + "rates.db"
 
 
 class FakeResponse:
@@ -278,7 +282,7 @@ def _release(body=NEW_DB, **asset):
              "digest": "sha256:" + hashlib.sha256(body).hexdigest(), "updated_at": "2026-11-01T08:41:00Z"}
     rates.update(asset)
     backup = {"name": "rates-2026-11-01.db.gz", "state": "uploaded", "size": 10, "digest": "sha256:" + "1" * 64,
-              "browser_download_url": pull.DOWNLOAD_PREFIX + "rates-2026-11-01.db.gz"}
+              "browser_download_url": DOWNLOAD_PREFIX + "rates-2026-11-01.db.gz"}
     return {"tag_name": "data-history", "assets": [backup, rates]}
 
 
@@ -288,13 +292,16 @@ def github(monkeypatch):
 
     def fake_get(url, **kwargs):
         state["calls"].append((url, kwargs))
-        if url == pull.RELEASE_API:
+        if url == RELEASE_API:
             return FakeResponse(state["api_status"], state["release"])
         if url == DOWNLOAD_URL:
             return FakeResponse(200, body=state["body"])
         raise AssertionError(f"unexpected URL {url}")
 
     monkeypatch.setattr(pull.requests, "get", fake_get)
+    for name in ("CUC_REPOSITORY", "GITHUB_REPOSITORY", "GITHUB_SERVER_URL", "GITHUB_API_URL"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("CUC_REPOSITORY", REPO)
     return state
 
 
@@ -313,10 +320,45 @@ def _leftovers(directory):
 def test_pull_uses_the_public_api_without_credentials(github, local_db):
     assert pull.main(["--output", str(local_db), "--dry-run"]) == 0
     api_url, api_kwargs = github["calls"][0]
-    assert api_url == "https://api.github.com/repos/MaxPr1me/canada-utility-rates/releases/tags/data-history"
-    assert github["calls"][1][0] == ("https://github.com/MaxPr1me/canada-utility-rates/releases/download/"
+    assert api_url == "https://api.github.com/repos/example-org/example-rates/releases/tags/data-history"
+    assert github["calls"][1][0] == ("https://github.com/example-org/example-rates/releases/download/"
                                      "data-history/rates.db")
     assert not any("Authorization" in (kwargs.get("headers") or {}) for _, kwargs in github["calls"])
+
+
+def test_pull_takes_its_repository_from_configuration_never_a_fixed_owner(github, local_db, monkeypatch, capsys):
+    from pipeline import repository as identity
+
+    monkeypatch.delenv("CUC_REPOSITORY")
+    monkeypatch.setattr(identity, "origin_repository", lambda root=None: None)
+    assert pull.main(["--output", str(local_db), "--dry-run"]) == 1
+    assert "pass --repository OWNER/NAME or set CUC_REPOSITORY" in capsys.readouterr().err
+    assert github["calls"] == []
+    assert pull.main(["--output", str(local_db), "--dry-run", "--repository", REPO]) == 0
+    monkeypatch.setenv("GITHUB_REPOSITORY", REPO)
+    assert pull.main(["--output", str(local_db), "--dry-run"]) == 0
+    assert pull.main(["--output", str(local_db), "--dry-run", "--repository", "not a repository"]) == 1
+    assert "--repository is not OWNER/NAME" in capsys.readouterr().err
+
+
+def test_repository_identity_order_and_remote_parsing(monkeypatch):
+    from pipeline import repository as identity
+
+    monkeypatch.setattr(identity, "origin_repository", lambda root=None: "origin-owner/origin-repo")
+    env = {"CUC_REPOSITORY": "cuc/config", "GITHUB_REPOSITORY": "actions/run"}
+    assert identity.resolve_repository("explicit/one", environ=env) == "explicit/one"
+    assert identity.resolve_repository(environ=env) == "cuc/config"
+    assert identity.resolve_repository(environ={"GITHUB_REPOSITORY": "actions/run"}) == "actions/run"
+    assert identity.resolve_repository(environ={}) == "origin-owner/origin-repo"
+    monkeypatch.setattr(identity, "origin_repository", lambda root=None: None)
+    with pytest.raises(identity.RepositoryError, match="no GitHub 'origin' remote"):
+        identity.resolve_repository(environ={})
+    assert identity.repository_or_none(environ={}) is None
+    assert [identity.parse_remote(url) for url in (
+        "https://github.com/Owner/repo.git", "git@github.com:Owner/repo.git", "ssh://git@github.com/Owner/repo",
+        "https://token@github.com/Owner/repo/", "https://gitlab.com/Owner/repo.git", "C:/local/clone")] == [
+        "Owner/repo", "Owner/repo", "Owner/repo", "Owner/repo", None, None]
+    assert identity.server_url({"GITHUB_SERVER_URL": "https://ghe.example/"}) == "https://ghe.example"
 
 
 def test_pull_backs_up_the_local_copy_and_replaces_it_atomically(github, local_db, monkeypatch, capsys):
@@ -387,7 +429,7 @@ def test_pull_fails_closed_on_release_problems(github, local_db, capsys, api_sta
     github["api_status"], github["release"] = api_status, release
     assert pull.main(["--output", str(local_db)]) == 1
     assert message in capsys.readouterr().err
-    assert [url for url, _ in github["calls"]] == [pull.RELEASE_API]
+    assert [url for url, _ in github["calls"]] == [RELEASE_API]
     assert local_db.read_bytes() == OLD_DB
 
 

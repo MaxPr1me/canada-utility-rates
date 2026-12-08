@@ -31,6 +31,10 @@ from typing import Any, Callable, Optional
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from pipeline.repository import repository_or_none, server_url  # noqa: E402
+
 OUTPUT_PATH = ROOT / "data" / "fuel" / "heating_oil_prices.json"
 WDS_URL = "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods"
 TABLE_URL = "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000101"
@@ -50,7 +54,9 @@ QUALITY_STATUS = {3: "A", 4: "B", 5: "C", 6: "D", 7: "E"}  # E: use with caution
 SYMBOLS = {1: "p", 3: "r"}
 FIRST_MONTHS = 24
 UPDATE_MONTHS = 6
-USER_AGENT = "canada-utility-rates heating-oil refresh (https://github.com/MaxPr1me/canada-utility-rates)"
+# Names the repository running the refresh (fork portability, 2026-12-08); no address when it cannot be told.
+_REPOSITORY = repository_or_none()
+USER_AGENT = "canada-utility-rates heating-oil refresh" + (f" ({server_url()}/{_REPOSITORY})" if _REPOSITORY else "")
 
 logger = logging.getLogger("fetch_heating_oil")
 

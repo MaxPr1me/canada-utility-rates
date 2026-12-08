@@ -7,9 +7,11 @@ digest GitHub publishes for the asset, copies an existing local database to back
 it and then replaces the local file in one step (os.replace). A local file that already matches is left alone.
 Nothing is ever uploaded: to store a scrape, push the code and run the Monthly Scrape workflow.
 
-    python scripts/pull_history_db.py [--output PATH] [--dry-run]
+    python scripts/pull_history_db.py [--output PATH] [--dry-run] [--repository OWNER/NAME]
 
-``--dry-run`` downloads and verifies, then deletes the download and replaces nothing.
+``--dry-run`` downloads and verifies, then deletes the download and replaces nothing. The repository is never fixed
+in the code (fork portability, 2026-12-08): ``--repository``, else ``CUC_REPOSITORY``, else ``GITHUB_REPOSITORY``,
+else this checkout's GitHub ``origin`` remote (pipeline/repository.py); with none of them the script stops.
 """
 from __future__ import annotations
 
@@ -26,12 +28,13 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from pipeline.repository import RepositoryError, api_url, resolve_repository, server_url  # noqa: E402
+
 DEFAULT_OUTPUT = ROOT / "data" / "db" / "rates.db"
-REPOSITORY = "MaxPr1me/canada-utility-rates"
 RELEASE_TAG = "data-history"
 ASSET_NAME = "rates.db"
-RELEASE_API = f"https://api.github.com/repos/{REPOSITORY}/releases/tags/{RELEASE_TAG}"
-DOWNLOAD_PREFIX = f"https://github.com/{REPOSITORY}/releases/download/{RELEASE_TAG}/"
 API_HEADERS = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
 TIMEOUT = (15, 300)
 CHUNK_SIZE = 1 << 20
@@ -41,13 +44,22 @@ class PullError(Exception):
     """The release asset could not be found, downloaded or verified."""
 
 
-def resolve_asset() -> dict:
+def release_api(repository: str) -> str:
+    return f"{api_url()}/repos/{repository}/releases/tags/{RELEASE_TAG}"
+
+
+def download_prefix(repository: str) -> str:
+    return f"{server_url()}/{repository}/releases/download/{RELEASE_TAG}/"
+
+
+def resolve_asset(repository: str) -> dict:
     """Download URL, expected size and SHA-256 of the rates.db release asset."""
-    response = requests.get(RELEASE_API, headers=API_HEADERS, timeout=TIMEOUT)
+    endpoint = release_api(repository)
+    response = requests.get(endpoint, headers=API_HEADERS, timeout=TIMEOUT)
     if response.status_code == 404:
-        raise PullError(f"release {RELEASE_TAG!r} not found in {REPOSITORY} ({RELEASE_API})")
+        raise PullError(f"release {RELEASE_TAG!r} not found in {repository} ({endpoint})")
     if response.status_code != 200:
-        raise PullError(f"GitHub API answered HTTP {response.status_code} for {RELEASE_API}")
+        raise PullError(f"GitHub API answered HTTP {response.status_code} for {endpoint}")
     assets = [asset for asset in response.json().get("assets") or [] if asset.get("name") == ASSET_NAME]
     if len(assets) != 1:
         raise PullError(f"release {RELEASE_TAG!r} has {len(assets)} assets named {ASSET_NAME!r}, expected 1")
@@ -56,7 +68,7 @@ def resolve_asset() -> dict:
     if match is None:
         raise PullError(f"asset {ASSET_NAME!r} has no SHA-256 digest, so a download cannot be verified")
     url, size = asset.get("browser_download_url") or "", asset.get("size")
-    if not url.startswith(DOWNLOAD_PREFIX):
+    if not url.startswith(download_prefix(repository)):
         raise PullError(f"unexpected download URL for {ASSET_NAME!r}: {url!r}")
     if asset.get("state") != "uploaded" or not isinstance(size, int) or size <= 0:
         raise PullError(f"asset {ASSET_NAME!r} is not a complete upload (state {asset.get('state')!r}, size {size!r})")
@@ -99,9 +111,9 @@ def backup_path(output: Path) -> Path:
     return output.parent / "backups" / f"{output.stem}-{stamp}{output.suffix}"
 
 
-def pull(output: Path, dry_run: bool = False) -> str:
+def pull(output: Path, dry_run: bool = False, repository: str | None = None) -> str:
     """Download, verify and (unless dry_run) install the release asset at ``output``; returns a summary line."""
-    asset = resolve_asset()
+    asset = resolve_asset(repository or resolve_repository())
     output.parent.mkdir(parents=True, exist_ok=True)
     temp = download(asset, output.parent)
     try:
@@ -128,10 +140,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help=f"default: {DEFAULT_OUTPUT}")
     parser.add_argument("--dry-run", action="store_true", help="download and verify only; replace nothing")
+    parser.add_argument("--repository", metavar="OWNER/NAME",
+                        help="repository whose data-history release holds the database (default: CUC_REPOSITORY, "
+                             "GITHUB_REPOSITORY, then this checkout's GitHub origin remote)")
     args = parser.parse_args(argv)
     try:
-        print(pull(args.output, args.dry_run), flush=True)
-    except (PullError, requests.RequestException, OSError) as exc:
+        print(pull(args.output, args.dry_run, resolve_repository(args.repository)), flush=True)
+    except (PullError, RepositoryError, requests.RequestException, OSError) as exc:
         print(f"Pull failed: {exc}", file=sys.stderr, flush=True)
         return 1
     return 0

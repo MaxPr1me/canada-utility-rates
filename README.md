@@ -40,10 +40,12 @@ that need JavaScript.
 python scripts/pull_history_db.py
 ```
 
-It downloads `data/db/rates.db` from the project's `data-history` release on GitHub, checks it
-against the SHA-256 fingerprint GitHub publishes and prints a line starting with `Installed`
-(or saying "already matches" when your copy is current). An older copy moves to
-`data/db/backups/`.
+It downloads `data/db/rates.db` from the `data-history` release of the GitHub repository you cloned
+(your copy's `origin`), checks it against the SHA-256 fingerprint GitHub publishes and prints a line
+starting with `Installed` (or saying "already matches" when your copy is current). An older copy moves
+to `data/db/backups/`. A ZIP download has no `origin`, so name the repository from its GitHub address:
+`python scripts/pull_history_db.py --repository MaxPr1me/canada-utility-rates` (or your fork's
+`OWNER/NAME`).
 
 **3. Try a scrape without saving anything:**
 
@@ -239,7 +241,7 @@ More commands: [Common Commands](#common-commands). If something goes wrong:
   links to them awaits the owner's navigation decision. Naka Power's Thermal general service, first
   published in its October 2026 schedule, now counts in the Northwest Territories small-business
   model, and its records keep the interim label of the July 2026 riders they still bill.
-- **Validation:** all 2,769 tests passed on Python 3.11 using `pytest tests`.
+- **Validation:** all 2,774 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the
 [parser gap report](docs/live_parser_gap_report.md) lists class-level gaps and exclusions.
@@ -330,6 +332,7 @@ canada-utility-costs/
 │   ├── archetype_costs.py    ← Building Archetypes costs (method AC-1): each simulated building priced at today's stored tariffs
 │   ├── spark_gap.py          ← Spark gap comparison: electricity vs the usual heating fuel, break-even heat pump COP
 │   ├── export_packages.py    ← Download packages (JSONL and CSV) of live tariffs and the models, published as data-exports releases
+│   ├── repository.py         ← Which GitHub repository this copy runs in (option, CUC_REPOSITORY, GITHUB_REPOSITORY, origin); never a fixed owner
 │   ├── diff_report.py        ← Compare two scrape runs to see changes
 │   └── validate.py           ← Data quality checks
 │
@@ -560,7 +563,10 @@ totals with any failed or estimates-only utility, and a report-only "Coverage ga
 never blocks the save. The step summary and full logs need a GitHub sign-in.
 
 Local machines never upload: `python scripts/pull_history_db.py` downloads the public release
-copy, checks its digest and keeps the old local copy in `data/db/backups/` (git-ignored). To store
+copy, checks its digest and keeps the old local copy in `data/db/backups/` (git-ignored). The
+repository is never fixed in the code: `--repository OWNER/NAME`, else `CUC_REPOSITORY`, else
+`GITHUB_REPOSITORY`, else the checkout's GitHub `origin`; with none of them the script stops instead
+of guessing, so a fork reads its own release. To store
 new data, push the code and start Monthly Scrape (optionally for one utility or one province), or
 wait for the 1st. `python -m pipeline.run_scrape --province XX` skips merged and retired registry
 entries. **Risk:** deleting the `data-history` release deletes `rates.db` and every backup.

@@ -566,7 +566,9 @@ change checks.
 
   Then the charge-group labels and `runs[]`: identity, quality, apartment, load, electricity and gas
   (class and why, supply, months, annual groups, taxes, effective rates, sources, or `reasons` when not
-  computable), total, the electric/gas pair, and the simulation file links.
+  computable), total, the electric/gas pair, and the simulation file links (to the repository publishing
+  the build, `blob/HEAD`; both `null` when `pipeline/repository.py` cannot tell the repository, and the
+  page then omits them).
 - **Publication and monitoring (105-106):** rebuilt by every export and by the "Refresh archetype costs"
   step of Market Benchmarks and Ontario Price Archive; a failed build keeps the previous file. Model
   monitoring's `archetype_costs` check is in the [CI rules](ci-data-history.instructions.md#model-monitoring).

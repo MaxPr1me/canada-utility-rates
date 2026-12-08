@@ -33,6 +33,7 @@ from typing import Any, Iterable, Optional, Union
 
 from pipeline import archetype_profiles as ap
 from pipeline import representative_models as rm
+from pipeline.repository import repository_or_none, server_url
 from scrapers.utils.market_pricing import load_shape_price
 
 logger = logging.getLogger(__name__)
@@ -53,7 +54,10 @@ VOLUME_UNITS = ("m3", "GJ")
 BANDS = ("commercial_small", "commercial_medium", "commercial_large", "commercial_xlarge")
 DATE_KEYS = ("checked", "reviewed")
 KWH_PER_GJ = ap.J_PER_GJ / ap.J_PER_KWH
-REPO_BLOB = "https://github.com/MaxPr1me/canada-utility-rates/blob/main/"
+# Links to the simulation files follow the repository publishing this build (GITHUB_REPOSITORY on GitHub, else the
+# checkout's origin; fork portability, 2026-12-08) and its default branch (blob/HEAD); with no repository identity
+# the links are left out rather than pointed at another repository.
+BTAP_FOLDER = "data/btap/NECB2020_Default/NECB2020_Default/"
 # Charge groups as the tab names them: the models' buckets in words that fit electricity and gas alike.
 GROUP_TEXT = {"fixed": "Fixed charges (service, administration)", "energy": "Energy (supply or commodity)",
               "distribution_volumetric": "Delivery charges per unit used", "demand": "Demand charges (per kW or kVA)",
@@ -402,6 +406,7 @@ class Pricer:
         self.clock = {entry["utility"]: (key, entry, clock_labels(entry, holidays[entry["holidays"]]))
                       for key, entry in config["clock_periods"].items() if key != "decided"}
         self.market = market_documents
+        self.repository = repository_or_none()
         self.records_used: dict[str, dict] = {}
         self.market_windows: dict[str, Any] = {}
 
@@ -767,7 +772,6 @@ def price_run(pricer: Pricer, run: ap.ArchetypeRun) -> dict:
     m3 = round(run.annual_gas_gj * 1000 / pricer.mj_per_m3, 1) \
         if gas is not None and gas.get("unit") == "m3" and pricer.mj_per_m3 else None
     energy_kwh = run.annual_kwh + run.annual_gas_gj * KWH_PER_GJ
-    folder = "data/btap/NECB2020_Default/NECB2020_Default/"
     flag = float(config["simulations"]["quality_flag_unmet_occupied_hours"])
     return {
         "id": run.datapoint_id, "building_type": run.building_type,
@@ -787,9 +791,17 @@ def price_run(pricer: Pricer, run: ap.ArchetypeRun) -> dict:
                  "monthly_peak_kw": [round(v, 2) for v in run.monthly_peak_kw],
                  "monthly_gas_gj": [round(v, 3) for v in run.monthly_gas_gj]},
         "electricity": electricity, "gas": gas, "total": total,
-        "sources": {"timestep_csv": f"{REPO_BLOB}{folder}parametric/runs/{run.datapoint_id}/timestep.csv",
-                    "results_workbook": f"{REPO_BLOB}{folder}results/output.xlsx"},
+        "sources": simulation_links(run.datapoint_id, pricer.repository),
     }
+
+
+def simulation_links(datapoint_id: str, repository: Optional[str]) -> dict:
+    """Links to a run's timestep.csv and the results workbook in the publishing repository (None without one)."""
+    if not repository:
+        return {"timestep_csv": None, "results_workbook": None}
+    blob = f"{server_url()}/{repository}/blob/HEAD/{BTAP_FOLDER}"
+    return {"timestep_csv": f"{blob}parametric/runs/{datapoint_id}/timestep.csv",
+            "results_workbook": f"{blob}results/output.xlsx"}
 
 
 def _digest(value: Any) -> str:

@@ -49,6 +49,15 @@ def is_excluded_class_estimate(notes: Optional[str]) -> bool:
     return EXCLUDED_CLASS_FALLBACK_MARKER in (notes or "")
 
 
+def _user_agent() -> str:
+    """The scrapers' User-Agent, naming the repository running them when it can be told (else no address)."""
+    from pipeline.repository import repository_or_none, server_url
+
+    repository = repository_or_none()
+    contact = f"{server_url()}/{repository}; " if repository else ""
+    return f"CanadaUtilityCosts/0.1 ({contact}open data project)"
+
+
 _TITLE = re.compile(rb"<title[^>]*>(.*?)</title>", re.I | re.S)
 
 
@@ -166,12 +175,9 @@ class BaseScraper(ABC):
     """
 
     # Identify ourselves politely when scraping; the address is the project repository (owner
-    # decision 2026-11-19, replacing a YOUR_USERNAME placeholder).
-    USER_AGENT = (
-        "CanadaUtilityCosts/0.1 "
-        "(https://github.com/MaxPr1me/canada-utility-rates; "
-        "open data project)"
-    )
+    # decision 2026-11-19, replacing a YOUR_USERNAME placeholder), resolved for the repository running the
+    # scrape rather than fixed in the code (fork portability, 2026-12-08).
+    USER_AGENT = _user_agent()
 
     def __init__(self, utility_name: str, province: str):
         self.utility_name = utility_name

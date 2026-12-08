@@ -271,6 +271,16 @@ def test_monitoring_reports_a_missing_stale_or_old_archetype_file(tmp_path):
     assert "days ago" in " ".join(ac.archetype_costs_problems(tmp_path, date(2028, 1, 1)))
 
 
+def test_simulation_links_follow_the_publishing_repository_and_are_left_out_without_one(monkeypatch):
+    monkeypatch.setattr(ac, "repository_or_none", lambda: "fork-owner/fork-rates")
+    sources = _build([_run(kwh_per_hour=5.0, peaks=[30.0] * 12)])["runs"][0]["sources"]
+    assert sources["timestep_csv"].startswith("https://github.com/fork-owner/fork-rates/blob/HEAD/data/btap/")
+    assert sources["results_workbook"].endswith("/results/output.xlsx")
+    monkeypatch.setattr(ac, "repository_or_none", lambda: None)
+    sources = _build([_run(kwh_per_hour=5.0, peaks=[30.0] * 12)])["runs"][0]["sources"]
+    assert sources == {"timestep_csv": None, "results_workbook": None}
+
+
 def test_a_failed_export_keeps_the_previous_file(tmp_path, monkeypatch):
     from pipeline import export_json
 

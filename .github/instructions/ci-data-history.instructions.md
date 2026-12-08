@@ -1,6 +1,6 @@
 ---
 description: "Use when changing GitHub Actions workflows, the scrape pipeline or the database tooling: .github/workflows/ (scrape.yml, source-health.yml, deploy.yml), pipeline/run_scrape.py, pipeline/export_json.py, pipeline/validate.py, pipeline/diff_report.py, scripts/check_db_history.py, scripts/pull_history_db.py, scripts/coverage_gate.py, data/sources/coverage_ledger.json and schema/. Covers the single-writer SQLite history in the data-history release, restore and SHA-256 digest checks, history verification, upload order and backups, dispatch inputs, pipefail and runner pins, the public provenance notice, the coverage gate and its ledger, upserts and workflow_run deployment chaining."
-applyTo: ".github/workflows/**, scripts/check_db_history.py, scripts/pull_history_db.py, scripts/coverage_gate.py, scripts/model_monitoring_issue.js, pipeline/model_monitoring.py, tests/test_model_monitoring.py, data/sources/coverage_ledger.json, pipeline/run_scrape.py, pipeline/export_json.py, pipeline/export_packages.py, tests/test_export_packages.py, pipeline/validate.py, pipeline/diff_report.py, schema/**"
+applyTo: ".github/workflows/**, scripts/check_db_history.py, scripts/pull_history_db.py, pipeline/repository.py, scripts/coverage_gate.py, scripts/model_monitoring_issue.js, pipeline/model_monitoring.py, tests/test_model_monitoring.py, data/sources/coverage_ledger.json, pipeline/run_scrape.py, pipeline/export_json.py, pipeline/export_packages.py, tests/test_export_packages.py, pipeline/validate.py, pipeline/diff_report.py, schema/**"
 ---
 # CI, database history and the coverage gate
 
@@ -26,8 +26,11 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   posts one public `::notice title=Database history::` (or `::error`). A failed check uploads nothing.
 - Upload the dated backup first, then `rates.db` (`--clobber` deletes the existing asset before
   uploading its replacement). Prune the backups to the newest 12 after the bot commit.
-- `scripts/pull_history_db.py` (`--output`, `--dry-run`) resolves the public asset through the GitHub
-  API, verifies its size and digest, copies an older local file to
+- `scripts/pull_history_db.py` (`--output`, `--dry-run`, `--repository`) takes its repository from
+  `pipeline/repository.py` (the option, `CUC_REPOSITORY`, `GITHUB_REPOSITORY`, then the checkout's GitHub
+  `origin`; none stops the script, never a fixed owner, fork portability 2026-12-08), resolves the public
+  asset through the GitHub API (`GITHUB_API_URL`/`GITHUB_SERVER_URL` when set), verifies its size and
+  digest, copies an older local file to
   `data/db/backups/rates-<UTC timestamp>.db` and then `os.replace`s it. It never uploads.
 - `tests/test_ci_history.py` covers the history check and the download script.
 

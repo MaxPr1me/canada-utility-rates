@@ -257,7 +257,8 @@ The comparison policy is in the
 | `.github/workflows/data-exports.yml`, `pipeline/export_packages.py` | **Data Exports** (owner decision, December 8, 2026): after each successful Monthly Scrape, Ontario Price Archive or Market Benchmarks run (or by hand), builds download packages for people and AI tools from the published site files (current and past live tariffs in JSONL and CSV, same-date corrections and a separate, labelled representative-model package) and publishes them as a GitHub release named `data-exports-<date>-<code>`. It never touches the database, never includes estimates, and publishes nothing when the data is unchanged or its files come from different runs. `python -m pipeline.export_packages --dry-run` builds one on your computer and keeps nothing. |
 | `scripts/check_db_history.py` | The Monthly Scrape's safety check: the database is not damaged, and nothing old was lost or changed. |
 | `scripts/coverage_gate.py`, `data/sources/coverage_ledger.json` | The coverage gate (see the glossary) and the audit ledger it reads: audit dates, exclusions, deferred and monitored items, manual-update decisions, and the "not updated in a year" exemptions and review notes for each utility. The ledger records decisions; it never changes a rate. |
-| `scripts/pull_history_db.py` | Downloads the newest database to your computer, checks it, and keeps your old copy. It never uploads anything. |
+| `scripts/pull_history_db.py` | Downloads the newest database to your computer, checks it, and keeps your old copy. It never uploads anything. It reads the release of the repository your copy came from (or the one named with `--repository`), never a fixed one, so a copy of the project on another GitHub account works unchanged. |
+| `pipeline/repository.py` | Tells which GitHub repository the project is running in (a `--repository` option, the `CUC_REPOSITORY` setting, GitHub's own setting, then your copy's `origin`), for the database download, the scrapers' polite self-introduction and the links to the simulated buildings. It stops rather than guess. |
 | `scripts/fetch_heating_oil.py` | Downloads Statistics Canada's monthly heating-oil prices for the spark gap into `data/fuel/heating_oil_prices.json` (run by the Monthly Scrape before the export; `--dry-run` writes nothing). A failed download keeps the last file. |
 | `scripts/build_ontario_market.py`, `archive_ontario_price.py`, `preserve_ieso_reports.py`, `export_ontario_totals.py` | Build the Ontario market history, extend the hourly Ontario Price archive, save the original IESO reports, and create the combined energy-plus-GA files. |
 | `scripts/build_alberta_market.py` | Builds the Alberta market history, checked against every official AESO monthly summary. |
@@ -304,8 +305,11 @@ You only need to do this once (or again if someone adds new tools).
 ```
 python scripts/pull_history_db.py
 ```
-This downloads the project's database (`data/db/rates.db`) from GitHub, checks that the download
-is complete and unchanged, and moves any older copy on your computer to `data/db/backups/`. Only
+This downloads the project's database (`data/db/rates.db`) from the GitHub repository your copy came
+from, checks that the download is complete and unchanged, and moves any older copy on your computer to
+`data/db/backups/`. If you downloaded the project as a ZIP instead of with Git, add the repository's
+owner and name from its GitHub address, for example
+`python scripts/pull_history_db.py --repository MaxPr1me/canada-utility-rates`. Only
 the Monthly Scrape on GitHub saves new data; your copy is for reading. Run this again whenever
 you want the newest data. (For an empty practice database instead, run
 `python -m pipeline.run_scrape --init-db`.)
