@@ -22,10 +22,14 @@ Market history: [market-data.instructions.md](market-data.instructions.md).
   feed is only read by the cross-check, so a January run on a feed still labelled with the previous
   year only logs cross-check warnings; the tariff-sheet records are built and refreshed as usual
   (`test_onl_xml_is_cross_check_only`, `tests/test_edition_rollover.py`).
-- A configured tariff sheet is rejected while its effective or implementation date is in the future
-  and is treated as superseded 500 days after its effective date (`_TARIFF_STALE_DAYS`). A new rate
-  year's sheet is not discovered: add its URL and case number to `OEB_TARIFF_DOCUMENTS` on or after
-  its effective date, then dry-run the distributor.
+- A configured tariff sheet is not used before its effective or implementation date and is treated as
+  superseded 500 days after its effective date (`_TARIFF_STALE_DAYS`). A new rate year's sheet is not
+  discovered, but it can be configured ahead (owner decision 41, 2026-12-08): add its URL and case
+  number to `OEB_TARIFF_DOCUMENTS` as an extra entry as soon as the OEB publishes it. Until its date it
+  is logged as the next edition (`pending_editions`; a rejection only when nothing else is in effect for
+  its zone); from its date the newest edition in effect per rate zone is used (`_newest_per_zone`), so
+  the Monthly Scrape on that date switches by itself. Dry-run the distributor after adding it, and remove
+  the superseded entry after the switch (left in place, it is rejected as stale after 500 days).
 - Each rate zone gets its own records: the legacy codes (`TOU-R`, `GS-TOU-S`, ...) in the default
   zone and "[zone]" names elsewhere.
 

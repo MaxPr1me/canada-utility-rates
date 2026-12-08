@@ -233,8 +233,9 @@ so every registered utility has stored live output:
   December 8: DERS 10.82, ENMAX 10.85, EPCOR 10.81 cents/kWh) and Lethbridge's page prints its own
   ($0.10756/kWh), but the providers', Red Deer's and Medicine Hat's pages do not yet, so those records
   fail closed from January 1 until each posts the new term.
-- January: other January editions, and the Ontario January rate orders (added once in effect, then
-  one Ontario Monthly Scrape). NS Power is expected to return estimates from January 1 until it posts
+- January: other January editions, and the Ontario January rate orders (since December 8 they can be
+  added to `OEB_TARIFF_DOCUMENTS` as soon as the OEB publishes them; the Monthly Scrape switches on
+  their effective date). NS Power is expected to return estimates from January 1 until it posts
   a complete 2027 book; Penticton's 2027 prices count once its fees bylaw prints a 2027 column.
 - Ledger audits expire February 4 (14) and February 27 (61) under the gate's 120-day rule.
 
@@ -539,8 +540,9 @@ actions below remain independent.
    BillData feeds said `YEAR=2026` on November 4 (corrected November 19: the feed is only a
    cross-check, so a January run on a 2026-labelled feed only logs cross-check warnings and the
    tariff-sheet records still refresh; no decision is needed).
-   January-rate-year Ontario tariffs need `OEB_TARIFF_DOCUMENTS` updates on or after January 1,
-   or the 2026 sheets stay accepted until their 500-day cutoff. Centra needs its February 1
+   January-rate-year Ontario tariffs need `OEB_TARIFF_DOCUMENTS` entries (since December 8 they can
+   be added before January 1 and take over on their own date), or the 2026 sheets stay accepted until
+   their 500-day cutoff. Centra needs its February 1
    `SCHEDULE_EDITIONS` entry. Pinned by `tests/test_edition_rollover.py`.
 6. Manitoba Small (Non-Demand) is calculable from stored corrected data; Small (Demand)
    remains unavailable without phase and qualifying demand-history assumptions.
@@ -684,7 +686,8 @@ building coverage; counts include optional adjustments and reference records.
 - **December 31, 2026:** the Alberta Rate of Last Resort fixed term ends; its records fail closed
   until the 2027-2028 term is published and appears in the UCA table.
 - **January 1, 2027:** Alberta quarterly riders; Enbridge and EPCOR Ontario QRAM; 2027 tariffs for
-  Ontario distributors with January rate years (update their `OEB_TARIFF_DOCUMENTS` entries).
+  Ontario distributors with January rate years (add their `OEB_TARIFF_DOCUMENTS` entries as soon as the
+  OEB publishes them; each takes over on its own effective date).
 - **May 1, 2027:** 2027 tariffs for Ontario distributors with May rate years.
 - **August 2027:** the Ontario Price archive can hold 12 complete months (August 2026-July 2027),
   enough for an Ontario Price-era hourly shape for the 7E analysis. The heatmap's Ontario Price

@@ -9421,6 +9421,42 @@ def test_onl_future_implementation_fails_closed(monkeypatch):
     assert any("future" in reason for reason in scraper.tariff_rejections.values())
 
 
+def test_onl_next_edition_configured_early_takes_over_on_its_own_date(monkeypatch):
+    # Owner decision 41 (2026-11-23): a new rate year's sheet can be configured as soon as the OEB publishes it.
+    name = "Toronto Hydro-Electric System Ltd."
+    current = dict(ontario_ldc.OEB_TARIFF_DOCUMENTS[name][0])
+    following = dict(current, url=ontario_ldc._OEB_RDS_DOC.format(999999), case_number="EB-2026-0006")
+    monkeypatch.setitem(ontario_ldc.OEB_TARIFF_DOCUMENTS, name, [current, following])
+    _, pages = ONL_load_tariff("toronto")
+    next_pages = [DocumentPage(p.page_number, p.text
+                               .replace("Effective and Implementation Date January 1, 2026",
+                                        "Effective and Implementation Date November 1, 2026")
+                               .replace("EB-2025-0006", "EB-2026-0006")
+                               .replace("Service Charge $ 51.18", "Service Charge $ 52.00")) for p in pages]
+
+    def run(day):
+        ONL_patch_sources(monkeypatch, today=day)
+        saved = ONL_OntarioLDCScraper._fetch_tariff_pages
+        monkeypatch.setattr(ONL_OntarioLDCScraper, "_fetch_tariff_pages",
+                            lambda self, url, **kw: next_pages if url == following["url"] else saved(self, url))
+        scraper = ONL_OntarioLDCScraper(registry_entry={"name": name})
+        try:
+            return scraper, {c.charge_value for r in ONL_live(scraper.scrape()) for c in r.components}
+        finally:
+            ontario_ldc.clear_oeb_cache()
+
+    scraper, before = run(ONL_TODAY)
+    assert 51.18 in before and 52.0 not in before
+    assert set(scraper.pending_editions) == {""} and not scraper.tariff_rejections
+    scraper, after = run(date(2026, 11, 15))
+    assert 52.0 in after and 51.18 not in after
+    assert not scraper.pending_editions and not scraper.tariff_rejections
+    # A next edition alone is still nothing in effect: the zone is rejected as before.
+    monkeypatch.setitem(ontario_ldc.OEB_TARIFF_DOCUMENTS, name, [following])
+    scraper, alone = run(ONL_TODAY)
+    assert not alone and any("future" in reason for reason in scraper.tariff_rejections.values())
+
+
 def test_onl_stale_tariff_fails_closed(monkeypatch):
     scraper, records = ONL_run(monkeypatch, "Toronto Hydro-Electric System Ltd.", today=date(2027, 6, 1))
     assert not ONL_live(records)

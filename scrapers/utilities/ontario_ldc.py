@@ -913,6 +913,9 @@ OEB_DEFAULT_ZONES: dict[str, dict[str, str]] = {
 #                 the approved tariff prints no Retail Transmission Connection rate, so
 #                 classes without any connection line are accepted (with a note);
 #                 every other document requires one
+# Several entries may cover the same rate zones: the newest edition in effect is used, and
+# one whose effective date has not come is the next edition (configure it as soon as the
+# OEB publishes it; it takes over on its own date; owner decision 41).
 # ═══════════════════════════════════════════════════════════════
 
 _OEB_RDS_DOC = "https://www.rds.oeb.ca/CMWebDrawer/Record/{}/File/document"
@@ -1138,6 +1141,8 @@ OEB_SUCCESSOR_REGISTRY_NAMES = frozenset({"Enova Power Corp.", "GrandBridge Ener
 
 # An approved tariff older than this (effective date) is treated as superseded.
 _TARIFF_STALE_DAYS = 500
+# The only sheet errors a configured next edition may have before its effective date (oeb_tariff.parse_tariff_pages).
+_FUTURE_SHEET_ERROR = re.compile(r"(?:Effective|Implementation) date \d{4}-\d{2}-\d{2} is in the future")
 
 _ENERGY_EXCLUDED_RE = re.compile(
     r"LIGHTING|SENTINEL|UNMETERED|EMBEDDED|MICRO\s*FIT|\bFIT\b|STANDBY|GENERATION|DGEN|STORAGE|"
@@ -1673,6 +1678,8 @@ class OntarioLDCScraper(BaseScraper):
         self._oeb_distributor = oeb_distributor_for_registry(self._ldc_name)
         self._demand_records: Optional[list[TariffRecord]] = None
         self.tariff_rejections: dict[str, str] = {}
+        # Configured editions whose own effective date has not come yet: zone -> reason (see _load_sheets).
+        self.pending_editions: dict[str, str] = {}
         self.xml_discrepancies: list[str] = []
 
         # Look up delivery charges
@@ -1782,6 +1789,11 @@ class OntarioLDCScraper(BaseScraper):
 
         today = _today()
         sheets = [pair for doc in documents for pair in self._load_sheets(doc, today)]
+        current_zones = {clean_zone(sheet.rate_zone).casefold() for _, sheet in sheets}
+        for zone, reason in self.pending_editions.items():
+            if zone.casefold() not in current_zones:  # only a future edition is configured: nothing in effect
+                self.tariff_rejections[f"sheet:{zone}"] = reason
+        sheets = self._newest_per_zone(sheets)
         if not sheets:
             return None
         self._record_absent_classes(sheets)
@@ -1844,23 +1856,52 @@ class OntarioLDCScraper(BaseScraper):
         wanted = doc.get("zones")
         wanted_labels = None if wanted is None else {clean_zone(z).casefold() for z in wanted}
         accepted = []
+        pending = False
         for raw_zone, sheet in zones.items():
             zone = clean_zone(raw_zone)
             if wanted_labels is not None and zone.casefold() not in wanted_labels:
                 continue
             reason = self._sheet_problem(doc, sheet, today)
+            if reason and not self._sheet_problem(doc, sheet, today, ignore_future=True):
+                # A next edition configured before its effective date (owner decision 41, 2026-11-23: new
+                # editions need no change on the day): used from that date, reported only if nothing else
+                # is in effect for the zone (_try_live_scrape).
+                self.pending_editions[zone] = reason
+                self.logger.info("OEB tariff %s for %s (%s) is the next edition: %s", url, self._ldc_name,
+                                 zone or "standard", reason)
+                pending = True
+                continue
             if reason:
                 self.tariff_rejections[f"sheet:{zone}"] = reason
                 self.logger.warning("Rejected OEB tariff zone %r for %s: %s", zone or "standard", self._ldc_name, reason)
                 continue
             accepted.append((doc, sheet))
-        if not accepted:
+        if not accepted and not pending:
             self.logger.warning("No usable rate zone in OEB tariff %s for %s", url, self._ldc_name)
         return accepted
 
-    def _sheet_problem(self, doc: dict, sheet, today: date) -> Optional[str]:
-        if sheet.errors:
-            return "; ".join(sheet.errors)
+    def _newest_per_zone(self, sheets: list) -> list:
+        """Keep, per rate zone, the newest edition in effect: a configured next edition supersedes the previous
+        one from its effective date, so both can stay configured across a rate-year change."""
+        newest: dict[str, str] = {}
+        for _, sheet in sheets:
+            zone = clean_zone(sheet.rate_zone).casefold()
+            newest[zone] = max(newest.get(zone, ""), sheet.effective_date)
+        kept = []
+        for doc, sheet in sheets:
+            latest = newest[clean_zone(sheet.rate_zone).casefold()]
+            if sheet.effective_date == latest:
+                kept.append((doc, sheet))
+            else:
+                self.logger.info("OEB tariff %s for %s (%s, effective %s) is superseded by the edition effective %s",
+                                 doc["url"], self._ldc_name, clean_zone(sheet.rate_zone) or "standard",
+                                 sheet.effective_date, latest)
+        return kept
+
+    def _sheet_problem(self, doc: dict, sheet, today: date, ignore_future: bool = False) -> Optional[str]:
+        errors = [e for e in sheet.errors if not (ignore_future and _FUTURE_SHEET_ERROR.fullmatch(e))]
+        if errors:
+            return "; ".join(errors)
         if not sheet.effective_date:
             return "effective date missing"
         expected = self._oeb_distributor
