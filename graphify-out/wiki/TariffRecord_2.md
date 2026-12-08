@@ -21,8 +21,8 @@
 - rolr_record() `EXTRACTED`
 - parse_rates() `EXTRACTED`
 - parse_appendix() `EXTRACTED`
-- parse_bylaw() `EXTRACTED`
 - parse_tariff() `EXTRACTED`
+- parse_bylaw() `EXTRACTED`
 - build_interruptible_record() `EXTRACTED`
 - _record() `EXTRACTED`
 - build_records() `EXTRACTED`
@@ -34,9 +34,9 @@
 
 ### imports
 - [oeb_tariff.py](oeb_tariff.py.md) `EXTRACTED`
-- [enmax_power.py](enmax_power.py.md) `EXTRACTED`
+- enmax_power.py `EXTRACTED`
 - [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
-- [fortisbc_electric.py](fortisbc_electric.py.md) `EXTRACTED`
+- fortisbc_electric.py `EXTRACTED`
 - [ntpc.py](ntpc.py.md) `EXTRACTED`
 - [ontario_ldc.py](ontario_ldc.py.md) `EXTRACTED`
 - [run_scrape.py](run_scrape.py.md) `EXTRACTED`
@@ -49,10 +49,10 @@
 - atco_gas.py `EXTRACTED`
 - enmax_energy.py `EXTRACTED`
 - alberta_rolr.py `EXTRACTED`
+- [lethbridge.py](lethbridge.py.md) `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
 - nb_power.py `EXTRACTED`
-- [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
 - *…and 30 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ### rationale_for

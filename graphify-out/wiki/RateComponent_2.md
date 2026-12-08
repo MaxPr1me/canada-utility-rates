@@ -1,6 +1,6 @@
 # RateComponent
 
-> God node · 287 connections · `scrapers/base.py`
+> God node · 288 connections · `scrapers/base.py`
 
 **Community:** [RateComponent](RateComponent.md)
 
@@ -27,16 +27,16 @@
 - ._parse_labrador_nonfirm() `EXTRACTED`
 - _base_rider() `EXTRACTED`
 - _charge() `EXTRACTED`
-- *…and 151 more `calls` connection(s) not listed (lowest-degree first to go)*
+- *…and 152 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
 - base.py `EXTRACTED`
 
 ### imports
 - [oeb_tariff.py](oeb_tariff.py.md) `EXTRACTED`
-- [enmax_power.py](enmax_power.py.md) `EXTRACTED`
+- enmax_power.py `EXTRACTED`
 - [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
-- [fortisbc_electric.py](fortisbc_electric.py.md) `EXTRACTED`
+- fortisbc_electric.py `EXTRACTED`
 - [ntpc.py](ntpc.py.md) `EXTRACTED`
 - [ontario_ldc.py](ontario_ldc.py.md) `EXTRACTED`
 - [fortisalberta.py](fortisalberta.py.md) `EXTRACTED`
@@ -48,11 +48,11 @@
 - atco_gas.py `EXTRACTED`
 - enmax_energy.py `EXTRACTED`
 - alberta_rolr.py `EXTRACTED`
+- [lethbridge.py](lethbridge.py.md) `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
 - nb_power.py `EXTRACTED`
 - [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
-- yukon_energy.py `EXTRACTED`
 - *…and 28 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ### rationale_for

@@ -1,65 +1,66 @@
-# parse_html()
+# parse_html
 
-> God node · 100 connections · `scrapers/utils/parsing.py`
+> 37 nodes
 
-**Community:** [BaseScraper](BaseScraper.md)
+## Key Concepts
 
-## Connections by Relation
+- **parse_html()** (100 connections) — `scrapers/utils/parsing.py`
+- **medicine_hat.py** (24 connections) — `scrapers/utilities/medicine_hat.py`
+- **summerland.py** (20 connections) — `scrapers/utilities/summerland.py`
+- **urllib_parse** (20 connections)
+- **penticton.py** (17 connections) — `scrapers/utilities/penticton.py`
+- **parse_energy_page()** (10 connections) — `scrapers/utilities/medicine_hat.py`
+- **parse_rates()** (10 connections) — `scrapers/utilities/medicine_hat.py`
+- **extract_brochure_columns()** (6 connections) — `scrapers/utilities/medicine_hat.py`
+- **current_tariff_link()** (5 connections) — `scrapers/utilities/enmax_power.py`
+- **_schedule_sections()** (5 connections) — `scrapers/utilities/maritime_electric.py`
+- **_blocks()** (5 connections) — `scrapers/utilities/medicine_hat.py`
+- **find_bylaw_url()** (5 connections) — `scrapers/utilities/penticton.py`
+- **find_bylaw_url()** (5 connections) — `scrapers/utilities/summerland.py`
+- **schedule_a_effective()** (5 connections) — `scrapers/utilities/summerland.py`
+- **find_brochure_url()** (4 connections) — `scrapers/utilities/medicine_hat.py`
+- **_flat()** (4 connections) — `scrapers/utilities/medicine_hat.py`
+- **_tables()** (4 connections) — `scrapers/utilities/medicine_hat.py`
+- **find_manual_url()** (4 connections) — `scrapers/utilities/summerside_electric.py`
+- **_iso()** (3 connections) — `scrapers/utilities/medicine_hat.py`
+- **_pair()** (3 connections) — `scrapers/utilities/penticton.py`
+- **_prices()** (2 connections) — `scrapers/utilities/medicine_hat.py`
+- **_iso()** (2 connections) — `scrapers/utilities/summerland.py`
+- **date** (2 connections)
+- **_Class** (1 connections) — `scrapers/utilities/summerland.py`
+- **Return the one ENMAX link labelled as the current distribution tariff, else…** (1 connections) — `scrapers/utilities/enmax_power.py`
+- *... and 12 more nodes in this community*
 
-### calls
-- ._try_live_scrape() `EXTRACTED`
-- parse_uca_table() `EXTRACTED`
-- ._try_live_scrape() `EXTRACTED`
-- ._try_live_scrape() `EXTRACTED`
-- detect_js_rendered() `EXTRACTED`
-- parse_enmax_page() `EXTRACTED`
-- parse_rpp_page() `EXTRACTED`
-- .live_records() `EXTRACTED`
-- ._commodity() `EXTRACTED`
-- ._try_live_scrape() `EXTRACTED`
-- ._try_live_scrape() `EXTRACTED`
-- ._try_live_scrape() `EXTRACTED`
-- ._parse_residential_tariffs() `EXTRACTED`
-- html_text() `EXTRACTED`
-- .verify_official_records() `EXTRACTED`
-- ._try_live_scrape() `EXTRACTED`
-- parse_energy_page() `EXTRACTED`
-- ._try_live_scrape() `EXTRACTED`
-- page_effective_date() `EXTRACTED`
-- ._joint_schedule() `EXTRACTED`
-- *…and 40 more `calls` connection(s) not listed (lowest-degree first to go)*
+## Relationships
 
-### contains
-- parsing.py `EXTRACTED`
+- [BaseScraper](BaseScraper.md) (43 shared connections)
+- [re](re.md) (21 shared connections)
+- [.fetch_page](fetch_page.md) (15 shared connections)
+- [DocumentPage](DocumentPage.md) (10 shared connections)
+- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (8 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (6 shared connections)
+- [RateComponent](RateComponent.md) (6 shared connections)
+- [naka_power.py](naka_power.py.md) (5 shared connections)
+- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (4 shared connections)
+- [lethbridge.py](lethbridge.py.md) (4 shared connections)
+- [TariffRecord](TariffRecord.md) (4 shared connections)
+- [ATCOGasScraper](ATCOGasScraper.md) (3 shared connections)
 
-### imports
-- base.py `EXTRACTED`
-- [enmax_power.py](enmax_power.py.md) `EXTRACTED`
-- [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
-- [ontario_ldc.py](ontario_ldc.py.md) `EXTRACTED`
-- [fortisalberta.py](fortisalberta.py.md) `EXTRACTED`
-- epcor_gas_ontario.py `EXTRACTED`
-- [nl_hydro.py](nl_hydro.py.md) `EXTRACTED`
-- atco_electric.py `EXTRACTED`
-- enbridge_gas.py `EXTRACTED`
-- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) `EXTRACTED`
-- atco_gas.py `EXTRACTED`
-- enmax_energy.py `EXTRACTED`
-- alberta_rolr.py `EXTRACTED`
-- manitoba_hydro.py `EXTRACTED`
-- [naka_power.py](naka_power.py.md) `EXTRACTED`
-- [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
-- yukon_energy.py `EXTRACTED`
-- [grand_forks.py](grand_forks.py.md) `EXTRACTED`
-- [lethbridge.py](lethbridge.py.md) `EXTRACTED`
-- [medicine_hat.py](medicine_hat.py.md) `EXTRACTED`
-- *…and 17 more `imports` connection(s) not listed (lowest-degree first to go)*
+## Source Files
 
-### rationale_for
-- Parse HTML into a BeautifulSoup tree using the fast lxml parser. `EXTRACTED`
+- `scrapers/utilities/enmax_power.py`
+- `scrapers/utilities/maritime_electric.py`
+- `scrapers/utilities/medicine_hat.py`
+- `scrapers/utilities/penticton.py`
+- `scrapers/utilities/summerland.py`
+- `scrapers/utilities/summerside_electric.py`
+- `scrapers/utils/parsing.py`
 
-### references
-- BeautifulSoup `EXTRACTED`
+## Audit Trail
+
+- EXTRACTED: 224 (99%)
+- INFERRED: 2 (1%)
+- AMBIGUOUS: 0 (0%)
 
 ---
 

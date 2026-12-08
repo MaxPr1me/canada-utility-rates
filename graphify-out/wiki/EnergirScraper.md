@@ -1,10 +1,11 @@
 # EnergirScraper
 
-> 42 nodes
+> 46 nodes
 
 ## Key Concepts
 
 - **EnergirScraper** (27 connections) — `scrapers/utilities/energir.py`
+- **energir.py** (18 connections) — `scrapers/utilities/energir.py`
 - **date** (17 connections)
 - **._parse_stable_load()** (13 connections) — `scrapers/utilities/energir.py`
 - **._parse_d5()** (12 connections) — `scrapers/utilities/energir.py`
@@ -24,30 +25,32 @@
 - **.scrape()** (5 connections) — `scrapers/utilities/energir.py`
 - **._volume()** (5 connections) — `scrapers/utilities/energir.py`
 - **_quarter_end()** (5 connections) — `scrapers/utilities/energir.py`
+- **read_xlsx_tables()** (5 connections) — `scrapers/utils/parsing.py`
 - **._column_date()** (4 connections) — `scrapers/utilities/energir.py`
 - **._cst_price()** (4 connections) — `scrapers/utilities/energir.py`
 - **._long_date()** (4 connections) — `scrapers/utilities/energir.py`
-- **._seed_data()** (4 connections) — `scrapers/utilities/energir.py`
-- **_month()** (4 connections) — `scrapers/utilities/energir.py`
-- *... and 17 more nodes in this community*
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (10 shared connections)
-- [TariffRecord](TariffRecord.md) (9 shared connections)
-- [RateComponent](RateComponent.md) (6 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
+- [TariffRecord](TariffRecord.md) (11 shared connections)
+- [BaseScraper](BaseScraper.md) (9 shared connections)
+- [RateComponent](RateComponent.md) (7 shared connections)
+- [.fetch_page](fetch_page.md) (2 shared connections)
+- [parse_html](parse_html.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [YukonEnergyScraper](YukonEnergyScraper.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
+- [export_ontario_totals.py](export_ontario_totals.py.md) (1 shared connections)
+- [re](re.md) (1 shared connections)
 
 ## Source Files
 
 - `scrapers/utilities/energir.py`
+- `scrapers/utils/parsing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 127 (97%)
+- EXTRACTED: 142 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

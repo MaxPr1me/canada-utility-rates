@@ -1,10 +1,9 @@
 # ATCOGasScraper
 
-> 53 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **atco_gas.py** (34 connections) — `scrapers/utilities/atco_gas.py`
 - **ATCOGasScraper** (23 connections) — `scrapers/utilities/atco_gas.py`
 - **_date()** (15 connections) — `scrapers/utilities/atco_gas.py`
 - **._build()** (13 connections) — `scrapers/utilities/atco_gas.py`
@@ -18,7 +17,6 @@
 - **._uca_rate()** (8 connections) — `scrapers/utilities/atco_gas.py`
 - **._rider_table()** (7 connections) — `scrapers/utilities/atco_gas.py`
 - **._carbon()** (7 connections) — `scrapers/utilities/atco_gas.py`
-- **_flat()** (6 connections) — `scrapers/utilities/atco_gas.py`
 - **._rider_e()** (5 connections) — `scrapers/utilities/atco_gas.py`
 - **_amount()** (5 connections) — `scrapers/utilities/atco_gas.py`
 - **._pdf_pages()** (5 connections) — `scrapers/utilities/atco_gas.py`
@@ -27,22 +25,22 @@
 - **RiderTable** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **._seed_data()** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **._today()** (4 connections) — `scrapers/utilities/atco_gas.py`
-- **_soup_text()** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **ClassSpec** (3 connections) — `scrapers/utilities/atco_gas.py`
-- *... and 28 more nodes in this community*
+- **Commodity** (3 connections) — `scrapers/utilities/atco_gas.py`
+- **DeemedValue** (3 connections) — `scrapers/utilities/atco_gas.py`
+- **RiderRow** (3 connections) — `scrapers/utilities/atco_gas.py`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (14 shared connections)
+- [BaseScraper](BaseScraper.md) (23 shared connections)
 - [TariffRecord](TariffRecord.md) (7 shared connections)
-- [DocumentPage](DocumentPage.md) (5 shared connections)
-- [RateComponent](RateComponent.md) (5 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
-- [re](re.md) (2 shared connections)
+- [DocumentPage](DocumentPage.md) (4 shared connections)
+- [RateComponent](RateComponent.md) (4 shared connections)
+- [parse_html](parse_html.md) (3 shared connections)
+- [.fetch_page](fetch_page.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [YukonEnergyScraper](YukonEnergyScraper.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
-- [json](json.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 155 (98%)
+- EXTRACTED: 134 (98%)
 - INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 

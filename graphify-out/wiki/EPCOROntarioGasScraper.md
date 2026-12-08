@@ -33,15 +33,16 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (13 shared connections)
+- [BaseScraper](BaseScraper.md) (9 shared connections)
 - [re](re.md) (9 shared connections)
 - [TariffRecord](TariffRecord.md) (5 shared connections)
 - [RateComponent](RateComponent.md) (5 shared connections)
+- [parse_html](parse_html.md) (4 shared connections)
 - [DocumentPage](DocumentPage.md) (3 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (3 shared connections)
+- [.fetch_page](fetch_page.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
-- [NBPowerScraper](NBPowerScraper.md) (1 shared connections)
+- [export_ontario_totals.py](export_ontario_totals.py.md) (1 shared connections)
 
 ## Source Files
 

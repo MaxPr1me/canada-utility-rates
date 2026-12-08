@@ -33,17 +33,15 @@
 
 ## Relationships
 
-- [representative_models.py](representative_models.py.md) (33 shared connections)
-- [Any](Any.md) (14 shared connections)
+- [representative_models.py](representative_models.py.md) (36 shared connections)
+- [Any](Any.md) (13 shared connections)
 - [spark_gap.py](spark_gap.py.md) (5 shared connections)
-- [_energy_estimate](_energy_estimate.md) (2 shared connections)
+- [.price_fuel](price_fuel.md) (2 shared connections)
 - [_price](_price.md) (2 shared connections)
-- [.price_fuel](price_fuel.md) (1 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
 - [market_pricing.py](market_pricing.py.md) (1 shared connections)
 - [re](re.md) (1 shared connections)
-- [json](json.md) (1 shared connections)
-- [_method_text](_method_text.md) (1 shared connections)
+- [write_spark_gap](write_spark_gap.md) (1 shared connections)
+- [_energy_tier_scale](_energy_tier_scale.md) (1 shared connections)
 
 ## Source Files
 

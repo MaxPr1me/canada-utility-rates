@@ -4,14 +4,14 @@
 
 ## Key Concepts
 
-- **json** (84 connections)
-- **fetch_heating_oil.py** (21 connections) — `scripts/fetch_heating_oil.py`
+- **fetch_heating_oil.py** (24 connections) — `scripts/fetch_heating_oil.py`
 - **refresh()** (11 connections) — `scripts/fetch_heating_oil.py`
-- **_digest()** (6 connections) — `pipeline/archetype_costs.py`
+- **time** (7 connections)
 - **merge()** (6 connections) — `scripts/fetch_heating_oil.py`
 - **parse()** (6 connections) — `scripts/fetch_heating_oil.py`
 - **download()** (5 connections) — `scripts/fetch_heating_oil.py`
 - **write()** (5 connections) — `scripts/fetch_heating_oil.py`
+- **http_get()** (5 connections) — `scripts/generate_market_pricing.py`
 - **RevisionError** (4 connections) — `scripts/fetch_heating_oil.py`
 - **main()** (4 connections) — `scripts/fetch_heating_oil.py`
 - **Any** (3 connections)
@@ -27,28 +27,25 @@
 
 ## Relationships
 
-- [run_scrape.py](run_scrape.py.md) (12 shared connections)
-- [write_spark_gap](write_spark_gap.md) (10 shared connections)
+- [os](os.md) (7 shared connections)
 - [BaseScraper](BaseScraper.md) (5 shared connections)
-- [market_pricing.py](market_pricing.py.md) (5 shared connections)
-- [export_packages.py](export_packages.py.md) (5 shared connections)
-- [graphify_hook.py](graphify_hook.py.md) (5 shared connections)
-- [os](os.md) (4 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (4 shared connections)
-- [export_json.py](export_json.py.md) (4 shared connections)
-- [representative_models.py](representative_models.py.md) (4 shared connections)
-- [check_db_history.py](check_db_history.py.md) (4 shared connections)
-- [build_archetype_costs](build_archetype_costs.md) (3 shared connections)
+- [argparse](argparse.md) (4 shared connections)
+- [write_spark_gap](write_spark_gap.md) (4 shared connections)
+- [market_pricing.py](market_pricing.py.md) (3 shared connections)
+- [_actual_rates](_actual_rates.md) (3 shared connections)
+- [re](re.md) (2 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (2 shared connections)
+- [_yearly_files](_yearly_files.md) (1 shared connections)
 
 ## Source Files
 
-- `pipeline/archetype_costs.py`
 - `scripts/fetch_heating_oil.py`
+- `scripts/generate_market_pricing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 134 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 60 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

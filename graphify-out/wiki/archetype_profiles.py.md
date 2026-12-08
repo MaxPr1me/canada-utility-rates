@@ -1,11 +1,10 @@
 # archetype_profiles.py
 
-> 33 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **archetype_profiles.py** (33 connections) — `pipeline/archetype_profiles.py`
-- **ArchetypeSet** (9 connections) — `pipeline/archetype_profiles.py`
 - **_run()** (9 connections) — `pipeline/archetype_profiles.py`
 - **load_archetypes()** (8 connections) — `pipeline/archetype_profiles.py`
 - **_calendar()** (7 connections) — `pipeline/archetype_profiles.py`
@@ -27,24 +26,25 @@
 - **functools** (2 connections)
 - **ValueError** (1 connections)
 - **Simulated building archetypes: read, validate and summarize the owner's BTAP…** (1 connections) — `pipeline/archetype_profiles.py`
-- **Validated runs plus the reasons any run was left out.** (1 connections) — `pipeline/archetype_profiles.py`
 - **Local prevailing time of a local-standard-time moment, with today's daylight…** (1 connections) — `pipeline/archetype_profiles.py`
-- *... and 8 more nodes in this community*
+- **The moment whose month, day type and hour give a local-standard-time step's…** (1 connections) — `pipeline/archetype_profiles.py`
+- **Per-step labels, calendar months and market-bin keys, shared by every run (all…** (1 connections) — `pipeline/archetype_profiles.py`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [build_archetype_costs](build_archetype_costs.md) (5 shared connections)
+- [representative_models.py](representative_models.py.md) (8 shared connections)
 - [market_pricing.py](market_pricing.py.md) (5 shared connections)
 - [holiday_dates](holiday_dates.md) (4 shared connections)
-- [representative_models.py](representative_models.py.md) (3 shared connections)
-- [_energy_estimate](_energy_estimate.md) (3 shared connections)
 - [ArchetypeRun](ArchetypeRun.md) (3 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (2 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (2 shared connections)
+- [export_ontario_totals.py](export_ontario_totals.py.md) (2 shared connections)
 - [BaseScraper](BaseScraper.md) (2 shared connections)
 - [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
 - [.price_fuel](price_fuel.md) (1 shared connections)
-- [os](os.md) (1 shared connections)
-- [json](json.md) (1 shared connections)
+- [graphify_hook.py](graphify_hook.py.md) (1 shared connections)
+- [write_spark_gap](write_spark_gap.md) (1 shared connections)
+- [argparse](argparse.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 90 (99%)
+- EXTRACTED: 84 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

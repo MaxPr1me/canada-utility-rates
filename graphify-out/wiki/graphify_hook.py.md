@@ -1,11 +1,12 @@
 # graphify_hook.py
 
-> 73 nodes
+> 75 nodes
 
 ## Key Concepts
 
 - **graphify_hook.py** (50 connections) — `scripts/graphify_hook.py`
 - **Path** (29 connections)
+- **hashlib** (29 connections)
 - **HookError** (17 connections) — `scripts/graphify_hook.py`
 - **refresh()** (15 connections) — `scripts/graphify_hook.py`
 - **status()** (14 connections) — `scripts/graphify_hook.py`
@@ -28,25 +29,31 @@
 - **working_changes()** (7 connections) — `scripts/graphify_hook.py`
 - **callflow_sections()** (6 connections) — `scripts/graphify_hook.py`
 - **existing_hook()** (6 connections) — `scripts/graphify_hook.py`
-- **graph_summary()** (6 connections) — `scripts/graphify_hook.py`
-- *... and 48 more nodes in this community*
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [os](os.md) (8 shared connections)
-- [json](json.md) (5 shared connections)
+- [os](os.md) (7 shared connections)
+- [export_packages.py](export_packages.py.md) (6 shared connections)
+- [BaseScraper](BaseScraper.md) (5 shared connections)
+- [write_spark_gap](write_spark_gap.md) (5 shared connections)
 - [re](re.md) (4 shared connections)
-- [run_scrape.py](run_scrape.py.md) (4 shared connections)
-- [export_packages.py](export_packages.py.md) (2 shared connections)
-- [BaseScraper](BaseScraper.md) (1 shared connections)
+- [argparse](argparse.md) (4 shared connections)
+- [check_db_history.py](check_db_history.py.md) (3 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (2 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
+- [run_scrape.py](run_scrape.py.md) (2 shared connections)
+- [export_ontario_totals.py](export_ontario_totals.py.md) (2 shared connections)
+- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (2 shared connections)
 
 ## Source Files
 
+- `scrapers/utils/parsing.py`
 - `scripts/graphify_hook.py`
 
 ## Audit Trail
 
-- EXTRACTED: 212 (99%)
+- EXTRACTED: 237 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

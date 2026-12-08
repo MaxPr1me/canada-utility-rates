@@ -1,6 +1,6 @@
 # nl_hydro.py
 
-> 48 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **_flat()** (12 connections) — `scrapers/utilities/nl_hydro.py`
 - **.parse_schedule_pages()** (11 connections) — `scrapers/utilities/nl_hydro.py`
 - **._published_sections()** (11 connections) — `scrapers/utilities/nl_hydro.py`
+- **._try_live_scrape()** (11 connections) — `scrapers/utilities/nl_hydro.py`
 - **._parse_island_industrial()** (10 connections) — `scrapers/utilities/nl_hydro.py`
 - **._parse_island_nonfirm()** (10 connections) — `scrapers/utilities/nl_hydro.py`
 - **_energy_components()** (10 connections) — `scrapers/utilities/nl_hydro.py`
@@ -28,19 +29,18 @@
 - **._audit_island_industrial_other()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **_option_components()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **_verify_nonfirm_formula()** (7 connections) — `scrapers/utilities/nl_hydro.py`
-- **_energy_rows()** (6 connections) — `scrapers/utilities/nl_hydro.py`
-- *... and 23 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
+- [TariffRecord](TariffRecord.md) (16 shared connections)
 - [re](re.md) (15 shared connections)
 - [RateComponent](RateComponent.md) (14 shared connections)
+- [BaseScraper](BaseScraper.md) (13 shared connections)
 - [DocumentPage](DocumentPage.md) (13 shared connections)
-- [BaseScraper](BaseScraper.md) (11 shared connections)
-- [TariffRecord](TariffRecord.md) (11 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (4 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (3 shared connections)
-- [YukonEnergyScraper](YukonEnergyScraper.md) (2 shared connections)
+- [.fetch_page](fetch_page.md) (4 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (2 shared connections)
+- [parse_html](parse_html.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
@@ -49,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 206 (99%)
+- EXTRACTED: 218 (99%)
 - INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 

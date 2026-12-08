@@ -33,15 +33,16 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (11 shared connections)
+- [BaseScraper](BaseScraper.md) (8 shared connections)
 - [re](re.md) (7 shared connections)
 - [ATCOElectricScraper](ATCOElectricScraper.md) (6 shared connections)
 - [DocumentPage](DocumentPage.md) (4 shared connections)
 - [RateComponent](RateComponent.md) (3 shared connections)
 - [TariffRecord](TariffRecord.md) (3 shared connections)
+- [parse_html](parse_html.md) (3 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
 - [graphify_hook.py](graphify_hook.py.md) (1 shared connections)
-- [json](json.md) (1 shared connections)
+- [write_spark_gap](write_spark_gap.md) (1 shared connections)
 
 ## Source Files
 

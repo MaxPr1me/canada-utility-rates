@@ -1,6 +1,6 @@
 # spark_gap.py
 
-> 66 nodes
+> 67 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **gas_levels()** (4 connections) — `pipeline/spark_gap.py`
 - **heating_value()** (4 connections) — `pipeline/spark_gap.py`
 - **_models()** (4 connections) — `pipeline/spark_gap.py`
-- *... and 41 more nodes in this community*
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [write_spark_gap](write_spark_gap.md) (12 shared connections)
+- [write_spark_gap](write_spark_gap.md) (13 shared connections)
 - [_build_model](_build_model.md) (5 shared connections)
-- [Any](Any.md) (5 shared connections)
 - [representative_models.py](representative_models.py.md) (5 shared connections)
 - [market_pricing.py](market_pricing.py.md) (4 shared connections)
+- [argparse](argparse.md) (4 shared connections)
 - [re](re.md) (3 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (3 shared connections)
-- [run_scrape.py](run_scrape.py.md) (3 shared connections)
+- [Any](Any.md) (3 shared connections)
+- [main](main.md) (3 shared connections)
 - [BaseScraper](BaseScraper.md) (3 shared connections)
-- [main](main.md) (1 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
+- [percentage_riders_config](percentage_riders_config.md) (1 shared connections)
+- [_energy_tier_scale](_energy_tier_scale.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 183 (100%)
+- EXTRACTED: 184 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

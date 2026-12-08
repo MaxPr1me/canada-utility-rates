@@ -33,12 +33,13 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (13 shared connections)
 - [re](re.md) (9 shared connections)
+- [BaseScraper](BaseScraper.md) (8 shared connections)
 - [DocumentPage](DocumentPage.md) (7 shared connections)
 - [TariffRecord](TariffRecord.md) (5 shared connections)
+- [parse_html](parse_html.md) (5 shared connections)
 - [RateComponent](RateComponent.md) (4 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
+- [.fetch_page](fetch_page.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 

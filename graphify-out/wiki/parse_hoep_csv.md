@@ -18,12 +18,10 @@
 
 ## Relationships
 
-- [generate_market_pricing.py](generate_market_pricing.py.md) (12 shared connections)
-- [_actual_rates](_actual_rates.md) (8 shared connections)
+- [_actual_rates](_actual_rates.md) (20 shared connections)
 - [_yearly_files](_yearly_files.md) (3 shared connections)
 - [market_pricing.py](market_pricing.py.md) (2 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
-- [BaseScraper](BaseScraper.md) (1 shared connections)
+- [export_ontario_totals.py](export_ontario_totals.py.md) (2 shared connections)
 
 ## Source Files
 

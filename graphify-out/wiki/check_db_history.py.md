@@ -33,10 +33,10 @@
 
 ## Relationships
 
-- [run_scrape.py](run_scrape.py.md) (6 shared connections)
-- [os](os.md) (4 shared connections)
-- [json](json.md) (4 shared connections)
-- [export_json.py](export_json.py.md) (1 shared connections)
+- [argparse](argparse.md) (7 shared connections)
+- [write_spark_gap](write_spark_gap.md) (4 shared connections)
+- [graphify_hook.py](graphify_hook.py.md) (3 shared connections)
+- [os](os.md) (1 shared connections)
 - [BaseScraper](BaseScraper.md) (1 shared connections)
 
 ## Source Files
