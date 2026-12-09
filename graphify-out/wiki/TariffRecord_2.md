@@ -1,6 +1,6 @@
 # TariffRecord
 
-> God node · 424 connections · `scrapers/base.py`
+> God node · 425 connections · `scrapers/base.py`
 
 **Community:** [TariffRecord](TariffRecord.md)
 
@@ -38,7 +38,7 @@
 - [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
 - [fortisbc_electric.py](fortisbc_electric.py.md) `EXTRACTED`
 - [ntpc.py](ntpc.py.md) `EXTRACTED`
-- [ontario_ldc.py](ontario_ldc.py.md) `EXTRACTED`
+- ontario_ldc.py `EXTRACTED`
 - [run_scrape.py](run_scrape.py.md) `EXTRACTED`
 - [fortisalberta.py](fortisalberta.py.md) `EXTRACTED`
 - epcor_gas_ontario.py `EXTRACTED`
@@ -68,9 +68,9 @@
 - ._pdf_records() `EXTRACTED`
 - ._parse_building_extras() `EXTRACTED`
 - ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
 - ._schedule_record() `EXTRACTED`
 - ._build_egd_contract() `EXTRACTED`
-- ._try_live_scrape() `EXTRACTED`
 - ._build_m4() `EXTRACTED`
 - ._build_un_contract() `EXTRACTED`
 - ._try_live_scrape() `EXTRACTED`
@@ -79,7 +79,7 @@
 - ._build_m5() `EXTRACTED`
 - ._try_live_scrape() `EXTRACTED`
 - .parse_documents() `EXTRACTED`
-- *…and 249 more `references` connection(s) not listed (lowest-degree first to go)*
+- *…and 250 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ### uses
 - [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) `INFERRED`

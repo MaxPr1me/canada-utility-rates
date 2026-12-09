@@ -1,16 +1,16 @@
 # app.js
 
-> 107 nodes
+> 115 nodes
 
 ## Key Concepts
 
-- **app.js** (106 connections) — `site/js/app.js`
+- **app.js** (114 connections) — `site/js/app.js`
 - **renderRollingMethodology()** (26 connections) — `site/js/app.js`
 - **renderMarketPricing()** (17 connections) — `site/js/app.js`
+- **marketEl()** (16 connections) — `site/js/app.js`
 - **renderAlbertaMarket()** (16 connections) — `site/js/app.js`
-- **marketEl()** (15 connections) — `site/js/app.js`
-- **showModal()** (13 connections) — `site/js/app.js`
-- **renderMarketHeatmap()** (12 connections) — `site/js/app.js`
+- **showModal()** (15 connections) — `site/js/app.js`
+- **renderMarketHeatmap()** (14 connections) — `site/js/app.js`
 - **renderMarketMethodology()** (12 connections) — `site/js/app.js`
 - **renderRates()** (12 connections) — `site/js/app.js`
 - **formatMonthKey()** (10 connections) — `site/js/app.js`
@@ -27,9 +27,9 @@
 - **capitalize()** (7 connections) — `site/js/app.js`
 - **endedBadge()** (7 connections) — `site/js/app.js`
 - **formatCount()** (7 connections) — `site/js/app.js`
+- **initMultiSelects()** (7 connections) — `site/js/app.js`
 - **renderHeatmapBasis()** (7 connections) — `site/js/app.js`
-- **renderRollingHeadline()** (7 connections) — `site/js/app.js`
-- *... and 82 more nodes in this community*
+- *... and 90 more nodes in this community*
 
 ## Relationships
 
@@ -41,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 333 (98%)
+- EXTRACTED: 353 (98%)
 - INFERRED: 6 (2%)
 - AMBIGUOUS: 0 (0%)
 

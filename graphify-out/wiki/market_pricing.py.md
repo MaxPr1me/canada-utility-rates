@@ -1,9 +1,10 @@
 # market_pricing.py
 
-> 23 nodes
+> 24 nodes
 
 ## Key Concepts
 
+- **math** (47 connections)
 - **market_pricing.py** (19 connections) — `scrapers/utils/market_pricing.py`
 - **historical_market_price()** (12 connections) — `scrapers/utils/market_pricing.py`
 - **load_shape_price()** (12 connections) — `scrapers/utils/market_pricing.py`
@@ -30,15 +31,18 @@
 
 ## Relationships
 
-- [generate_market_pricing.py](generate_market_pricing.py.md) (5 shared connections)
-- [json](json.md) (4 shared connections)
-- [_build_model](_build_model.md) (4 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (3 shared connections)
+- [representative_models.py](representative_models.py.md) (7 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (7 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (6 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (5 shared connections)
+- [math](math.md) (5 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (4 shared connections)
+- [argparse](argparse.md) (4 shared connections)
+- [spark_gap.py](spark_gap.py.md) (4 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (3 shared connections)
 - [re](re.md) (2 shared connections)
-- [BaseScraper](BaseScraper.md) (2 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
-- [math](math.md) (1 shared connections)
-- [argparse](argparse.md) (1 shared connections)
+- [export_packages.py](export_packages.py.md) (2 shared connections)
 
 ## Source Files
 
@@ -46,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 59 (100%)
+- EXTRACTED: 101 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

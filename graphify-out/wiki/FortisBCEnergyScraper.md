@@ -33,10 +33,11 @@
 
 ## Relationships
 
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (12 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (12 shared connections)
 - [TariffRecord](TariffRecord.md) (10 shared connections)
-- [BaseScraper](BaseScraper.md) (5 shared connections)
 - [.fetch_page](fetch_page.md) (5 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
+- [parse_html](parse_html.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files

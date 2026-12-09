@@ -33,13 +33,13 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (10 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (9 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (9 shared connections)
+- [BaseScraper](BaseScraper.md) (9 shared connections)
 - [re](re.md) (7 shared connections)
 - [FortisAlbertaScraper](FortisAlbertaScraper.md) (6 shared connections)
-- [DocumentPage](DocumentPage.md) (4 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (4 shared connections)
 - [TariffRecord](TariffRecord.md) (3 shared connections)
-- [new_westminster.py](new_westminster.py.md) (1 shared connections)
+- [parse_html](parse_html.md) (2 shared connections)
 
 ## Source Files
 

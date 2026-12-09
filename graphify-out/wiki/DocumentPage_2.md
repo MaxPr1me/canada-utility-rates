@@ -2,7 +2,7 @@
 
 > God node · 241 connections · `scrapers/utils/parsing.py`
 
-**Community:** [DocumentPage](DocumentPage.md)
+**Community:** [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md)
 
 ## Connections by Relation
 
@@ -38,7 +38,7 @@
 - [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
 - yukon_energy.py `EXTRACTED`
 - [grand_forks.py](grand_forks.py.md) `EXTRACTED`
-- [medicine_hat.py](medicine_hat.py.md) `EXTRACTED`
+- medicine_hat.py `EXTRACTED`
 - *…and 12 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ### method

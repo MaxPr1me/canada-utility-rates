@@ -30,11 +30,12 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (10 shared connections)
+- [BaseScraper](BaseScraper.md) (9 shared connections)
 - [re](re.md) (4 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (4 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (4 shared connections)
 - [ManitobaHydroScraper](ManitobaHydroScraper.md) (4 shared connections)
 - [TariffRecord](TariffRecord.md) (4 shared connections)
+- [parse_html](parse_html.md) (1 shared connections)
 
 ## Source Files
 

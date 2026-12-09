@@ -1,6 +1,6 @@
 # re
 
-> 30 nodes
+> 31 nodes
 
 ## Key Concepts
 
@@ -20,6 +20,7 @@
 - **_billing_demand_rules()** (4 connections) — `scrapers/utilities/atco_electric.py`
 - **_footer_date()** (4 connections) — `scrapers/utilities/atco_electric.py`
 - **_parse_cells()** (4 connections) — `scrapers/utilities/atco_electric.py`
+- **_schedule_pages()** (4 connections) — `scrapers/utilities/atco_electric.py`
 - **_tou_hours()** (4 connections) — `scrapers/utilities/atco_electric.py`
 - **_Column** (3 connections) — `scrapers/utilities/atco_electric.py`
 - **_iso()** (3 connections) — `scrapers/utilities/atco_electric.py`
@@ -28,20 +29,18 @@
 - **Any** (2 connections)
 - **Exception** (1 connections)
 - **atco_electric.py -- Scraper for ATCO Electric distribution rates (Alberta).…** (1 connections) — `scrapers/utilities/atco_electric.py`
-- **A class or rider cannot be proven complete and current from the official…** (1 connections) — `scrapers/utilities/atco_electric.py`
-- *... and 5 more nodes in this community*
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (10 shared connections)
+- [BaseScraper](BaseScraper.md) (9 shared connections)
 - [re](re.md) (7 shared connections)
-- [ATCOElectricScraper](ATCOElectricScraper.md) (5 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (3 shared connections)
-- [DocumentPage](DocumentPage.md) (3 shared connections)
+- [ATCOElectricScraper](ATCOElectricScraper.md) (6 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (4 shared connections)
+- [parse_html](parse_html.md) (4 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (3 shared connections)
 - [TariffRecord](TariffRecord.md) (3 shared connections)
-- [medicine_hat.py](medicine_hat.py.md) (2 shared connections)
-- [json](json.md) (1 shared connections)
-- [new_westminster.py](new_westminster.py.md) (1 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 97 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 99 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

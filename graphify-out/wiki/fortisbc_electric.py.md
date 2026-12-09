@@ -1,6 +1,6 @@
 # fortisbc_electric.py
 
-> 48 nodes
+> 50 nodes
 
 ## Key Concepts
 
@@ -29,25 +29,26 @@
 - **_parse_residential()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_small_commercial()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_small_commercial_record()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
-- *... and 23 more nodes in this community*
+- *... and 25 more nodes in this community*
 
 ## Relationships
 
-- [DocumentPage](DocumentPage.md) (25 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (21 shared connections)
+- [re](re.md) (17 shared connections)
 - [TariffRecord](TariffRecord.md) (17 shared connections)
-- [re](re.md) (16 shared connections)
-- [BaseScraper](BaseScraper.md) (9 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (8 shared connections)
-- [io](io.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (11 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (8 shared connections)
+- [FortisBCElectricScraper](FortisBCElectricScraper.md) (4 shared connections)
 
 ## Source Files
 
 - `scrapers/utilities/fortisbc_electric.py`
+- `scrapers/utils/parsing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 204 (80%)
-- INFERRED: 50 (20%)
+- EXTRACTED: 208 (81%)
+- INFERRED: 50 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

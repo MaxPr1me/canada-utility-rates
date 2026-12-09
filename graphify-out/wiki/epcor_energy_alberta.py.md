@@ -1,6 +1,6 @@
 # epcor_energy_alberta.py
 
-> 73 nodes
+> 71 nodes
 
 ## Key Concepts
 
@@ -29,21 +29,21 @@
 - **uca_detail()** (10 connections) — `scrapers/utils/alberta_rolr.py`
 - **parse_ders_page()** (9 connections) — `scrapers/utilities/direct_energy_regulated.py`
 - **_parse_uca_grid()** (8 connections) — `scrapers/utils/alberta_rolr.py`
-- *... and 48 more nodes in this community*
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (31 shared connections)
-- [re](re.md) (15 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (8 shared connections)
+- [BaseScraper](BaseScraper.md) (25 shared connections)
+- [re](re.md) (14 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (8 shared connections)
 - [TariffRecord](TariffRecord.md) (8 shared connections)
-- [.__init__](__init__.md) (5 shared connections)
-- [ENMAXEnergyScraper](ENMAXEnergyScraper.md) (4 shared connections)
-- [DocumentPage](DocumentPage.md) (4 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
+- [parse_html](parse_html.md) (8 shared connections)
+- [.__init__](__init__.md) (4 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (4 shared connections)
+- [EPCOREnergyAlbertaScraper](EPCOREnergyAlbertaScraper.md) (4 shared connections)
 - [DirectEnergyRegulatedScraper](DirectEnergyRegulatedScraper.md) (3 shared connections)
-- [json](json.md) (2 shared connections)
-- [new_westminster.py](new_westminster.py.md) (1 shared connections)
+- [aeso.py](aeso.py.md) (3 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
 
 ## Source Files
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 295 (96%)
+- EXTRACTED: 291 (96%)
 - INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 

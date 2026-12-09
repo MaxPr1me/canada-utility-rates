@@ -1,6 +1,6 @@
 # grand_forks.py
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **_prices()** (4 connections) — `scrapers/utilities/grand_forks.py`
 - **Pattern** (4 connections)
 - **_iso()** (3 connections) — `scrapers/utilities/grand_forks.py`
-- **comp()** (2 connections) — `scrapers/utilities/grand_forks.py`
 - **requests_exceptions** (2 connections)
 - **date** (1 connections)
 - **grand_forks.py — Scraper for the City of Grand Forks electrical utility…** (1 connections) — `scrapers/utilities/grand_forks.py`
@@ -27,14 +26,14 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (9 shared connections)
+- [BaseScraper](BaseScraper.md) (8 shared connections)
 - [.fetch_page](fetch_page.md) (7 shared connections)
 - [re](re.md) (6 shared connections)
-- [DocumentPage](DocumentPage.md) (4 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (3 shared connections)
-- [json](json.md) (2 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (4 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (3 shared connections)
+- [parse_html](parse_html.md) (2 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
 - [TariffRecord](TariffRecord.md) (2 shared connections)
-- [new_westminster.py](new_westminster.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (95%)
+- EXTRACTED: 56 (95%)
 - INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 

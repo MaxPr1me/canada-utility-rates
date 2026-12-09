@@ -1,6 +1,6 @@
 # ntpc.py
 
-> 58 nodes
+> 59 nodes
 
 ## Key Concepts
 
@@ -29,21 +29,20 @@
 - **parse_tpsp()** (6 connections) — `scrapers/utilities/ntpc.py`
 - **_ResidentialPage** (5 connections) — `scrapers/utilities/ntpc.py`
 - **_schedule_component()** (5 connections) — `scrapers/utilities/ntpc.py`
-- *... and 33 more nodes in this community*
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (12 shared connections)
+- [BaseScraper](BaseScraper.md) (13 shared connections)
 - [re](re.md) (12 shared connections)
 - [TariffRecord](TariffRecord.md) (9 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (7 shared connections)
-- [DocumentPage](DocumentPage.md) (6 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (7 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (6 shared connections)
 - [.fetch_page](fetch_page.md) (4 shared connections)
 - [run_scrape.py](run_scrape.py.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 - [YukonEnergyScraper](YukonEnergyScraper.md) (1 shared connections)
 - [extract_effective_date](extract_effective_date.md) (1 shared connections)
-- [new_westminster.py](new_westminster.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 176 (96%)
+- EXTRACTED: 178 (96%)
 - INFERRED: 8 (4%)
 - AMBIGUOUS: 0 (0%)
 

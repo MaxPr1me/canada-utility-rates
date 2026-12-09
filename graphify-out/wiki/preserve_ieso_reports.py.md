@@ -33,12 +33,13 @@
 
 ## Relationships
 
-- [hashlib](hashlib.md) (5 shared connections)
 - [argparse](argparse.md) (4 shared connections)
+- [hashlib](hashlib.md) (3 shared connections)
+- [check_db_history.py](check_db_history.py.md) (2 shared connections)
 - [export_packages.py](export_packages.py.md) (2 shared connections)
-- [ReportSource](ReportSource.md) (1 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
 - [io](io.md) (1 shared connections)
-- [json](json.md) (1 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (1 shared connections)
 - [re](re.md) (1 shared connections)
 - [BaseScraper](BaseScraper.md) (1 shared connections)
 

@@ -36,13 +36,12 @@
 - [BaseScraper](BaseScraper.md) (11 shared connections)
 - [re](re.md) (8 shared connections)
 - [TariffRecord](TariffRecord.md) (5 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (4 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (4 shared connections)
+- [parse_html](parse_html.md) (3 shared connections)
 - [.fetch_page](fetch_page.md) (3 shared connections)
-- [DocumentPage](DocumentPage.md) (2 shared connections)
-- [json](json.md) (2 shared connections)
-- [io](io.md) (2 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (2 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [new_westminster.py](new_westminster.py.md) (1 shared connections)
 
 ## Source Files
 

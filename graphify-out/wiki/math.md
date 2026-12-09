@@ -1,12 +1,13 @@
 # math
 
-> 46 nodes
+> 47 nodes
 
 ## Key Concepts
 
 - **archetype_profiles.py** (33 connections) — `pipeline/archetype_profiles.py`
-- **_energy_estimate()** (11 connections) — `pipeline/representative_models.py`
+- **ArchetypeSet** (9 connections) — `pipeline/archetype_profiles.py`
 - **_run()** (9 connections) — `pipeline/archetype_profiles.py`
+- **archetype_fingerprint()** (9 connections) — `pipeline/archetype_profiles.py`
 - **load_archetypes()** (8 connections) — `pipeline/archetype_profiles.py`
 - **_calendar()** (7 connections) — `pipeline/archetype_profiles.py`
 - **read_timestep()** (7 connections) — `pipeline/archetype_profiles.py`
@@ -22,35 +23,31 @@
 - **holiday_date()** (5 connections) — `pipeline/archetype_profiles.py`
 - **read_workbook()** (5 connections) — `pipeline/archetype_profiles.py`
 - **ArchetypeDataError** (4 connections) — `pipeline/archetype_profiles.py`
-- **_archetype_set()** (4 connections) — `pipeline/representative_models.py`
 - **_easter()** (4 connections) — `pipeline/archetype_profiles.py`
 - **_nth_sunday()** (4 connections) — `pipeline/archetype_profiles.py`
 - **Path** (4 connections)
 - **_number()** (3 connections) — `pipeline/archetype_profiles.py`
 - **_step_starts()** (3 connections) — `pipeline/archetype_profiles.py`
 - **date** (3 connections)
-- *... and 21 more nodes in this community*
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [build_archetype_costs](build_archetype_costs.md) (8 shared connections)
-- [_build_model](_build_model.md) (7 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (7 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (6 shared connections)
-- [Any](Any.md) (2 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (12 shared connections)
+- [representative_models.py](representative_models.py.md) (6 shared connections)
+- [market_pricing.py](market_pricing.py.md) (5 shared connections)
+- [build_models](build_models.md) (3 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
+- [check_db_history.py](check_db_history.py.md) (2 shared connections)
 - [build_alberta_market.py](build_alberta_market.py.md) (2 shared connections)
-- [json](json.md) (2 shared connections)
 - [BaseScraper](BaseScraper.md) (2 shared connections)
 - [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
-- [market_pricing.py](market_pricing.py.md) (1 shared connections)
-- [hashlib](hashlib.md) (1 shared connections)
 - [argparse](argparse.md) (1 shared connections)
 
 ## Source Files
 
 - `pipeline/archetype_costs.py`
 - `pipeline/archetype_profiles.py`
-- `pipeline/representative_models.py`
 
 ## Audit Trail
 

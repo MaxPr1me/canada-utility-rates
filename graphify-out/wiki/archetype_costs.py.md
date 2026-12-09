@@ -1,60 +1,61 @@
 # archetype_costs.py
 
-> 51 nodes
+> 83 nodes
 
 ## Key Concepts
 
 - **archetype_costs.py** (59 connections) — `pipeline/archetype_costs.py`
 - **ArchetypeRun** (20 connections) — `pipeline/archetype_profiles.py`
 - **.price_fuel()** (20 connections) — `pipeline/archetype_costs.py`
+- **build_archetype_costs()** (16 connections) — `pipeline/archetype_costs.py`
 - **price_electricity()** (15 connections) — `pipeline/archetype_costs.py`
 - **price_run()** (15 connections) — `pipeline/archetype_costs.py`
+- **write_archetype_costs()** (15 connections) — `pipeline/archetype_costs.py`
 - **_Fail** (12 connections) — `pipeline/archetype_costs.py`
 - **Pricer** (12 connections) — `pipeline/archetype_costs.py`
+- **config_problems()** (12 connections) — `pipeline/archetype_costs.py`
+- **main()** (12 connections) — `pipeline/archetype_costs.py`
 - **price_gas()** (12 connections) — `pipeline/archetype_costs.py`
+- **load_crosswalk()** (11 connections) — `pipeline/representative_models.py`
+- **load_json()** (9 connections) — `pipeline/archetype_costs.py`
+- **archetype_costs_problems()** (9 connections) — `pipeline/archetype_costs.py`
 - **toronto_class()** (9 connections) — `pipeline/archetype_costs.py`
+- **Any** (9 connections)
 - **.average_monthly_peak_kw()** (7 connections) — `pipeline/archetype_profiles.py`
+- **load_config()** (7 connections) — `pipeline/archetype_costs.py`
 - **_norm()** (7 connections) — `pipeline/archetype_costs.py`
 - **_check_demand_wording()** (6 connections) — `pipeline/archetype_costs.py`
+- **_digest()** (6 connections) — `pipeline/archetype_costs.py`
 - **enmax_class()** (6 connections) — `pipeline/archetype_costs.py`
 - **_fuel_out()** (6 connections) — `pipeline/archetype_costs.py`
-- **_wording()** (6 connections) — `pipeline/archetype_costs.py`
-- **._check_periods()** (5 connections) — `pipeline/archetype_costs.py`
-- **.annual_gas_gj()** (4 connections) — `pipeline/archetype_profiles.py`
-- **.annual_kwh()** (4 connections) — `pipeline/archetype_profiles.py`
-- **.kwh_per_kw()** (4 connections) — `pipeline/archetype_profiles.py`
-- **_effective()** (4 connections) — `pipeline/archetype_costs.py`
-- **_loss_factor()** (4 connections) — `pipeline/archetype_costs.py`
-- **_not_computable()** (4 connections) — `pipeline/archetype_costs.py`
-- **._parts()** (4 connections) — `pipeline/archetype_costs.py`
-- **simulation_links()** (4 connections) — `pipeline/archetype_costs.py`
-- **.average_monthly_kwh()** (3 connections) — `pipeline/archetype_profiles.py`
-- *... and 26 more nodes in this community*
+- **stale_reviews()** (6 connections) — `pipeline/archetype_costs.py`
+- *... and 58 more nodes in this community*
 
 ## Relationships
 
-- [build_archetype_costs](build_archetype_costs.md) (16 shared connections)
-- [math](math.md) (7 shared connections)
-- [json](json.md) (7 shared connections)
+- [math](math.md) (12 shared connections)
+- [write_spark_gap](write_spark_gap.md) (11 shared connections)
+- [market_pricing.py](market_pricing.py.md) (7 shared connections)
+- [argparse](argparse.md) (7 shared connections)
+- [_prepare](_prepare.md) (6 shared connections)
 - [hashlib](hashlib.md) (6 shared connections)
-- [_build_model](_build_model.md) (5 shared connections)
-- [re](re.md) (4 shared connections)
-- [Any](Any.md) (4 shared connections)
-- [argparse](argparse.md) (4 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (3 shared connections)
-- [market_pricing.py](market_pricing.py.md) (3 shared connections)
-- [BaseScraper](BaseScraper.md) (3 shared connections)
-- [medicine_hat.py](medicine_hat.py.md) (2 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (5 shared connections)
+- [re](re.md) (5 shared connections)
+- [representative_models.py](representative_models.py.md) (5 shared connections)
+- [build_models](build_models.md) (4 shared connections)
+- [BaseScraper](BaseScraper.md) (4 shared connections)
+- [_build_model](_build_model.md) (2 shared connections)
 
 ## Source Files
 
 - `pipeline/archetype_costs.py`
 - `pipeline/archetype_profiles.py`
+- `pipeline/representative_models.py`
 
 ## Audit Trail
 
-- EXTRACTED: 164 (92%)
-- INFERRED: 15 (8%)
+- EXTRACTED: 253 (94%)
+- INFERRED: 15 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

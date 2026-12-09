@@ -1,6 +1,6 @@
 # argparse
 
-> 58 nodes
+> 60 nodes
 
 ## Key Concepts
 
@@ -21,6 +21,7 @@
 - **main()** (8 connections) — `pipeline/diff_report.py`
 - **start_model_receipt()** (8 connections) — `pipeline/export_json.py`
 - **Path** (7 connections)
+- **derive_provenance()** (6 connections) — `pipeline/export_json.py`
 - **write_json()** (6 connections) — `pipeline/export_json.py`
 - **generate_missing_classes_report()** (6 connections) — `pipeline/validate.py`
 - **diff_runs()** (5 connections) — `pipeline/diff_report.py`
@@ -28,23 +29,22 @@
 - **export_archetype_costs()** (5 connections) — `pipeline/export_json.py`
 - **export_spark_gap()** (5 connections) — `pipeline/export_json.py`
 - **contextlib** (5 connections)
-- **_number_or_none()** (4 connections) — `pipeline/export_json.py`
-- *... and 33 more nodes in this community*
+- *... and 35 more nodes in this community*
 
 ## Relationships
 
-- [run_scrape.py](run_scrape.py.md) (18 shared connections)
-- [json](json.md) (17 shared connections)
+- [run_scrape.py](run_scrape.py.md) (17 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (13 shared connections)
 - [hashlib](hashlib.md) (8 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (7 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (7 shared connections)
+- [BaseScraper](BaseScraper.md) (7 shared connections)
 - [check_db_history.py](check_db_history.py.md) (7 shared connections)
-- [spark_gap.py](spark_gap.py.md) (6 shared connections)
-- [BaseScraper](BaseScraper.md) (6 shared connections)
+- [write_spark_gap](write_spark_gap.md) (6 shared connections)
 - [resource_monitor.py](resource_monitor.py.md) (5 shared connections)
-- [_build_model](_build_model.md) (4 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (4 shared connections)
+- [market_pricing.py](market_pricing.py.md) (4 shared connections)
+- [representative_models.py](representative_models.py.md) (4 shared connections)
+- [spark_gap.py](spark_gap.py.md) (4 shared connections)
 - [export_packages.py](export_packages.py.md) (4 shared connections)
-- [archive_ontario_price.py](archive_ontario_price.py.md) (4 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 238 (100%)
+- EXTRACTED: 241 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

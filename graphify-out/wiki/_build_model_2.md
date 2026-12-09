@@ -8,7 +8,7 @@
 
 ### calls
 - [re](re.md) `EXTRACTED`
-- [json](json.md) `EXTRACTED`
+- json `EXTRACTED`
 - build_models() `EXTRACTED`
 - _prepare() `EXTRACTED`
 - _after_subsidy_record() `EXTRACTED`
@@ -30,7 +30,7 @@
 - *…and 22 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
-- representative_models.py `EXTRACTED`
+- [representative_models.py](representative_models.py.md) `EXTRACTED`
 
 ### rationale_for
 - One model: per-utility costs at each usage level, statistics, buckets, energy… `EXTRACTED`
