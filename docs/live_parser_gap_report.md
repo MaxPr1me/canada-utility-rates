@@ -1,15 +1,14 @@
 # Live Parser Gap Report
 
-**Current state:** the registered municipal additions were published on November 18 (unfiltered
-Monthly Scrape plus single-utility reruns); batch 18 continued (Naka Power and the Alberta cities
-Medicine Hat, Lethbridge and Red Deer) was published on November 19, and all 89 active utilities
-have stored live output.
-The November 19 repairs (response logging, reviewed last-known schedules, the Eastward General
-Service date rule) were verified on GitHub: NL Hydro and Heritage Gas store live records again.
-Cloudflare still blocks Maritime Electric on GitHub's runners, so it is a manual-update utility
-(owner decision November 19): its labelled estimates mirror the current N-28 and are reviewed
-yearly by hand. The scoped coverage-complete claim still awaits the owner's approval.
-See the [current queue](phase5_completion_matrix.md) and [README figures](../README.md#current-status).
+**Current state (December 9, 2026):** all 89 active registered utilities have stored live output and
+the coverage gate passes. Cloudflare blocks Maritime Electric on GitHub's runners, so it is a
+manual-update utility (owner decision November 19): its labelled estimates mirror the current N-28
+and are reviewed yearly by hand. December 8 changes: Lethbridge's new two-term rate table is read
+again, the Alberta default-rate scrapers select the term covering the run date, the Yukon utilities
+stay live after their relief ends (March 31, 2027) and Naka Power's Thermal general service is
+stored. The scoped coverage-complete claim still awaits the owner's approval.
+See the [current queue](phase5_completion_matrix.md#where-things-stand) and
+[README figures](../README.md#current-status).
 The older counts and queues below are historical evidence, not the current publication state.
 
 **Updated:** 2026-10-30 (batches 15 and 16, pushed October 30. Batch 16: Yukon rate-book discovery through the page data, Centra's v1126 text Appendix A, kept dead seed citations and the October 30 model decisions. Batch 15: Manitoba Hydro's moved rate pages, the Alberta Rate of Last Resort seed citations and a dead-address guard test; early monitor checks for Centra, Yukon, NTPC, Qulliq, EPCOR Distribution and the Rate of Last Resort term). Before that, 2026-10-16 (batch 14: EPCOR Energy Alberta's moved Rate of Last Resort pages fixed (Lane F); representative-model blockers recorded under Manitoba Hydro, NB Power, Newfoundland Power and Maritime Electric; CI and market-history changes noted; tariff evidence below is from batch 12, October 9)
@@ -103,7 +102,7 @@ other live utilities still have catalogue, component or verification gaps.
 - **Coverage:** Residential flat, seasonal and diesel (including >200 A basic charge); GS Small Non-Demand/Demand/Seasonal, GS Medium and GS Large at three voltage tiers (>750 V-30 kV / >30-100 kV / >100 kV), diesel GS and government/First Nation education. Large GS voltage tiers cover building-related industrial service; preserve native kVA and seasonal rules. Failure of one residential/commercial page no longer discards the other page's live classes; 12 live records, no new tariffs in batch 9.
 - **Remaining:** Curtailable and surplus programs lack complete published prices; net-billing export credit $0.07173/kWh has no published start date and is not live. Batch 10 adds six Limited Use of Billing Demand options 2026-50..55 from the approved January 1, 2026 schedule (PUB Order 1/26, PDF pp14-16) as conditional alternatives that replace standard GS charges (18 live). Standard service charges are not in the approved schedule; the only figure found ($150 + GST reconnection) is undated, so none are modelled.
 - **Fragilities:** Section boundary detection depends on header text ("non-demand", "medium", "large ... exceeding"); page restructuring would break it
-- **Representative-model blocker (October 16), fixed October 30:** blocks are now numbered 1..n with cumulative bounds in kWh, the single- and three-phase basic charges are stored as alternatives (`sub_component` "single phase" / "three phase", never summed) and "First 50 kVA no charge" is a $0 tier-1 demand row, so GS Medium is computable (its previous result billed the full kVA, $619.50 too high, once tiers were fixed). A class is rejected when its First/Next/Balance rows drift. Since the October 30 reference-customer decision (method 7C-3), GS Small (Non-Demand) is computable at s1 (single phase) and s2 (three phase) once the next Monthly Scrape stores these records; GS Small (Demand) is in the 50-499 kW band, which has no variant rule; GS Small (Demand) tier 3 (4.858 cents) applies to accounts that exceeded 50 kVA in the past 12 months (the approved schedule says 7.568 cents otherwise), which the engine does not model. The next Monthly Scrape stores new versions of the two demand classes; since batch 15 the registry, scraper and fixture use the moved `/account/rates/residential/` and `/account/rates/commercial/` pages (same content).
+- **Representative-model blocker (October 16), fixed October 30:** blocks are now numbered 1..n with cumulative bounds in kWh, the single- and three-phase basic charges are stored as alternatives (`sub_component` "single phase" / "three phase", never summed) and "First 50 kVA no charge" is a $0 tier-1 demand row, so GS Medium is computable (its previous result billed the full kVA, $619.50 too high, once tiers were fixed). A class is rejected when its First/Next/Balance rows drift. Since the October 30 reference-customer decision (method 7C-3), GS Small (Non-Demand) is computable at s1 (single phase) and s2 (three phase) (its records have been stored since); GS Small (Demand) is in the 50-499 kW band, which has no variant rule; GS Small (Demand) tier 3 (4.858 cents) applies to accounts that exceeded 50 kVA in the past 12 months (the approved schedule says 7.568 cents otherwise), which the engine does not model. New versions of the two demand classes have been stored since; since batch 15 the registry, scraper and fixture use the moved `/account/rates/residential/` and `/account/rates/commercial/` pages (same content).
 - **Seed update:** 2024-04-01 → 2026-01-01
 
 ### NB Power

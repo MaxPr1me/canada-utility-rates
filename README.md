@@ -98,153 +98,84 @@ More commands: [Common Commands](#common-commands). If something goes wrong:
 
 ## Current Status
 
-- **Stored coverage:** all 89 active registered utilities have live output and the strict coverage
-  gate passes (checked November 19). Stored output alone does not prove a source is still healthy:
-  Maritime Electric's source fails on GitHub and is refreshed by hand (see below).
-- **New utilities (published November 18):** Saint John Energy (NB), Nelson Hydro, New
-  Westminster, Penticton, Grand Forks and Summerland (BC), and Summerside Electric (PE) are stored
-  live and contribute to their province's models (69 models; BC residential now has 7 utilities).
-- **Batch 18 continued (published November 19):** the owner's Monthly Scrapes for province AB and
-  for Naka Power stored Naka Power (NT, 6 live) and the Alberta cities Medicine Hat (5), Lethbridge
-  (8) and Red Deer (8), with the history verified. The Alberta models now count each city as one
-  service area: residential has 7 instead of 4 (1,000 kWh median $209.78 before tax, was $225.16).
-  The model-monitoring issue opened by the registration (#7) closed itself after the second run.
-  Medicine Hat's default energy price is monthly: its records drop out of the models at month end
-  until a run stores the new month (owner decisions November 19). The monthly-price run on the 4th
-  (below) now stores it.
-- **Small fixes (November 20, owner decisions):** the Alberta models' coverage no longer counts
-  AESO, which publishes only a market price reference (7 of 7 service areas, was 7 of 8; prices
-  unchanged); the diff report compares only the utilities the newer run scraped; the console log
-  writes UTF-8 on Windows.
-- **Énergir supply price (fixed and stored November 20, scrape run 45):** the stored price was the
-  tariff's October figure (15.535 ¢/m³) although Énergir changes it monthly (10.837 ¢/m³ from
-  November 1). The scraper now reads the current month from Énergir's supply-price page, checks it
-  against Énergir's price history workbooks, and leaves the supply price out while a month is not
-  posted yet.
-- **Gas supply-price periods (stored November 20 by the owner's full run, scrape run 46):** Enbridge,
-  EPCOR, Centra, Eastward and Liberty supply prices now end with the period their source states
-  (quarter, month or Eastward's six-month residential block); FortisBC and SaskEnergy stay
-  open-ended.
-- **Monthly-price run (added November 23, owner decisions; first run December 4):** the Monthly
-  Scrape also runs at 08:00 UTC on the 4th for the utilities whose monthly price is often posted
-  after the 1st (Énergir, Eastward, Liberty, Medicine Hat and ATCO Gas's default gas rate, flagged
-  `monthly_price_refresh` in the registry). Model monitoring holds those utilities' failures on the
-  1st until that run, and checks its schedule apart from the full run. A manual run's inputs are
-  now checked before anything is installed: utility names ignore accents and case, and a mistyped
-  name or code says what to type.
-- **January 1 readiness (November 23, owner decisions):** Nelson Hydro reads its bylaw's 2027
-  schedules from January 1 even if its rates page still shows 2026; Nelson's and Penticton's yearly
-  prices end December 31. NS Power's 2026 prices also end then and its 2027 riders are not published
-  yet, so it is expected to return estimates (and the Nova Scotia models to be left out) until NS
-  Power posts a complete 2027 book; the owner then starts its run (see AGENTS.md, "How the Monthly
-  Updates Work").
-- **One-year check (November 24, owner decisions November 23 and 24):** the coverage gate now warns,
-  without failing, when an official document behind a utility's live prices has not changed for more
-  than a year, and the first successful full Monthly Scrape of each quarter opens a "Rates not
-  updated in a year" issue (first report January 2027). On November 24 it flagged 8 utilities: the
-  three Alberta Rate of Last Resort providers (fixed 2025-2026 term), SaskEnergy, Qulliq, Liberty NB
-  (distribution charges) and the two Yukon utilities (base rates adjusted through riders). The owner
-  reviewed all eight the same day (all legitimate; dated notes in the coverage ledger), so none is
-  flagged now. AESO and Maritime Electric are exempt (see AGENTS.md, "Rates not updated in a
-  year").
-- **Territorial models (method 7T-1, November 24, owner decisions 64-79):** Yukon, the Northwest
-  Territories (NTPC and Naka Power) and Nunavut now have electricity models for homes and small
-  businesses. Their percentage riders are applied from a reviewed list, government rates are left
-  out and interim rates are labelled. Homes also show the cost after automatic subsidies, before tax
-  (1,000 kWh: Yukon $323.62 before and $253.66 after; Northwest Territories $542.73 and $429.16);
-  Nunavut is shown before subsidy only, because its subsidised price is not published. The ten
-  provinces' 85 models are unchanged.
-- **Rate History tab (November 24, owner decisions 44-57 and 80-84):** a sixth view charts how stored
-  prices changed: each live tariff's price periods (bars as wide as each period lasts) since
-  collection began on September 29, 2026; the regulated and default prices (Ontario's Regulated Price
-  Plan, Alberta's Rate of Last Resort areas, the default gas supply prices); quarterly Ontario and
-  Alberta market averages from the stored history; and quarterly model costs. It opens on the recent
-  price changes (November 1 so far). Estimates are never charted, ended prices are never extended,
-  charges are never added together, and regulator decisions are marked with their official sources.
-  Its quarterly market and model files and its correction notes appear after the next data runs.
-- **Estimated market energy in the larger business models (method 7S-2, November 25, owner
-  decisions 119-123):** the Ontario and Alberta 50-499 kW and 500-4,999 kW models now include their
-  market energy, which has no published price: an estimate from the general load shape of the owner's
-  simulated buildings of that size and the observed market history, labelled estimated with its
-  assumptions listed (Ontario 50-499 kW: 10.93 cents/kWh, $4,455.56 a month before tax; Alberta: 10.68
-  cents/kWh, $4,859.00). If an input fails, they fall back to delivery charges only. Every province now
-  uses 25,000 kWh at 100 kW and 250,000 kWh at 1,000 kW for these sizes (Quebec 50-499 kW: $3,397.20 a
-  month before tax, was $4,341.00 at 40,000 kWh). This replaced the opt-in estimate of method 7S-1,
-  built earlier the same day.
-- **Spark gap (method SG-1, November 26, owner decisions 118 and 124-165):** the Across-Canada tab has
-  two sub-tabs, "Residential electricity" (unchanged) and "Spark gap". For each region it divides the
-  price of a kWh of electricity by the price of a kWh of the usual heating fuel (natural gas from British
-  Columbia to Quebec; heating oil, from Statistics Canada's monthly prices, in the Atlantic provinces and
-  the territories), for homes and for small and mid-size buildings in the eight gas provinces, then gives
-  the heat pump efficiency (COP) that would make up the difference; for homes it is checked against
-  published seasonal heat pump COPs. Running costs only, never a bill, and never part of the models. On
-  November 26, with tax: a heat pump costs less to run than a new furnace in British Columbia, Quebec and
-  the Atlantic provinces, the furnace in Alberta, Saskatchewan, Manitoba and (narrowly) Ontario; Nunavut
-  has no official heating-oil price.
-- **Building Archetypes tab (method AC-1, November 26, owner decisions 86-114 and 166-168):** a new
-  tab prices the owner's 68 simulated NECB 2020 buildings (17 types in Toronto and Calgary, electric or
-  gas heating) for a year at today's stored tariffs. Each building is priced month by month in the rate
-  class its own simulated load qualifies for (Toronto Hydro and Enbridge Rate 6; ENMAX Power with ENMAX
-  Energy's Rate of Last Resort or estimated pool energy, and ATCO Gas). Its time-of-use and on-peak
-  energy come from its own hours and its demand charges from its own peaks. Where it would pay the
-  market price, the energy is estimated from its own load shape. Labelled simulated: never a bill,
-  never part of the models or the other views. On November 26, 61 of 68 were priced (Toronto medium
-  office with gas heating: $91,948 a year with tax and rebates). The 7 Calgary buildings on ENMAX
-  Energy's Rate of Last Resort for mid-size sites wait for that price, which the December 1 run stores.
-  36 runs are flagged for more than 300 occupied unmet hours. The same day, the Alberta market hour on
-  the spring daylight-saving day began following AESO's hour-ending labels (decision 166; the Alberta
-  500-4,999 kW model moved by $0.26 a month).
-- **Latest export (November 20, scrape run 46, the owner's full run):** 987 latest live tariffs and
-  484 retained estimates; 1,414 stored live versions and 7,670 history snapshots. Counts include
-  conditional products and reference-only records, not complete utility catalogues.
-- **Corrections stored (verified November 4):** the targeted Monthly Scrapes stored Centra Gas
-  Manitoba's 13 November records and Maritime Electric's first-20-kW-free demand tier; history
-  checks, the then-current coverage gate, the crosswalk (0 unmapped) and model parity passed.
-- **Source repairs (November 17-18):** Grand Forks reads the dated document library before its
-  media API, and the last known bylaw copies when Cloudflare blocks both on GitHub (owner decision
-  November 18); New Westminster follows its migrated bylaw page and PDF endpoint. Both are stored
-  live. Maritime retries an HTTP 403 with Chromium, which works locally but not on GitHub.
-- **Issue #6 (source problems on GitHub), closed November 19:** the November 19 repairs are
-  verified on GitHub. Source Health, then single-utility Monthly Scrapes, stored NL Hydro (23 live,
-  from its last known Schedule of Rates) and Heritage Gas (3 live, General Service refreshed).
-  Cloudflare still blocks Maritime Electric's page, Chromium retry and PDF on GitHub, so its runs
-  store 2 labelled estimates; its 10 live August 2026 tariffs stay published. The monitoring check
-  after the Maritime decision below found no remaining problem and closed the issue itself.
-- **Maritime manual updates (owner decision November 19):** its estimates now mirror the current
-  N-28 values (still labelled Estimated), and the coverage ledger records a manual-update decision
-  reviewed by September 1, 2027. Model monitoring accepts Maritime's estimates-only checks until
-  then. Locally Maritime stays fully live (10 records).
-- **"Coverage complete" is not claimed yet:** the scoped wording will be drafted for the owner's
-  approval after the January renewals (owner decision November 19; the four new utilities are now
-  stored). Dated checks ahead: the twelve December 15 ledger reviews were done on December 8 (next
-  ones January 8 and 15, then March 15 to June 15); the Alberta Rate of Last Resort term ends
-  December 31 and the UCA table lists the 2027-2028 prices, but until the providers, Red Deer and
-  Medicine Hat post them on their own pages their records fail closed from January 1 (Lethbridge
-  already prints its price); 14 ledger audits expire on February 4 and 61 on
-  February 27 under the gate's 120-day rule.
-- **Phase 8 monitoring:** implemented, published and verified through the existing market workflows
-  and deployment. The change log starts from its first verified baseline. Source checks ignore only
-  labelled excluded-class estimates (owner decision November 18) and a ledger manual-update
-  utility's estimates until its review date (November 19); a monthly-price utility's failure seen
-  between the 1st and the run on the 4th waits for that run (November 23).
-- **Commercial gas models (method 7D-2, owner decisions November 20 and 23):** small and mid-size
-  commercial buildings in all eight gas provinces, in each utility's own unit (m³ or GJ), each
-  utility priced on the class whose published limits contain the example customer (Liberty Gas NB
-  by its peak month; Centra on the cheaper of its two elective classes). Énergir and Liberty homes
-  are now modelled too. Small businesses are modelled at 2,000 kWh with 14 kW and 10,000 kWh with
-  40 kW, and every usage level records its decision, what it represents and its sources. The Rate
-  Browser shows a dated price's period and tags it "Ended" once that date has passed.
-- **December 8 (owner decisions of December 8):** the Rate Browser, its details and Compare show
-  only live rates (990 current tariffs from 89 utilities; estimates stay in the database), and each
-  tariff card and detail window has a Copy button for the whole tariff as plain text. Download
-  packages (JSONL and CSV) are built by the new Data Exports workflow; its first publication failed
-  (GitHub refuses an empty file, fixed the same day), so the first package is published after the next
-  data run (the Ontario Price Archive on December 15) or when the owner starts Data Exports. Where the
-  site links to them awaits the owner's navigation decision. Naka Power's Thermal general service, first
-  published in its October 2026 schedule, now counts in the Northwest Territories small-business
-  model, and its records keep the interim label of the July 2026 riders they still bill. Yukon's two
-  utilities stay live after their Affordability Rate Relief ends on March 31, 2027, without the relief.
-- **Validation:** all 2,796 tests passed on Python 3.11 using `pytest tests`.
+*Where things stand on December 9, 2026. This section stays short and current: finished work is
+described in the sections below, dated history is in git, and the open work queue with its pending
+decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-things-stand).*
+
+**Data**
+
+- **Live rates:** 990 current tariffs read from official sources, from all 89 active registered
+  utilities in the 13 provinces and territories (the newest stored version of each tariff). The
+  database also keeps 484 labelled estimates (fallback values), which the website never shows.
+- **Latest stored runs:** the full Monthly Scrape of December 2 and the monthly-price run of
+  December 4 (scrape runs 47 and 48).
+- **Coverage gate:** passes (89 of 89 utilities live and audited). "Coverage complete" is still not
+  claimed: its scoped wording will be drafted for the owner's approval after the January renewals.
+- **Known source problems:**
+  - EPCOR Distribution's December 2 run stored only estimates. A dry run gives 5 live records, so
+    the next run that includes it should store them again (monitoring issue
+    [#11](https://github.com/MaxPr1me/canada-utility-rates/issues/11)).
+  - Énergir's December gas supply price is left out of Rate History until Énergir's price-history
+    workbook lists December, because of a cross-check the owner decided (issue #11).
+  - Maritime Electric's website blocks GitHub, so it is updated by hand (yearly review by
+    September 1, 2027).
+
+**Website** (seven views, described in [What This Project Does](#what-this-project-does))
+
+- The Rate Browser, its details and Compare show only live rates, and every tariff has a **Copy**
+  button that copies the whole tariff as plain text.
+- **Representative Models:** 91 models for the provinces and territories (electricity, and natural
+  gas for homes and small and mid-size buildings). 32 are priced from several utilities and 46 from a
+  single one; 4 add labelled estimated market energy (Ontario and Alberta, 50-499 kW and
+  500-4,999 kW); 2 show delivery charges only, with market energy pending (Ontario and Alberta,
+  5,000 kW and over); 7 are not computable.
+- **Building Archetypes:** all 68 simulated buildings are priced at today's stored tariffs (36 are
+  flagged for many unmet heating or cooling hours). The owner has reviewed and accepted the tab.
+- **Rate History, Market Pricing and the spark gap** follow the stored data and market history.
+
+**Downloads:** the Data Exports workflow builds versioned JSONL and CSV packages (current and past
+live tariffs, same-date corrections and a separate, labelled model package). Its first run failed
+on an empty file (fixed December 8), so the first package is published after the next data run (the
+Ontario Price Archive on December 15) or when the owner starts **Data Exports** by hand. The website
+does not link to the packages yet: that placement awaits the owner's navigation decision.
+
+**Coming up**
+
+- **December 15:** the Ontario Price Archive and Source Health runs; the first download package.
+- **December 31:** the Alberta Rate of Last Resort term ends. The Utilities Consumer Advocate already
+  lists the 2027-2028 prices (DERS 10.82, ENMAX 10.85, EPCOR 10.81 cents/kWh) and Lethbridge prints
+  its own ($0.10756/kWh). The providers', Red Deer's and Medicine Hat's default prices stop counting
+  as live on January 1 until each posts its new term on its own page; the scrapers then pick it up by
+  themselves. Nelson Hydro's and Penticton's yearly prices also end, and NS Power is expected to
+  return estimates until it posts a complete 2027 rate book.
+- **January 1:** the Monthly Scrape; Alberta quarterly riders, Enbridge and EPCOR gas supply prices,
+  and the 2027 tariffs of the 21 Ontario distributors with January rate years (each is added as soon
+  as the Ontario Energy Board issues it and is used from its own date).
+- **January 4:** the monthly-price run (Énergir, Eastward, Liberty, Medicine Hat and ATCO Gas's
+  default rate). Medicine Hat recalculates its rate that day; if it posts later, the owner starts a
+  Medicine Hat run.
+- **January 8 and 15:** dated ledger reviews (the Alberta Rate of Last Resort providers and Medicine
+  Hat; EPCOR Distribution, Lethbridge and Red Deer). The first full January run also opens the first
+  quarterly "Rates not updated in a year" report.
+- **February 4 and 27:** 14, then 61 ledger audits reach the coverage gate's 120-day limit and must be
+  redone. Later dates are in the matrix.
+
+**Waiting for the owner's decisions** (the work they block is parked; the full list is in the
+matrix):
+
+- Lethbridge's 2027-2028 price is stored as one total with its energy and non-energy parts in a note
+  (a provisional choice: confirm it or choose separate charges).
+- Whether to relax the Énergir cross-check above.
+- Where the website links the downloads, the calculator and the new comparison panels.
+- Gas unit conversions for comparisons, and new chart types (time-of-use, tier and demand).
+- Large buildings at 5,000 kW and above: reference scenarios and the energy method.
+- The calculator's accepted file formats for interval readings.
+- The Canmet handover: destination, migration procedure, branding and cutover date.
+
+**Next approved work:** the French/English interface and accessibility checks (WCAG 2.2 AA), and
+the 2027 Ontario tariffs as they are issued.
+
+**Validation:** all 2,796 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the
 [parser gap report](docs/live_parser_gap_report.md) lists class-level gaps and exclusions.
@@ -258,7 +189,7 @@ The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; th
 3. **Tracks history** — each stored scrape appends snapshots. Only the Monthly Scrape workflow stores scrapes: it keeps `data/db/rates.db` in the `data-history` GitHub release with dated backups and checks that history only grows; local copies are read-only mirrors (`python scripts/pull_history_db.py`).
 4. **Exports** the data as JSON for the GitHub Pages static site.
 5. **Serves** a browsable web interface with seven views: **Rate Browser** (multi-select filters, confidence indicators and source attribution), **Rate History** (bar charts of how stored prices changed: tariff and regulated or default prices collected since September 29, 2026, quarterly market averages since 2020 and quarterly model costs; never estimates), **Market Pricing** (observed Ontario and Alberta market history with a monthly chart, table and heatmap), **Representative Models** (typical monthly electricity costs for the ten provinces and the three territories, the territories also after automatic subsidies, and natural gas costs for homes and small and mid-size commercial buildings in each utility's m³ or GJ, without and with tax), **Building Archetypes** (the owner's 68 simulated NECB 2020 buildings in Toronto and Calgary priced for a year at today's stored tariffs, each in the rate class its own simulated load qualifies for; labelled simulated, never a bill), **Across-Canada** (two sub-tabs: residential electricity compared by province and territory, and the **spark gap**: the price of a kWh of electricity against a kWh of each region's usual heating fuel, with the heat pump efficiency that would make up the difference) and **Compare** (two tariffs side by side, never a bill total).
-6. **Provides automation** through monthly scraping, separate Pages deployment, non-blocking source-health runs, a twice-monthly Ontario Price archive and market history update, and Alberta market history and model refreshes.
+6. **Provides automation** through monthly scraping, separate Pages deployment, non-blocking source-health runs, a twice-monthly Ontario Price archive and market history update, Alberta market history and model refreshes, problem-only model monitoring and versioned download packages.
 
 **Scope: building energy costs.** The work supports building energy-cost analysis, including
 work informed by **NECB 2025**, plus **single-family homes**: residential and multi-unit
@@ -346,7 +277,7 @@ canada-utility-costs/
 ├── data/                     ← Data files
 │   ├── btap/                 ← Simulated NECB 2020 buildings (68 runs, Toronto and Calgary): results workbook and 15-minute timestep CSVs; other outputs ignored
 │   ├── db/                   ← SQLite history database: read-only mirror of the CI copy (backups/ is git-ignored)
-│   ├── exports/              ← CSV/Excel exports (optional)
+│   ├── exports/              ← Empty placeholder; download packages are published as data-exports releases (pipeline/export_packages.py)
 │   ├── excel/                ← Audit reference files (not system of record, git-ignored)
 │   ├── market/               ← Ontario and Alberta market history kept in git (outside the database)
 │   │   ├── ontario_price_hourly.csv   ← Hourly Ontario Price archive (DA-OZP + LFDA) since July 11, 2026
@@ -540,7 +471,7 @@ exclusions. A generic verifier test or seed-only output is not a working parser.
 
 The [Monthly Scrape workflow](.github/workflows/scrape.yml) runs on the 1st at 08:00 UTC, on the
 4th at 08:00 UTC for only the utilities flagged `monthly_price_refresh` in the registry (their
-monthly price is usually posted after the 1st; owner decisions November 20 and 23), or on manual
+monthly price is usually posted after the 1st), or on manual
 dispatch, with optional inputs for one `utility` or one two-letter `province` (not both; the inputs
 reach the shell through environment variables). Before anything is installed, the runner's own
 Python checks the inputs against the registry: utility names ignore accents and case, and a
@@ -585,7 +516,7 @@ entries. **Risk:** deleting the `data-history` release deletes `rates.db` and ev
   and by itself after each successful Monthly Scrape, Ontario Price Archive or Market Benchmarks
   run; it checks out `main`. A failed data run that still committed new data needs a manual
   deploy. A build job uploads the site and a separate deploy job publishes it (GitHub's own
-  layout; deploying in the upload's job sometimes found no upload, November 20-23), so a failed
+  layout: deploying in the upload's own job sometimes found no upload), so a failed
   deploy can be fixed with "Re-run failed jobs" within a day.
 - [Data Exports](.github/workflows/data-exports.yml) runs after the same three workflows (or by
   hand) and publishes the download packages as a `data-exports-<date>-<code>` release: current
@@ -743,12 +674,13 @@ Distribution, FortisAlberta) keep distribution and transmission (System Access S
 as separate components and current riders as dated components. The **Rate of Last Resort**
 (RoLR), which replaced the Regulated Rate Option on January 1, 2025, is live for its three
 providers (Direct Energy Regulated Services, ENMAX Energy and EPCOR Energy Alberta): a fixed
-energy price for the term ending December 31, 2026, cross-checked with the Utilities Consumer
-Advocate (UCA) default-rates table. These records fail closed after the term ends until the next
-term is published; old RRO seeds remain labelled history. Competitive retail contracts are not
+energy price for a two-year term, cross-checked with the Utilities Consumer Advocate (UCA)
+default-rates table. The 2025-2026 term ends December 31, 2026; a provider's records then fail
+closed until its own page posts the 2027-2028 price, which the scrapers select by date even when
+a page shows both terms. Old RRO seeds remain labelled history. Competitive retail contracts are not
 included. AESO's pool price is a live market reference with no stored number.
 
-Three city utilities follow their own published rates (batch 18 continued, November 19, 2026).
+Three city utilities follow their own published rates.
 Lethbridge and Red Deer own their wires and publish their area's Rate of Last Resort price
 themselves; no UCA cross-check exists for them, and the City's term must cover the run date.
 Medicine Hat generates, delivers and sells electricity, so each record bundles delivery with the
@@ -788,7 +720,7 @@ independently inspected.
   window is more than four months old. It is **not a customer-profile-weighted bill or
   forecast**, does not replace the base model and is not used in the Across-Canada comparison. On
   the Representative Models page it is the "same use every hour" comparison beside the estimate.
-- **Estimated market energy (method 7S-2, November 25, owner decisions 119-123):** for the two
+- **Estimated market energy (method 7S-2, owner decisions 119-123):** for the two
   larger business sizes in Ontario and Alberta, the main table adds market energy priced with one
   general load shape: the owner's simulated NECB 2020 buildings (`data/btap/`) whose usual monthly
   peak is in the model's size range (21 in Toronto and 20 in Calgary for 50-499 kW, 5 each for
@@ -799,13 +731,12 @@ independently inspected.
   same-use-every-hour price and every building with its own price. It never counts as live coverage;
   Ontario's published loss factors are stated, not applied, as in every model. A failed input (a stale
   or invalid market history, unreadable buildings) leaves *market energy pending*, and model monitoring
-  reports it. It replaced the opt-in estimate of method 7S-1 (which used the median building price)
-  and, before it, the 7E made-up business-hours profile.
-- **Example customers (owner decision 120, November 25):** every province's 50-499 kW and
+  reports it.
+- **Example customers (owner decision 120):** every province's 50-499 kW and
   500-4,999 kW models use 25,000 kWh at 100 kW and 250,000 kWh at 1,000 kW, the size of the simulated
-  buildings in those ranges (about 255-260 kWh per kW of peak) and Hydro-Qu?bec's own 100 kW
-  comparison customer. Ontario's bill-impact customers of these classes use more per kW (40,000 and
-  500,000 kWh were used until November 25); the levels document that difference.
+  buildings in those ranges (about 255-260 kWh per kW of peak) and Hydro-Québec's own 100 kW
+  comparison customer. Ontario's bill-impact customers of these classes use more energy per kW; the
+  usage levels document that difference.
 - Real (metered) commercial load profiles are not qualified yet, so the estimate uses simulated
   buildings and no metered-profile bill is claimed.
 
@@ -918,21 +849,21 @@ called. The views are `graph.html` (interactive graph), `GRAPH_TREE.html` (file 
 
 **Static site consumption: JSON** — the browser can't query SQLite directly, so we export to JSON files that the JavaScript app loads.
 
-**Optional: CSV exports** — for people who want to open data in Excel or Google Sheets.
+**Download packages: JSONL and CSV** — the Data Exports workflow publishes current and past live tariffs, same-date corrections and the representative models as versioned `data-exports-...` releases for spreadsheets and AI tools (see [How Monthly Updates Work](#how-monthly-updates-work)).
 
 ---
 
 ## Roadmap
 
-One line per phase; sub-phase detail and the work queue are in the
-[coverage matrix](docs/phase5_completion_matrix.md).
+One line per phase; the work queue and the decisions it waits for are in the
+[coverage matrix](docs/phase5_completion_matrix.md#where-things-stand).
 
-- **Earlier phases (foundations)** — done: scraper framework, granular schema, registry, validation, history snapshots, JSON export and the website.
-- **Phase 5: Live Parser Completion** — in progress: the Batch 18 additions are published (municipal utilities in NB, BC and PE on November 18; Naka Power and the Alberta cities on November 19) and issue #6 is closed; the scoped coverage-complete claim will be drafted for owner approval after the January renewals, and remaining building-catalogue gaps and additions are tracked in the coverage matrix.
-- **Phase 6: Market Integration** — in progress (6A, 6B, 6C and 6D done; 6E gas supply-price freshness: Énergir's monthly prices and period end dates for the other gas utilities done November 20, and the monthly-price run on the 4th added November 23 (first run December 4)).
-- **Phase 7: Representative Models** — in progress (7A, 7B, 7C and 7F done, including the separate historical market benchmarks of method 7C-4; the Ontario and Alberta 50-499 kW and 500-4,999 kW models include market energy estimated from simulated building load shapes since method 7S-2 (November 25), labelled estimated and never a bill; 7D gas done in each utility's native m³ or GJ: homes as method 7D-1 and commercial general service for small and mid-size buildings as method 7D-2, November 23; contract, interruptible and seasonal gas classes come later with their own decision; the territories were added November 24 as method 7T-1, homes and small businesses, before and after automatic subsidies). The check for rates not updated in a year was added November 24.
-- **Phase 8: Representative Model Refresh Automation** — done and verified in CI and on the deployed site. Public change history and problem-only monitoring follow the [approved policy](.github/instructions/representative-models.instructions.md#change-monitoring-phase-8-owner-decision-2026-11-17).
-- **Phase 9: Product Follow-up** — started (residential Across-Canada comparison done; the Rate History tab of historical charts built November 24, using data collected since September 29, 2026 plus the stored market history; the Building Archetypes tab pricing the 68 simulated NECB 2020 buildings in Toronto and Calgary at the stored tariffs, labelled simulated and kept out of the models, built November 26 as method AC-1). The spark gap comparison by region is done (Across-Canada sub-tab, November 26). Planned later: AI-ready exports, a bill calculator or API and commercial/gas comparisons.
+- **Foundations** — done: scraper framework, granular schema, registry, validation, history snapshots, JSON export and the website.
+- **Phase 5: Live Parser Completion** — in progress: every active registered utility has live output and the coverage gate passes; the scoped "coverage complete" wording follows the January renewals, and class-level gaps are listed in the parser gap report.
+- **Phase 6: Market Integration** — done: Ontario and Alberta market history, market-linked charges stored as "Variable", the market-indexed products and gas supply prices with their own periods (6A-6E).
+- **Phase 7: Representative Models** — in progress: electricity models for the provinces and territories (with labelled estimated market energy for the larger Ontario and Alberta businesses) and natural gas models for homes and small and mid-size buildings are done. The 5,000 kW and over models wait for an approved method; contract, interruptible and seasonal gas classes come later with their own decision.
+- **Phase 8: Representative Model Refresh Automation** — done: public change history and problem-only monitoring under the [approved policy](.github/instructions/representative-models.instructions.md#change-monitoring-phase-8-owner-decision-2026-11-17).
+- **Phase 9: Product Follow-up** — in progress. Done: the Across-Canada comparison with the spark gap, the Rate History and Building Archetypes tabs, live-only rate views with Copy buttons, and the download packages (first release pending). Next: the French/English interface and accessibility, then comparison panels and the cost calculator once their decisions are made (no hosted API is planned), and the handover to a Canmet repository.
 
 ---
 
@@ -954,12 +885,23 @@ One line per phase; sub-phase detail and the work queue are in the
 
 ## License
 
-This project collects publicly available rate data from official utility websites. The data itself belongs to the respective utilities and regulators. This tool is for informational and educational purposes.
+The software (code, documentation, website, database, exports and models prepared for Canada
+Utility Rates) belongs to His Majesty the King in Right of Canada, as represented by the Minister of
+Natural Resources, and is licensed under the bilingual
+[NRCan End-User Licence Agreement](LICENSE). In short: you may view the source, fork it on GitHub,
+and install and run it for your own use; other copying, modification or redistribution needs NRCan's
+written permission; and publications that quote its results must state its origin as the licence
+requires. Rate schedules, tariffs, market data and other documents published by utilities,
+regulators, system operators and governments remain their publishers' property and are not covered
+by the licence. This summary is not the licence: the [LICENSE](LICENSE) file governs. Results are
+for information only; always confirm rates with the utility.
 
 ---
 
 ## Contributing
 
-The immediate priority is **complete existing live parsers and their source-derived
-fixtures**, not add more seed-only coverage. See [docs/adding-a-utility.md](docs/adding-a-utility.md)
-and the [coverage matrix](docs/phase5_completion_matrix.md).
+Open work, and the decisions it waits for, are in the
+[coverage matrix](docs/phase5_completion_matrix.md#where-things-stand). To add or repair a
+utility, follow [docs/adding-a-utility.md](docs/adding-a-utility.md): live parsers with
+source-derived fixtures come before any new seed-only coverage. AI assistants also follow
+[AGENTS.md](AGENTS.md) and [.github/copilot-instructions.md](.github/copilot-instructions.md).

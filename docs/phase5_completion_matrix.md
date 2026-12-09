@@ -1,5 +1,77 @@
 # Phase 5 Completion Matrix
 
+## Where things stand
+
+*Updated December 9, 2026. This section is the current work queue. The sections after it are the
+record of completed milestones and the class-level detail; dated activity history is kept in git
+and in the maintainer's local history.*
+
+Approved scope: the owner's completion brief of December 8, 2026 (phase closeout, live-only rate
+views with Copy, download packages, broader comparisons and large-user models, a cost calculator, a
+French/English and accessible interface, fork portability and the Canmet handover, and an optional
+development resource monitor).
+
+| Workstream | Status | Next step or gate |
+|---|---|---|
+| Phase closeout: live sources, dated reviews, renewals | All 89 active utilities have live output and the coverage gate passes; the twelve December 15 ledger reviews were done December 8. Monitoring issue #11 lists two items: EPCOR Distribution's December 2 run stored only estimates (dry run 5 live), and Énergir's December supply price is withheld from Rate History by decision 21's cross-check | EPCOR: confirm that the next run stores it live (the owner can read the December 2 job log). Énergir: owner decision. The scoped "coverage complete" wording follows the January renewals |
+| January 1 readiness | Alberta default-rate scrapers select the term covering the run date; Yukon stays live after its relief ends March 31, 2027; a next Ontario tariff edition can be configured before its date and previewed with `python -m scrapers.utilities.ontario_ldc --utility NAME --as-of DATE` (all December 8) | Add the 2027 Ontario January rate orders (21 distributors) as the OEB issues them; the January runs (calendar below) |
+| Live-only rate views and Copy | Done and published December 8 | None |
+| Download packages (JSONL and CSV) | Built (Data Exports workflow, `pipeline/export_packages.py`); the first run failed on an empty file, fixed December 8 | First release after the December 15 data run or an owner dispatch; the site link waits for the navigation decision |
+| Broader comparisons | Not built | Owner decisions: navigation placement, gas unit conversions, time-of-use, tier and demand charts |
+| Large users (5,000 kW and above) | Research done: scenario and method proposal (decisions D1-D10). The models stay delivery-only with market energy pending | Owner approval of scenarios and method, then implementation as a new method version |
+| Cost calculator | Not built; an input-format proposal for interval files is ready (17 decisions) | Owner approval of the input formats, the scenario-year rules and the navigation placement |
+| French/English interface and accessibility | Not started | Next approved work: GCWeb-guided, WCAG 2.2 AA as the engineering baseline, agent-drafted translations with an automated completeness check |
+| Fork portability and Canmet handover | The repository identity is configurable (database download, scraper identification, simulation links, site footer; December 8); a migration procedure is drafted (decisions H1-H7) | Owner: destination identity, migration procedure, branding, cutover. No repository-setting change or migration without approval |
+| Development resource monitor | Built December 8 (`scripts/resource_monitor.py`; optional, never used by CI or contributors) | The owner's responsiveness check during a normal call |
+
+**Decisions waiting for the owner** (the work they block is parked; silence is not approval):
+
+1. Lethbridge 2027-2028 price: stored as one total with its energy and non-energy parts in a note
+   (provisional, December 8); confirm, or choose separate charges.
+2. Énergir Rate History cross-check (decision 21): keep withholding a month until Énergir's
+   price-history workbook lists it, or accept the supply page and the tariff when they agree.
+3. Navigation: where the site links the downloads, the calculator and the comparison panels.
+4. Comparisons: gas unit conversions (m³ and GJ), and time-of-use, tier and demand charts.
+5. Large users (D1-D10): which tariffs count as building service, reference and sensitivity demand,
+   energy per kW, the Ontario Global Adjustment basis, the market-energy method, voltage, ratchets,
+   power factor, data-centre-like loads, and jurisdictions without a clean tariff.
+6. Calculator: the interval file formats (Green Button, BTAP timestep, EnergyPlus meter output) and
+   the rules that map readings to a scenario year.
+7. Canmet handover (H1-H7): destination identity, migration mode, branding and contact, copies of
+   published download packages, source shutdown, default branch and smoke runs.
+8. January Alberta refresh: start Monthly Scrape for province AB once the Rate of Last Resort
+   providers post their 2027-2028 prices (no code needed), or flag them for the run on the 4th.
+
+The detailed proposals for 5 to 7 are kept with the maintainer (one cites private customer files)
+and are presented for approval.
+
+**Calendar (upcoming dated checks):**
+
+- **December 15:** Ontario Price Archive and Source Health; the first Data Exports package.
+- **December 31:** the Alberta Rate of Last Resort term ends. The UCA table lists the 2027-2028
+  prices (checked December 8: DERS 10.82, ENMAX 10.85, EPCOR 10.81 cents/kWh) and Lethbridge's page
+  prints its own ($0.10756/kWh); the providers', Red Deer's and Medicine Hat's pages do not yet, so
+  those records fail closed from January 1 until each posts the new term. Nelson Hydro's and
+  Penticton's yearly prices end; NS Power is expected to return estimates until it posts a complete
+  2027 book.
+- **January 1:** Monthly Scrape; Alberta quarterly riders; Enbridge and EPCOR Ontario QRAM; the
+  Ontario January rate orders.
+- **January 4:** the monthly-price run; Medicine Hat recalculates its rate that day (the owner starts
+  a Medicine Hat run if it posts later).
+- **January 8:** ledger reviews for DERS, ENMAX Energy, EPCOR Energy Alberta and Medicine Hat;
+  **January 15:** EPCOR Distribution, Lethbridge and Red Deer. The strict gate fails the day after a
+  review date passes.
+- **First full January Monthly Scrape:** the first quarterly "Rates not updated in a year" issue.
+- **February 4 and 27:** 14 and 61 ledger audits expire under the gate's 120-day rule.
+- **March 15:** Qulliq and Naka Power reviews; **March 25:** the Yukon relief end (both Yukon
+  utilities); **April 15:** the Yukon rate book; **June 15:** NTPC Snare.
+- **May 1, 2027:** 2027 tariffs for Ontario distributors with May rate years.
+- **August 2027:** the Ontario Price archive holds 12 complete months, enough for an Ontario
+  Price-era hourly shape.
+- **September 1, 2027:** Maritime Electric's manual-update review.
+- **No fixed date:** Qulliq and Naka Power final rates, NTPC Snare TPSP, Centra Appendix A editions,
+  the Yukon joint-book edition, EPCOR Distribution final 2026 rates, Oakville GS<50 rejection.
+
 ## Completed - Phase 8 monitoring
 
 Owner decision (November 17): implement model change/freshness monitoring while municipal
@@ -9,7 +81,7 @@ history publication, monitoring and the deployed desktop/mobile views are verifi
 and [workflow rules](../.github/instructions/ci-data-history.instructions.md#model-monitoring).
 This does not waive source checks or authorize a Monthly Scrape merely to test monitoring.
 
-## Current milestone - building archetype costs (built November 26, method AC-1)
+## Completed - building archetype costs (November 26, method AC-1)
 
 Owner decisions 86-114 (November 24, seven question rounds) and 166-168 (November 26): the owner's
 building simulations arrived on the `dev` branch: 68 runs of NRCan's BTAP tool for NECB 2020 archetype
@@ -20,8 +92,8 @@ year. Built November 26 (the "Building Archetypes" tab, method AC-1; rules in th
 - the simulation outputs are merged into `main` unchanged (about 370 MB of timestep files, which the
   workflows read directly; done November 25);
 - ENMAX Energy's Medium and Large Commercial Rate of Last Resort schedules (D300 and D310/D410),
-  which the rate schedule PDF the scraper already reads publishes (scraper done November 25; the next
-  Monthly Scrape stores the two records);
+  which the rate schedule PDF the scraper already reads publishes (scraper done November 25; stored
+  by the December 2 Monthly Scrape);
 - each simulated building is priced for a whole year, month by month, with the stored tariffs of the
   utilities serving its city: Toronto Hydro and Enbridge Gas (Rate 6, which Enbridge's own rate-class
   evidence says includes apartment buildings) in Toronto; ENMAX Power, with ENMAX Energy's Rate of Last
@@ -51,16 +123,12 @@ year. Built November 26 (the "Building Archetypes" tab, method AC-1; rules in th
   kWh at 1,000 kW (the simulated buildings' size; decision 120). Decisions 119-123 settled the
   provisional choices of method 7S-1.
 
-Open:
-- the owner reviews the live tab (decision 110);
-- 7 Calgary buildings on ENMAX Energy's mid-size Rate of Last Resort stay not computable until the
-  December 1 Monthly Scrape stores that price;
-- EnergyPlus states its higher-heating-value basis only for hot-water boilers, so the gas energy
-  basis is a stated assumption.
+Status: the owner reviewed and accepted the tab (completion brief, December 8). Since the December 2
+Monthly Scrape stored ENMAX Energy's mid-size Rate of Last Resort price, all 68 buildings are priced.
+EnergyPlus states its higher-heating-value basis only for hot-water boilers, so the gas energy basis
+remains a stated assumption.
 
-The dated December and January checks keep priority when they fall due.
-
-## Previous milestone - the one-year check, territorial models and the Rate History tab (done November 24)
+## Completed - the one-year check, territorial models and the Rate History tab (November 24)
 
 Owner decisions (November 23): with the Phase 7 gas models and January 1 readiness published, the
 order of work is a check for data that has not been updated in a year, then models for the
@@ -132,7 +200,7 @@ adds charges together; regulator and government decisions are marked from a revi
 official sources. Stored history is still short: by November 20 the only real price changes were
 effective November 1, 2026 (Ontario's regulated prices and the monthly or quarterly gas supply
 prices), plus one NS Power change of May 1, 2026. Its quarterly market and model files and its
-same-date correction notes appear after the next data runs.
+same-date correction notes are now published.
 
 ### Phase 7 gas (done November 23)
 
@@ -201,7 +269,7 @@ run 46). The monthly-price run on the 4th is added: the registry flag `monthly_p
 Énergir, Eastward (Heritage Gas), Liberty and Medicine Hat (ATCO Gas added later the same day),
 clearer input checks before anything is
 installed (utility names matched without accents or case, with the closest registry names) and its
-own monitoring check; its first run is December 4.
+own monitoring check; it runs on the 4th (first run December 4, 2026).
 
 Commercial gas models (method 7D-2, November 23): built and tested, published with the push of the
 same day (the Market Benchmarks run republishes the models). Every general-service class of a gas
@@ -212,32 +280,8 @@ are priced, so Québec and New Brunswick homes are modelled too; the small-busin
 moved to 14 and 40 kW (BC Hydro is priced on Rate 1500 at 40 kW; FortisBC Electric Rate 20 is "not
 more than 40 kW"). Owner decision November 23: the Rate Browser shows a dated price's period and an
 "Ended" tag once it has passed. The model preview against the published models showed only these
-intended changes. The building archetype costs were built November 26 (see the current milestone
-above). Next: the dated December checks when they fall due, then the January renewals and the
-Ontario January batch, the coverage wording and the rest of Phase 9 (the one-year check, its first
-review round, the territorial models and the Rate History tab were done November 24).
-
-Dated checks (owner decisions, November 19) take priority when they fall due. Batch 18 continued
-was published on November 19 (see [Registered municipal additions](#registered-municipal-additions)),
-so every registered utility has stored live output:
-- December 1: the scheduled Monthly Scrape; Medicine Hat is expected to fail closed until the City
-  posts December's default rate, and monitoring holds it for the next run.
-- December 4: the first monthly-price run (Énergir, Eastward, Liberty, Medicine Hat and ATCO Gas).
-- December 15 (reviewed December 8; findings in the coverage ledger notes): the twelve monitor reviews.
-  Next: January 8 for the three Rate of Last Resort providers and Medicine Hat; January 15 for EPCOR
-  Distribution, Lethbridge and Red Deer; March 15 for Qulliq and Naka Power; March 25 and April 15 for
-  both Yukon utilities (the relief that ends March 31, 2027, then the rate book); June 15 for NTPC. The
-  strict gate fails the day after any review date passes.
-- December 31: the Alberta Rate of Last Resort term ends, with the Lethbridge and Red Deer city prices
-  and Medicine Hat's large-customer fixed rate. The UCA table lists the 2027-2028 prices (checked
-  December 8: DERS 10.82, ENMAX 10.85, EPCOR 10.81 cents/kWh) and Lethbridge's page prints its own
-  ($0.10756/kWh), but the providers', Red Deer's and Medicine Hat's pages do not yet, so those records
-  fail closed from January 1 until each posts the new term.
-- January: other January editions, and the Ontario January rate orders (since December 8 they can be
-  added to `OEB_TARIFF_DOCUMENTS` as soon as the OEB publishes them; the Monthly Scrape switches on
-  their effective date). NS Power is expected to return estimates from January 1 until it posts
-  a complete 2027 book; Penticton's 2027 prices count once its fees bylaw prints a 2027 column.
-- Ledger audits expire February 4 (14) and February 27 (61) under the gate's 120-day rule.
+intended changes. The building archetype costs were built November 26 (see the completed section
+above). The dated checks are in [Where things stand](#where-things-stand).
 
 ## Completed - source reliability and Batch 18 publication (November 17-19)
 
@@ -408,7 +452,7 @@ Remaining:
   term. Lethbridge's page already prints the 2027-2028 price in a new term table (stored as one total,
   parser fixed December 8); Red Deer's does not yet (ledger reviews January 15).
 
-## Previous checkpoint - November 4, 2026
+## Record - checkpoint of November 4, 2026
 
 The owner's targeted Monthly Scrapes stored both corrections.
 - **Centra:** run [41867595672](https://github.com/MaxPr1me/canada-utility-rates/actions/runs/41867595672),
@@ -435,7 +479,7 @@ Remaining:
 Done since: the `scrape.yml` stale-checkout fix. The Monthly Scrape now runs `git pull --ff-only`
 before exporting and pushes without rebasing, as the market workflows do (owner decision, November 4).
 
-## Checkpoint - November 2, 2026
+## Record - checkpoint of November 2, 2026
 
 The November 1 automation succeeded:
 [Monthly Scrape](https://github.com/MaxPr1me/canada-utility-rates/actions/runs/41317063703),
@@ -456,7 +500,7 @@ Implementation commit `b2bb72d` was pushed to `main`; its
 [Deploy Site run](https://github.com/MaxPr1me/canada-utility-rates/actions/runs/41468505293)
 succeeded. This publishes the code and website, not the corrected Centra/Maritime rate data.
 
-### Implemented and verified; corrected rates await CI
+### Implemented and verified (stored by CI since)
 
 - **Centra:** the passing run stored 13 August-priced records because current HTML mixed
   old headings with new prices. Owner-approved source policy: the supported current quarterly
@@ -477,7 +521,7 @@ succeeded. This publishes the code and website, not the corrected Centra/Maritim
   at 1280 and 390 px, all five views, correct model totals, no page errors/overflow.
   New source/ledger integration additionally checked with the URL and coverage-gate suites.
 
-### Exact remaining queue / publication gate
+### Queue at that checkpoint (superseded)
 
 The subsequent November 2 Ontario totals/retention work adds permanent combined hourly
 and monthly cents/kWh CSVs plus the requested 2020-2025 extract (52,608 slots: 46,728
@@ -559,7 +603,7 @@ actions below remain independent.
    commercial loads. Exact datasets and reuse terms still need qualification; geographic
    proxies remain a separate option.
 
-## Active Regional Campaign (2026-10-09)
+## Record - regional campaign (2026-10-09)
 
 Implementation batches through batch 11 cover the 16 registered utilities in BC, QC, MB, SK,
 NB, NS, PE and NL (ten electricity and six gas) and, from October 7, the four territorial
@@ -659,41 +703,12 @@ building coverage; counts include optional adjustments and reference records.
 | Done (October 30, batch 16; pushed October 30) | W1 Yukon book discovery through the page model JSON; W2 Centra schedule edition by rates date and the v1126 text Appendix A (high confidence); W3 dead seed citations kept with notes (`KEPT_DEAD`), inventory and AESO pool-price links fixed, guard scans reference data; W4 local check kit (`logs/_b16_kit_*`, untracked); W5 model decisions (method 7C-3) | 2,090 tests across 27 modules. Dry runs: Yukon 20 and 20, Centra 13, Alberta 2/4/5/2 live. Gate 77 of 78 on the committed export (AESO, stored by the next Monthly Scrape) |
 | Done (October 15-16) | Lane B (7F site view, October 15); Lane F (EPCOR Energy Alberta's moved pages), CI as the only database writer (first stored run: Monthly Scrape #11, scrape run 29), the Ontario market continuation (rolling 60-month history), Lane A (7C, all ten provinces) and the 7E illustrative sidecar (all October 16) | See Next Batches item 0 |
 | Open defaults (the user may change them) | Market history: GA for April-June 2020 (published capped 115 $/MWh, not the unadjusted values); the separate 2021 Class B recovery rates (5.01-7.09 $/MWh, excluded); statutory holidays counted as weekdays. Models: each utility counts once as the median of its standard zones. | Both market builds use the same GA values and day-type rule; after a change, the archive workflow (or `python scripts/build_ontario_market.py`) rebuilds the rolling history. Known deviation: April 2025 uses the IESO HOEP monthly report value (the yearly hourly file's April mean, 39.181 $/MWh, disagrees with the report's 39.22), so it has no observed hours |
-| Planned (order decided November 20, updated November 23 and 24) | Commercial gas models (done November 23 as method 7D-2, with 6E gas supply-price freshness); January 1 readiness (published November 23); the one-year check (built November 24, first review round done the same day); then territorial models (built November 24, method 7T-1); then the Rate History tab (moved ahead of the coverage claim, November 23; built November 24); then the building archetype costs (planned November 24 ahead of the coverage claim, built November 26 as method AC-1; the archetype replacement of the illustrative estimate's profile was done first, November 25, at the owner's request, and became the models' estimated market energy the same day, method 7S-2); then the rest of the Phase 9 product follow-up (the residential Across-Canada comparison is done and never uses estimated or illustrative values; the spark gap comparison of heating fuels by region was built November 26, method SG-1) | See the current milestone above and Next Batches items 7-10; Phase 8 is completed above |
+| Done (November 20-26) | Commercial gas models (method 7D-2, with 6E gas supply-price freshness); January 1 readiness; the one-year check; territorial models (method 7T-1); the Rate History tab; estimated market energy (method 7S-2); the building archetype costs (method AC-1); the spark gap comparison (method SG-1) | The current queue is in [Where things stand](#where-things-stand); Phase 8 is completed above |
 | Maintain | Centra Gas Mainline Interruptible | Hash-gated reviewed transcription (batch 11) while the rate pages show August 1, 2026 rates; from the November 1, 2026 rates the v1126 text Appendix A is parsed at high confidence (batch 16, row 1b) |
-| Monitor | Qulliq final GRA instruction; NTPC Snare TPSP saving mismatch; Centra Appendix A editions; Yukon joint-book file name; EPCOR Distribution final 2026 rates; Oakville GS<50 rejection; Alberta RoLR term end (December 31, 2026) | Checked December 8 (ledger notes): Qulliq, Naka Power and EPCOR Distribution still interim, NTPC Snare unchanged, Yukon's October 2026 book still the newest (the page model lists no later edition); the UCA table now lists the 2027-2028 Rate of Last Resort prices but the providers' pages do not yet (next reviews January 8-15 and March 15-June 15, calendar below). The Centra monitor was closed November 18 (owner decision). Interim rates stay medium confidence (Qulliq: URRC recommended approval); Snare TPSP omitted until the source reconciles; Oakville GS<50 stays rejected (fail-closed) until its tariff is reissued; RoLR records fail closed after the term until the next term is published. Dates are in the calendar below |
+| Monitor | Qulliq final GRA instruction; NTPC Snare TPSP saving mismatch; Centra Appendix A editions; Yukon joint-book file name; EPCOR Distribution final 2026 rates; Oakville GS<50 rejection; Alberta RoLR term end (December 31, 2026) | Checked December 8 (ledger notes): Qulliq, Naka Power and EPCOR Distribution still interim, NTPC Snare unchanged, Yukon's October 2026 book still the newest (the page model lists no later edition); the UCA table now lists the 2027-2028 Rate of Last Resort prices but the providers' pages do not yet (next reviews January 8-15 and March 15-June 15, calendar at the top). The Centra monitor was closed November 18 (owner decision). Interim rates stay medium confidence (Qulliq: URRC recommended approval); Snare TPSP omitted until the source reconciles; Oakville GS<50 stays rejected (fail-closed) until its tariff is reissued; RoLR records fail closed after the term until the next term is published. Dates are in the calendar at the top |
 | Source-blocked | See the reconciliation table below, plus ENMAX D700 | Published without printed, dated prices; re-check periodically |
 
-**Calendar:**
-
-- **October 15-16 (done):** scheduled Source Health run #5 and dispatched run #6 passed (October
-  15); batch 14 was pushed and Monthly Scrape run #11 stored scrape run 29 (October 16); the first
-  Ontario Price Archive run failed closed on an empty IESO LFDA file (October 16).
-- **November 1 (done):** scheduled archive/market build, Monthly Scrape and both deployments
-  succeeded with the batch 15/16 code already pushed October 30. Stored models use the new
-  OEB shares and 15.7% rebate. The pull, mirror and parity check are complete.
-- **November 15:** Ontario Price Archive (with the market history build) and Source Health. Risk:
-  the IESO table's October LFDA may still be preliminary while the archive holds final values (all
-  three monthly checks are strict).
-- **November 30 (closed November 18):** Centra stored November correction and HTML-discrepancy
-  review. CI storage was verified November 4; after a fresh 13-live dry run from the v1126 PDF the
-  owner closed the monitor (November 18). The two HTML differences stay logged; the PDF stays
-  authoritative.
-- **December 1:** Monthly Scrape; the coverage gate warns `live_expiring` for the eight Alberta
-  Rate of Last Resort records.
-- **December 15 (reviewed December 8):** monitor reviews for both Yukon utilities, Qulliq, NTPC Snare,
-  EPCOR Distribution and the next Rate of Last Resort term; next dates in the calendar at the top.
-- **December 31, 2026:** the Alberta Rate of Last Resort fixed term ends; its records fail closed
-  until the 2027-2028 term is published and appears in the UCA table.
-- **January 1, 2027:** Alberta quarterly riders; Enbridge and EPCOR Ontario QRAM; 2027 tariffs for
-  Ontario distributors with January rate years (add their `OEB_TARIFF_DOCUMENTS` entries as soon as the
-  OEB publishes them; each takes over on its own effective date).
-- **May 1, 2027:** 2027 tariffs for Ontario distributors with May rate years.
-- **August 2027:** the Ontario Price archive can hold 12 complete months (August 2026-July 2027),
-  enough for an Ontario Price-era hourly shape for the 7E analysis. The heatmap's Ontario Price
-  share grows by itself as archived months enter the rolling window.
-- **No fixed date:** Qulliq final GRA, NTPC Snare TPSP, Centra Appendix A editions, Yukon joint-book
-  file name, EPCOR Distribution final 2026 rates, Oakville GS<50 rejection (Monitor row above).
+**Calendar:** the upcoming dated checks are in [Where things stand](#where-things-stand); past entries of this calendar are in git history.
 
 **Decisions (October 7):** BC Hydro RS1828 (biomass-program contract), Hydro-Quebec
 Rate F/FP (unmetered) and FortisBC Energy 11RNG are excluded. Territories are reopened for
@@ -1158,10 +1173,10 @@ live records also need crosswalk rules: after export,
     October 16 added the rolling five-year history (`scripts/build_ontario_market.py`, run by the
     archive workflow): the latest 60 complete months (September 2021-August 2026 on October 16;
     10.40 cents/kWh on average), a permanent monthly CSV since January 2020 and a heatmap from
-    observed hours only. Open defaults are in the queue. Still planned: Alberta market and
-    the conditional Alberta Market Pricing region (6C, Lane D), the deferred market-indexed
-    products (6D, Lane C) and the rest of gas commodity cadence (6E; current QRAM and
-    default-supply prices are already dated commodity components). Every market price needs an
+    observed hours only. Open defaults are in the queue. **Since done:** the Alberta market history
+    and Market Pricing region (6C), the market-indexed products (6D) and gas commodity cadence (6E:
+    Énergir's monthly supply prices, every supply price ending with its stated period, and the
+    monthly-price run on the 4th), so Phase 6 is complete. Every market price needs an
     official source, period and freshness date.
 8. **Phase 7: Representative Models** ([README](../README.md#roadmap);
     sub-phases 7A-7F). One modeled tariff per province, sector and offered rate structure: median
@@ -1198,8 +1213,10 @@ live records also need crosswalk rules: after export,
     ahead of the coverage claim) and the Across-Canada comparison view built on the Phase 7 models
     (done for residential electricity; it never uses estimated or illustrative values) are done. The cost
     comparison of simulated building archetypes (owner decisions of November 24 and 26) is done too,
-    built November 26 ahead of the coverage claim (below). AI exports and calculator/API scoping
-    remain roadmap items, not implemented features.
+    built November 26 ahead of the coverage claim (below). The live-only rate views with Copy
+    buttons and the download packages followed on December 8 (owner decisions of December 8); the
+    comparison panels, the cost calculator (no hosted API), the French/English interface and the
+    Canmet handover are in [Where things stand](#where-things-stand).
 
     **Spark gap comparison: done November 26 (method SG-1, owner decisions 118 and 124-165).** The
     Across-Canada tab has two sub-tabs: "Residential electricity" (unchanged) and "Spark gap". For
@@ -1226,7 +1243,7 @@ live records also need crosswalk rules: after export,
 
     Simulated and labelled so: never a bill, never in the models or the other views. Rules: the
     [model rules](../.github/instructions/representative-models.instructions.md) ("Archetype costs").
-    Open items are in the current milestone above.
+    Status: all 68 buildings priced; the owner accepted the tab (see the completed section above).
 11. **Monitoring and maintenance:** the campaign's priced, dated gaps are closed (batch 11).
     Monitor the queue's Monitor row and the calendar (Qulliq final GRA instruction, NTPC Snare TPSP
     reconciliation, Centra Appendix A edition changes, monthly Yukon joint-book file name, EPCOR

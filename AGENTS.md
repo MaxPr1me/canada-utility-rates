@@ -865,7 +865,8 @@ Alberta is the only province where retail electricity is fully deregulated. This
   pay the **Rate of Last Resort** (RoLR), which replaced the Regulated Rate Option (RRO) on
   January 1, 2025. Each provider's price is fixed for a two-year term and must match the
   Government of Alberta's Utilities Consumer Advocate table; when the term ends, the records stop
-  counting as live until the next price is published. Old RRO estimates stay in history.
+  counting as live until the provider's own page publishes the next price (the scrapers find it by
+  themselves, even on a page that still lists both terms). Old RRO estimates stay in history.
 - **AESO** runs the wholesale market and publishes no customer tariff: the project keeps a live
   "Variable" reference with no price, plus a history of real hourly pool prices for the Market
   Pricing page and the model benchmarks.
