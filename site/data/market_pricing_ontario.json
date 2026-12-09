@@ -3,10 +3,13 @@
     "schema_version": 2,
     "province": "ON",
     "market_operator": "IESO",
+    "market_operator_fr": "SIERE",
     "unit": "$/kWh (CAD)",
     "price_name": "Ontario market energy price: legacy HOEP to April 2025, then the Ontario Price (OEMP)",
     "price_basis": "Energy is the legacy Hourly Ontario Energy Price (HOEP) until it retired on April 30, 2025, and the Ontario Electricity Market Price (OEMP, the Ontario Price = Day-Ahead Ontario Zonal Price + Load Forecast Deviation Adjustment) from May 1, 2025, published by the IESO in $/MWh and shown here in $/kWh. Monthly values: legacy HOEP months use the arithmetic mean of every hourly HOEP value (checked against the IESO HOEP Monthly Averages report) and that report's demand-weighted average; Ontario Price months use the IESO monthly Ontario Price table (arithmetic and weighted averages), checked against the project's hourly archive when the archive covers the whole month.",
+    "price_basis_fr": "L'énergie correspond à l'ancien prix horaire de l'énergie en Ontario (HOEP) jusqu'à son abolition le 30 avril 2025, puis, à partir du 1er mai 2025, au prix du marché de l'électricité de l'Ontario (OEMP, le prix de l'Ontario = prix zonal de l'Ontario du jour précédent + ajustement pour écart de prévision de la charge), publiés par la SIERE en $/MWh et présentés ici en $/kWh. Valeurs mensuelles : les mois de l'ancien HOEP utilisent la moyenne arithmétique de toutes les valeurs horaires du HOEP (vérifiée au moyen du rapport « HOEP Monthly Averages » de la SIERE) et la moyenne pondérée selon la demande de ce rapport; les mois du prix de l'Ontario utilisent le tableau mensuel du prix de l'Ontario de la SIERE (moyennes arithmétique et pondérée), vérifié par rapport à l'archive horaire du projet lorsque l'archive couvre le mois entier.",
     "ga_basis": "Global Adjustment Class B actual monthly rate: \"Actual Rate ($/MWh)\" in the IESO Data Directory Global Adjustment workbook (cross-checked against the IESO cents-per-kWh workbook) or, for months the workbook does not list yet, ActualRate in the IESO Global Adjustment monthly report; where both list a month they must agree within 0.005 $/MWh. The rate applies to every hour of its month, so energy + GA is what a market-billed Class B customer paid per kWh for energy. Class A customers pay Global Adjustment by their peak demand factor instead.",
+    "ga_basis_fr": "Taux mensuel réel de l'ajustement global de catégorie B : « Actual Rate ($/MWh) » dans le classeur de l'ajustement global du répertoire de données (Data Directory) de la SIERE (contre-vérifié avec le classeur en cents par kWh de la SIERE) ou, pour les mois que le classeur ne présente pas encore, ActualRate dans le rapport mensuel de l'ajustement global de la SIERE; lorsque les deux présentent un mois, ils doivent concorder à 0,005 $/MWh près. Le taux s'applique à chaque heure de son mois; l'énergie + l'AG correspond donc à ce qu'un client de catégorie B facturé au prix du marché a payé par kWh pour l'énergie. Les clients de catégorie A paient plutôt l'ajustement global selon leur facteur de demande de pointe.",
     "derivation_method": "observed_rolling_60m_hoep_oemp_ga",
     "window_start": "2021-11-01",
     "window_end": "2026-10-31",
@@ -14,7 +17,8 @@
       "start_month": "2021-11",
       "end_month": "2026-10",
       "months": 60,
-      "complete_rule": "A month is complete when it has ended, its energy value is validated (legacy HOEP months: the hourly mean matches the IESO HOEP Monthly Averages report within 0.01 $/MWh; Ontario Price months: listed in the IESO monthly table, and within 0.01 $/MWh of the hourly archive when the archive covers the whole month) and its Class B Global Adjustment actual rate is published. The window is the latest 60 consecutive complete months."
+      "complete_rule": "A month is complete when it has ended, its energy value is validated (legacy HOEP months: the hourly mean matches the IESO HOEP Monthly Averages report within 0.01 $/MWh; Ontario Price months: listed in the IESO monthly table, and within 0.01 $/MWh of the hourly archive when the archive covers the whole month) and its Class B Global Adjustment actual rate is published. The window is the latest 60 consecutive complete months.",
+      "complete_rule_fr": "Un mois est complet lorsqu'il est terminé, que sa valeur d'énergie est validée (mois de l'ancien HOEP : la moyenne horaire concorde avec le rapport « HOEP Monthly Averages » de la SIERE à 0,01 $/MWh près; mois du prix de l'Ontario : présent dans le tableau mensuel de la SIERE et à 0,01 $/MWh près de l'archive horaire lorsque l'archive couvre le mois entier) et que son taux réel de l'ajustement global de catégorie B est publié. La période correspond aux 60 derniers mois complets consécutifs."
     },
     "years": [
       2021,
@@ -24,19 +28,21 @@
       2025,
       2026
     ],
-    "generated_at": "2026-12-02T01:45:39Z",
-    "as_of": "2026-12-02",
+    "generated_at": "2026-12-09T19:21:00Z",
+    "as_of": "2026-12-09",
     "change_date": "2025-05-01",
     "eras": [
       {
         "id": "hoep",
         "name": "Hourly Ontario Energy Price (HOEP, legacy)",
+        "name_fr": "Ancien prix horaire de l'énergie en Ontario (HOEP)",
         "from": "2021-11",
         "to": "2025-04"
       },
       {
         "id": "oemp",
         "name": "Ontario Electricity Market Price (Ontario Price, OEMP)",
+        "name_fr": "Prix du marché de l'électricité de l'Ontario (prix de l'Ontario, OEMP)",
         "from": "2025-05",
         "to": "2026-10"
       }
@@ -44,9 +50,11 @@
     "gap": {
       "from": "2025-05-01",
       "to": "2026-07-10",
-      "reason": "The IESO keeps its daily Day-Ahead Ontario Zonal Price reports online for only about 90 days and the project's hourly Ontario Price archive starts on 2026-07-11, so the hourly Ontario Price before then cannot be recovered. Monthly values for those months come from the IESO monthly table; the heatmap uses only observed hours and is never filled with modelled hours."
+      "reason": "The IESO keeps its daily Day-Ahead Ontario Zonal Price reports online for only about 90 days and the project's hourly Ontario Price archive starts on 2026-07-11, so the hourly Ontario Price before then cannot be recovered. Monthly values for those months come from the IESO monthly table; the heatmap uses only observed hours and is never filled with modelled hours.",
+      "reason_fr": "La SIERE ne garde en ligne ses rapports quotidiens du prix zonal de l'Ontario du jour précédent qu'environ 90 jours, et l'archive horaire du prix de l'Ontario du projet commence le 11 juillet 2026; le prix horaire de l'Ontario antérieur ne peut donc pas être récupéré. Les valeurs mensuelles de ces mois proviennent du tableau mensuel de la SIERE; la carte de chaleur n'utilise que des heures observées et n'est jamais comblée par des heures modélisées."
     },
     "heatmap_basis": "Each bin averages the observed hourly energy prices that fall in it inside the window months: legacy HOEP hours (until the HOEP retired on April 30, 2025) and archived Ontario Price hours. Hours without an observed price are left out, never modelled: the Ontario Price from 2025-05-01 to 2026-07-10 and hours whose LFDA is not yet published or was published blank. The legacy HOEP hours of 2025-04 are left out too, because they could not be validated against the IESO HOEP Monthly Averages report. Global Adjustment is each hour's monthly Class B actual rate, so a bin's Global Adjustment is hour-weighted. hours_hoep and hours_oemp count the hours of each era in a bin.",
+    "heatmap_basis_fr": "Chaque case fait la moyenne des prix horaires de l'énergie observés qui y tombent pendant les mois de la période : les heures de l'ancien HOEP (jusqu'à son abolition le 30 avril 2025) et les heures archivées du prix de l'Ontario. Les heures sans prix observé sont exclues, jamais modélisées : le prix de l'Ontario du 1er mai 2025 au 10 juillet 2026 et les heures dont l'ajustement pour écart de prévision de la charge (LFDA) n'est pas encore publié ou a été publié vide. Les heures de l'ancien HOEP sont aussi exclues pour avril 2025, car elles n'ont pas pu être validées au moyen du rapport « HOEP Monthly Averages » de la SIERE. L'ajustement global de chaque heure est le taux réel mensuel de catégorie B; l'ajustement global d'une case est donc pondéré selon les heures. hours_hoep et hours_oemp comptent les heures de chaque époque dans une case.",
     "hoep_retirement": {
       "retired_on": "2025-04-30",
       "statement": "The Hourly Ontario Energy Price (HOEP) retired on April 30, 2025, and was replaced with the Ontario Price.",
@@ -566,13 +574,15 @@
     "unobserved_hoep_months": [
       {
         "month": "2025-04",
-        "reason": "No validated hourly legacy HOEP values: the IESO yearly hourly HOEP report for the final, partial year does not reproduce the HOEP Monthly Averages report for this month (or no hourly report exists), so the month's hours are left out of the heatmap and its monthly values come from the HOEP Monthly Averages report."
+        "reason": "No validated hourly legacy HOEP values: the IESO yearly hourly HOEP report for the final, partial year does not reproduce the HOEP Monthly Averages report for this month (or no hourly report exists), so the month's hours are left out of the heatmap and its monthly values come from the HOEP Monthly Averages report.",
+        "reason_fr": "Aucune valeur horaire validée de l'ancien HOEP : le rapport annuel du HOEP horaire de la SIERE pour la dernière année, partielle, ne reproduit pas le rapport « HOEP Monthly Averages » pour ce mois (ou aucun rapport horaire n'existe); les heures du mois sont donc exclues de la carte de chaleur, et ses valeurs mensuelles proviennent du rapport des moyennes mensuelles de l'ancien HOEP."
       }
     ],
     "incomplete_months": [
       {
         "month": "2026-11",
-        "reason": "energy not validated (not in the IESO monthly table); no Class B GA actual rate published (latest: SecondEstimateRate)"
+        "reason": "energy not validated (not in the IESO monthly table); no Class B GA actual rate published (latest: SecondEstimateRate)",
+        "reason_fr": "énergie non validée (absente du tableau mensuel de la SIERE); aucun taux réel de l'AG de catégorie B publié (dernier taux publié : SecondEstimateRate)"
       }
     ],
     "revisions": [],
@@ -584,6 +594,7 @@
           "2021-12"
         ],
         "description": "During 2021 the deferred 2020 amount was recovered from non-RPP Class B customers through separate monthly Class B recovery rates (actual 5.01-7.09 $/MWh). The IESO's published 2021 actual rates, used here, do not include them.",
+        "description_fr": "En 2021, le montant reporté de 2020 a été recouvré auprès des clients de catégorie B non visés par la grille tarifaire réglementée (GTR) au moyen de taux mensuels de recouvrement distincts de catégorie B (réels : de 5,01 à 7,09 $/MWh). Les taux réels de 2021 publiés par la SIERE, utilisés ici, ne les comprennent pas.",
         "recovery_actual_per_mwh": {
           "2021-01": 5.01,
           "2021-02": 7.09,
@@ -607,6 +618,13 @@
       "oemp_monthly_table": "IESO Ontario Market Prices monthly table: Ontario Price (OEMP) arithmetic (tab AA) and weighted (tab WA) averages.",
       "ga_workbook": "IESO Data Directory Global Adjustment workbook, Class B 'Actual Rate ($/MWh)'.",
       "ga_monthly_report": "IESO Global Adjustment monthly report (PUB_GlobalAdjustment_YYYYMM), Class B ActualRate ($/MWh)."
+    },
+    "source_codes_fr": {
+      "hoep_hourly": "Arithmétique : moyenne de toutes les valeurs horaires de l'ancien HOEP (data/market/hoep_hourly.csv, importées des rapports annuels du HOEP horaire de la SIERE), vérifiée au moyen du rapport « HOEP Monthly Averages » de la SIERE; pondérée : moyenne pondérée selon la demande de ce rapport.",
+      "hoep_monthly_report": "Moyennes arithmétique et pondérée selon la demande tirées du rapport « HOEP Monthly Averages » de la SIERE (ancien marché; aucune valeur horaire archivée pour le mois).",
+      "oemp_monthly_table": "Tableau mensuel « Ontario Market Prices » de la SIERE : moyennes arithmétique (onglet AA) et pondérée (onglet WA) du prix de l'Ontario (OEMP).",
+      "ga_workbook": "Classeur de l'ajustement global du répertoire de données (Data Directory) de la SIERE, taux « Actual Rate ($/MWh) » de catégorie B.",
+      "ga_monthly_report": "Rapport mensuel de l'ajustement global de la SIERE (PUB_GlobalAdjustment_YYYYMM), taux ActualRate ($/MWh) de catégorie B."
     },
     "sources": [
       {
@@ -651,11 +669,14 @@
       }
     ],
     "hour_convention": "hour = IESO hour ending minus 1 (hour beginning). The legacy HOEP reports and the Ontario Price reports both use hours ending 1-24 in Eastern Standard Time all year (IESO market time, no daylight-saving shift; every day has 24 hours), so hour 0 covers 00:00-01:00 EST; while daylight time is in effect, hour 0 is 01:00-02:00 on local clocks.",
+    "hour_convention_fr": "heure = heure de fin de la SIERE moins 1 (heure de début). Les rapports de l'ancien HOEP et ceux du prix de l'Ontario utilisent tous des heures de fin de 1 à 24 en heure normale de l'Est (HNE) toute l'année (heure du marché de la SIERE, sans passage à l'heure avancée; chaque jour compte 24 heures) : l'heure 0 va donc de 0 h à 1 h HNE. Pendant la période de l'heure avancée, l'heure 0 va de 1 h à 2 h, heure locale.",
     "day_type_rule": "weekday = Monday-Friday, weekend = Saturday-Sunday, by IESO delivery date. Statutory holidays are not separated: a holiday counts as the day of the week it falls on.",
+    "day_type_rule_fr": "jour de semaine = du lundi au vendredi, fin de semaine = samedi et dimanche, selon la date de livraison de la SIERE. Les jours fériés ne sont pas distingués : un jour férié compte comme le jour de la semaine où il tombe.",
     "cross_check": {
       "hoep_monthly_arithmetic": {
         "source_url": "https://reports-public.ieso.ca/public/PriceHOEPAverage/",
         "basis": "arithmetic mean of every hourly legacy HOEP value in the month vs the monthly history, which was checked against the IESO HOEP Monthly Averages report when the legacy hours were imported",
+        "basis_fr": "moyenne arithmétique de toutes les valeurs horaires de l'ancien HOEP du mois comparée à l'historique mensuel, vérifié au moyen du rapport « HOEP Monthly Averages » de la SIERE lors de l'importation des heures de l'ancien HOEP",
         "unit": "$/MWh",
         "tolerance": 0.01,
         "months_checked": 63,
@@ -1107,6 +1128,7 @@
       "oemp_archive_vs_table": {
         "source_url": "https://www.ieso.ca/Power-Data/Price-Overview/Ontario-Market-Prices",
         "basis": "arithmetic mean of the archived hourly Ontario Price vs the IESO monthly table (tab AA), for months whose every hour has a published Ontario Price in the archive",
+        "basis_fr": "moyenne arithmétique du prix horaire de l'Ontario archivé comparée au tableau mensuel de la SIERE (onglet AA), pour les mois dont chaque heure a un prix de l'Ontario publié dans l'archive",
         "unit": "$/MWh",
         "tolerance": 0.01,
         "months_checked": 3,
@@ -1144,6 +1166,7 @@
       "ontario_price_table_sum": {
         "source_url": "https://www.ieso.ca/Power-Data/Price-Overview/Ontario-Market-Prices",
         "basis": "DA-OZP + LFDA vs the Ontario Price (OEMP) in every row of both IESO monthly tables",
+        "basis_fr": "DA-OZP + LFDA comparé au prix de l'Ontario (OEMP) dans chaque ligne des deux tableaux mensuels de la SIERE",
         "unit": "$/MWh",
         "tolerance": 0.01,
         "months_checked": 36,
@@ -1152,6 +1175,7 @@
       "ga_class_b_units": {
         "source_url": "https://www.ieso.ca/-/media/Files/IESO/Power-Data/data-directory/Global-Adjustment-kWh.xlsx",
         "basis": "Class B 'Actual Rate ($/MWh)' vs 10 x the 'Actual' rate in the IESO cents-per-kWh workbook",
+        "basis_fr": "taux « Actual Rate ($/MWh) » de catégorie B comparé à 10 fois le taux « Actual » du classeur en cents par kWh de la SIERE",
         "unit": "$/MWh",
         "tolerance": 0.051,
         "months_checked": 72,
@@ -1160,6 +1184,7 @@
       "ga_workbook_vs_monthly_reports": {
         "source_url": "https://reports-public.ieso.ca/public/GlobalAdjustment/",
         "basis": "Class B actual rate in the IESO Data Directory workbook vs ActualRate in the IESO Global Adjustment monthly report, for months listed in both",
+        "basis_fr": "taux réel de catégorie B du classeur du répertoire de données (Data Directory) de la SIERE comparé à ActualRate dans le rapport mensuel de l'ajustement global de la SIERE, pour les mois présents dans les deux",
         "unit": "$/MWh",
         "tolerance": 0.005,
         "months_checked": 2,
@@ -1198,7 +1223,8 @@
         }
       }
     },
-    "notes": "Observed market history for comparison only: not a tariff, a bill or a forecast. The Hourly Ontario Energy Price (HOEP) retired on April 30, 2025, and was replaced with the Ontario Price. Energy is the legacy HOEP to April 2025 and the Ontario Price (OEMP = DA-OZP + LFDA) from May 2025; Global Adjustment is the Class B actual monthly rate, so energy + GA is what a market-billed Class B customer paid per kWh for energy. Class A customers pay Global Adjustment by their peak demand factor, not the Class B rate shown here. Delivery, regulatory, loss and retail contract charges are not included. The hourly Ontario Price from 2025-05-01 to 2026-07-10 is not available (the IESO keeps its daily reports for about 90 days and the project's archive starts after that period), so those hours are left out of the heatmap and never modelled; monthly values for those months come from the IESO monthly table."
+    "notes": "Observed market history for comparison only: not a tariff, a bill or a forecast. The Hourly Ontario Energy Price (HOEP) retired on April 30, 2025, and was replaced with the Ontario Price. Energy is the legacy HOEP to April 2025 and the Ontario Price (OEMP = DA-OZP + LFDA) from May 2025; Global Adjustment is the Class B actual monthly rate, so energy + GA is what a market-billed Class B customer paid per kWh for energy. Class A customers pay Global Adjustment by their peak demand factor, not the Class B rate shown here. Delivery, regulatory, loss and retail contract charges are not included. The hourly Ontario Price from 2025-05-01 to 2026-07-10 is not available (the IESO keeps its daily reports for about 90 days and the project's archive starts after that period), so those hours are left out of the heatmap and never modelled; monthly values for those months come from the IESO monthly table.",
+    "notes_fr": "Historique observé du marché, à titre de comparaison seulement : il ne s'agit ni d'un tarif, ni d'une facture, ni d'une prévision. L'ancien prix horaire de l'énergie en Ontario (HOEP) a été aboli le 30 avril 2025 et remplacé par le prix de l'Ontario. L'énergie correspond à l'ancien HOEP jusqu'en avril 2025, puis au prix de l'Ontario (OEMP = DA-OZP + LFDA) à partir de mai 2025; l'ajustement global est le taux mensuel réel de catégorie B, de sorte que l'énergie + l'AG correspond à ce qu'un client de catégorie B facturé au prix du marché a payé par kWh pour l'énergie. Les clients de catégorie A paient l'ajustement global selon leur facteur de demande de pointe, et non le taux de catégorie B présenté ici. Les frais de livraison, les frais réglementaires, les pertes et les frais des contrats de détail ne sont pas compris. Le prix horaire de l'Ontario du 1er mai 2025 au 10 juillet 2026 n'est pas disponible (la SIERE garde ses rapports quotidiens environ 90 jours et l'archive du projet commence après cette période); ces heures sont donc exclues de la carte de chaleur et ne sont jamais modélisées. Les valeurs mensuelles de ces mois proviennent du tableau mensuel de la SIERE."
   },
   "monthly": [
     {

@@ -11,6 +11,7 @@
   ],
   "source": "data/market/ontario_market_monthly.csv",
   "weighting": "Each month is weighted by its calendar hours in Eastern Standard Time (days x 24), the IESO's hour-ending convention with no daylight-saving shift, not by its observed hours (months taken from the IESO monthly tables have none).",
+  "weighting_fr": "Chaque mois est pondéré par ses heures civiles en heure normale de l'Est (nombre de jours x 24), selon la convention d'heure de fin de la SIERE sans passage à l'heure avancée, et non par ses heures observées (les mois tirés des tableaux mensuels de la SIERE n'en ont aucune).",
   "rule": "A quarter is published only when all three of its calendar months are complete in the permanent monthly history, and each value is the hour-weighted mean of its three monthly values, sum(value x hours) / sum(hours) (owner decision 50, 2026-11-23).",
   "first_quarter": "2020Q1",
   "last_quarter": "2026Q3",
