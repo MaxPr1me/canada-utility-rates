@@ -1,5 +1,5 @@
 ---
-description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History) and the site/data/ JSON it reads. Covers the seven views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare never totalling, the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, and offline browser tests."
+description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History) and the site/data/ JSON it reads. Covers the seven views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare never totalling, the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, offline browser tests, and accessibility (WCAG 2.2 AA automated checks, colour tokens, focus, dialog and filter-list keyboard behaviour, the heatmap values table)."
 applyTo: "site/**"
 ---
 # Static website
@@ -32,8 +32,8 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
   keeps the newest version of each tariff, then only live ones (the representative models' order),
   so a tariff whose newest stored version is an estimate is not shown. Estimates stay in the
   database, its history and `rates.json`; this is a presentation rule, never a deletion.
-- Cards show confidence indicators; details show source attribution. `.estimated-banner.hidden` hides
-  empty notices.
+- Cards show the confidence in words beside a coloured dot; details show its meaning and the source attribution.
+  `.estimated-banner.hidden` hides empty notices.
 
 ## Rate Browser
 
@@ -90,7 +90,9 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
   dashboard and show a "not available" notice.
 - Ontario shows the rolling observed energy, GA and total, a source-attributed monthly table, a
   monthly chart with May 2025 marked and the observed-hours heatmap, where each bin shows its hour
-  count. Explain the unrecoverable OEMP gap on the page.
+  count. The heatmap is one labelled image followed by a closed "Show the heatmap values as a table" list with
+  every bin (a dash for no observed hours); it stays open across re-renders. Explain the unrecoverable OEMP gap
+  on the page.
 - Keep the always-visible note that market-billed customers now pay the OEMP plus GA.
 - If the Chart.js CDN fails, the tables, heatmaps and region switching keep working.
 
@@ -278,7 +280,49 @@ Owner decisions 44-57 (2026-11-23) and 80-84 (2026-11-24).
 ## Tests
 
 - Browser tests run offline: every request is routed to frozen or synthetic local data.
-- A new view must be added to the navigation list and the views loop of `tests/test_rate_history_site.py`.
+- A new view must be added to the navigation list and the views loop of `tests/test_rate_history_site.py`,
+  and to `_every_view()` in `tests/test_site_accessibility.py` (with any state that adds content: a list, window or
+  sub-tab).
   The Building Archetypes tab has its own tests at 1280 and 390 px in `tests/test_archetypes_site.py`.
 - `tests/test_rate_browser_site.py` covers the live-only rate views and the Copy control: exact copied
   text, keyboard use, French labels, a refused or missing clipboard, and the phone layout.
+
+## Accessibility (WCAG 2.2 level AA; workstream of 2026-12-09)
+
+The target is WCAG 2.2 level AA. Never claim certification or full conformance: only the automated checks below
+pass, and no manual review has been done yet.
+
+- `tests/test_site_accessibility.py` checks every view and opened state (filter list, details window, Rate History
+  chart, heatmap values table, Alberta market, archetype detail, spark gap, Compare) at 1280 and 320 px, on the
+  frozen documents of the other site tests (never the live `site/data` files). It checks:
+  - accessible names, labels and ARIA references (1.1.1, 1.3.1, 4.1.2);
+  - text contrast of at least 4.5:1, or 3:1 for large text (1.4.3);
+  - links inside sentences marked by more than colour (1.4.1);
+  - targets of at least 24 by 24 px, except links inside sentences (2.5.8);
+  - no sideways page scrolling at 320 px (1.4.10); data tables and the heatmap scroll inside their own box;
+  - page language and title (3.1.1, 2.4.2).
+
+  Its keyboard test checks the skip link (2.4.1), the current view, the filter lists, the details window (2.1.1,
+  2.1.2, 2.4.3) and a visible focus ring at each of the first 40 stops (2.4.7).
+- Not covered (manual review still to do): screen reader use (NVDA, JAWS, VoiceOver), zoom to 200% and 400%, text
+  spacing (1.4.12), forced colours or high-contrast mode, content on hover, the reading order of whole views, and
+  plain language. Chart colours are checked only through their text alternatives.
+- Conventions:
+  - **Colours:** use the `style.css` variables. `--color-text-secondary` (#5c636a) and `--color-primary` (#0b5ed7)
+    pass on every page tint, and `--color-control-border` (#868e96) gives form fields 3:1. A new colour needs its
+    ratio checked on the background it sits on.
+  - **Information:** never by colour alone (the card's confidence dot has its word); never only on hover or in a
+    `title`. The heatmap is one labelled image followed by a values table; the confidence meaning is shown, not a
+    tooltip.
+  - **Controls:** real `<button>`s and links. A clickable card has a button (its title) for keyboard users; any
+    control outside running text is at least 24 px.
+  - **Focus:** the global `:focus-visible` ring (2 px `--color-primary-dark`). Never remove an outline without a
+    replacement.
+  - **States:** the nav marks the current view with `aria-current="page"`; filter buttons are named by their label
+    and choice (`aria-labelledby`) and carry `aria-expanded`; sub-tabs use `aria-pressed`.
+  - **Details window:** `role="dialog"`, `aria-modal` and `aria-labelledby="modal-title"`. Focus moves to Close,
+    stays inside, and returns to the card on Escape or Close; when it closes to switch views (History, market
+    link), focus goes to that view's heading or chart instead.
+  - **Escape order:** Escape closes the copy dialog first, then an open filter list, then the details window.
+  - **References and status:** set `aria-labelledby` only once the named element exists (the Across-Canada and
+    spark gap charts); announce status text through a `role="status"` element (the Rate Browser result count).

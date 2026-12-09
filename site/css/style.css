@@ -15,8 +15,12 @@
     --color-bg: #f8f9fa;
     --color-surface: #ffffff;
     --color-text: #212529;
-    --color-text-secondary: #6c757d;
-    --color-primary: #0d6efd;
+    /* Secondary text and control borders are dark enough for WCAG 2.2 AA on every page background: text at least
+       4.5:1 (#6c757d gave 4.45:1 on --color-bg), control borders at least 3:1 (1.4.11). The primary blue is one
+       shade deeper than Bootstrap's #0d6efd (4.27:1 on --color-bg): links and blue labels pass on every tint. */
+    --color-text-secondary: #5c636a;
+    --color-control-border: #868e96;
+    --color-primary: #0b5ed7;
     --color-primary-dark: #0a58ca;
     --color-border: #dee2e6;
     --color-success: #198754;
@@ -35,6 +39,42 @@ body {
     color: var(--color-text);
     line-height: 1.6;
     min-height: 100vh;
+}
+
+/* ── Keyboard access (WCAG 2.2 AA: 2.4.1 bypass blocks, 2.4.7 focus visible) ── */
+
+:focus-visible {
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 2000;
+    padding: 0.5rem 1rem;
+    background: var(--color-surface);
+    color: var(--color-primary-dark);
+    border: 2px solid var(--color-primary-dark);
+    border-radius: var(--radius);
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* The skip link's target and focused headings are not controls: no ring around the whole view. */
+#main-content:focus,
+.view-panel h2[tabindex="-1"]:focus {
+    outline: none;
+}
+
+/* Targets of at least 24 by 24 CSS pixels (2.5.8) for controls outside running text. */
+summary,
+select {
+    min-height: 24px;
 }
 
 /* ── Header ────────────────────────────────────────────────── */
@@ -143,11 +183,12 @@ header h1 {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    min-width: 160px;
+    min-width: min(160px, 100%);
     flex: 1;
 }
 
-.filter-group label {
+/* Only the filter's own label: the option labels inside a filter list keep their normal case. */
+.filter-group > label {
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--color-text-secondary);
@@ -156,8 +197,9 @@ header h1 {
 }
 
 .filter-group select {
+    max-width: 100%;
     padding: 0.5rem 0.75rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-control-border);
     border-radius: var(--radius);
     font-size: 0.9rem;
     background: var(--color-surface);
@@ -174,7 +216,7 @@ header h1 {
 .multi-select-btn {
     width: 100%;
     padding: 0.5rem 0.75rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-control-border);
     border-radius: var(--radius);
     font-size: 0.9rem;
     background: var(--color-surface);
@@ -223,10 +265,9 @@ header h1 {
 .ms-search-input {
     width: 100%;
     padding: 0.3rem 0.5rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-control-border);
     border-radius: 4px;
     font-size: 0.8rem;
-    outline: none;
 }
 
 .ms-search-input:focus {
@@ -293,7 +334,7 @@ header h1 {
 
 .rates-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
     gap: 1rem;
     padding: 0 1.5rem 2rem;
 }
@@ -320,11 +361,30 @@ header h1 {
     margin-bottom: 0.75rem;
 }
 
-.rate-card .card-title {
+.rate-card .card-heading {
+    flex: 1;
+    min-width: 0;
     font-size: 1rem;
+    line-height: inherit;
+}
+
+/* The title is the card's keyboard control (a button styled as the title text). */
+.rate-card .card-title {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
     font-weight: 600;
     color: var(--color-text);
-    flex: 1;
+    text-align: left;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.rate-card .card-title:hover {
+    text-decoration: underline;
 }
 
 .rate-card .card-badge {
@@ -341,12 +401,12 @@ header h1 {
 
 .badge-electricity {
     background: #e7f1ff;
-    color: var(--color-elec);
+    color: var(--color-primary-dark);
 }
 
 .badge-gas {
     background: #fff3cd;
-    color: #cc6600;
+    color: #9a4d00;
 }
 
 .rate-card .card-meta {
@@ -412,6 +472,18 @@ header h1 {
     display: none;
 }
 
+/* A banner's standalone source link is a 24 px target (WCAG 2.5.8). */
+.estimated-banner > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+/* The card's confidence in words beside its coloured dot. */
+.card-meta .card-confidence {
+    gap: 0.3rem;
+}
+
 .rate-card .card-components {
     border-top: 1px solid var(--color-border);
     padding-top: 0.75rem;
@@ -470,10 +542,13 @@ header h1 {
 
 .modal-close {
     position: absolute;
-    top: 0.75rem;
-    right: 1rem;
+    top: 0.5rem;
+    right: 0.75rem;
+    min-width: 2rem;
+    min-height: 2rem;
     background: none;
     border: none;
+    border-radius: var(--radius);
     font-size: 1.5rem;
     cursor: pointer;
     color: var(--color-text-secondary);
@@ -527,7 +602,7 @@ header h1 {
 }
 
 .modal .source-link {
-    color: var(--color-primary);
+    color: var(--color-primary-dark);
     text-decoration: none;
     word-break: break-all;
 }
@@ -538,44 +613,27 @@ header h1 {
 
 /* ── Confidence styles ────────────────────────────────────── */
 
-.confidence-high { color: var(--color-success); }
-.confidence-medium { color: var(--color-warning); }
-.confidence-low { color: var(--color-danger); }
+/* Dark shades keep each label above 4.5:1 on white (the warning yellow was 1.6:1). */
+.confidence-high { color: #146c43; }
+.confidence-medium { color: #7a5c00; }
+.confidence-low { color: #b02a37; }
 .confidence-unverified { color: var(--color-text-secondary); }
 
 .confidence-cell {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
 }
 
 .confidence-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    cursor: help;
     font-weight: 600;
 }
 
-.confidence-info {
-    opacity: 0.5;
-    font-size: 0.9em;
-}
-
-.confidence-tooltip {
-    display: none;
+.confidence-desc {
     font-size: 0.8rem;
     color: var(--color-text-secondary);
-    font-weight: 400;
     line-height: 1.4;
-    padding: 0.25rem 0;
-    width: 100%;
-}
-
-.confidence-badge:hover + .confidence-tooltip,
-.confidence-badge:focus + .confidence-tooltip {
-    display: block;
 }
 
 /* ── Source section ────────────────────────────────────────── */
@@ -610,6 +668,7 @@ header h1 {
 
 .source-item .source-link {
     font-size: 0.85rem;
+    min-height: 24px;
 }
 
 /* ── Market reference badge in table ──────────────────────── */
@@ -622,7 +681,7 @@ header h1 {
     font-weight: 600;
     text-transform: uppercase;
     background: #e7f1ff;
-    color: var(--color-primary);
+    color: var(--color-primary-dark);
     vertical-align: middle;
     margin-left: 0.25rem;
 }
@@ -671,6 +730,7 @@ header h1 {
 
 .btn-market-link {
     display: inline-block;
+    min-height: 24px;
     margin-top: 0.35rem;
     color: var(--color-primary-dark);
     font-weight: 600;
@@ -833,12 +893,59 @@ header h1 {
     color: var(--color-text-secondary);
 }
 
+/* The heatmap's values as a table: its text alternative (scrolls sideways on phones, like every data table). */
+.heatmap-values {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+}
+
+.heatmap-values summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.heatmap-table-wrap {
+    overflow-x: auto;
+    margin-top: 0.5rem;
+}
+
+.heatmap-table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    background: var(--color-surface);
+}
+
+.heatmap-table caption {
+    caption-side: top;
+    text-align: left;
+    padding-bottom: 0.4rem;
+    color: var(--color-text-secondary);
+}
+
+.heatmap-table th,
+.heatmap-table td {
+    padding: 0.2rem 0.4rem;
+    border: 1px solid var(--color-border);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.heatmap-table thead th,
+.heatmap-table tbody th {
+    background: var(--color-bg);
+    font-weight: 600;
+}
+
 /* ── Market chart ─────────────────────────────────────────── */
 
 .market-chart-container {
     max-width: 900px;
     height: 400px;
     margin: 0 auto;
+}
+
+.market-chart-container canvas {
+    max-width: 100%;
 }
 
 #market-chart-canvas {
@@ -932,13 +1039,14 @@ footer {
     font-size: 0.85rem;
 }
 
+/* Links inside footer sentences are underlined: colour alone must not mark them (WCAG 1.4.1). */
 footer a {
     color: var(--color-primary);
-    text-decoration: none;
+    text-decoration: underline;
 }
 
 footer a:hover {
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 .licence-notice {
@@ -948,7 +1056,7 @@ footer a:hover {
 .disclaimer {
     margin-top: 0.5rem;
     font-size: 0.75rem;
-    color: #999;
+    color: var(--color-text-secondary);
 }
 
 /* ── Responsive ────────────────────────────────────────────── */
@@ -960,10 +1068,14 @@ footer a:hover {
 
     .filters {
         flex-direction: column;
+        /* Full-width filter buttons on phones (they sat right-aligned at their text width). */
+        flex-wrap: nowrap;
+        align-items: stretch;
     }
 
     .filter-group {
-        min-width: auto;
+        /* 0, not auto, so a filter never keeps a long select's natural width on a narrow screen. */
+        min-width: 0;
     }
 
     .summary-bar {
@@ -972,6 +1084,10 @@ footer a:hover {
 
     .market-controls {
         flex-direction: column;
+        /* One stretched column: a wrapping column is as wide as its widest select, so a long option pushed the
+           page sideways at 320 px (WCAG 1.4.10). */
+        flex-wrap: nowrap;
+        align-items: stretch;
     }
 
     .market-chart-container {

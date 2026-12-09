@@ -417,6 +417,7 @@
             const source = sourceLink(event.run && event.run.url);
             if (source) {
                 source.textContent = "Refresh evidence";
+                source.className = "rm-evidence-link";
                 section.append(source);
             }
             target.append(section);

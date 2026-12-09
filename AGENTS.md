@@ -236,6 +236,15 @@ The second can be lower when an automatic rebate exceeds sales tax (for example 
 Electricity Rebate). An explanation beside the prices names the applied rebate; this is not a
 swap of the two amounts.
 
+**Accessibility (since December 9, 2026).** The website aims at WCAG 2.2 level AA, the current version of the
+international web accessibility standard. Every view can be used with a keyboard: a "Skip to main content" link
+appears at the first Tab, the rate cards open with Enter, and Escape closes lists and windows. Screen readers
+hear the names and states of the controls. Colours have enough contrast, and nothing is shown by colour alone.
+The pages also fit a 320-pixel-wide phone screen. `tests/test_site_accessibility.py` checks these points on
+every view at each test run. A person has not yet reviewed the site with a screen reader or at high zoom, so never
+describe it as certified or fully compliant. The rules for changing the site are in the
+[website rules](.github/instructions/website.instructions.md#accessibility-wcag-22-level-aa-workstream-of-2026-12-09).
+
 The Representative Models page also has a **Last changed** note and a change log for one model or
 all models. It separates ordinary models from historical market benchmarks; the costs of the larger
 Ontario and Alberta business models include their estimated market energy (since November 25, 2026),
@@ -942,6 +951,7 @@ The detailed rules are in the area files: [all scrapers](.github/instructions/sc
 | **Same-date correction** | A stored price that was fixed later for the same effective date (for example after a scraper fix). Rate History shows the latest value with a "revised on" note; it never counts as a price change. |
 | **Fail closed** | When a source is doubtful, reject it instead of guessing. |
 | **Fixture** | A small saved excerpt of an official page or file that the tests read instead of going online. |
+| **WCAG 2.2 AA** | Web Content Accessibility Guidelines 2.2, level AA: the international standard for websites that people with disabilities can use, for example with only a keyboard, a screen reader or low vision. |
 | **Database** | A structured file that stores information in tables (like a spreadsheet, but more organized). |
 | **SQLite** | The specific database format we use. It's a single file — no server needed. |
 | **JSON** | A text format for data that web browsers can read easily. |

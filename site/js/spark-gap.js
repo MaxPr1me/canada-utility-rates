@@ -103,6 +103,7 @@
             data = null;
             console.warn("Spark gap unavailable:", error);
             ["spark-explain", "spark-chart", "spark-content", "spark-notes"].forEach(id => byId(id).replaceChildren());
+            byId("spark-chart").removeAttribute("aria-labelledby");
             byId("spark-status").textContent = "The spark gap comparison is not available: its file could not be "
                 + "read. Open this sub-tab again to retry. Other views are not affected.";
         }).finally(() => { loading = null; });
@@ -179,6 +180,8 @@
             return line;
         });
         byId("spark-chart").replaceChildren(title, note, ...body);
+        // Named by its title only once the title exists: an empty section never points at a missing element.
+        byId("spark-chart").setAttribute("aria-labelledby", "spark-chart-title");
     }
 
     function detailsFor(row) {

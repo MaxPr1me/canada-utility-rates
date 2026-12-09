@@ -180,6 +180,8 @@
             groups.push(group);
         }
         byId("across-chart").replaceChildren(title, note, ...rebateNotes, axis, ...groups);
+        // Named by its title only once the title exists: an empty section never points at a missing element.
+        byId("across-chart").setAttribute("aria-labelledby", "across-chart-title");
     }
 
     function render() {
@@ -229,6 +231,7 @@
             console.warn("Across-Canada models unavailable:", error);
             byId("across-content").replaceChildren();
             byId("across-chart").replaceChildren();
+            byId("across-chart").removeAttribute("aria-labelledby");
             byId("across-status").textContent = "Across-Canada comparisons are not available: the model file "
                 + "could not be read. Reopen this tab to retry. Other views are not affected.";
         }).finally(() => { loading = null; });

@@ -20,7 +20,7 @@ development resource monitor).
 | Broader comparisons | Not built | Owner decisions: navigation placement, gas unit conversions, time-of-use, tier and demand charts |
 | Large users (5,000 kW and above) | Research done: scenario and method proposal (decisions D1-D10). The models stay delivery-only with market energy pending | Owner approval of scenarios and method, then implementation as a new method version |
 | Cost calculator | Not built; an input-format proposal for interval files is ready (17 decisions) | Owner approval of the input formats, the scenario-year rules and the navigation placement |
-| French/English interface and accessibility | Not started | Next approved work: GCWeb-guided, WCAG 2.2 AA as the engineering baseline, agent-drafted translations with an automated completeness check |
+| French/English interface and accessibility | Accessibility: every view passes automated WCAG 2.2 AA checks at 1280 and 320 px (`tests/test_site_accessibility.py`, December 9); keyboard paths, names, contrast, targets and reflow fixed. French: not started | Manual accessibility review (screen reader, zoom, text spacing). French/English: GCWeb-guided, agent-drafted translations with an automated completeness check |
 | Fork portability and Canmet handover | The repository identity is configurable (database download, scraper identification, simulation links, site footer; December 8); a migration procedure is drafted (decisions H1-H7) | Owner: destination identity, migration procedure, branding, cutover. No repository-setting change or migration without approval |
 | Development resource monitor | Built December 8 (`scripts/resource_monitor.py`; optional, never used by CI or contributors) | The owner's responsiveness check during a normal call |
 

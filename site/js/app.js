@@ -158,7 +158,11 @@
             el.classList.toggle("hidden", el.id !== "view-" + viewName);
         });
         document.querySelectorAll(".nav-tab").forEach(btn => {
-            btn.classList.toggle("active", btn.dataset.view === viewName);
+            const active = btn.dataset.view === viewName;
+            btn.classList.toggle("active", active);
+            // The selected view is announced as the current page, not only shown by colour (WCAG 1.4.1, 4.1.2).
+            if (active) btn.setAttribute("aria-current", "page");
+            else btn.removeAttribute("aria-current");
         });
         if (viewName === "market") {
             renderMarketPricing();
@@ -209,6 +213,29 @@
 
     // ── Multi-select UI management ────────────────────────────
 
+    // Opening or closing a filter list keeps its button's aria-expanded in step, so screen readers hear the state.
+    function setDropdown(ms, open) {
+        ms.querySelector(".multi-select-dropdown").classList.toggle("hidden", !open);
+        ms.querySelector(".multi-select-btn").setAttribute("aria-expanded", String(open));
+    }
+
+    function closeDropdowns(except) {
+        document.querySelectorAll(".multi-select").forEach(ms => {
+            if (ms !== except) setDropdown(ms, false);
+        });
+    }
+
+    // Escape closes an open filter list and returns focus to its button (WCAG 2.1.1, 2.4.3). Returns false when no
+    // list was open.
+    function closeOpenDropdown() {
+        const open = [...document.querySelectorAll(".multi-select")]
+            .find(ms => !ms.querySelector(".multi-select-dropdown").classList.contains("hidden"));
+        if (!open) return false;
+        setDropdown(open, false);
+        open.querySelector(".multi-select-btn").focus();
+        return true;
+    }
+
     function initMultiSelects() {
         document.querySelectorAll(".multi-select").forEach(ms => {
             const btn = ms.querySelector(".multi-select-btn");
@@ -220,13 +247,18 @@
             btn.addEventListener("click", (e) => {
                 e.stopPropagation();
                 // Close all other dropdowns first
-                document.querySelectorAll(".multi-select-dropdown").forEach(d => {
-                    if (d !== dropdown) d.classList.add("hidden");
-                });
-                dropdown.classList.toggle("hidden");
-                if (!dropdown.classList.contains("hidden") && searchInput) {
+                closeDropdowns(ms);
+                const open = dropdown.classList.contains("hidden");
+                setDropdown(ms, open);
+                if (open && searchInput) {
                     searchInput.focus();
                 }
+            });
+
+            // A keyboard user tabbing out of an open list closes it, so it never covers the next focused control
+            // (WCAG 2.4.11). A click on the list's own blank space moves focus nowhere (no related target) and keeps it open.
+            ms.addEventListener("focusout", (e) => {
+                if (e.relatedTarget && !ms.contains(e.relatedTarget)) setDropdown(ms, false);
             });
 
             // Search filtering
@@ -267,11 +299,7 @@
         });
 
         // Close dropdowns when clicking elsewhere
-        document.addEventListener("click", () => {
-            document.querySelectorAll(".multi-select-dropdown").forEach(d => {
-                d.classList.add("hidden");
-            });
-        });
+        document.addEventListener("click", () => closeDropdowns());
 
         // Stop clicks inside dropdowns from closing them
         document.querySelectorAll(".multi-select-dropdown").forEach(d => {
@@ -379,13 +407,18 @@
             const card = document.createElement("div");
             card.className = "rate-card";
             card.dataset.index = idx;
-            card.addEventListener("click", () => showModal(rate));
+            // The whole card opens the details for a mouse; its title is a real button so a keyboard or screen
+            // reader user can open them too, and focus returns to that title when the details close (WCAG 2.1.1).
+            card.addEventListener("click", () => showModal(rate, card.querySelector(".card-title")));
 
             const fuelBadge = rate.utility_type === "gas"
                 ? `<span class="card-badge badge-gas">Gas</span>`
                 : `<span class="card-badge badge-electricity">Elec</span>`;
 
-            const confDot = `<span class="conf-dot conf-dot-${rate.confidence || 'high'}" title="Confidence: ${capitalize(rate.confidence || 'high')}"></span>`;
+            // The dot's colour is repeated in words: colour alone must not carry the confidence (WCAG 1.4.1).
+            const confidence = rate.confidence || "high";
+            const confLabel = `<span class="card-confidence"><span class="conf-dot conf-dot-${escapeHtml(confidence)}" `
+                + `aria-hidden="true"></span>${escapeHtml(capitalize(confidence))} confidence</span>`;
 
             const components = (rate.components || []).slice(0, 4);
             const moreCount = (rate.components || []).length - 4;
@@ -403,11 +436,11 @@
 
             card.innerHTML = `
                 <div class="card-header">
-                    <span class="card-title">${escapeHtml(rate.name || rate.tariff_name || "Unnamed Tariff")}</span>
+                    <h3 class="card-heading"><button type="button" class="card-title">${escapeHtml(rate.name || rate.tariff_name || "Unnamed Tariff")}</button></h3>
                     ${fuelBadge}
                 </div>
                 <div class="card-meta">
-                    ${confDot}
+                    ${confLabel}
                     <span>${escapeHtml(rate.utility_name || "")}</span>
                     <span>${PROVINCE_NAMES[rate.province] || rate.province || ""}</span>
                     <span>${capitalize(rate.customer_class || "")}</span>
@@ -490,7 +523,7 @@
 
     // ── Modal ─────────────────────────────────────────────────
 
-    function showModal(rate) {
+    function showModal(rate, trigger) {
         const overlay = document.getElementById("modal-overlay");
         const content = document.getElementById("modal-content");
 
@@ -520,15 +553,14 @@
             </table>
         ` : "<p>No rate components available.</p>";
 
-        // Confidence with tooltip
+        // Confidence and what it means, always shown: a hover or focus tooltip vanished when the pointer moved onto
+        // it, so its text was unreachable (WCAG 1.4.13).
         const conf = rate.confidence || "high";
         const confClass = `confidence-${conf}`;
         const confDesc = CONFIDENCE_DESC[conf] || "";
         const confHtml = `
-            <span class="confidence-badge ${confClass}" tabindex="0">
-                ${capitalize(conf)} <span class="confidence-info">&#9432;</span>
-            </span>
-            <span class="confidence-tooltip">${escapeHtml(confDesc)}</span>
+            <span class="confidence-badge ${escapeHtml(confClass)}">${escapeHtml(capitalize(conf))}</span>
+            ${confDesc ? `<span class="confidence-desc">${escapeHtml(confDesc)}</span>` : ""}
         `;
 
         // Source section — primary + backup from source review
@@ -545,7 +577,7 @@
             : "";
 
         content.innerHTML = `
-            <h2>${escapeHtml(rate.name || rate.tariff_name || "Tariff Details")}</h2>
+            <h2 id="modal-title">${escapeHtml(rate.name || rate.tariff_name || "Tariff Details")}</h2>
             <p class="modal-subtitle">${escapeHtml(rate.utility_name || "")} \u2014 ${PROVINCE_NAMES[rate.province] || rate.province || ""}</p>
             <div class="modal-actions">${historyButton}</div>
 
@@ -584,21 +616,44 @@
         if (marketLink) {
             marketLink.addEventListener("click", (e) => {
                 e.preventDefault();
-                hideModal();
+                hideModal({ restoreFocus: false });
                 switchView("market");
+                focusViewHeading("market");
             });
         }
 
         const historyLink = content.querySelector(".btn-rate-history");
         if (historyLink) {
             historyLink.addEventListener("click", () => {
-                hideModal();
+                // Rate History moves focus to the chart it opens.
+                hideModal({ restoreFocus: false });
                 if (window.CanadaUtilityRateHistory) window.CanadaUtilityRateHistory.openTariff(rate);
             });
         }
         content.querySelector(".modal-actions").append(copyButton(rate));
 
+        // A named modal dialog: focus moves into it and returns to the control that opened it (WCAG 2.4.3, 4.1.2).
+        const dialog = overlay.querySelector(".modal");
+        dialog.setAttribute("aria-labelledby", "modal-title");
+        if (!modalOpen()) modalReturnFocus = trigger || (document.activeElement !== document.body ? document.activeElement : null);
         overlay.classList.remove("hidden");
+        dialog.scrollTop = 0;
+        document.getElementById("modal-close").focus();
+    }
+
+    let modalReturnFocus = null;
+
+    function modalOpen() {
+        return !document.getElementById("modal-overlay").classList.contains("hidden");
+    }
+
+    // Moves focus to a view's main heading after a control switches views, so keyboard and screen reader users
+    // start reading there instead of at the top of the page.
+    function focusViewHeading(viewName) {
+        const heading = document.querySelector(`#view-${viewName} h2`);
+        if (!heading) return;
+        if (!heading.hasAttribute("tabindex")) heading.tabIndex = -1;
+        heading.focus();
     }
 
     function buildSourceSection(sourceUrl, review) {
@@ -680,8 +735,30 @@
         return `<div class="market-callout"><div class="callout-header">&#9889; Market-Based Pricing</div>${parts.join("")}</div>`;
     }
 
-    function hideModal() {
+    function hideModal({ restoreFocus = true } = {}) {
+        if (!modalOpen()) return;
         document.getElementById("modal-overlay").classList.add("hidden");
+        const target = modalReturnFocus;
+        modalReturnFocus = null;
+        if (restoreFocus && target && document.contains(target) && target.getClientRects().length) target.focus();
+    }
+
+    // Keeps keyboard focus inside the open details window; Escape or Close leaves it (WCAG 2.1.2, 2.4.3).
+    function trapModalFocus(event) {
+        if (event.key !== "Tab") return;
+        const dialog = event.currentTarget;
+        const focusable = [...dialog.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea, summary, '
+            + '[tabindex]:not([tabindex="-1"])')].filter(el => el.getClientRects().length);
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
     }
 
     // ── Copy tariff details ───────────────────────────────────
@@ -1364,9 +1441,11 @@
             ? "Monthly Alberta pool prices in cents per kWh. The Monthly Summary table lists the same values."
             : "Monthly Ontario energy, Class B GA and total in cents per kWh. The Monthly Summary table lists the same values.");
         document.getElementById("market-heatmap-description").textContent = alberta
-            ? "Rows = calendar months; columns = AESO hour-ending labels (HE1-24). Hover for observed hours. "
+            ? "Rows = calendar months; columns = AESO hour-ending labels (HE1-24). Hover a cell for its value and "
+                + "observed hours, or open the values table below the heatmap. "
                 + "Repeated autumn HE02 observations share one bin; the skipped spring hour is never invented."
-            : "Rows = calendar months; columns = hour beginning (EST). Hover for the value and observed hours.";
+            : "Rows = calendar months; columns = hour beginning (EST). Hover a cell for its value and observed hours, "
+                + "or open the values table below the heatmap.";
         if (!schema) document.getElementById("market-intro").textContent = alberta
             ? "Observed Alberta wholesale pool energy: not a tariff, a bill or a forecast."
             : "Observed Ontario energy plus Class B Global Adjustment: not a tariff, a bill or a forecast.";
@@ -1498,7 +1577,48 @@
             marketEl("div", "heatmap-legend-bar"),
             marketEl("span", null, `${(maxVal * 100).toFixed(2)}\u00a2`),
             marketEl("span", "legend-unit", "/kWh"));
-        container.replaceChildren(grid, legend);
+        // The coloured cells show their values only on hover, so the grid is one labelled image and the same values
+        // follow as a table: the text alternative for keyboard, touch and screen reader users (WCAG 1.1.1, 1.3.1).
+        const what = `${selectedText("market-display")}, ${selectedText("market-day-type").toLowerCase()}`;
+        grid.setAttribute("role", "img");
+        grid.setAttribute("aria-label", `Heatmap of the average price (${what}) by month and hour. `
+            + "The values table below lists every cell.");
+        const previous = container.querySelector(".heatmap-values");
+        container.replaceChildren(grid, legend, heatmapValuesTable(bins, field, alberta, what, previous && previous.open));
+    }
+
+    function selectedText(id) {
+        const select = document.getElementById(id);
+        const option = select && select.selectedOptions[0];
+        return option ? option.textContent.trim() : "";
+    }
+
+    // Rows are the heatmap's months, columns its hours; a bin without observed hours is a dash, never zero.
+    function heatmapValuesTable(bins, field, alberta, what, open) {
+        const table = marketEl("table", "heatmap-table");
+        table.append(marketEl("caption", null, `Average price (${what}) in \u00a2/kWh by month and `
+            + (alberta ? "hour ending (HE, AESO labels)" : "hour beginning (EST)") + ". A dash means no observed hours."));
+        const headRow = marketEl("tr", null, marketEl("th", null, "Month"));
+        for (let h = 0; h < 24; h++) headRow.append(marketEl("th", null, alberta ? `HE${h + 1}` : String(h)));
+        headRow.querySelectorAll("th").forEach(th => th.setAttribute("scope", "col"));
+        const body = marketEl("tbody");
+        marketMonths().forEach(entry => {
+            const month = marketEl("th", null, monthLabel(entry));
+            month.setAttribute("scope", "row");
+            const row = marketEl("tr", null, month);
+            for (let h = 0; h < 24; h++) {
+                const bin = bins.find(b => b.month === entry.month && b.hour === h);
+                const val = bin && bin.hours_count > 0 ? bin[field] : NaN;
+                row.append(marketEl("td", null, Number.isFinite(val) ? (val * 100).toFixed(2) : "\u2013"));
+            }
+            body.append(row);
+        });
+        table.append(marketEl("thead", null, headRow), body);
+        const details = marketEl("details", "heatmap-values",
+            marketEl("summary", null, "Show the heatmap values as a table"),
+            marketEl("div", "heatmap-table-wrap", table));
+        details.open = Boolean(open);
+        return details;
     }
 
     function heatmapColor(pct) {
@@ -2212,20 +2332,29 @@
     document.getElementById("btn-clear-filters").addEventListener("click", clearAllFilters);
 
     // Modal
-    document.getElementById("modal-close").addEventListener("click", hideModal);
+    document.getElementById("modal-close").addEventListener("click", () => hideModal());
     document.getElementById("modal-overlay").addEventListener("click", (e) => {
         if (e.target === e.currentTarget) hideModal();
     });
+    document.querySelector("#modal-overlay .modal").addEventListener("keydown", trapModalFocus);
     document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape") return;
-        // The manual-copy dialog sits above the details window: Escape closes only the dialog first.
+        // The manual-copy dialog sits above the details window: Escape closes only the dialog first. An open filter
+        // list closes before anything else on the page.
         if (copyDialogOpen()) hideCopyDialog();
-        else hideModal();
+        else if (!closeOpenDropdown()) hideModal();
     });
 
     // Navigation tabs
     document.querySelectorAll(".nav-tab").forEach(btn => {
         btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    // The skip link moves focus without changing the address, which keeps a Rate History chart's #rate-history/...
+    // address (the plain anchor still works without scripts).
+    document.querySelector(".skip-link").addEventListener("click", (event) => {
+        event.preventDefault();
+        document.getElementById("main-content").focus();
     });
 
     // Market pricing controls

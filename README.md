@@ -132,6 +132,10 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
 - **Building Archetypes:** all 68 simulated buildings are priced at today's stored tariffs (36 are
   flagged for many unmet heating or cooling hours). The owner has reviewed and accepted the tab.
 - **Rate History, Market Pricing and the spark gap** follow the stored data and market history.
+- **Accessibility:** every view passes automated WCAG 2.2 level AA checks at desktop width and on a
+  320-pixel phone screen: keyboard use (with a skip link), names and states for screen readers,
+  contrast, 24-pixel targets and no sideways scrolling. A manual review with a screen reader and
+  high zoom is still to do, so the site is not described as certified.
 
 **Downloads:** the Data Exports workflow builds versioned JSONL and CSV packages (current and past
 live tariffs, same-date corrections and a separate, labelled model package). Its first run failed
@@ -172,8 +176,8 @@ matrix):
 - The calculator's accepted file formats for interval readings.
 - The Canmet handover: destination, migration procedure, branding and cutover date.
 
-**Next approved work:** the French/English interface and accessibility checks (WCAG 2.2 AA), and
-the 2027 Ontario tariffs as they are issued.
+**Next approved work:** the French/English interface, a manual accessibility review (screen reader,
+zoom and text spacing), and the 2027 Ontario tariffs as they are issued.
 
 **Validation:** all 2,796 tests passed on Python 3.11 using `pytest tests`.
 

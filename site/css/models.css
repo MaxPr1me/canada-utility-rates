@@ -33,9 +33,11 @@
 .rm-history summary { cursor: pointer; font-weight: 600; }
 .rm-history p, .rm-history select, .rm-history button { margin: 0.5rem 0; }
 .rm-history select { max-width: 100%; padding: 0.3rem; }
+.rm-history button { min-height: 24px; padding: 0.2rem 0.6rem; }
 .rm-history-event { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid #cbd5e1; }
 .rm-history-event ul { padding-left: 1.25rem; }
 .rm-history-event li { margin: 0.5rem 0; }
+.rm-evidence-link { display: inline-block; min-height: 24px; padding-top: 0.15rem; }
 .rm-history-warning, .rm-history-material { color: #78350f; }
 
 /* Method 7T-1 territorial models: the cost after automatic subsidies (before tax), under the main table. */

@@ -12,11 +12,12 @@
     <link rel="stylesheet" href="css/archetypes.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header>
         <h1>Canada Utility Rates</h1>
         <p class="subtitle">Browse electricity and natural gas rates across Canada</p>
-        <nav class="main-nav" id="main-nav">
-            <button class="nav-tab active" data-view="rates">Rate Browser</button>
+        <nav class="main-nav" id="main-nav" aria-label="Views">
+            <button class="nav-tab active" data-view="rates" aria-current="page">Rate Browser</button>
             <button class="nav-tab" data-view="rate-history">Rate History</button>
             <button class="nav-tab" data-view="market">Market Pricing</button>
             <button class="nav-tab" data-view="models">Representative Models</button>
@@ -26,9 +27,10 @@
         </nav>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <!-- ── Rate Browser View ──────────────────────────────── -->
         <div id="view-rates" class="view-panel">
+            <h2 class="sr-only">Rate Browser</h2>
 
             <!-- Summary stats -->
             <section id="summary" class="summary-bar">
@@ -52,59 +54,71 @@
 
             <!-- Filters -->
             <section id="filters" class="filters">
+                <!-- Each filter button is named by its visible label plus its current choice ("Province All
+                     Provinces"), and states whether its list is open (WCAG 2.2: 1.3.1, 2.5.3, 4.1.2). -->
                 <div class="filter-group">
-                    <label>Province</label>
+                    <label id="filter-province-label" for="filter-province-btn">Province</label>
                     <div class="multi-select" id="filter-province" data-filter="province">
-                        <button class="multi-select-btn" type="button">All Provinces</button>
-                        <div class="multi-select-dropdown hidden">
-                            <div class="ms-search"><input type="text" placeholder="Search..." class="ms-search-input"></div>
-                            <div class="ms-options"></div>
+                        <button class="multi-select-btn" type="button" id="filter-province-btn"
+                            aria-labelledby="filter-province-label filter-province-btn" aria-expanded="false"
+                            aria-controls="filter-province-list">All Provinces</button>
+                        <div class="multi-select-dropdown hidden" id="filter-province-list">
+                            <div class="ms-search"><input type="text" placeholder="Search..." class="ms-search-input" aria-label="Search provinces"></div>
+                            <div class="ms-options" role="group" aria-labelledby="filter-province-label"></div>
                         </div>
                     </div>
                 </div>
                 <div class="filter-group">
-                    <label>Utility</label>
+                    <label id="filter-utility-label" for="filter-utility-btn">Utility</label>
                     <div class="multi-select" id="filter-utility" data-filter="utility">
-                        <button class="multi-select-btn" type="button">All Utilities</button>
-                        <div class="multi-select-dropdown hidden">
-                            <div class="ms-search"><input type="text" placeholder="Search..." class="ms-search-input"></div>
-                            <div class="ms-options"></div>
+                        <button class="multi-select-btn" type="button" id="filter-utility-btn"
+                            aria-labelledby="filter-utility-label filter-utility-btn" aria-expanded="false"
+                            aria-controls="filter-utility-list">All Utilities</button>
+                        <div class="multi-select-dropdown hidden" id="filter-utility-list">
+                            <div class="ms-search"><input type="text" placeholder="Search..." class="ms-search-input" aria-label="Search utilities"></div>
+                            <div class="ms-options" role="group" aria-labelledby="filter-utility-label"></div>
                         </div>
                     </div>
                 </div>
                 <div class="filter-group">
-                    <label>Fuel Type</label>
+                    <label id="filter-fuel-label" for="filter-fuel-btn">Fuel Type</label>
                     <div class="multi-select" id="filter-fuel" data-filter="fuel">
-                        <button class="multi-select-btn" type="button">All Types</button>
-                        <div class="multi-select-dropdown hidden">
-                            <div class="ms-options"></div>
+                        <button class="multi-select-btn" type="button" id="filter-fuel-btn"
+                            aria-labelledby="filter-fuel-label filter-fuel-btn" aria-expanded="false"
+                            aria-controls="filter-fuel-list">All Types</button>
+                        <div class="multi-select-dropdown hidden" id="filter-fuel-list">
+                            <div class="ms-options" role="group" aria-labelledby="filter-fuel-label"></div>
                         </div>
                     </div>
                 </div>
                 <div class="filter-group">
-                    <label>Customer Class</label>
+                    <label id="filter-class-label" for="filter-class-btn">Customer Class</label>
                     <div class="multi-select" id="filter-class" data-filter="class">
-                        <button class="multi-select-btn" type="button">All Classes</button>
-                        <div class="multi-select-dropdown hidden">
-                            <div class="ms-options"></div>
+                        <button class="multi-select-btn" type="button" id="filter-class-btn"
+                            aria-labelledby="filter-class-label filter-class-btn" aria-expanded="false"
+                            aria-controls="filter-class-list">All Classes</button>
+                        <div class="multi-select-dropdown hidden" id="filter-class-list">
+                            <div class="ms-options" role="group" aria-labelledby="filter-class-label"></div>
                         </div>
                     </div>
                 </div>
                 <div class="filter-group">
-                    <label>Rate Structure</label>
+                    <label id="filter-structure-label" for="filter-structure-btn">Rate Structure</label>
                     <div class="multi-select" id="filter-structure" data-filter="structure">
-                        <button class="multi-select-btn" type="button">All Structures</button>
-                        <div class="multi-select-dropdown hidden">
-                            <div class="ms-options"></div>
+                        <button class="multi-select-btn" type="button" id="filter-structure-btn"
+                            aria-labelledby="filter-structure-label filter-structure-btn" aria-expanded="false"
+                            aria-controls="filter-structure-list">All Structures</button>
+                        <div class="multi-select-dropdown hidden" id="filter-structure-list">
+                            <div class="ms-options" role="group" aria-labelledby="filter-structure-label"></div>
                         </div>
                     </div>
                 </div>
                 <button id="btn-clear-filters" class="btn-secondary">Clear Filters</button>
             </section>
 
-            <!-- Results count -->
+            <!-- Results count (announced politely when the filters change) -->
             <section class="results-info">
-                <span id="results-count">Loading&hellip;</span>
+                <span id="results-count" role="status">Loading&hellip;</span>
                 <span class="results-note">Only rates read from an official source are shown.</span>
             </section>
 
@@ -210,7 +224,7 @@
 
             <section id="market-heatmap" class="market-section">
                 <h3>Hourly Price Heatmap</h3>
-                <p id="market-heatmap-description" class="section-desc">Rows = calendar months (each averaging every observed hour of that month in the window), columns = hour beginning (EST). Hover a cell for its value and observed hours.</p>
+                <p id="market-heatmap-description" class="section-desc">Rows = calendar months (each averaging every observed hour of that month in the window), columns = hour beginning (EST). Hover a cell for its value and observed hours, or open the values table below the heatmap.</p>
                 <p id="market-heatmap-basis" class="market-basis-note hidden" data-market-schema="rolling" role="note"></p>
                 <div id="heatmap-container"></div>
             </section>
@@ -218,7 +232,7 @@
             <section id="market-chart" class="market-section" data-market-schema="legacy">
                 <h3>Hourly Price Curves by Month</h3>
                 <div class="market-chart-container">
-                    <canvas id="market-chart-canvas"></canvas>
+                    <canvas id="market-chart-canvas" role="img" aria-label="Line chart of the average price in each hour of the day, one line per month. The values table under the heatmap lists the same averages."></canvas>
                 </div>
             </section>
 
@@ -373,7 +387,7 @@
                 </select>
             </section>
             <p id="across-status" role="status" aria-live="polite"></p>
-            <section id="across-chart" aria-labelledby="across-chart-title"></section>
+            <section id="across-chart"></section>
             <div id="across-content" class="rm-table-wrap"></div>
             </div><!-- /across-residential -->
             <div id="across-spark" class="hidden">
@@ -397,7 +411,7 @@
             </section>
             <p id="spark-status" role="status" aria-live="polite"></p>
             <section id="spark-explain"></section>
-            <section id="spark-chart" aria-labelledby="spark-chart-title"></section>
+            <section id="spark-chart"></section>
             <div id="spark-content" class="rm-table-wrap"></div>
             <section id="spark-notes"></section>
             </div><!-- /across-spark -->
@@ -416,8 +430,8 @@
 
         <!-- Rate detail modal (shared, outside both views) -->
         <div id="modal-overlay" class="modal-overlay hidden">
-            <div class="modal">
-                <button id="modal-close" class="modal-close">&times;</button>
+            <div class="modal" role="dialog" aria-modal="true">
+                <button type="button" id="modal-close" class="modal-close" aria-label="Close details">&times;</button>
                 <div id="modal-content"></div>
             </div>
         </div>
