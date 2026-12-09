@@ -20,6 +20,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any, Iterable
 
+from pipeline import french as french_text
 logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
 HISTORY_PATH = ROOT / "site" / "data" / "model_change_history.json"
@@ -146,8 +147,10 @@ def _pick(value: dict, keys: tuple[str, ...]) -> dict:
 
 def _normalize(value: Any, field: str = "") -> Any:
     if isinstance(value, dict):
+        # A "<key>_fr" field is the French text of the English one beside it (bilingual interface, brief section 11,
+        # 2026-12-09): a translation never changes a model, an input or the change history.
         return {key: _normalize(item, key) for key, item in sorted(value.items())
-                if key not in VOLATILE_FIELDS | SYNTHETIC_FIELDS}
+                if key not in VOLATILE_FIELDS | SYNTHETIC_FIELDS and not key.endswith("_fr")}
     if isinstance(value, list):
         items = [_normalize(item) for item in value]
         return items if field in ORDERED_FIELDS else sorted(items, key=_json)
@@ -558,18 +561,22 @@ def _quarter_end(quarter: tuple[int, int]) -> date:
     return date(year, 3 * number, calendar.monthrange(year, 3 * number)[1])
 
 
-def _usage_text(summary: dict) -> str:
-    """The example customer as a reader sees it, e.g. "40 kW and 10,000 kWh" or "200 m\u00b3"."""
-    parts = [f"{summary[field]:,} {unit}" for field, unit in (("kw", "kW"), ("kwh", "kWh"))
+def _usage_text(summary: dict, french: bool = False) -> str:
+    """The example customer as a reader sees it, e.g. "40 kW and 10,000 kWh" or "200 m\u00b3" ("40 kW et 10 000 kWh")."""
+    amount = french_text.number if french else (lambda value: f"{value:,}")
+    parts = [f"{amount(summary[field])} {unit}" for field, unit in (("kw", "kW"), ("kwh", "kWh"))
              if summary.get(field) is not None]
     if summary.get("quantity") is not None:
         unit = summary.get("unit")
-        parts.append(f"{summary['quantity']:,} {UNIT_LABELS.get(unit, unit)}" if unit else f"{summary['quantity']:,}")
+        parts.append(f"{amount(summary['quantity'])} {UNIT_LABELS.get(unit, unit)}" if unit
+                     else amount(summary["quantity"]))
+    if french:
+        return " et ".join(parts) or "aucune consommation type"
     return " and ".join(parts) or "no example usage"
 
 
-def _break_reasons(events: list[dict], key: tuple[str, str, str], before: dict, after: dict) -> list[str]:
-    """Why a series breaks between two points (owner decisions 80 and 84, 2026-11-24).
+def _break_reasons(events: list[dict], key: tuple[str, str, str], before: dict, after: dict) -> list[tuple[str, str]]:
+    """Why a series breaks between two points (owner decisions 80 and 84, 2026-11-24), as (English, French) pairs.
 
     Decision 80: only a changed cost basis or example customer breaks a series, never a label or method version.
     ``events`` are those recorded between the points; ``before`` and ``after`` are the example customers of the two
@@ -578,6 +585,11 @@ def _break_reasons(events: list[dict], key: tuple[str, str, str], before: dict, 
     no record of its earlier cost basis, so that breaks every series of the model, base and benchmark.
     """
     reasons, removed = [], False
+
+    def customer(old: dict, new: dict) -> tuple[str, str]:
+        return (f"example customer changed: {_usage_text(old)} -> {_usage_text(new)}",
+                f"client type modifié : {_usage_text(old, True)} -> {_usage_text(new, True)}")
+
     for event in events:
         for change in event["changes"]:
             if change["model_id"] != key[0]:
@@ -585,19 +597,20 @@ def _break_reasons(events: list[dict], key: tuple[str, str, str], before: dict, 
             if change["category"] == "model_removed":
                 removed = True
             elif change["category"] == "model_added" and removed:
-                reasons.append("the model was removed and added again; its earlier cost basis was not recorded")
+                reasons.append(("the model was removed and added again; its earlier cost basis was not recorded",
+                                "le modèle a été retiré puis ajouté de nouveau; son ancienne base de coût n'a pas été "
+                                "consignée"))
             elif (change["category"] == "structure" and change.get("kind") == "base"
                   and "cost_basis" in change["fields"]):
-                old, new = (change[side].get("cost_basis") for side in ("before", "after"))
-                reasons.append("cost basis changed: " + (old if isinstance(old, str) else _json(old)) + " -> "
-                               + (new if isinstance(new, str) else _json(new)))
+                old, new = ((value if isinstance(value, str) else _json(value))
+                            for value in (change[side].get("cost_basis") for side in ("before", "after")))
+                reasons.append((f"cost basis changed: {old} -> {new}", f"base de coût modifiée : {old} -> {new}"))
             elif (change["category"] == "level" and (change["kind"], change["level_id"]) == key[1:]
                   and change["before"] is not None and change["after"] is not None
                   and _example_customer(change["before"]) != _example_customer(change["after"])):
-                reasons.append(f"example customer changed: {_usage_text(change['before'])} -> "
-                               f"{_usage_text(change['after'])}")
+                reasons.append(customer(change["before"], change["after"]))
     if before != after:
-        reasons.append(f"example customer changed: {_usage_text(before)} -> {_usage_text(after)}")
+        reasons.append(customer(before, after))
     return list(dict.fromkeys(reasons))
 
 
@@ -637,7 +650,8 @@ def model_cost_quarterly(history: dict) -> dict:
         for (earlier, previous), (later, point) in zip(points[key], points[key][1:]):
             reasons = _break_reasons(events[earlier + 1:later + 1], key, previous["usage"], point["usage"])
             if reasons:
-                point["break_before"] = {"reasons": reasons}
+                point["break_before"] = {"reasons": [english for english, _ in reasons],
+                                         "reasons_fr": [french for _, french in reasons]}
         series.append({"model_id": key[0], "kind": key[1], "level_id": key[2],
                        "points": [point for _, point in points[key]]})
     return {

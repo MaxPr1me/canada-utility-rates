@@ -92,13 +92,18 @@
 
     /**
      * Interface text that a pipeline file supplies (a model's method, an exclusion reason): its French version is the
-     * sibling field "<key>_fr" when the pipeline wrote one. Without it the English text is shown and source is true,
-     * so the caller marks it lang="en" (markSource). Source evidence (names, quoted wording) never has a French field.
+     * sibling field "<key>_fr" when the pipeline wrote one (pipeline/french.py), given the same French spacing as the
+     * dictionaries. Without it the English text is shown and source is true, so the caller marks it lang="en"
+     * (markSource). Source evidence (names, quoted wording) never has a French field.
      */
     function dataText(record, key) {
         const english = record && record[key] != null ? String(record[key]) : "";
         const translated = lang === "fr" && record ? record[key + "_fr"] : null;
-        if (typeof translated === "string" && translated.trim()) return { text: translated, source: false };
+        if (typeof translated === "string" && translated.trim()) {
+            const text = frenchSpacing(translated);
+            // In the test-only pseudo language a translated data text is marked like a dictionary text.
+            return { text: pseudo ? "\u27e6" + text + "\u27e7" : text, source: false };
+        }
         return { text: english, source: lang !== "en" && english !== "" };
     }
 

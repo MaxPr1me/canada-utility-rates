@@ -46,7 +46,8 @@
         const english = list(record && record[key]).filter(item => typeof item === "string");
         const french = lang === "fr" && record ? record[`${key}_fr`] : null;
         if (Array.isArray(french) && french.length === english.length && french.every(item => typeof item === "string" && item.trim())) {
-            return french.map(text => src(text, false));
+            // Through dataText for the French spacing (and the test-only pseudo markers).
+            return french.map(text => src(dataText({ text: "", text_fr: text }, "text").text, false));
         }
         return english.map(text => src(text));
     }

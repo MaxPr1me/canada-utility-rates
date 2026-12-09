@@ -217,12 +217,16 @@ def test_only_a_cost_basis_or_example_customer_change_breaks_a_series():
     breaks = {(series["model_id"], series["kind"], series["level_id"]): [point["break_before"]
                                                                           for point in series["points"]]
               for series in monitoring.model_cost_quarterly(history)["series"]}
-    basis = {"reasons": ["cost basis changed: delivery_only_market_energy_pending -> delivery_and_energy"]}
+    basis = {"reasons": ["cost basis changed: delivery_only_market_energy_pending -> delivery_and_energy"],
+             "reasons_fr": ["base de coût modifiée : delivery_only_market_energy_pending -> delivery_and_energy"]}
     assert breaks[(AB, "base", "m1")] == breaks[(AB, "benchmark", "m1")] == [None, basis, None]
-    assert breaks[(SMALL, "base", "s2")] == [None, {"reasons": [
-        "example customer changed: 25 kW and 8,000 kWh -> 40 kW and 10,000 kWh"]}, None]
-    assert breaks[(GAS, "base", "typical")] == [None, {"reasons": [
-        "example customer changed: 200 m\u00b3 -> 250 m\u00b3"]}, None]
+    # Bilingual interface (2026-12-09): the same reasons in French, item for item, with French numbers.
+    assert breaks[(SMALL, "base", "s2")] == [None, {
+        "reasons": ["example customer changed: 25 kW and 8,000 kWh -> 40 kW and 10,000 kWh"],
+        "reasons_fr": ["client type modifié : 25 kW et 8 000 kWh -> 40 kW et 10 000 kWh"]}, None]
+    assert breaks[(GAS, "base", "typical")] == [None, {
+        "reasons": ["example customer changed: 200 m\u00b3 -> 250 m\u00b3"],
+        "reasons_fr": ["client type modifié : 200 m\u00b3 -> 250 m\u00b3"]}, None]
     assert breaks[(ON, "base", "typical")] == breaks[(ON, "base", "low")] == [None, None, None]
     assert breaks[(NS, "base", "s1")] == [None, None, None]
 
@@ -232,7 +236,8 @@ def test_only_a_cost_basis_or_example_customer_change_breaks_a_series():
     ("2027-04-10T09:00:00+00:00", "2027Q2"),  # absent at the end of 2027 Q1, re-added in Q2
 ])
 @pytest.mark.parametrize("kwh,expected", [
-    (1200, {"reasons": ["example customer changed: 1,000 kWh -> 1,200 kWh"]}),
+    (1200, {"reasons": ["example customer changed: 1,000 kWh -> 1,200 kWh"],
+            "reasons_fr": ["client type modifié : 1 000 kWh -> 1 200 kWh"]}),
     (1000, None),  # the same example customer: a cost change alone never breaks the series
 ])
 def test_a_level_readded_with_another_example_customer_breaks_its_series(readded_at, quarter, kwh, expected):
@@ -268,7 +273,9 @@ def test_a_model_removed_and_added_again_breaks_every_series_of_that_model(readd
             if change["category"].startswith("model_")] == ["model_removed", "model_added"]
     quarterly = monitoring.model_cost_quarterly(history)
     # Decision 84: the same example customer and cost basis, but the earlier cost basis was never recorded.
-    readded = {"reasons": ["the model was removed and added again; its earlier cost basis was not recorded"]}
+    readded = {"reasons": ["the model was removed and added again; its earlier cost basis was not recorded"],
+               "reasons_fr": ["le modèle a été retiré puis ajouté de nouveau; son ancienne base de coût n'a pas été "
+                              "consignée"]}
     for kind in ("base", "benchmark"):
         points = series_points(quarterly, AB, "m1", kind)
         assert list(points) == ["2026Q4", quarter]

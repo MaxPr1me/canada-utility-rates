@@ -15,6 +15,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -37,6 +38,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -64,6 +66,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -86,6 +89,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -115,6 +119,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -137,6 +142,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -164,6 +170,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -184,6 +191,7 @@
      },
      {
       "name": "ICE Fund tax",
+      "name_fr": "Taxe du Fonds ICE (Innovative Clean Energy)",
       "kind": "sales_tax",
       "rate": 0.004,
       "base": "pre_tax_subtotal",
@@ -206,6 +214,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -229,6 +238,7 @@
      },
      {
       "name": "PST",
+      "name_fr": "TVP",
       "kind": "sales_tax",
       "rate": 0.07,
       "base": "pre_tax_subtotal",
@@ -252,6 +262,7 @@
      },
      {
       "name": "ICE Fund tax",
+      "name_fr": "Taxe du Fonds ICE (Innovative Clean Energy)",
       "kind": "sales_tax",
       "rate": 0.004,
       "base": "pre_tax_subtotal",
@@ -281,6 +292,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -301,6 +313,7 @@
      },
      {
       "name": "RST",
+      "name_fr": "TVD",
       "kind": "sales_tax",
       "rate": 0.07,
       "base": "pre_tax_subtotal",
@@ -323,6 +336,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -346,6 +360,7 @@
      },
      {
       "name": "RST",
+      "name_fr": "TVD",
       "kind": "sales_tax",
       "rate": 0.07,
       "base": "pre_tax_subtotal",
@@ -373,6 +388,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -393,6 +409,7 @@
      },
      {
       "name": "RST (reduced rate, gas-heated dwelling)",
+      "name_fr": "TVD (taux r?duit, logement chauff? au gaz)",
       "kind": "sales_tax",
       "rate": 0.014,
       "base": "pre_tax_subtotal",
@@ -415,6 +432,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -438,6 +456,7 @@
      },
      {
       "name": "RST",
+      "name_fr": "TVD",
       "kind": "sales_tax",
       "rate": 0.07,
       "base": "pre_tax_subtotal",
@@ -467,6 +486,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_rebate_subtotal",
@@ -487,6 +507,7 @@
      },
      {
       "name": "GNB 10% Rebate (NB electricity rebate)",
+      "name_fr": "Remise de 10 % du GNB (remise sur l'?lectricit? du Nouveau-Brunswick)",
       "kind": "rebate",
       "rate": 0.1,
       "base": "energy_charge_subtotal",
@@ -509,6 +530,7 @@
     "commercial": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -536,6 +558,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -558,6 +581,7 @@
     "commercial": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -585,6 +609,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -611,6 +636,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -633,6 +659,7 @@
     "commercial": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -660,6 +687,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -682,6 +710,7 @@
     "commercial": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -709,6 +738,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -735,6 +765,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.14,
       "base": "pre_rebate_subtotal",
@@ -755,6 +786,7 @@
      },
      {
       "name": "NS Your Energy Rebate (YERP)",
+      "name_fr": "Remise ? Your Energy Rebate ? de la Nouvelle-?cosse (YERP)",
       "kind": "rebate",
       "rate": 0.09,
       "base": "pre_tax_subtotal",
@@ -777,6 +809,7 @@
     "commercial": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.14,
       "base": "pre_tax_subtotal",
@@ -804,6 +837,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.14,
       "base": "pre_rebate_subtotal",
@@ -824,6 +858,7 @@
      },
      {
       "name": "NS Your Energy Rebate (YERP)",
+      "name_fr": "Remise ? Your Energy Rebate ? de la Nouvelle-?cosse (YERP)",
       "kind": "rebate",
       "rate": 0.09,
       "base": "pre_tax_subtotal",
@@ -846,6 +881,7 @@
     "commercial": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.14,
       "base": "pre_tax_subtotal",
@@ -873,6 +909,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.14,
       "base": "pre_rebate_subtotal",
@@ -893,6 +930,7 @@
      },
      {
       "name": "NS Your Energy Rebate (YERP)",
+      "name_fr": "Remise ? Your Energy Rebate ? de la Nouvelle-?cosse (YERP)",
       "kind": "rebate",
       "rate": 0.09,
       "base": "pre_tax_subtotal",
@@ -919,6 +957,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -941,6 +980,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -968,6 +1008,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -990,6 +1031,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1017,6 +1059,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1043,6 +1086,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1065,6 +1109,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1092,6 +1137,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1114,6 +1160,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1143,6 +1190,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.13,
       "base": "pre_rebate_subtotal",
@@ -1163,6 +1211,7 @@
      },
      {
       "name": "Ontario Electricity Rebate (OER)",
+      "name_fr": "Remise de l'Ontario pour l'?lectricit? (ROE)",
       "kind": "rebate",
       "rate": 0.235,
       "base": "pre_tax_subtotal",
@@ -1183,6 +1232,7 @@
      },
      {
       "name": "Ontario Electricity Rebate (OER)",
+      "name_fr": "Remise de l'Ontario pour l'?lectricit? (ROE)",
       "kind": "rebate",
       "rate": 0.157,
       "base": "pre_tax_subtotal",
@@ -1205,6 +1255,7 @@
     "commercial": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.13,
       "base": "pre_rebate_subtotal",
@@ -1228,6 +1279,7 @@
      },
      {
       "name": "Ontario Electricity Rebate (OER)",
+      "name_fr": "Remise de l'Ontario pour l'?lectricit? (ROE)",
       "kind": "rebate",
       "rate": 0.235,
       "base": "pre_tax_subtotal",
@@ -1251,6 +1303,7 @@
      },
      {
       "name": "Ontario Electricity Rebate (OER)",
+      "name_fr": "Remise de l'Ontario pour l'?lectricit? (ROE)",
       "kind": "rebate",
       "rate": 0.157,
       "base": "pre_tax_subtotal",
@@ -1278,6 +1331,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.13,
       "base": "pre_tax_subtotal",
@@ -1300,6 +1354,7 @@
     "commercial": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.13,
       "base": "pre_tax_subtotal",
@@ -1329,6 +1384,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -1351,6 +1407,7 @@
     "commercial": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -1378,6 +1435,7 @@
     "residential": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -1400,6 +1458,7 @@
     "commercial": [
      {
       "name": "HST",
+      "name_fr": "TVH",
       "kind": "sales_tax",
       "rate": 0.15,
       "base": "pre_tax_subtotal",
@@ -1427,6 +1486,7 @@
     "residential": [
      {
       "name": "Tax on furnace oil (5%)",
+      "name_fr": "Taxe sur le mazout (5 %)",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1453,6 +1513,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1473,6 +1534,7 @@
      },
      {
       "name": "QST",
+      "name_fr": "TVQ",
       "kind": "sales_tax",
       "rate": 0.09975,
       "base": "pre_tax_subtotal",
@@ -1495,6 +1557,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1518,6 +1581,7 @@
      },
      {
       "name": "QST",
+      "name_fr": "TVQ",
       "kind": "sales_tax",
       "rate": 0.09975,
       "base": "pre_tax_subtotal",
@@ -1545,6 +1609,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1565,6 +1630,7 @@
      },
      {
       "name": "QST",
+      "name_fr": "TVQ",
       "kind": "sales_tax",
       "rate": 0.09975,
       "base": "pre_tax_subtotal",
@@ -1587,6 +1653,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1610,6 +1677,7 @@
      },
      {
       "name": "QST",
+      "name_fr": "TVQ",
       "kind": "sales_tax",
       "rate": 0.09975,
       "base": "pre_tax_subtotal",
@@ -1639,6 +1707,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1661,6 +1730,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1684,6 +1754,7 @@
      },
      {
       "name": "PST",
+      "name_fr": "TVP",
       "kind": "sales_tax",
       "rate": 0.06,
       "base": "pre_tax_subtotal",
@@ -1711,6 +1782,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1733,6 +1805,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1756,6 +1829,7 @@
      },
      {
       "name": "PST",
+      "name_fr": "TVP",
       "kind": "sales_tax",
       "rate": 0.0,
       "base": "pre_tax_subtotal",
@@ -1785,6 +1859,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1807,6 +1882,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1834,6 +1910,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1856,6 +1933,7 @@
     "commercial": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",
@@ -1883,6 +1961,7 @@
     "residential": [
      {
       "name": "GST",
+      "name_fr": "TPS",
       "kind": "sales_tax",
       "rate": 0.05,
       "base": "pre_tax_subtotal",

@@ -47,7 +47,9 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   or create price-change issues.
 - Semantic fingerprints omit routine timestamps, machine paths and the legacy synthetic fields
   (`illustrative`, `illustrative_all_in`, `synthetic_profiles`, `simulated_profiles`, kept so older
-  histories still compare). Method 7S-2's estimated market energy is part of the models: the level costs
+  histories still compare), and every `<key>_fr` field at any depth: the French version of a text written for the
+  website (bilingual interface, brief section 11, 2026-12-09; `pipeline/french.py`) never changes a model, an input
+  fingerprint or the change history. Method 7S-2's estimated market energy is part of the models: the level costs
   and `level.market_energy_estimate` are recorded, and its inputs are fingerprinted
   (`usage_levels.market_energy_shapes` and the build's `assumptions.market_energy_shapes`, whose archetype
   summary carries a SHA-256 of the simulated values). The model-level `energy_estimate` (building list,
@@ -313,6 +315,8 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   lines (NB HST 15%; NS HST 14% less YERP 9%; PE 5% as IRAC prints it; NL HST 15%; YT and NT GST 5%)
   only take the tax out of Statistics Canada's as-paid oil prices; the models never read them and model
   monitoring leaves them out of the input fingerprints.
+- Every line has `name_fr`, its official French name (TPS, TVH, TVP, TVQ, TVD; Remise de l'Ontario pour
+  l'électricité (ROE)), which the outputs copy beside `name` for the French website. A new line needs one.
 
 ## Territorial models (method 7T-1, owner decisions 64-79, 2026-11-24)
 

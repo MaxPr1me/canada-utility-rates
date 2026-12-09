@@ -75,6 +75,24 @@ def test_zero_and_missing_are_not_fabricated_percentages(document, old, new, com
     assert change["after_tax_percent"] is None and not change["material"]
 
 
+def test_french_texts_never_change_a_model_or_an_input_fingerprint(document):
+    # Bilingual interface (2026-12-09): a "<key>_fr" field translates the English beside it, at any depth.
+    french = copy.deepcopy(document)
+    model = french["models"][0]
+    model.update(method_fr="Une comparaison.", label_fr="Ontario", warnings_fr=["Avertissement"],
+                 exclusions=[{"utility": "C", "reason": "not computable", "reason_fr": "non calculable"}])
+    model["levels"][0]["with_tax"]["lines"] = [{"name": "HST", "name_fr": "TVH", "rate": 0.13}]
+    english = copy.deepcopy(french)
+    english["models"][0].pop("method_fr"), english["models"][0].pop("label_fr"), english["models"][0].pop("warnings_fr")
+    english["models"][0]["exclusions"][0].pop("reason_fr")
+    english["models"][0]["levels"][0]["with_tax"]["lines"][0].pop("name_fr")
+    assert monitoring.semantic_models(french) == monitoring.semantic_models(english)
+    taxes = {"sectors": {}, "jurisdictions": {"ON": {"electricity": [{"name": "HST", "rate": 0.13}]}}}
+    translated = copy.deepcopy(taxes)
+    translated["jurisdictions"]["ON"]["electricity"][0]["name_fr"] = "TVH"
+    assert monitoring.input_fingerprints({"taxes": taxes}) == monitoring.input_fingerprints({"taxes": translated})
+
+
 def test_before_tax_only_changes_are_recorded_but_not_material(document):
     after = copy.deepcopy(document)
     after["models"][0]["levels"][0]["without_tax"]["median"] = 120
