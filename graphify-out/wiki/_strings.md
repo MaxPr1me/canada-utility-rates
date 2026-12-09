@@ -13,7 +13,7 @@
 ## Relationships
 
 - [re](re.md) (2 shared connections)
-- [parse_html](parse_html.md) (1 shared connections)
+- [.fetch_page](fetch_page.md) (1 shared connections)
 
 ## Source Files
 

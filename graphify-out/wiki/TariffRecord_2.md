@@ -98,7 +98,7 @@
 - NLHydroScraper `INFERRED`
 - MaritimeElectricScraper `INFERRED`
 - [SaskEnergyScraper](SaskEnergyScraper.md) `INFERRED`
-- [YukonEnergyScraper](YukonEnergyScraper.md) `INFERRED`
+- YukonEnergyScraper `INFERRED`
 - HeritageGasScraper `INFERRED`
 - LibertyGasNBScraper `INFERRED`
 - parse_sources() `INFERRED`

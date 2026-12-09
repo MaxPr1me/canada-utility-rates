@@ -1,46 +1,50 @@
 # generate_market_pricing.py
 
-> 81 nodes
+> 27 nodes
 
 ## Key Concepts
 
 - **generate_market_pricing.py** (71 connections) — `scripts/generate_market_pricing.py`
-- **MarketDataError** (27 connections) — `scripts/generate_market_pricing.py`
 - **build_document()** (24 connections) — `scripts/generate_market_pricing.py`
 - **month_key()** (13 connections) — `scripts/generate_market_pricing.py`
-- **_actual_rates()** (10 connections) — `scripts/generate_market_pricing.py`
-- **parse_ga_deferral()** (10 connections) — `scripts/generate_market_pricing.py`
-- **parse_ga_recovery()** (10 connections) — `scripts/generate_market_pricing.py`
-- **_yearly_files()** (10 connections) — `scripts/generate_market_pricing.py`
-- **parse_hoep_csv()** (9 connections) — `scripts/generate_market_pricing.py`
 - **ga_adjustments()** (8 connections) — `scripts/generate_market_pricing.py`
-- **load_hoep()** (8 connections) — `scripts/generate_market_pricing.py`
-- **parse_hoep_averages()** (8 connections) — `scripts/generate_market_pricing.py`
 - **build_surface()** (7 connections) — `scripts/generate_market_pricing.py`
-- **_cell_number()** (7 connections) — `scripts/generate_market_pricing.py`
-- **_number()** (7 connections) — `scripts/generate_market_pricing.py`
-- **parse_hoep_page()** (7 connections) — `scripts/generate_market_pricing.py`
-- **_cell()** (6 connections) — `scripts/generate_market_pricing.py`
 - **check_complete()** (6 connections) — `scripts/generate_market_pricing.py`
-- **load_hoep_averages()** (6 connections) — `scripts/generate_market_pricing.py`
-- **main()** (6 connections) — `scripts/generate_market_pricing.py`
-- **_month_columns()** (6 connections) — `scripts/generate_market_pricing.py`
 - **month_dates()** (6 connections) — `scripts/generate_market_pricing.py`
-- **parse_listing()** (6 connections) — `scripts/generate_market_pricing.py`
 - **read_workbook()** (6 connections) — `scripts/generate_market_pricing.py`
-- **.archived()** (6 connections) — `scripts/generate_market_pricing.py`
-- *... and 56 more nodes in this community*
+- **cross_check_hoep()** (5 connections) — `scripts/generate_market_pricing.py`
+- **describe_months()** (5 connections) — `scripts/generate_market_pricing.py`
+- **monthly_hoep_mean()** (5 connections) — `scripts/generate_market_pricing.py`
+- **check_ga_units()** (4 connections) — `scripts/generate_market_pricing.py`
+- **check_hoep_unit()** (4 connections) — `scripts/generate_market_pricing.py`
+- **day_type()** (4 connections) — `scripts/generate_market_pricing.py`
+- **validate_document()** (4 connections) — `scripts/generate_market_pricing.py`
+- **coverage()** (2 connections) — `scripts/generate_market_pricing.py`
+- **_join()** (2 connections) — `scripts/generate_market_pricing.py`
+- **_ranges()** (2 connections) — `scripts/generate_market_pricing.py`
+- **window_months()** (2 connections) — `scripts/generate_market_pricing.py`
+- **datetime** (2 connections)
+- **openpyxl** (2 connections)
+- **Build the Ontario legacy market history surface from official IESO data (Phase…** (1 connections) — `scripts/generate_market_pricing.py`
+- **Every sheet of an .xlsx workbook as rows of cell values.** (1 connections) — `scripts/generate_market_pricing.py`
+- **Arithmetic mean over every hour of a month, $/MWh (the basis of the report's…** (1 connections) — `scripts/generate_market_pricing.py`
+- **What the published actual rates include for the 2020 deferral and the 2021…** (1 connections) — `scripts/generate_market_pricing.py`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [math](math.md) (12 shared connections)
-- [json](json.md) (11 shared connections)
-- [archive_ontario_price.py](archive_ontario_price.py.md) (10 shared connections)
-- [re](re.md) (7 shared connections)
-- [pathlib](pathlib.md) (2 shared connections)
-- [main](main.md) (1 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
-- [io](io.md) (1 shared connections)
+- [MarketDataError](MarketDataError.md) (24 shared connections)
+- [_actual_rates](_actual_rates.md) (17 shared connections)
+- [ReportSource](ReportSource.md) (9 shared connections)
+- [main](main.md) (5 shared connections)
+- [parse_hoep_averages](parse_hoep_averages.md) (5 shared connections)
+- [market_pricing.py](market_pricing.py.md) (4 shared connections)
+- [io](io.md) (4 shared connections)
+- [json](json.md) (3 shared connections)
+- [os](os.md) (2 shared connections)
+- [enmax_power.py](enmax_power.py.md) (1 shared connections)
+- [resource_monitor.py](resource_monitor.py.md) (1 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 238 (98%)
-- INFERRED: 6 (2%)
+- EXTRACTED: 134 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

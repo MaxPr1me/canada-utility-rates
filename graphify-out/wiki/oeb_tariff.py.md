@@ -35,12 +35,13 @@
 
 - [build_demand_records](build_demand_records.md) (38 shared connections)
 - [parse_tariff_pages](parse_tariff_pages.md) (14 shared connections)
-- [re](re.md) (8 shared connections)
-- [TariffRecord](TariffRecord.md) (4 shared connections)
+- [re](re.md) (7 shared connections)
 - [DocumentPage](DocumentPage.md) (4 shared connections)
+- [RateComponent](RateComponent.md) (3 shared connections)
+- [io](io.md) (2 shared connections)
 - [extract_tariff_pages](extract_tariff_pages.md) (2 shared connections)
-- [math](math.md) (1 shared connections)
-- [io](io.md) (1 shared connections)
+- [enmax_power.py](enmax_power.py.md) (1 shared connections)
+- [TariffRecord](TariffRecord.md) (1 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (1 shared connections)
 - [._energy_entries](_energy_entries.md) (1 shared connections)
 

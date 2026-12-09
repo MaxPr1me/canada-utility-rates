@@ -1,6 +1,6 @@
 # spark_gap.py
 
-> 85 nodes
+> 86 nodes
 
 ## Key Concepts
 
@@ -29,30 +29,31 @@
 - **_oil_file_problem()** (5 connections) — `pipeline/spark_gap.py`
 - **oil_price_problems()** (5 connections) — `pipeline/spark_gap.py`
 - **_prices_out()** (5 connections) — `pipeline/spark_gap.py`
-- *... and 60 more nodes in this community*
+- *... and 61 more nodes in this community*
 
 ## Relationships
 
-- [main](main.md) (9 shared connections)
-- [json](json.md) (7 shared connections)
+- [json](json.md) (8 shared connections)
+- [main](main.md) (8 shared connections)
 - [_fullmatch](_fullmatch.md) (6 shared connections)
-- [re](re.md) (6 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (4 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (6 shared connections)
+- [re](re.md) (4 shared connections)
 - [_build_model](_build_model.md) (4 shared connections)
-- [math](math.md) (4 shared connections)
+- [market_pricing.py](market_pricing.py.md) (4 shared connections)
+- [representative_models.py](representative_models.py.md) (3 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (3 shared connections)
 - [_prepare](_prepare.md) (2 shared connections)
-- [representative_models.py](representative_models.py.md) (2 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (2 shared connections)
-- [export_json.py](export_json.py.md) (2 shared connections)
-- [pathlib](pathlib.md) (2 shared connections)
+- [enmax_power.py](enmax_power.py.md) (2 shared connections)
+- [os](os.md) (2 shared connections)
 
 ## Source Files
 
+- `pipeline/__init__.py`
 - `pipeline/spark_gap.py`
 
 ## Audit Trail
 
-- EXTRACTED: 237 (100%)
+- EXTRACTED: 241 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

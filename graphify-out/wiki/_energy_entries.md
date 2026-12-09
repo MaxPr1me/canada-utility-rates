@@ -30,7 +30,7 @@
 - [re](re.md) (9 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (7 shared connections)
 - [build_demand_records](build_demand_records.md) (3 shared connections)
-- [TariffRecord](TariffRecord.md) (1 shared connections)
+- [RateComponent](RateComponent.md) (1 shared connections)
 - [parse_rpp_page](parse_rpp_page.md) (1 shared connections)
 - [oeb_tariff.py](oeb_tariff.py.md) (1 shared connections)
 

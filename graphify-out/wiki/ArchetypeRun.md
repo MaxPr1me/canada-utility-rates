@@ -25,9 +25,11 @@
 ## Relationships
 
 - [.price_fuel](price_fuel.md) (13 shared connections)
-- [math](math.md) (5 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (4 shared connections)
-- [hashlib](hashlib.md) (1 shared connections)
+- [math](math.md) (3 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (3 shared connections)
+- [build_archetype_costs](build_archetype_costs.md) (2 shared connections)
+- [market_pricing.py](market_pricing.py.md) (1 shared connections)
+- [os](os.md) (1 shared connections)
 
 ## Source Files
 

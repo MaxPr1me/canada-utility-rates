@@ -1,59 +1,64 @@
 # run_scrape.py
 
-> 27 nodes
+> 62 nodes
 
 ## Key Concepts
 
 - **run_scrape.py** (41 connections) — `pipeline/run_scrape.py`
+- **pathlib** (26 connections)
+- **main()** (23 connections) — `pipeline/run_scrape.py`
+- **registry.py** (20 connections) — `scrapers/registry.py`
+- **load_registry()** (13 connections) — `scrapers/registry.py`
+- **logging_config.py** (10 connections) — `scrapers/utils/logging_config.py`
+- **find_utility()** (8 connections) — `scrapers/registry.py`
+- **monthly_price_utilities()** (8 connections) — `scrapers/registry.py`
+- **get_active_utilities()** (7 connections) — `scrapers/registry.py`
+- **suggest_names()** (7 connections) — `scrapers/registry.py`
+- **derive_provenance()** (6 connections) — `pipeline/export_json.py`
+- **canonical_snapshot()** (6 connections) — `pipeline/run_scrape.py`
 - **store_results()** (6 connections) — `pipeline/run_scrape.py`
 - **tally_provenance()** (6 connections) — `pipeline/run_scrape.py`
 - **validate_batch()** (6 connections) — `scrapers/utils/validation.py`
 - **load_scraper()** (5 connections) — `pipeline/run_scrape.py`
+- **dispatch_input_errors()** (5 connections) — `scrapers/registry.py`
+- **main()** (5 connections) — `scrapers/registry.py`
+- **normalize_name()** (5 connections) — `scrapers/registry.py`
 - **emit_github_notice()** (4 connections) — `pipeline/run_scrape.py`
 - **format_github_notice()** (4 connections) — `pipeline/run_scrape.py`
 - **format_summary_markdown()** (4 connections) — `pipeline/run_scrape.py`
 - **summarize_run()** (4 connections) — `pipeline/run_scrape.py`
 - **is_excluded_class_estimate()** (4 connections) — `scrapers/base.py`
-- **append_step_summary()** (3 connections) — `pipeline/run_scrape.py`
-- **importlib** (2 connections)
-- **names()** (1 connections) — `pipeline/run_scrape.py`
-- **cell()** (1 connections) — `pipeline/run_scrape.py`
-- **names_with()** (1 connections) — `pipeline/run_scrape.py`
-- **Connection** (1 connections)
-- **run_scrape.py — Main entry point for running utility scrapers. Usage: #…** (1 connections) — `pipeline/run_scrape.py`
-- **Store scraped tariff records into the database. Returns the number of records…** (1 connections) — `pipeline/run_scrape.py`
-- **Count records the way the site labels them: ``live`` or ``seed`` (estimated).…** (1 connections) — `pipeline/run_scrape.py`
-- **Aggregate per-utility tallies into totals, problem lists and problems-first…** (1 connections) — `pipeline/run_scrape.py`
-- **Render a run summary as a short Markdown section with problem utilities first.** (1 connections) — `pipeline/run_scrape.py`
-- **Append Markdown to the GitHub Actions job summary; a write failure only logs a…** (1 connections) — `pipeline/run_scrape.py`
-- **One ``::notice`` workflow command with the run totals and the problem utilities.** (1 connections) — `pipeline/run_scrape.py`
-- **Print the notice on GitHub Actions only; annotations stay public when the logs…** (1 connections) — `pipeline/run_scrape.py`
-- **Dynamically load a scraper class from a registry entry. The registry entry must…** (1 connections) — `pipeline/run_scrape.py`
-- *... and 2 more nodes in this community*
+- **get_utility()** (4 connections) — `scrapers/registry.py`
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [pathlib](pathlib.md) (15 shared connections)
-- [re](re.md) (9 shared connections)
-- [json](json.md) (5 shared connections)
-- [registry.py](registry.py.md) (5 shared connections)
-- [TariffRecord](TariffRecord.md) (4 shared connections)
-- [export_json.py](export_json.py.md) (3 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
+- [json](json.md) (29 shared connections)
+- [re](re.md) (12 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (11 shared connections)
+- [TariffRecord](TariffRecord.md) (6 shared connections)
+- [os](os.md) (4 shared connections)
+- [enmax_power.py](enmax_power.py.md) (2 shared connections)
+- [ntpc.py](ntpc.py.md) (2 shared connections)
 - [validation.py](validation.py.md) (1 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
+- [math](math.md) (1 shared connections)
 - [export_packages.py](export_packages.py.md) (1 shared connections)
-- [main](main.md) (1 shared connections)
+- [repository.py](repository.py.md) (1 shared connections)
 
 ## Source Files
 
+- `pipeline/export_json.py`
 - `pipeline/run_scrape.py`
 - `scrapers/base.py`
+- `scrapers/registry.py`
+- `scrapers/utils/logging_config.py`
 - `scrapers/utils/validation.py`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (95%)
-- INFERRED: 4 (5%)
+- EXTRACTED: 178 (97%)
+- INFERRED: 6 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

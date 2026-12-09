@@ -26,9 +26,8 @@
 
 ## Relationships
 
-- [re](re.md) (10 shared connections)
+- [re](re.md) (11 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (7 shared connections)
-- [parse_html](parse_html.md) (1 shared connections)
 - [._energy_entries](_energy_entries.md) (1 shared connections)
 - [TariffRecord](TariffRecord.md) (1 shared connections)
 

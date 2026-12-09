@@ -1,64 +1,63 @@
 # json
 
-> 38 nodes
+> 52 nodes
 
 ## Key Concepts
 
 - **json** (88 connections)
 - **argparse** (44 connections)
-- **os** (34 connections)
-- **fetch_heating_oil.py** (24 connections) — `scripts/fetch_heating_oil.py`
-- **requests** (12 connections)
-- **refresh()** (11 connections) — `scripts/fetch_heating_oil.py`
-- **main()** (10 connections) — `scripts/resource_monitor.py`
-- **time** (10 connections)
-- **canonical_snapshot()** (6 connections) — `pipeline/run_scrape.py`
-- **render_document()** (6 connections) — `scripts/build_ontario_market.py`
-- **merge()** (6 connections) — `scripts/fetch_heating_oil.py`
-- **parse()** (6 connections) — `scripts/fetch_heating_oil.py`
-- **write_document()** (6 connections) — `scripts/generate_market_pricing.py`
-- **write_outputs()** (5 connections) — `scripts/build_ontario_market.py`
-- **download()** (5 connections) — `scripts/fetch_heating_oil.py`
-- **write()** (5 connections) — `scripts/fetch_heating_oil.py`
-- **RevisionError** (4 connections) — `scripts/fetch_heating_oil.py`
-- **parse_args()** (4 connections) — `scripts/build_ontario_market.py`
-- **api_get()** (4 connections) — `scripts/archive_ontario_price.py`
-- **main()** (4 connections) — `scripts/fetch_heating_oil.py`
-- **_read()** (3 connections) — `scripts/build_ontario_market.py`
-- **Path** (3 connections)
-- **Any** (3 connections)
-- **empty_document()** (2 connections) — `scripts/fetch_heating_oil.py`
-- **Path** (2 connections)
-- *... and 13 more nodes in this community*
+- **export_json.py** (33 connections) — `pipeline/export_json.py`
+- **sys** (24 connections)
+- **validate.py** (14 connections) — `pipeline/validate.py`
+- **export_all()** (13 connections) — `pipeline/export_json.py`
+- **diff_report.py** (13 connections) — `pipeline/diff_report.py`
+- **setup_logging()** (11 connections) — `scrapers/utils/logging_config.py`
+- **sqlite3** (11 connections)
+- **build_revisions()** (9 connections) — `pipeline/export_json.py`
+- **export_rate_history_revisions()** (9 connections) — `pipeline/export_json.py`
+- **main()** (9 connections) — `pipeline/validate.py`
+- **main()** (8 connections) — `pipeline/diff_report.py`
+- **Path** (7 connections)
+- **write_json()** (6 connections) — `pipeline/export_json.py`
+- **generate_missing_classes_report()** (6 connections) — `pipeline/validate.py`
+- **diff_runs()** (5 connections) — `pipeline/diff_report.py`
+- **get_snapshots_for_run()** (5 connections) — `pipeline/diff_report.py`
+- **export_archetype_costs()** (5 connections) — `pipeline/export_json.py`
+- **export_spark_gap()** (5 connections) — `pipeline/export_json.py`
+- **contextlib** (5 connections)
+- **_number_or_none()** (4 connections) — `pipeline/export_json.py`
+- **_same_value()** (4 connections) — `pipeline/export_json.py`
+- **init_db()** (4 connections) — `pipeline/run_scrape.py`
+- **run_validation()** (4 connections) — `pipeline/validate.py`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [math](math.md) (16 shared connections)
-- [main](main.md) (15 shared connections)
-- [re](re.md) (12 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (12 shared connections)
-- [pathlib](pathlib.md) (12 shared connections)
-- [export_packages.py](export_packages.py.md) (11 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (11 shared connections)
-- [hashlib](hashlib.md) (10 shared connections)
-- [archive_ontario_price.py](archive_ontario_price.py.md) (9 shared connections)
+- [run_scrape.py](run_scrape.py.md) (29 shared connections)
+- [main](main.md) (16 shared connections)
+- [check_db_history.py](check_db_history.py.md) (10 shared connections)
 - [archetype_costs.py](archetype_costs.py.md) (8 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (7 shared connections)
-- [spark_gap.py](spark_gap.py.md) (7 shared connections)
+- [spark_gap.py](spark_gap.py.md) (8 shared connections)
+- [re](re.md) (8 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (8 shared connections)
+- [representative_models.py](representative_models.py.md) (7 shared connections)
+- [io](io.md) (7 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (7 shared connections)
+- [os](os.md) (6 shared connections)
+- [coverage_gate.py](coverage_gate.py.md) (6 shared connections)
 
 ## Source Files
 
+- `pipeline/diff_report.py`
+- `pipeline/export_json.py`
 - `pipeline/run_scrape.py`
-- `scripts/archive_ontario_price.py`
-- `scripts/build_ontario_market.py`
-- `scripts/fetch_heating_oil.py`
-- `scripts/generate_market_pricing.py`
-- `scripts/resource_monitor.py`
+- `pipeline/validate.py`
+- `scrapers/utils/logging_config.py`
 
 ## Audit Trail
 
-- EXTRACTED: 261 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 281 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

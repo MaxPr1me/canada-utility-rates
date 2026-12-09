@@ -37,7 +37,7 @@
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
 - [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
 - yukon_energy.py `EXTRACTED`
-- grand_forks.py `EXTRACTED`
+- [grand_forks.py](grand_forks.py.md) `EXTRACTED`
 - medicine_hat.py `EXTRACTED`
 - *…and 12 more `imports` connection(s) not listed (lowest-degree first to go)*
 
@@ -83,7 +83,7 @@
 - Schedule `INFERRED`
 - MaritimeElectricScraper `INFERRED`
 - _build_record() `INFERRED`
-- [YukonEnergyScraper](YukonEnergyScraper.md) `INFERRED`
+- YukonEnergyScraper `INFERRED`
 - _page_source() `INFERRED`
 - _schedule_page() `INFERRED`
 - SaskPowerScraper `INFERRED`

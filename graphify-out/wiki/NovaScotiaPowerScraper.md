@@ -2,7 +2,7 @@
 
 > God node · 40 connections · `scrapers/utilities/nova_scotia_power.py`
 
-**Community:** [parse_html](parse_html.md)
+**Community:** [DocumentPage](DocumentPage.md)
 
 ## Connections by Relation
 

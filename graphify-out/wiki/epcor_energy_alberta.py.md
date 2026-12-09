@@ -1,6 +1,6 @@
 # epcor_energy_alberta.py
 
-> 81 nodes
+> 76 nodes
 
 ## Key Concepts
 
@@ -18,7 +18,6 @@
 - **select_current()** (13 connections) — `scrapers/utils/alberta_rolr.py`
 - **normalize_text()** (13 connections) — `scrapers/utils/alberta_rolr.py`
 - **parse_date()** (13 connections) — `scrapers/utils/alberta_rolr.py`
-- **EPCOREnergyAlbertaScraper** (12 connections) — `scrapers/utilities/epcor_energy_alberta.py`
 - **RolrPeriod** (12 connections) — `scrapers/utils/alberta_rolr.py`
 - **parse_cents()** (12 connections) — `scrapers/utils/alberta_rolr.py`
 - **parse_sources()** (12 connections) — `scrapers/utilities/direct_energy_regulated.py`
@@ -29,17 +28,21 @@
 - **parse_home_page()** (10 connections) — `scrapers/utilities/epcor_energy_alberta.py`
 - **parse_price_schedule()** (10 connections) — `scrapers/utilities/epcor_energy_alberta.py`
 - **uca_detail()** (10 connections) — `scrapers/utils/alberta_rolr.py`
-- *... and 56 more nodes in this community*
+- **parse_ders_page()** (9 connections) — `scrapers/utilities/direct_energy_regulated.py`
+- *... and 51 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (39 shared connections)
-- [TariffRecord](TariffRecord.md) (23 shared connections)
-- [parse_html](parse_html.md) (14 shared connections)
-- [DocumentPage](DocumentPage.md) (7 shared connections)
-- [.__init__](__init__.md) (6 shared connections)
-- [math](math.md) (4 shared connections)
+- [re](re.md) (32 shared connections)
+- [enmax_power.py](enmax_power.py.md) (15 shared connections)
+- [TariffRecord](TariffRecord.md) (12 shared connections)
+- [RateComponent](RateComponent.md) (8 shared connections)
+- [.fetch_page](fetch_page.md) (6 shared connections)
+- [.__init__](__init__.md) (5 shared connections)
+- [DocumentPage](DocumentPage.md) (4 shared connections)
+- [aeso.py](aeso.py.md) (3 shared connections)
 - [json](json.md) (2 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
 - [epcor_distribution.py](epcor_distribution.py.md) (1 shared connections)
 
@@ -52,8 +55,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 317 (95%)
-- INFERRED: 15 (5%)
+- EXTRACTED: 305 (96%)
+- INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

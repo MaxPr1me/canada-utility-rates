@@ -1,11 +1,11 @@
 # nelson_hydro.py
 
-> 16 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **nelson_hydro.py** (18 connections) — `scrapers/utilities/nelson_hydro.py`
 - **parse_rates()** (12 connections) — `scrapers/utilities/nelson_hydro.py`
+- **._try_live_scrape()** (9 connections) — `scrapers/utilities/nelson_hydro.py`
 - **NelsonHydroScraper** (7 connections) — `scrapers/utilities/nelson_hydro.py`
 - **parse_rates_page()** (7 connections) — `scrapers/utilities/nelson_hydro.py`
 - **_schedule_years()** (5 connections) — `scrapers/utilities/nelson_hydro.py`
@@ -15,7 +15,6 @@
 - **_iso()** (2 connections) — `scrapers/utilities/nelson_hydro.py`
 - **.__init__()** (2 connections) — `scrapers/utilities/nelson_hydro.py`
 - **date** (1 connections)
-- **nelson_hydro.py — Scraper for Nelson Hydro, the City of Nelson's electric…** (1 connections) — `scrapers/utilities/nelson_hydro.py`
 - **Parse Nelson Hydro's residential and small commercial rates (Hydro Services…** (1 connections) — `scrapers/utilities/nelson_hydro.py`
 - **(effective date, {code: (basic per period, energy $/kWh)}, bylaw CivicWeb…** (1 connections) — `scrapers/utilities/nelson_hydro.py`
 - **The years for which the bylaw prints a schedule of this class.** (1 connections) — `scrapers/utilities/nelson_hydro.py`
@@ -23,11 +22,14 @@
 
 ## Relationships
 
-- [re](re.md) (11 shared connections)
-- [parse_html](parse_html.md) (7 shared connections)
-- [TariffRecord](TariffRecord.md) (7 shared connections)
-- [DocumentPage](DocumentPage.md) (4 shared connections)
+- [re](re.md) (9 shared connections)
+- [TariffRecord](TariffRecord.md) (4 shared connections)
+- [enmax_power.py](enmax_power.py.md) (4 shared connections)
+- [DocumentPage](DocumentPage.md) (3 shared connections)
+- [RateComponent](RateComponent.md) (2 shared connections)
+- [.fetch_page](fetch_page.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,8 +37,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 45 (92%)
-- INFERRED: 4 (8%)
+- EXTRACTED: 38 (90%)
+- INFERRED: 4 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -33,11 +33,10 @@
 
 ## Relationships
 
-- [json](json.md) (7 shared connections)
-- [pathlib](pathlib.md) (4 shared connections)
-- [export_packages.py](export_packages.py.md) (3 shared connections)
-- [export_json.py](export_json.py.md) (1 shared connections)
+- [json](json.md) (10 shared connections)
+- [os](os.md) (4 shared connections)
 - [re](re.md) (1 shared connections)
+- [run_scrape.py](run_scrape.py.md) (1 shared connections)
 
 ## Source Files
 

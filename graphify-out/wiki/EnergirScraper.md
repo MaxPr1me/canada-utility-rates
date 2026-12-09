@@ -33,9 +33,9 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (13 shared connections)
-- [re](re.md) (7 shared connections)
-- [parse_html](parse_html.md) (2 shared connections)
+- [re](re.md) (9 shared connections)
+- [TariffRecord](TariffRecord.md) (8 shared connections)
+- [RateComponent](RateComponent.md) (5 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files

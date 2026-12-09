@@ -17,8 +17,8 @@
 - **.__init__()** (5 connections) — `scripts/preserve_ieso_reports.py`
 - **.__init__()** (5 connections) — `scripts/preserve_ieso_reports.py`
 - **.read_da()** (5 connections) — `scripts/preserve_ieso_reports.py`
+- **importlib_util** (5 connections)
 - **._write_index()** (4 connections) — `scripts/preserve_ieso_reports.py`
-- **gzip** (4 connections)
 - **._load_index()** (3 connections) — `scripts/preserve_ieso_reports.py`
 - **.names()** (3 connections) — `scripts/preserve_ieso_reports.py`
 - **_report_url()** (3 connections) — `scripts/preserve_ieso_reports.py`
@@ -33,11 +33,16 @@
 
 ## Relationships
 
-- [json](json.md) (6 shared connections)
-- [export_packages.py](export_packages.py.md) (4 shared connections)
-- [re](re.md) (2 shared connections)
-- [pathlib](pathlib.md) (2 shared connections)
+- [os](os.md) (5 shared connections)
+- [json](json.md) (4 shared connections)
+- [export_packages.py](export_packages.py.md) (2 shared connections)
+- [ReportSource](ReportSource.md) (1 shared connections)
+- [enmax_power.py](enmax_power.py.md) (1 shared connections)
+- [re](re.md) (1 shared connections)
+- [run_scrape.py](run_scrape.py.md) (1 shared connections)
 - [archive_ontario_price.py](archive_ontario_price.py.md) (1 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
 - [io](io.md) (1 shared connections)
 
 ## Source Files
@@ -46,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 68 (93%)
+- EXTRACTED: 70 (93%)
 - INFERRED: 5 (7%)
 - AMBIGUOUS: 0 (0%)
 

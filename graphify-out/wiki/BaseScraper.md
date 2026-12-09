@@ -48,7 +48,7 @@
 - NLHydroScraper `EXTRACTED`
 - MaritimeElectricScraper `EXTRACTED`
 - [SaskEnergyScraper](SaskEnergyScraper.md) `EXTRACTED`
-- [YukonEnergyScraper](YukonEnergyScraper.md) `EXTRACTED`
+- YukonEnergyScraper `EXTRACTED`
 - HeritageGasScraper `EXTRACTED`
 - LibertyGasNBScraper `EXTRACTED`
 - SaskPowerScraper `EXTRACTED`

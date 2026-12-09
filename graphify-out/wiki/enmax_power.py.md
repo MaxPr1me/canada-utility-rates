@@ -4,6 +4,7 @@
 
 ## Key Concepts
 
+- **re** (291 connections)
 - **enmax_power.py** (52 connections) — `scrapers/utilities/enmax_power.py`
 - **_build_record()** (20 connections) — `scrapers/utilities/enmax_power.py`
 - **_Reject** (16 connections) — `scrapers/utilities/enmax_power.py`
@@ -14,7 +15,6 @@
 - **parse_schedule_pages()** (12 connections) — `scrapers/utilities/enmax_power.py`
 - **_date()** (11 connections) — `scrapers/utilities/enmax_power.py`
 - **_rider_page()** (9 connections) — `scrapers/utilities/enmax_power.py`
-- **extract_schedule_pages()** (8 connections) — `scrapers/utilities/enmax_power.py`
 - **_parse_riders()** (8 connections) — `scrapers/utilities/enmax_power.py`
 - **_class_pages()** (7 connections) — `scrapers/utilities/enmax_power.py`
 - **_class_values()** (7 connections) — `scrapers/utilities/enmax_power.py`
@@ -24,32 +24,37 @@
 - **_money()** (6 connections) — `scrapers/utilities/enmax_power.py`
 - **_table_rows()** (6 connections) — `scrapers/utilities/enmax_power.py`
 - **_Rider** (5 connections) — `scrapers/utilities/enmax_power.py`
+- **current_tariff_link()** (5 connections) — `scrapers/utilities/enmax_power.py`
 - **_log_exclusions()** (5 connections) — `scrapers/utilities/enmax_power.py`
 - **_page_with()** (5 connections) — `scrapers/utilities/enmax_power.py`
 - **_split_footer()** (5 connections) — `scrapers/utilities/enmax_power.py`
 - **_Riders** (4 connections) — `scrapers/utilities/enmax_power.py`
-- **_component()** (4 connections) — `scrapers/utilities/enmax_power.py`
 - *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (25 shared connections)
+- [re](re.md) (50 shared connections)
+- [fortisbc_electric.py](fortisbc_electric.py.md) (16 shared connections)
 - [DocumentPage](DocumentPage.md) (15 shared connections)
-- [TariffRecord](TariffRecord.md) (6 shared connections)
-- [parse_html](parse_html.md) (4 shared connections)
-- [math](math.md) (2 shared connections)
-- [json](json.md) (1 shared connections)
-- [io](io.md) (1 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
+- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (15 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (15 shared connections)
+- [epcor_distribution.py](epcor_distribution.py.md) (12 shared connections)
+- [ntpc.py](ntpc.py.md) (12 shared connections)
+- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (9 shared connections)
+- [naka_power.py](naka_power.py.md) (9 shared connections)
+- [lethbridge.py](lethbridge.py.md) (8 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (8 shared connections)
+- [fortisalberta.py](fortisalberta.py.md) (7 shared connections)
 
 ## Source Files
 
 - `scrapers/utilities/enmax_power.py`
+- `scrapers/utils/parsing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 163 (92%)
-- INFERRED: 15 (8%)
+- EXTRACTED: 435 (97%)
+- INFERRED: 15 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

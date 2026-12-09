@@ -14,8 +14,9 @@
 ## Relationships
 
 - [re](re.md) (3 shared connections)
-- [TariffRecord](TariffRecord.md) (2 shared connections)
 - [run_scrape.py](run_scrape.py.md) (1 shared connections)
+- [TariffRecord](TariffRecord.md) (1 shared connections)
+- [RateComponent](RateComponent.md) (1 shared connections)
 
 ## Source Files
 
