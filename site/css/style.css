@@ -492,17 +492,27 @@ header h1 {
 .component-row {
     display: flex;
     justify-content: space-between;
+    gap: 0.5rem;
     padding: 0.2rem 0;
     font-size: 0.85rem;
 }
 
+/* Long names and values wrap inside a narrow card instead of widening it; the value keeps its natural width up to
+   60% of the row, so it is never broken while the name can wrap. */
 .component-row .comp-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
     color: var(--color-text-secondary);
 }
 
 .component-row .comp-value {
+    flex: 0 0 auto;
+    max-width: 60%;
+    overflow-wrap: anywhere;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+    text-align: right;
 }
 
 .card-more {
@@ -1063,7 +1073,8 @@ footer a:hover {
 
 @media (max-width: 768px) {
     .rates-container {
-        grid-template-columns: 1fr;
+        /* minmax(0, ...) lets the card column shrink below its longest value (WCAG 1.4.10 and 1.4.12). */
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .filters {
