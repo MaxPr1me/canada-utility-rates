@@ -256,9 +256,9 @@ header h1 {
     color: var(--color-text);
     cursor: pointer;
     text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    /* A long choice (a utility's full name) wraps instead of being cut off with an ellipsis: no text is hidden,
+       even with a reader's own text spacing (WCAG 1.4.12). */
+    overflow-wrap: anywhere;
 }
 
 .multi-select-btn:hover {
@@ -334,9 +334,7 @@ header h1 {
 .ms-option span {
     flex: 1;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;  /* long utility names wrap rather than being cut off (WCAG 1.4.12) */
 }
 
 .btn-secondary {

@@ -386,13 +386,20 @@ pass, and no manual review has been done yet.
   - links inside sentences marked by more than colour (1.4.1);
   - targets of at least 24 by 24 px, except links inside sentences (2.5.8);
   - no sideways page scrolling at 320 px (1.4.10); data tables and the heatmap scroll inside their own box;
-  - page language and title (3.1.1, 2.4.2).
+  - page language and title (3.1.1, 2.4.2);
+  - text spacing (1.4.12): with a reader's spacing (line height 1.5, paragraph spacing 2, letter spacing 0.12 and
+    word spacing 0.16 times the font size) no text is cut off and the page does not scroll sideways, at 1280 px in
+    English, and at 683 px (a 1366 px screen zoomed to 200%, 1.4.4) and 320 px in French
+    (`test_text_spacing_cuts_off_no_text`). `tests/test_rate_browser_site.py` repeats it with a long utility name in
+    the filter list and on its button.
 
   Its keyboard test checks the skip link (2.4.1), the current view, the filter lists, the details window (2.1.1,
   2.1.2, 2.4.3) and a visible focus ring at each of the first 40 stops (2.4.7).
-- Not covered (manual review still to do): screen reader use (NVDA, JAWS, VoiceOver), zoom to 200% and 400%, text
-  spacing (1.4.12), forced colours or high-contrast mode, content on hover, the reading order of whole views, and
-  plain language. Chart colours are checked only through their text alternatives.
+- Not covered (manual review still to do): screen reader use (NVDA, JAWS, VoiceOver), zoom to 200% and 400% in a real
+  browser (the 683 px and 320 px checks stand in for them), overlapping text under text spacing, forced colours or
+  high-contrast
+  mode, content on hover, the reading order of whole views, and plain language. Chart colours are checked only
+  through their text alternatives.
 - Conventions:
   - **Colours:** use the `style.css` variables. `--color-text-secondary` (#5c636a) and `--color-primary` (#0b5ed7)
     pass on every page tint, and `--color-control-border` (#868e96) gives form fields 3:1. A new colour needs its
@@ -402,6 +409,8 @@ pass, and no manual review has been done yet.
     tooltip.
   - **Controls:** real `<button>`s and links. A clickable card has a button (its title) for keyboard users; any
     control outside running text is at least 24 px.
+  - **Long text:** wraps (`overflow-wrap: anywhere`); never cut it off with `overflow: hidden` or an ellipsis, so
+    nothing is lost with a reader's text spacing (the filter buttons and list options wrap long utility names).
   - **Focus:** the global `:focus-visible` ring (2 px `--color-primary-dark`). Never remove an outline without a
     replacement.
   - **States:** the nav marks the current view with `aria-current="page"`; filter buttons are named by their label

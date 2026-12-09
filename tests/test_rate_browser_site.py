@@ -16,6 +16,8 @@ from urllib.parse import urlparse
 import pytest
 from playwright.sync_api import expect, sync_playwright
 
+from tests.test_site_accessibility import CLIPPED_TEXT, TEXT_SPACING
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 NOW = datetime(2026, 12, 8, 15, 0, tzinfo=timezone.utc)
@@ -326,6 +328,23 @@ def test_card_actions_fit_a_phone_screen(open_site):
     boxes = [actions.nth(i).bounding_box() for i in range(2)]
     assert boxes[0]["y"] == boxes[1]["y"] and boxes[0]["x"] + boxes[0]["width"] <= boxes[1]["x"]
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    assert not errors
+
+
+def test_filters_wrap_long_names_with_a_readers_text_spacing(open_site):
+    # WCAG 1.4.12 (found on the real data, 2026-12-09): a long utility name wraps in the filter list and on the filter
+    # button instead of being cut off with an ellipsis, even with a reader's text spacing.
+    long_name = "Northwest Territories Power Corporation Electric Distribution Ltd."
+    page, errors = open_site(rates=[ALPHA, dict(BETA, utility_name=long_name)])
+    page.add_style_tag(content=TEXT_SPACING)
+    page.locator("#filter-utility-btn").click()
+    expect(page.locator("#filter-utility-list")).to_be_visible()
+    assert page.evaluate(CLIPPED_TEXT) == []
+    page.locator("#filter-utility-list .ms-option", has_text=long_name).locator("input").check()
+    page.keyboard.press("Escape")
+    expect(page.locator("#filter-utility-btn")).to_have_text(long_name)
+    expect(page.locator(".rate-card")).to_have_count(1)
+    assert page.evaluate(CLIPPED_TEXT) == []
     assert not errors
 
 

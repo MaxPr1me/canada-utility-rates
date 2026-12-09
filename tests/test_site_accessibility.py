@@ -9,9 +9,10 @@ French (?lang=fr, whose longer words must fit too): every control has
 an accessible name and form fields a label (4.1.2, 1.3.1, 3.3.2), text contrast (1.4.3), links inside sentences
 are not marked by colour alone (1.4.1), targets of at least 24 px (2.5.8, with its inline-link exception), no
 sideways page scrolling (1.4.10), ARIA references that resolve and no duplicate ids (4.1.2), named images, charts and
-canvases (1.1.1), page language and title (3.1.1, 2.4.2); plus the keyboard paths: the skip link (2.4.1), the
+canvases (1.1.1), page language and title (3.1.1, 2.4.2), no text cut off with a reader's text spacing (1.4.12, at
+1280 px in English, and at 683 px, a 200% zoom, and 320 px in French); plus the keyboard paths: the skip link (2.4.1), the
 current view (4.1.2), the filter lists, the details window (2.1.1, 2.1.2, 2.4.3) and a visible focus indicator at
-every stop (2.4.7). These checks do not replace a manual review with a screen reader, zoom and text spacing: see
+every stop (2.4.7). These checks do not replace a manual review with a screen reader and zoom: see
 .github/instructions/website.instructions.md.
 """
 from __future__ import annotations
@@ -253,6 +254,49 @@ def _every_view(page):
     return {state: report for state, report in reports.items() if report}
 
 
+# WCAG 1.4.12 Text Spacing: the spacing a reader may set (line height 1.5, paragraph spacing 2, letter spacing 0.12 and
+# word spacing 0.16 times the font size) must not cut off any text.
+TEXT_SPACING = ("* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }"
+                " p { margin-bottom: 2em !important; }")
+# Returns the shown elements whose text a clipping box cuts off (overflow hidden or clip, ellipsis included), and a
+# page that scrolls sideways. Text hidden on purpose for screen readers (1 px boxes, clip rectangles) is left out.
+CLIPPED_TEXT = r"""() => {
+  const out = [];
+  const shown = el => {
+    if (el.closest('[hidden], [aria-hidden="true"]')) return false;
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (s.display === 'none' || s.visibility === 'hidden') return false;
+    }
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const hiddenOnPurpose = el => {
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+      const s = getComputedStyle(n), r = n.getBoundingClientRect();
+      if ((s.clip && s.clip !== 'auto') || (r.width <= 1 && r.height <= 1)) return true;
+    }
+    return false;
+  };
+  const describe = el => {
+    const cls = typeof el.className === 'string' ? el.className.trim().split(/\s+/).slice(0, 2).join('.') : '';
+    const text = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    return `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}${cls ? '.' + cls : ''} "${text.slice(0, 40)}"`;
+  };
+  for (const el of document.body.querySelectorAll('*')) {
+    if (!el.textContent.trim() || !shown(el) || hiddenOnPurpose(el)) continue;
+    const s = getComputedStyle(el);
+    const cutX = ['hidden', 'clip'].includes(s.overflowX) && el.scrollWidth > el.clientWidth + 1;
+    const cutY = ['hidden', 'clip'].includes(s.overflowY) && el.scrollHeight > el.clientHeight + 1;
+    if (cutX || cutY) out.push(`${describe(el)} ${el.scrollWidth}x${el.scrollHeight} > ${el.clientWidth}x${el.clientHeight}`);
+  }
+  if (document.documentElement.scrollWidth > window.innerWidth + 1) {
+    out.push(`page scrolls sideways: ${document.documentElement.scrollWidth}px > ${window.innerWidth}px`);
+  }
+  return out;
+}"""
+
+
 @pytest.mark.parametrize("lang", ["en", "fr"])
 @pytest.mark.parametrize("width", [1280, 320])
 def test_every_view_passes_the_automated_wcag_checks(open_site, width, lang):
@@ -260,6 +304,25 @@ def test_every_view_passes_the_automated_wcag_checks(open_site, width, lang):
     assert page.evaluate("document.documentElement.lang") == lang
     failures = _every_view(page)
     assert not failures, json.dumps(failures, indent=1, ensure_ascii=False)
+    assert not errors
+
+
+@pytest.mark.parametrize(("width", "lang"), [(1280, "en"), (683, "fr"), (320, "fr")])
+def test_text_spacing_cuts_off_no_text(open_site, width, lang):
+    """WCAG 1.4.12: with the reader's text spacing, no text in any view or opened state is cut off and the page does
+    not scroll sideways. 683 px is a 1366 px screen zoomed to 200% (1.4.4), still in the desktop layout; the French
+    phone page has the longest lines. Overlapping text is left to the manual review."""
+    page, errors = open_site(width=width, lang=lang)
+    page.add_style_tag(content=TEXT_SPACING)
+    reports = {}
+
+    def audit(state):
+        found = page.evaluate(CLIPPED_TEXT)
+        if found:
+            reports[state] = found
+
+    walk_views(page, audit)
+    assert not reports, json.dumps(reports, indent=1, ensure_ascii=False)
     assert not errors
 
 
