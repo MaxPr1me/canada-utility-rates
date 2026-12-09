@@ -124,11 +124,11 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
     Scotia's two commercial gas models are not computable. The parser was fixed on December 9; the
     owner can start Monthly Scrape for `Heritage Gas` to store December now, otherwise the January
     runs store January's price.
-  - Maritime Electric's website blocks GitHub, so it is updated by hand (yearly review by
-    September 1, 2027).
   - Hydro-Québec revised the wording of its business Demand Response Commitment Option during the
     year, so that one record had not been refreshed since November. The parser was updated on
     December 9; the next Monthly Scrape stores it again (its credits did not change).
+  - Maritime Electric's website blocks GitHub, so it is updated by hand (yearly review by
+    September 1, 2027).
 
 **Website** (seven views, described in [What This Project Does](#what-this-project-does))
 
@@ -187,6 +187,8 @@ matrix):
 - Large buildings at 5,000 kW and above: reference scenarios and the energy method.
 - The calculator's accepted file formats for interval readings.
 - The Canmet handover: destination, migration procedure, branding and cutover date.
+- A proposed monitoring warning for a tariff its scraper stopped refreshing (the Hydro-Québec and
+  Eastward problems above went unreported because each utility still had other live records).
 
 **Next approved work:** the French/English interface, a manual accessibility review (screen reader,
 zoom and text spacing), and the 2027 Ontario tariffs as they are issued.

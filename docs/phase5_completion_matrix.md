@@ -42,6 +42,10 @@ development resource monitor).
    published download packages, source shutdown, default branch and smoke runs.
 8. January Alberta refresh: start Monthly Scrape for province AB once the Rate of Last Resort
    providers post their 2027-2028 prices (no code needed), or flag them for the run on the 4th.
+9. Monitoring (proposed December 9): a non-blocking warning when a live tariff was not stored by its
+   utility's latest run. Hydro-Québec's Demand Response Commitment (not refreshed since run 34) and
+   Eastward's General Service (missed on December 4) went unreported because each utility still had
+   other live records; ended records would be skipped.
 
 The detailed proposals for 5 to 7 are kept with the maintainer (one cites private customer files)
 and are presented for approval.
