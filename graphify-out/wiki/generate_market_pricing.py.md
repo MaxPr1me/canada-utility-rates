@@ -1,6 +1,6 @@
 # generate_market_pricing.py
 
-> 83 nodes
+> 85 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **month_dates()** (6 connections) — `scripts/generate_market_pricing.py`
 - **parse_listing()** (6 connections) — `scripts/generate_market_pricing.py`
 - **read_workbook()** (6 connections) — `scripts/generate_market_pricing.py`
-- *... and 58 more nodes in this community*
+- *... and 60 more nodes in this community*
 
 ## Relationships
 
-- [archive_ontario_price.py](archive_ontario_price.py.md) (7 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (6 shared connections)
 - [market_pricing.py](market_pricing.py.md) (6 shared connections)
-- [BaseScraper](BaseScraper.md) (6 shared connections)
 - [re](re.md) (5 shared connections)
-- [argparse](argparse.md) (4 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (4 shared connections)
-- [hashlib](hashlib.md) (3 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (2 shared connections)
+- [run_scrape.py](run_scrape.py.md) (4 shared connections)
+- [io](io.md) (4 shared connections)
+- [json](json.md) (4 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (3 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
+- [hashlib](hashlib.md) (2 shared connections)
 - [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
-- [main](main.md) (1 shared connections)
-- [parse_html](parse_html.md) (1 shared connections)
+- [SiteApiSource](SiteApiSource.md) (1 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 247 (98%)
+- EXTRACTED: 250 (98%)
 - INFERRED: 6 (2%)
 - AMBIGUOUS: 0 (0%)
 

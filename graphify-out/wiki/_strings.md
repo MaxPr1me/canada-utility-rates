@@ -13,7 +13,7 @@
 ## Relationships
 
 - [BaseScraper](BaseScraper.md) (2 shared connections)
-- [YukonEnergyScraper](YukonEnergyScraper.md) (1 shared connections)
+- [TariffRecord](TariffRecord.md) (1 shared connections)
 
 ## Source Files
 

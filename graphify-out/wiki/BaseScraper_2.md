@@ -14,7 +14,7 @@
 - [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
 - [fortisbc_electric.py](fortisbc_electric.py.md) `EXTRACTED`
 - [ntpc.py](ntpc.py.md) `EXTRACTED`
-- ontario_ldc.py `EXTRACTED`
+- [ontario_ldc.py](ontario_ldc.py.md) `EXTRACTED`
 - [run_scrape.py](run_scrape.py.md) `EXTRACTED`
 - [fortisalberta.py](fortisalberta.py.md) `EXTRACTED`
 - epcor_gas_ontario.py `EXTRACTED`
@@ -48,7 +48,7 @@
 - NLHydroScraper `EXTRACTED`
 - MaritimeElectricScraper `EXTRACTED`
 - [SaskEnergyScraper](SaskEnergyScraper.md) `EXTRACTED`
-- [YukonEnergyScraper](YukonEnergyScraper.md) `EXTRACTED`
+- YukonEnergyScraper `EXTRACTED`
 - [HeritageGasScraper](HeritageGasScraper.md) `EXTRACTED`
 - LibertyGasNBScraper `EXTRACTED`
 - SaskPowerScraper `EXTRACTED`

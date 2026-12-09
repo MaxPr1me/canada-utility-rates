@@ -1,35 +1,35 @@
 # models.js
 
-> 68 nodes
+> 86 nodes
 
 ## Key Concepts
 
-- **models.js** (67 connections) — `site/js/models.js`
+- **models.js** (85 connections) — `site/js/models.js`
+- **el()** (25 connections) — `site/js/models.js`
+- **fill()** (25 connections) — `site/js/models.js`
 - **isNum()** (24 connections) — `site/js/models.js`
-- **el()** (21 connections) — `site/js/models.js`
-- **energyNote()** (14 connections) — `site/js/models.js`
-- **subsidyBlock()** (14 connections) — `site/js/models.js`
-- **renderNotes()** (13 connections) — `site/js/models.js`
-- **renderHistory()** (12 connections) — `site/js/models.js`
+- **subsidyBlock()** (21 connections) — `site/js/models.js`
+- **energyNote()** (20 connections) — `site/js/models.js`
+- **src()** (19 connections) — `site/js/models.js`
+- **renderNotes()** (17 connections) — `site/js/models.js`
+- **contributorsDetails()** (15 connections) — `site/js/models.js`
+- **humanize()** (12 connections) — `site/js/models.js`
+- **joinWith()** (12 connections) — `site/js/models.js`
+- **renderTable()** (12 connections) — `site/js/models.js`
 - **byId()** (11 connections) — `site/js/models.js`
+- **changeText()** (11 connections) — `site/js/models.js`
+- **factsGrid()** (11 connections) — `site/js/models.js`
 - **levelRow()** (11 connections) — `site/js/models.js`
-- **contributorsDetails()** (10 connections) — `site/js/models.js`
-- **humanize()** (10 connections) — `site/js/models.js`
+- **renderModel()** (11 connections) — `site/js/models.js`
+- **dataNode()** (10 connections) — `site/js/models.js`
 - **money()** (10 connections) — `site/js/models.js`
+- **renderBadge()** (10 connections) — `site/js/models.js`
+- **territorialNotes()** (10 connections) — `site/js/models.js`
+- **buildingsDetails()** (9 connections) — `site/js/models.js`
+- **classSelectionNote()** (9 connections) — `site/js/models.js`
+- **exclusionText()** (9 connections) — `site/js/models.js`
 - **load()** (9 connections) — `site/js/models.js`
-- **renderModel()** (9 connections) — `site/js/models.js`
-- **renderTable()** (9 connections) — `site/js/models.js`
-- **usageText()** (9 connections) — `site/js/models.js`
-- **factsGrid()** (8 connections) — `site/js/models.js`
-- **cell()** (7 connections) — `site/js/models.js`
-- **nounOf()** (7 connections) — `site/js/models.js`
-- **sentenceCase()** (7 connections) — `site/js/models.js`
-- **sourceLink()** (7 connections) — `site/js/models.js`
-- **taxBlock()** (7 connections) — `site/js/models.js`
-- **territorialNotes()** (7 connections) — `site/js/models.js`
-- **formatDate()** (6 connections) — `site/js/models.js`
-- **outliersCell()** (6 connections) — `site/js/models.js`
-- *... and 43 more nodes in this community*
+- *... and 61 more nodes in this community*
 
 ## Relationships
 
@@ -41,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 230 (96%)
-- INFERRED: 10 (4%)
+- EXTRACTED: 347 (97%)
+- INFERRED: 10 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

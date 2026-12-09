@@ -1,41 +1,42 @@
 # rate-history.js
 
-> 71 nodes
+> 59 nodes
 
 ## Key Concepts
 
-- **rate-history.js** (177 connections) — `site/js/rate-history.js`
+- **rate-history.js** (199 connections) — `site/js/rate-history.js`
 - **ensureBase()** (14 connections) — `site/js/rate-history.js`
-- **buildLines()** (8 connections) — `site/js/rate-history.js`
-- **buildIndex()** (7 connections) — `site/js/rate-history.js`
+- **buildLines()** (10 connections) — `site/js/rate-history.js`
+- **compare()** (9 connections) — `site/js/rate-history.js`
+- **buildIndex()** (8 connections) — `site/js/rate-history.js`
 - **buildSeries()** (7 connections) — `site/js/rate-history.js`
 - **isoDay()** (7 connections) — `site/js/rate-history.js`
-- **modelSpec()** (7 connections) — `site/js/rate-history.js`
-- **tariffSpec()** (7 connections) — `site/js/rate-history.js`
+- **modelCatalog()** (7 connections) — `site/js/rate-history.js`
 - **checkKind()** (6 connections) — `site/js/rate-history.js`
-- **seriesSpec()** (6 connections) — `site/js/rate-history.js`
+- **compileEvents()** (6 connections) — `site/js/rate-history.js`
+- **mergeSeriesLine()** (6 connections) — `site/js/rate-history.js`
+- **srcData()** (6 connections) — `site/js/rate-history.js`
 - **attachRevisions()** (5 connections) — `site/js/rate-history.js`
+- **compileSeries()** (5 connections) — `site/js/rate-history.js`
 - **finishLine()** (5 connections) — `site/js/rate-history.js`
-- **fold()** (5 connections) — `site/js/rate-history.js`
-- **humanize()** (5 connections) — `site/js/rate-history.js`
-- **marketSpec()** (5 connections) — `site/js/rate-history.js`
-- **modelCatalog()** (5 connections) — `site/js/rate-history.js`
-- **modelOptionLabel()** (5 connections) — `site/js/rate-history.js`
+- **modelLine()** (5 connections) — `site/js/rate-history.js`
 - **open()** (5 connections) — `site/js/rate-history.js`
+- **openTariff()** (5 connections) — `site/js/rate-history.js`
 - **optionalFile()** (5 connections) — `site/js/rate-history.js`
 - **revisionIndex()** (5 connections) — `site/js/rate-history.js`
-- **slug()** (5 connections) — `site/js/rate-history.js`
-- **sortedLines()** (5 connections) — `site/js/rate-history.js`
 - **applyRoute()** (4 connections) — `site/js/rate-history.js`
-- **chartSpecFor()** (4 connections) — `site/js/rate-history.js`
 - **checkMarket()** (4 connections) — `site/js/rate-history.js`
-- *... and 46 more nodes in this community*
+- **defaultLevel()** (4 connections) — `site/js/rate-history.js`
+- **labelLines()** (4 connections) — `site/js/rate-history.js`
+- **loadModels()** (4 connections) — `site/js/rate-history.js`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [isNum](isNum.md) (67 shared connections)
-- [render](render.md) (53 shared connections)
-- [el](el.md) (40 shared connections)
+- [isNum](isNum.md) (76 shared connections)
+- [render](render.md) (64 shared connections)
+- [phrase](phrase.md) (30 shared connections)
+- [priceChart](priceChart.md) (20 shared connections)
 
 ## Source Files
 
@@ -43,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 295 (97%)
+- EXTRACTED: 302 (97%)
 - INFERRED: 9 (3%)
 - AMBIGUOUS: 0 (0%)
 

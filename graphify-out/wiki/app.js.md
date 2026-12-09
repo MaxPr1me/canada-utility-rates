@@ -1,35 +1,35 @@
 # app.js
 
-> 115 nodes
+> 127 nodes
 
 ## Key Concepts
 
-- **app.js** (114 connections) — `site/js/app.js`
-- **renderRollingMethodology()** (26 connections) — `site/js/app.js`
+- **app.js** (126 connections) — `site/js/app.js`
+- **renderRollingMethodology()** (31 connections) — `site/js/app.js`
+- **marketEl()** (18 connections) — `site/js/app.js`
+- **renderAlbertaMarket()** (18 connections) — `site/js/app.js`
 - **renderMarketPricing()** (17 connections) — `site/js/app.js`
-- **marketEl()** (16 connections) — `site/js/app.js`
-- **renderAlbertaMarket()** (16 connections) — `site/js/app.js`
-- **showModal()** (15 connections) — `site/js/app.js`
-- **renderMarketHeatmap()** (14 connections) — `site/js/app.js`
-- **renderMarketMethodology()** (12 connections) — `site/js/app.js`
-- **renderRates()** (12 connections) — `site/js/app.js`
+- **renderMarketMethodology()** (16 connections) — `site/js/app.js`
+- **showModal()** (16 connections) — `site/js/app.js`
+- **renderMarketHeatmap()** (15 connections) — `site/js/app.js`
+- **escapeHtml()** (13 connections) — `site/js/app.js`
+- **renderRates()** (13 connections) — `site/js/app.js`
+- **renderMarketChart()** (11 connections) — `site/js/app.js`
+- **renderMarketTable()** (11 connections) — `site/js/app.js`
 - **formatMonthKey()** (10 connections) — `site/js/app.js`
 - **loadData()** (10 connections) — `site/js/app.js`
 - **marketDoc()** (10 connections) — `site/js/app.js`
-- **renderMarketChart()** (10 connections) — `site/js/app.js`
-- **renderMarketTable()** (10 connections) — `site/js/app.js`
+- **renderComparison()** (10 connections) — `site/js/app.js`
+- **renderRollingChart()** (10 connections) — `site/js/app.js`
 - **renderRollingTable()** (10 connections) — `site/js/app.js`
-- **escapeHtml()** (9 connections) — `site/js/app.js`
-- **renderRollingChart()** (9 connections) — `site/js/app.js`
-- **renderComparison()** (8 connections) — `site/js/app.js`
+- **sourceSpan()** (10 connections) — `site/js/app.js`
+- **codeName()** (9 connections) — `site/js/app.js`
+- **tariffCopyText()** (9 connections) — `site/js/app.js`
 - **rollingWindowLabel()** (8 connections) — `site/js/app.js`
-- **tariffCopyText()** (8 connections) — `site/js/app.js`
-- **capitalize()** (7 connections) — `site/js/app.js`
+- **chargeHtml()** (7 connections) — `site/js/app.js`
 - **endedBadge()** (7 connections) — `site/js/app.js`
-- **formatCount()** (7 connections) — `site/js/app.js`
-- **initMultiSelects()** (7 connections) — `site/js/app.js`
-- **renderHeatmapBasis()** (7 connections) — `site/js/app.js`
-- *... and 90 more nodes in this community*
+- **fixed()** (7 connections) — `site/js/app.js`
+- *... and 102 more nodes in this community*
 
 ## Relationships
 
@@ -41,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 353 (98%)
-- INFERRED: 6 (2%)
+- EXTRACTED: 404 (98%)
+- INFERRED: 8 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

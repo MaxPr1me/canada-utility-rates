@@ -1,43 +1,48 @@
 # oeb_tariff.py
 
-> 28 nodes
+> 59 nodes
 
 ## Key Concepts
 
+- **oeb_tariff.py** (68 connections) — `scrapers/utils/oeb_tariff.py`
 - **parse_tariff_pages()** (22 connections) — `scrapers/utils/oeb_tariff.py`
 - **TariffSheet** (11 connections) — `scrapers/utils/oeb_tariff.py`
+- **_new_charge()** (10 connections) — `scrapers/utils/oeb_tariff.py`
+- **TariffCharge** (9 connections) — `scrapers/utils/oeb_tariff.py`
 - **_cover_case_number()** (8 connections) — `scrapers/utils/oeb_tariff.py`
+- **close_class()** (8 connections) — `scrapers/utils/oeb_tariff.py`
 - **parse_tariff_zones()** (8 connections) — `scrapers/utils/oeb_tariff.py`
 - **_split_page()** (8 connections) — `scrapers/utils/oeb_tariff.py`
 - **_approved_copies()** (7 connections) — `scrapers/utils/oeb_tariff.py`
+- **_component()** (6 connections) — `scrapers/utils/oeb_tariff.py`
 - **_dedupe_classifications()** (6 connections) — `scrapers/utils/oeb_tariff.py`
+- **_add_footnote_credits()** (5 connections) — `scrapers/utils/oeb_tariff.py`
+- **_allowance_applies()** (5 connections) — `scrapers/utils/oeb_tariff.py`
+- **_alternatives()** (5 connections) — `scrapers/utils/oeb_tariff.py`
+- **_connection_pair()** (5 connections) — `scrapers/utils/oeb_tariff.py`
+- **_connection_part()** (5 connections) — `scrapers/utils/oeb_tariff.py`
 - **add_line()** (5 connections) — `scrapers/utils/oeb_tariff.py`
+- **_promote_interval_transmission()** (5 connections) — `scrapers/utils/oeb_tariff.py`
+- **_separate_connection_pair()** (5 connections) — `scrapers/utils/oeb_tariff.py`
+- **_single_connection_standard()** (5 connections) — `scrapers/utils/oeb_tariff.py`
 - **_iso()** (4 connections) — `scrapers/utils/oeb_tariff.py`
-- **_today_iso()** (4 connections) — `scrapers/utils/oeb_tariff.py`
-- **date** (4 connections)
-- **.classification()** (3 connections) — `scrapers/utils/oeb_tariff.py`
-- **extend_tail()** (3 connections) — `scrapers/utils/oeb_tariff.py`
-- **flush_allowance()** (3 connections) — `scrapers/utils/oeb_tariff.py`
-- **start_class()** (3 connections) — `scrapers/utils/oeb_tariff.py`
-- **_split_footnotes()** (3 connections) — `scrapers/utils/oeb_tariff.py`
-- **_tail_split()** (3 connections) — `scrapers/utils/oeb_tariff.py`
-- **proposed()** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- **single()** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- **start_charges()** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- **Parse every rate zone in a (possibly multi-zone) tariff document.** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- **Strip the repeated OEB page header; return header facts and body lines.** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- **Split "<previous label tail>) <new label>" glued together by row joining.** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- **Split a numbered NOTES section ("1. ... 2. ..." or "1) ... 2) ...") into {"1":…** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- **Drop tariff copies printed under a "Proposed/Draft Tariff of Rates and Charges"…** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- *... and 3 more nodes in this community*
+- **numbering_gap()** (4 connections) — `scrapers/utils/oeb_tariff.py`
+- **_signature()** (4 connections) — `scrapers/utils/oeb_tariff.py`
+- **_deinterleave_heading()** (3 connections) — `scrapers/utils/oeb_tariff.py`
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [build_demand_records](build_demand_records.md) (24 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (5 shared connections)
-- [TariffCharge](TariffCharge.md) (3 shared connections)
-- [class_loss_factors](class_loss_factors.md) (2 shared connections)
+- [build_demand_records](build_demand_records.md) (42 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (6 shared connections)
+- [BaseScraper](BaseScraper.md) (6 shared connections)
+- [class_loss_factors](class_loss_factors.md) (4 shared connections)
+- [TariffRecord](TariffRecord.md) (3 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (2 shared connections)
+- [io](io.md) (2 shared connections)
+- [ontario_ldc.py](ontario_ldc.py.md) (2 shared connections)
+- [extract_tariff_pages](extract_tariff_pages.md) (2 shared connections)
+- [re](re.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 71 (93%)
-- INFERRED: 5 (7%)
+- EXTRACTED: 171 (97%)
+- INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

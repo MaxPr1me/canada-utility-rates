@@ -33,12 +33,9 @@
 
 ## Relationships
 
-- [argparse](argparse.md) (4 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (3 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
-- [build_models](build_models.md) (1 shared connections)
-- [model_cost_quarterly](model_cost_quarterly.md) (1 shared connections)
-- [hashlib](hashlib.md) (1 shared connections)
+- [json](json.md) (5 shared connections)
+- [run_scrape.py](run_scrape.py.md) (4 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (3 shared connections)
 - [io](io.md) (1 shared connections)
 - [BaseScraper](BaseScraper.md) (1 shared connections)
 
