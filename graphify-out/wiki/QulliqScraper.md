@@ -22,12 +22,10 @@
 
 ## Relationships
 
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (6 shared connections)
-- [BaseScraper](BaseScraper.md) (4 shared connections)
-- [RateComponent](RateComponent.md) (2 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
+- [TariffRecord](TariffRecord.md) (9 shared connections)
+- [re](re.md) (3 shared connections)
+- [parse_html](parse_html.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [.mark_fallback](mark_fallback.md) (1 shared connections)
 
 ## Source Files
 

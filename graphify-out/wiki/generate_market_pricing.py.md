@@ -1,13 +1,12 @@
 # generate_market_pricing.py
 
-> 85 nodes
+> 81 nodes
 
 ## Key Concepts
 
 - **generate_market_pricing.py** (71 connections) — `scripts/generate_market_pricing.py`
 - **MarketDataError** (27 connections) — `scripts/generate_market_pricing.py`
 - **build_document()** (24 connections) — `scripts/generate_market_pricing.py`
-- **ReportSource** (19 connections) — `scripts/generate_market_pricing.py`
 - **month_key()** (13 connections) — `scripts/generate_market_pricing.py`
 - **_actual_rates()** (10 connections) — `scripts/generate_market_pricing.py`
 - **parse_ga_deferral()** (10 connections) — `scripts/generate_market_pricing.py`
@@ -29,22 +28,19 @@
 - **month_dates()** (6 connections) — `scripts/generate_market_pricing.py`
 - **parse_listing()** (6 connections) — `scripts/generate_market_pricing.py`
 - **read_workbook()** (6 connections) — `scripts/generate_market_pricing.py`
-- *... and 60 more nodes in this community*
+- **.archived()** (6 connections) — `scripts/generate_market_pricing.py`
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [archive_ontario_price.py](archive_ontario_price.py.md) (7 shared connections)
-- [argparse](argparse.md) (6 shared connections)
-- [market_pricing.py](market_pricing.py.md) (6 shared connections)
-- [io](io.md) (6 shared connections)
-- [re](re.md) (5 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
-- [hashlib](hashlib.md) (2 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
+- [math](math.md) (12 shared connections)
+- [json](json.md) (11 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (10 shared connections)
+- [re](re.md) (7 shared connections)
+- [pathlib](pathlib.md) (2 shared connections)
 - [main](main.md) (1 shared connections)
-- [parse_html](parse_html.md) (1 shared connections)
-- [BaseScraper](BaseScraper.md) (1 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
+- [io](io.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 250 (98%)
+- EXTRACTED: 238 (98%)
 - INFERRED: 6 (2%)
 - AMBIGUOUS: 0 (0%)
 

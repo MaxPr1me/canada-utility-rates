@@ -1,58 +1,62 @@
 # math
 
-> 47 nodes
+> 66 nodes
 
 ## Key Concepts
 
-- **archetype_profiles.py** (33 connections) — `pipeline/archetype_profiles.py`
-- **ArchetypeSet** (9 connections) — `pipeline/archetype_profiles.py`
-- **_run()** (9 connections) — `pipeline/archetype_profiles.py`
-- **archetype_fingerprint()** (9 connections) — `pipeline/archetype_profiles.py`
-- **load_archetypes()** (8 connections) — `pipeline/archetype_profiles.py`
-- **_calendar()** (7 connections) — `pipeline/archetype_profiles.py`
-- **read_timestep()** (7 connections) — `pipeline/archetype_profiles.py`
-- **_aeso_bin_moment()** (6 connections) — `pipeline/archetype_profiles.py`
-- **holiday_dates()** (6 connections) — `pipeline/archetype_profiles.py`
-- **hour_calendar()** (6 connections) — `pipeline/archetype_profiles.py`
-- **period_kwh()** (6 connections) — `pipeline/archetype_profiles.py`
-- **_prevailing()** (6 connections) — `pipeline/archetype_profiles.py`
-- **runs_in_band()** (6 connections) — `pipeline/archetype_profiles.py`
-- **datetime** (6 connections)
-- **_load()** (5 connections) — `pipeline/archetype_profiles.py`
-- **clock_labels()** (5 connections) — `pipeline/archetype_costs.py`
-- **holiday_date()** (5 connections) — `pipeline/archetype_profiles.py`
-- **read_workbook()** (5 connections) — `pipeline/archetype_profiles.py`
-- **ArchetypeDataError** (4 connections) — `pipeline/archetype_profiles.py`
-- **_easter()** (4 connections) — `pipeline/archetype_profiles.py`
-- **_nth_sunday()** (4 connections) — `pipeline/archetype_profiles.py`
-- **Path** (4 connections)
-- **_number()** (3 connections) — `pipeline/archetype_profiles.py`
-- **_step_starts()** (3 connections) — `pipeline/archetype_profiles.py`
-- **date** (3 connections)
-- *... and 22 more nodes in this community*
+- **math** (47 connections)
+- **build_alberta_market.py** (46 connections) — `scripts/build_alberta_market.py`
+- **io** (43 connections)
+- **csv** (26 connections)
+- **aeso.py** (24 connections) — `scrapers/utilities/aeso.py`
+- **build()** (17 connections) — `scripts/build_alberta_market.py`
+- **MarketDataError** (14 connections) — `scripts/build_alberta_market.py`
+- **._try_live_scrape()** (12 connections) — `scrapers/utilities/aeso.py`
+- **parse_pool_price_csv()** (12 connections) — `scrapers/utilities/aeso.py`
+- **main()** (10 connections) — `scripts/build_alberta_market.py`
+- **main()** (10 connections) — `scripts/build_ontario_market.py`
+- **load_summary()** (9 connections) — `scripts/build_alberta_market.py`
+- **output_bytes()** (9 connections) — `scripts/build_alberta_market.py`
+- **AESOVerificationError** (8 connections) — `scrapers/utilities/aeso.py`
+- **load_hoep_csv()** (8 connections) — `scripts/build_ontario_market.py`
+- **Source** (7 connections) — `scripts/build_alberta_market.py`
+- **parse_metadata()** (7 connections) — `scrapers/utilities/aeso.py`
+- **report_csv_url()** (7 connections) — `scrapers/utilities/aeso.py`
+- **check_hours()** (7 connections) — `scripts/build_alberta_market.py`
+- **read_archive()** (7 connections) — `scripts/build_alberta_market.py`
+- **bs4** (7 connections)
+- **metadata_document()** (6 connections) — `scrapers/utilities/aeso.py`
+- **verify_recent_prices()** (5 connections) — `scrapers/utilities/aeso.py`
+- **quarterly_document()** (5 connections) — `scripts/build_alberta_market.py`
+- **.get()** (5 connections) — `scripts/build_alberta_market.py`
+- *... and 41 more nodes in this community*
 
 ## Relationships
 
-- [archetype_costs.py](archetype_costs.py.md) (12 shared connections)
-- [representative_models.py](representative_models.py.md) (7 shared connections)
+- [re](re.md) (23 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (16 shared connections)
+- [json](json.md) (15 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (12 shared connections)
+- [export_packages.py](export_packages.py.md) (10 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (9 shared connections)
+- [io](io.md) (8 shared connections)
+- [TariffRecord](TariffRecord.md) (7 shared connections)
+- [math](math.md) (7 shared connections)
+- [parse_html](parse_html.md) (5 shared connections)
 - [market_pricing.py](market_pricing.py.md) (5 shared connections)
-- [_energy_estimate](_energy_estimate.md) (2 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
-- [check_db_history.py](check_db_history.py.md) (2 shared connections)
-- [io](io.md) (2 shared connections)
-- [BaseScraper](BaseScraper.md) (2 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
-- [argparse](argparse.md) (1 shared connections)
+- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (4 shared connections)
 
 ## Source Files
 
-- `pipeline/archetype_costs.py`
-- `pipeline/archetype_profiles.py`
+- `scrapers/utilities/aeso.py`
+- `scrapers/utils/parsing.py`
+- `scripts/build_alberta_market.py`
+- `scripts/build_ontario_market.py`
 
 ## Audit Trail
 
-- EXTRACTED: 114 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 299 (98%)
+- INFERRED: 5 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -5,6 +5,7 @@
 ## Key Concepts
 
 - **archive_ontario_price.py** (62 connections) — `scripts/archive_ontario_price.py`
+- **ReportSource** (19 connections) — `scripts/generate_market_pricing.py`
 - **update_archive()** (16 connections) — `scripts/archive_ontario_price.py`
 - **date** (16 connections)
 - **Decimal** (16 connections)
@@ -28,29 +29,27 @@
 - **SiteApiSource** (5 connections) — `scripts/archive_ontario_price.py`
 - **_by_month()** (5 connections) — `scripts/archive_ontario_price.py`
 - **_check_days()** (5 connections) — `scripts/archive_ontario_price.py`
-- **_hour()** (5 connections) — `scripts/archive_ontario_price.py`
 - *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [io](io.md) (10 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (7 shared connections)
-- [argparse](argparse.md) (6 shared connections)
-- [re](re.md) (4 shared connections)
-- [BaseScraper](BaseScraper.md) (3 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
-- [hashlib](hashlib.md) (2 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (10 shared connections)
+- [math](math.md) (9 shared connections)
+- [json](json.md) (9 shared connections)
+- [re](re.md) (7 shared connections)
+- [io](io.md) (2 shared connections)
+- [pathlib](pathlib.md) (2 shared connections)
 - [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
-- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (1 shared connections)
+- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
 
 ## Source Files
 
 - `scripts/archive_ontario_price.py`
+- `scripts/generate_market_pricing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 213 (100%)
+- EXTRACTED: 222 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

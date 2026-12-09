@@ -33,15 +33,12 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (12 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (7 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (5 shared connections)
-- [RateComponent](RateComponent.md) (5 shared connections)
+- [TariffRecord](TariffRecord.md) (13 shared connections)
+- [re](re.md) (10 shared connections)
+- [parse_html](parse_html.md) (9 shared connections)
 - [DocumentPage](DocumentPage.md) (4 shared connections)
-- [re](re.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [.mark_fallback](mark_fallback.md) (1 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (1 shared connections)
+- [json](json.md) (1 shared connections)
 
 ## Source Files
 

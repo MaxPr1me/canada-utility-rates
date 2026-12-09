@@ -13,9 +13,8 @@
 
 ## Relationships
 
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (3 shared connections)
-- [BaseScraper](BaseScraper.md) (1 shared connections)
-- [RateComponent](RateComponent.md) (1 shared connections)
+- [parse_html](parse_html.md) (3 shared connections)
+- [TariffRecord](TariffRecord.md) (2 shared connections)
 - [DocumentPage](DocumentPage.md) (1 shared connections)
 
 ## Source Files

@@ -1,50 +1,52 @@
 # SaskEnergyScraper
 
-> 23 nodes
+> 44 nodes
 
 ## Key Concepts
 
 - **SaskEnergyScraper** (20 connections) — `scrapers/utilities/saskenergy.py`
+- **HeritageGasScraper** (19 connections) — `scrapers/utilities/heritage_gas.py`
 - **.parse_pages()** (12 connections) — `scrapers/utilities/saskenergy.py`
+- **.parse_pages()** (11 connections) — `scrapers/utilities/heritage_gas.py`
 - **.parse_fees()** (10 connections) — `scrapers/utilities/saskenergy.py`
 - **._try_live_scrape()** (9 connections) — `scrapers/utilities/saskenergy.py`
+- **._table()** (7 connections) — `scrapers/utilities/heritage_gas.py`
+- **._build_rc3()** (6 connections) — `scrapers/utilities/heritage_gas.py`
+- **_gcrr_end()** (6 connections) — `scrapers/utilities/heritage_gas.py`
 - **._date()** (6 connections) — `scrapers/utilities/saskenergy.py`
 - **date** (6 connections)
+- **date** (6 connections)
+- **._build()** (5 connections) — `scrapers/utilities/heritage_gas.py`
 - **._build()** (5 connections) — `scrapers/utilities/saskenergy.py`
+- **._long_date()** (5 connections) — `scrapers/utilities/heritage_gas.py`
+- **._money()** (5 connections) — `scrapers/utilities/heritage_gas.py`
+- **._rc3()** (5 connections) — `scrapers/utilities/heritage_gas.py`
+- **._summary()** (5 connections) — `scrapers/utilities/heritage_gas.py`
 - **._carbon()** (5 connections) — `scrapers/utilities/saskenergy.py`
 - **._industrial_rows()** (5 connections) — `scrapers/utilities/saskenergy.py`
 - **._num()** (5 connections) — `scrapers/utilities/saskenergy.py`
 - **.scrape()** (5 connections) — `scrapers/utilities/saskenergy.py`
 - **._effective()** (4 connections) — `scrapers/utilities/saskenergy.py`
 - **._seed_data()** (4 connections) — `scrapers/utilities/saskenergy.py`
-- **._norm()** (3 connections) — `scrapers/utilities/saskenergy.py`
-- **._page_text()** (3 connections) — `scrapers/utilities/saskenergy.py`
-- **._service_rows()** (3 connections) — `scrapers/utilities/saskenergy.py`
-- **confirmed()** (1 connections) — `scrapers/utilities/saskenergy.py`
-- **Parse the closed Small Industrial full-service row with its monthly delivery…** (1 connections) — `scrapers/utilities/saskenergy.py`
-- **Return (effective date, note) only for an explicit, current, zero published…** (1 connections) — `scrapers/utilities/saskenergy.py`
-- **Build tariffs from page texts keyed residential/business/carbon/retailers. Each…** (1 connections) — `scrapers/utilities/saskenergy.py`
-- **Build the one-time service fee record from the service fees page and dated…** (1 connections) — `scrapers/utilities/saskenergy.py`
-- **Scrape SaskEnergy natural gas rates for Saskatchewan.** (1 connections) — `scrapers/utilities/saskenergy.py`
-- **Fetch each official page independently and parse complete classes.** (1 connections) — `scrapers/utilities/saskenergy.py`
+- **._row()** (3 connections) — `scrapers/utilities/heritage_gas.py`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (7 shared connections)
-- [RateComponent](RateComponent.md) (4 shared connections)
-- [BaseScraper](BaseScraper.md) (3 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
-- [.mark_fallback](mark_fallback.md) (1 shared connections)
+- [TariffRecord](TariffRecord.md) (22 shared connections)
+- [re](re.md) (6 shared connections)
+- [parse_html](parse_html.md) (5 shared connections)
+- [.__init__](__init__.md) (2 shared connections)
 
 ## Source Files
 
+- `scrapers/utilities/heritage_gas.py`
 - `scrapers/utilities/saskenergy.py`
 
 ## Audit Trail
 
-- EXTRACTED: 63 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 118 (97%)
+- INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

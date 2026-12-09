@@ -1,77 +1,65 @@
-# extract_pdf_pages
+# extract_pdf_pages()
 
-> 85 nodes
+> God node · 69 connections · `scrapers/utils/parsing.py`
 
-## Key Concepts
+**Community:** [parse_html](parse_html.md)
 
-- **extract_pdf_pages()** (69 connections) — `scrapers/utils/parsing.py`
-- **.fetch_page()** (50 connections) — `scrapers/base.py`
-- **.mark_live_parsed()** (49 connections) — `scrapers/base.py`
-- **.fetch_bytes()** (44 connections) — `scrapers/base.py`
-- **._try_live_scrape()** (16 connections) — `scrapers/utilities/ntpc.py`
-- **._try_live_scrape()** (14 connections) — `scrapers/utilities/maritime_electric.py`
-- **._try_live_scrape()** (13 connections) — `scrapers/utilities/fortisbc_energy.py`
-- **NTPCScraper** (12 connections) — `scrapers/utilities/ntpc.py`
-- **._try_live_scrape()** (12 connections) — `scrapers/utilities/grand_forks.py`
-- **._try_live_scrape()** (12 connections) — `scrapers/utilities/lethbridge.py`
-- **._interruptible()** (11 connections) — `scrapers/utilities/ntpc.py`
-- **._try_live_scrape()** (11 connections) — `scrapers/utilities/enbridge_gas.py`
-- **._try_live_scrape()** (11 connections) — `scrapers/utilities/energir.py`
-- **._try_live_scrape()** (11 connections) — `scrapers/utilities/naka_power.py`
-- **._try_live_scrape()** (11 connections) — `scrapers/utilities/nl_hydro.py`
-- **.verify_official_records()** (10 connections) — `scrapers/base.py`
-- **._try_live_scrape()** (10 connections) — `scrapers/utilities/heritage_gas.py`
-- **._try_live_scrape()** (10 connections) — `scrapers/utilities/penticton.py`
-- **._try_live_scrape()** (9 connections) — `scrapers/utilities/nelson_hydro.py`
-- **GrandForksScraper** (8 connections) — `scrapers/utilities/grand_forks.py`
-- **LethbridgeScraper** (8 connections) — `scrapers/utilities/lethbridge.py`
-- **NewWestminsterScraper** (8 connections) — `scrapers/utilities/new_westminster.py`
-- **PentictonScraper** (8 connections) — `scrapers/utilities/penticton.py`
-- **SummerlandScraper** (8 connections) — `scrapers/utilities/summerland.py`
-- **._try_live_scrape()** (8 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- *... and 60 more nodes in this community*
+## Connections by Relation
 
-## Relationships
+### calls
+- [re](re.md) `EXTRACTED`
+- [DocumentPage](DocumentPage.md) `EXTRACTED`
+- [io](io.md) `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._parse_residential_pdfs() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._interruptible() `EXTRACTED`
+- .verify_official_records() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- ._try_live_scrape() `EXTRACTED`
+- *…and 16 more `calls` connection(s) not listed (lowest-degree first to go)*
 
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (49 shared connections)
-- [BaseScraper](BaseScraper.md) (45 shared connections)
-- [.__init__](__init__.md) (17 shared connections)
-- [DocumentPage](DocumentPage.md) (13 shared connections)
-- [ntpc.py](ntpc.py.md) (12 shared connections)
-- [RateComponent](RateComponent.md) (11 shared connections)
-- [FortisAlbertaScraper](FortisAlbertaScraper.md) (9 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (9 shared connections)
-- [grand_forks.py](grand_forks.py.md) (8 shared connections)
-- [YukonEnergyScraper](YukonEnergyScraper.md) (8 shared connections)
-- [re](re.md) (8 shared connections)
-- [lethbridge.py](lethbridge.py.md) (7 shared connections)
+### contains
+- parsing.py `EXTRACTED`
 
-## Source Files
+### imports
+- base.py `EXTRACTED`
+- [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
+- [ntpc.py](ntpc.py.md) `EXTRACTED`
+- ontario_ldc.py `EXTRACTED`
+- [fortisalberta.py](fortisalberta.py.md) `EXTRACTED`
+- [nl_hydro.py](nl_hydro.py.md) `EXTRACTED`
+- atco_electric.py `EXTRACTED`
+- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) `EXTRACTED`
+- enmax_energy.py `EXTRACTED`
+- atco_gas.py `EXTRACTED`
+- [lethbridge.py](lethbridge.py.md) `EXTRACTED`
+- manitoba_hydro.py `EXTRACTED`
+- [naka_power.py](naka_power.py.md) `EXTRACTED`
+- yukon_energy.py `EXTRACTED`
+- grand_forks.py `EXTRACTED`
+- hydro_quebec.py `EXTRACTED`
+- [saint_john_energy.py](saint_john_energy.py.md) `EXTRACTED`
+- [red_deer.py](red_deer.py.md) `EXTRACTED`
+- new_westminster.py `EXTRACTED`
+- summerland.py `EXTRACTED`
+- *…and 10 more `imports` connection(s) not listed (lowest-degree first to go)*
 
-- `scrapers/base.py`
-- `scrapers/utilities/atco_gas.py`
-- `scrapers/utilities/enbridge_gas.py`
-- `scrapers/utilities/energir.py`
-- `scrapers/utilities/fortisbc_energy.py`
-- `scrapers/utilities/grand_forks.py`
-- `scrapers/utilities/heritage_gas.py`
-- `scrapers/utilities/lethbridge.py`
-- `scrapers/utilities/liberty_gas_nb.py`
-- `scrapers/utilities/maritime_electric.py`
-- `scrapers/utilities/naka_power.py`
-- `scrapers/utilities/nelson_hydro.py`
-- `scrapers/utilities/new_westminster.py`
-- `scrapers/utilities/nl_hydro.py`
-- `scrapers/utilities/ntpc.py`
-- `scrapers/utilities/penticton.py`
-- `scrapers/utilities/summerland.py`
-- `scrapers/utils/parsing.py`
+### indirect_call
+- ._fetch_tariff_pages() `INFERRED`
 
-## Audit Trail
-
-- EXTRACTED: 439 (98%)
-- INFERRED: 11 (2%)
-- AMBIGUOUS: 0 (0%)
+### rationale_for
+- Extract usable PDF pages and fail closed on empty/corrupt documents. Page… `EXTRACTED`
 
 ---
 

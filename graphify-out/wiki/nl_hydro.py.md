@@ -1,6 +1,6 @@
 # nl_hydro.py
 
-> 52 nodes
+> 48 nodes
 
 ## Key Concepts
 
@@ -29,18 +29,15 @@
 - **_option_components()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **_verify_nonfirm_formula()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **_energy_rows()** (6 connections) — `scrapers/utilities/nl_hydro.py`
-- *... and 27 more nodes in this community*
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [RateComponent](RateComponent.md) (15 shared connections)
-- [re](re.md) (15 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (13 shared connections)
+- [TariffRecord](TariffRecord.md) (27 shared connections)
+- [re](re.md) (23 shared connections)
 - [DocumentPage](DocumentPage.md) (13 shared connections)
-- [BaseScraper](BaseScraper.md) (10 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (9 shared connections)
+- [parse_html](parse_html.md) (10 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [.mark_fallback](mark_fallback.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 214 (99%)
+- EXTRACTED: 206 (99%)
 - INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 

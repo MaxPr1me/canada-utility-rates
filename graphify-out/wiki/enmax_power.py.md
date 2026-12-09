@@ -33,14 +33,14 @@
 
 ## Relationships
 
-- [re](re.md) (18 shared connections)
+- [re](re.md) (25 shared connections)
 - [DocumentPage](DocumentPage.md) (15 shared connections)
-- [BaseScraper](BaseScraper.md) (9 shared connections)
-- [RateComponent](RateComponent.md) (3 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (3 shared connections)
-- [FortisAlbertaScraper](FortisAlbertaScraper.md) (3 shared connections)
-- [io](io.md) (3 shared connections)
-- [hashlib](hashlib.md) (1 shared connections)
+- [TariffRecord](TariffRecord.md) (6 shared connections)
+- [parse_html](parse_html.md) (4 shared connections)
+- [math](math.md) (2 shared connections)
+- [json](json.md) (1 shared connections)
+- [io](io.md) (1 shared connections)
+- [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
 

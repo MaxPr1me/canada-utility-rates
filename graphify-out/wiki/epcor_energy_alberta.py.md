@@ -1,6 +1,6 @@
 # epcor_energy_alberta.py
 
-> 73 nodes
+> 81 nodes
 
 ## Key Concepts
 
@@ -18,33 +18,30 @@
 - **select_current()** (13 connections) — `scrapers/utils/alberta_rolr.py`
 - **normalize_text()** (13 connections) — `scrapers/utils/alberta_rolr.py`
 - **parse_date()** (13 connections) — `scrapers/utils/alberta_rolr.py`
+- **EPCOREnergyAlbertaScraper** (12 connections) — `scrapers/utilities/epcor_energy_alberta.py`
 - **RolrPeriod** (12 connections) — `scrapers/utils/alberta_rolr.py`
 - **parse_cents()** (12 connections) — `scrapers/utils/alberta_rolr.py`
 - **parse_sources()** (12 connections) — `scrapers/utilities/direct_energy_regulated.py`
+- **._try_live_scrape()** (12 connections) — `scrapers/utilities/epcor_energy_alberta.py`
 - **rolr_record()** (11 connections) — `scrapers/utils/alberta_rolr.py`
 - **html_text()** (11 connections) — `scrapers/utils/alberta_rolr.py`
 - **require_current()** (11 connections) — `scrapers/utils/alberta_rolr.py`
 - **parse_home_page()** (10 connections) — `scrapers/utilities/epcor_energy_alberta.py`
 - **parse_price_schedule()** (10 connections) — `scrapers/utilities/epcor_energy_alberta.py`
 - **uca_detail()** (10 connections) — `scrapers/utils/alberta_rolr.py`
-- **parse_ders_page()** (9 connections) — `scrapers/utilities/direct_energy_regulated.py`
-- **_parse_uca_grid()** (8 connections) — `scrapers/utils/alberta_rolr.py`
-- *... and 48 more nodes in this community*
+- *... and 56 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (30 shared connections)
-- [re](re.md) (15 shared connections)
-- [RateComponent](RateComponent.md) (8 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (8 shared connections)
-- [EPCOREnergyAlbertaScraper](EPCOREnergyAlbertaScraper.md) (5 shared connections)
-- [ENMAXEnergyScraper](ENMAXEnergyScraper.md) (4 shared connections)
-- [DocumentPage](DocumentPage.md) (4 shared connections)
-- [.__init__](__init__.md) (3 shared connections)
-- [aeso.py](aeso.py.md) (3 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
+- [re](re.md) (39 shared connections)
+- [TariffRecord](TariffRecord.md) (23 shared connections)
+- [parse_html](parse_html.md) (14 shared connections)
+- [DocumentPage](DocumentPage.md) (7 shared connections)
+- [.__init__](__init__.md) (6 shared connections)
+- [math](math.md) (4 shared connections)
+- [json](json.md) (2 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
+- [epcor_distribution.py](epcor_distribution.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 295 (96%)
-- INFERRED: 12 (4%)
+- EXTRACTED: 317 (95%)
+- INFERRED: 15 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -7,7 +7,7 @@
 ## Connections by Relation
 
 ### calls
-- [extract_pdf_pages()](extract_pdf_pages_2.md) `EXTRACTED`
+- [extract_pdf_pages()](extract_pdf_pages.md) `EXTRACTED`
 - extract_schedule_pages() `EXTRACTED`
 - extract_handbook_pages() `EXTRACTED`
 - extract_schedule_pages() `EXTRACTED`
@@ -35,9 +35,9 @@
 - [lethbridge.py](lethbridge.py.md) `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
-- maritime_electric.py `EXTRACTED`
+- [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
 - yukon_energy.py `EXTRACTED`
-- [grand_forks.py](grand_forks.py.md) `EXTRACTED`
+- grand_forks.py `EXTRACTED`
 - medicine_hat.py `EXTRACTED`
 - *…and 12 more `imports` connection(s) not listed (lowest-degree first to go)*
 
@@ -81,7 +81,7 @@
 - HydroQuebecScraper `INFERRED`
 - NLHydroScraper `INFERRED`
 - Schedule `INFERRED`
-- [MaritimeElectricScraper](MaritimeElectricScraper.md) `INFERRED`
+- MaritimeElectricScraper `INFERRED`
 - _build_record() `INFERRED`
 - [YukonEnergyScraper](YukonEnergyScraper.md) `INFERRED`
 - _page_source() `INFERRED`

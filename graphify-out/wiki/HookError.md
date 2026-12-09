@@ -1,11 +1,10 @@
 # HookError
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **HookError** (17 connections) — `scripts/graphify_hook.py`
-- **subprocess** (10 connections)
 - **require_pinned()** (9 connections) — `scripts/graphify_hook.py`
 - **run_graphify()** (9 connections) — `scripts/graphify_hook.py`
 - **installed_version()** (8 connections) — `scripts/graphify_hook.py`
@@ -20,12 +19,11 @@
 
 ## Relationships
 
-- [graphify_hook.py](graphify_hook.py.md) (15 shared connections)
-- [status](status.md) (15 shared connections)
-- [re](re.md) (2 shared connections)
-- [export_packages.py](export_packages.py.md) (2 shared connections)
+- [status](status.md) (14 shared connections)
+- [graphify_hook.py](graphify_hook.py.md) (13 shared connections)
 - [hashlib](hashlib.md) (2 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
+- [re](re.md) (2 shared connections)
+- [export_views](export_views.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,7 +31,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 54 (100%)
+- EXTRACTED: 46 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

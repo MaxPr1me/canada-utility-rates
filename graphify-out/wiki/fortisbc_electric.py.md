@@ -33,12 +33,10 @@
 
 ## Relationships
 
+- [TariffRecord](TariffRecord.md) (25 shared connections)
+- [re](re.md) (24 shared connections)
 - [DocumentPage](DocumentPage.md) (24 shared connections)
-- [re](re.md) (17 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (17 shared connections)
-- [RateComponent](RateComponent.md) (8 shared connections)
-- [BaseScraper](BaseScraper.md) (7 shared connections)
-- [io](io.md) (1 shared connections)
+- [math](math.md) (1 shared connections)
 
 ## Source Files
 
