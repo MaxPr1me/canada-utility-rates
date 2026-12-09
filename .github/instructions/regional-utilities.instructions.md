@@ -61,6 +61,13 @@ and gaps: [gap report](../../docs/live_parser_gap_report.md).
 - DT switches price with the outdoor temperature, not the clock. Flex D uses notified events.
 - Winter Credit is a closed, conditional adjustment to Rate D that keeps the published
   reference-energy rules; it is not a base rate or a calculated total.
+- The business Demand Response options (Leeway, Commitment) are conditional credits, never prices.
+  Their records restate the eligibility and event rules in words, so the parser requires that wording
+  and fails closed when Hydro-Quebec revises it. The 2026 document was revised mid-year: Commitment
+  Article 6.16 added exclusions (Net Metering Option I, Winter Credit Option, Rate Flex G, M and G9) and
+  Article 6.20 new notice times (checked 2026-12-09). A failed option is not stored, so its last version
+  stays current until the parser is updated: check the dry-run warning "Incomplete Hydro-Quebec business
+  Demand Response ...".
 
 ## Manitoba Hydro
 

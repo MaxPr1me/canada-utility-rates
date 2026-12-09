@@ -115,10 +115,20 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
   - EPCOR Distribution's December 2 run stored only estimates. A dry run gives 5 live records, so
     the next run that includes it should store them again (monitoring issue
     [#11](https://github.com/MaxPr1me/canada-utility-rates/issues/11)).
-  - Énergir's December gas supply price is left out of Rate History until Énergir's price-history
-    workbook lists December, because of a cross-check the owner decided (issue #11).
+  - Énergir's December gas supply price is not stored yet. An owner rule (November 20) requires its
+    supply page and both of its price-history workbooks to agree, and the workbooks do not list
+    December yet (checked December 9). Until they do, the three Québec gas models are not computable
+    and Rate History has no December line; relaxing the rule is the owner's decision (issue #11).
+  - Eastward Energy (registered as Heritage Gas) began writing its General Service date as
+    "December 1st", so the December 4 run did not store General Service's December price and Nova
+    Scotia's two commercial gas models are not computable. The parser was fixed on December 9; the
+    owner can start Monthly Scrape for `Heritage Gas` to store December now, otherwise the January
+    runs store January's price.
   - Maritime Electric's website blocks GitHub, so it is updated by hand (yearly review by
     September 1, 2027).
+  - Hydro-Québec revised the wording of its business Demand Response Commitment Option during the
+    year, so that one record had not been refreshed since November. The parser was updated on
+    December 9; the next Monthly Scrape stores it again (its credits did not change).
 
 **Website** (seven views, described in [What This Project Does](#what-this-project-does))
 
@@ -153,8 +163,10 @@ does not link to the packages yet: that placement awaits the owner's navigation 
   themselves. Nelson Hydro's and Penticton's yearly prices also end, and NS Power is expected to
   return estimates until it posts a complete 2027 rate book.
 - **January 1:** the Monthly Scrape; Alberta quarterly riders, Enbridge and EPCOR gas supply prices,
-  and the 2027 tariffs of the 21 Ontario distributors with January rate years (each is added as soon
-  as the Ontario Energy Board issues it and is used from its own date).
+  and the 2027 Ontario tariffs with January rate years. Canadian Niagara Power's and Rideau
+  St. Lawrence's are already configured (Rideau moves from May to January); the other 20 are added as
+  soon as the Ontario Energy Board issues them, each used from its own date. A class a new tariff no
+  longer prints is marked ended the day before (Canadian Niagara Power splits its 50-4,999 kW class).
 - **January 4:** the monthly-price run (Énergir, Eastward, Liberty, Medicine Hat and ATCO Gas's
   default rate). Medicine Hat recalculates its rate that day; if it posts later, the owner starts a
   Medicine Hat run.
@@ -179,7 +191,7 @@ matrix):
 **Next approved work:** the French/English interface, a manual accessibility review (screen reader,
 zoom and text spacing), and the 2027 Ontario tariffs as they are issued.
 
-**Validation:** all 2,796 tests passed on Python 3.11 using `pytest tests`.
+**Validation:** all 2,822 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the
 [parser gap report](docs/live_parser_gap_report.md) lists class-level gaps and exclusions.

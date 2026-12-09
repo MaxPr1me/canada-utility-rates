@@ -2811,6 +2811,18 @@ class TestHeritageGasLive:
             "Rates for General Service Class as of October 1, 2026", "Rates for General Service Class as of November 1, 2026")
         assert set(self.parse(document)) == {"Residential"}
 
+    @pytest.mark.parametrize(("printed", "parsed"), [("October 1st, 2026", {"Residential", "GS"}),
+                                                    ("October 1xx, 2026", {"Residential"})])
+    def test_general_service_page_summary_may_print_an_ordinal_day(self, document, printed, parsed):
+        # The business page printed "as of December 1st, 2026" in December 2026; an unknown suffix still fails closed.
+        page = document["pages"]["business"]["text"]
+        document["pages"]["business"]["text"] = page.replace(
+            "Rates for General Service Class as of October 1, 2026", f"Rates for General Service Class as of {printed}")
+        records = self.parse(document)
+        assert set(records) == parsed
+        if "GS" in parsed:
+            assert records["GS"].effective_date == "2026-10-01"
+
 
 class TestHeritageGasRC3Live:
     @pytest.fixture
@@ -6421,6 +6433,16 @@ def test_hqb10_dr_commitment_mutated_price_or_rule_fails_closed():
     assert not HQB10__commitment(old="load factor that is higher than 60%", new="load factor to be determined")
     assert not HQB10__commitment(old="cannot exceed 150% of the total fixed credits", new="is uncapped")
     assert not HQB10__commitment(old="(hours): 100 100", new="(hours): to be set")
+    # Article 6.20 notice times and Article 6.16 exclusions, as revised in the 2026 document (checked 2026-12-09).
+    assert not HQB10__commitment(old="at least 4 hours prior", new="at least 2 hours prior")
+    assert not HQB10__commitment(old="Winter Credit Option and Rate Flex G", new="Winter Credit Option")
+
+
+def test_hqb10_dr_commitment_states_the_revised_notice_and_exclusion_rules():
+    record = HQB10__commitment()[0]
+    assert "by noon and at least 4 hours ahead for an event after noon" in record.notes
+    assert "16:00" not in record.notes
+    assert "Net Metering Option I, Winter Credit Option or Rate Flex G, M or G9" in record.eligibility
 
 
 def test_hqb10_dr_commitment_does_not_affect_leeway_or_large_power():
@@ -9137,6 +9159,7 @@ def test_onl_tariff_documents_config_integrity():
                           .read_text(encoding="utf-8"))
     entries = registry.get("utilities", registry) if isinstance(registry, dict) else registry
     on_names = {u["name"] for u in entries if u.get("province") == "ON"}
+    registry_urls = {u["name"]: {s["url"] for s in u.get("sources", [])} for u in entries}
     successors = ontario_ldc.OEB_SUCCESSOR_REGISTRY_NAMES
     merged = ontario_ldc.OEB_MERGED_REGISTRY_NAMES
     owners = {}
@@ -9145,27 +9168,38 @@ def test_onl_tariff_documents_config_integrity():
         assert name not in merged, name
         assert docs, name
         defaults = set()
+        # Entries for the same zones are editions of one tariff (owner decision 41): each has its own case number.
+        editions: dict[tuple, list[str]] = {}
         for doc in docs:
             assert set(doc) - {"extract", "connection_rate"} == {"url", "case_number", "zones", "default_zone"}, name
             if "connection_rate" in doc:
                 assert doc["connection_rate"] == oeb_tariff.CONNECTION_RATE_NOT_PRINTED, name
             if "extract" in doc:
-                assert doc["extract"] and set(doc["extract"]) <= {"y_tolerance"}, name
-                assert all(isinstance(v, (int, float)) and v > 0 for v in doc["extract"].values()), name
+                options = doc["extract"]
+                assert options and set(options) <= {"y_tolerance", "page_range"}, name
+                if "y_tolerance" in options:
+                    assert isinstance(options["y_tolerance"], (int, float)) and options["y_tolerance"] > 0, name
+                if "page_range" in options:
+                    first, last = options["page_range"]
+                    assert isinstance(first, int) and isinstance(last, int) and 1 <= first < last, name
             assert doc["url"].startswith("https://"), name
             assert owners.setdefault(doc["url"], name) == name, doc["url"]
+            # The registry is the system of record: each configured tariff document is listed in its entry.
+            assert name not in registry_urls or doc["url"] in registry_urls[name], (name, doc["url"])
             assert re.fullmatch(r"EB-\d{4}-\d{4}", doc["case_number"]), name
             zones = doc["zones"]
             assert zones is None or (zones and all(isinstance(z, str) and z == ONL_clean_zone(z) for z in zones)), name
+            editions.setdefault(tuple(sorted(zones or ())), []).append(doc["case_number"])
             default = doc["default_zone"]
             assert isinstance(default, (str, dict)), name
             if isinstance(default, dict):
                 assert set(default) <= {"residential", "gs", "demand"}, name
             else:
                 defaults.add(default)
-            if len(docs) > 1:
-                assert zones is not None, name
-        zone_lists = [z for doc in docs for z in (doc["zones"] or [])]
+        assert all(len(cases) == len(set(cases)) for cases in editions.values()), name
+        if len(editions) > 1:
+            assert () not in editions, name  # documents split by zone must each name their zones
+        zone_lists = [z for zones in editions for z in zones]
         assert len(zone_lists) == len(set(zone_lists)), name
         if zone_lists:
             assert defaults <= set(zone_lists), name
@@ -9944,7 +9978,9 @@ def test_onl2_onl_b2_new_ldcs_configured():
         }
         if name == "Grimsby Power Inc.":
             entry["extract"] = {"y_tolerance": 4}
-        assert docs[name] == [entry], name
+        # The 2027 editions configured ahead of January 1, 2027 follow the edition in effect (ONX_ tests below).
+        assert docs[name][0] == entry, name
+        assert len(docs[name]) == (2 if name in ONX_KEYS else 1), name
     assert docs["PUC Distribution Inc."][0]["connection_rate"] == "not_printed"
     assert docs["Algoma Power Inc."][0]["default_zone"] == {"residential": "R1 (i)"}
 
@@ -10004,6 +10040,277 @@ def test_onl2_onl_b2_unconfigured_ldc_keeps_seed_despite_rejection(monkeypatch):
     ontario_ldc.clear_oeb_cache()
     assert ONL2_ONL_B2_RES <= {r.tariff_code for r in ONL_seed(records)}
     assert calls == []
+
+
+# ======================================================================
+# Next editions configured ahead of January 1, 2027 (owner decision 41): Canadian Niagara Power EB-2026-0029
+# (read from its Schedule A pages only) and Rideau St. Lawrence EB-2026-0069
+# ======================================================================
+import json
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from scrapers.utilities import ontario_ldc
+from scrapers.utils import oeb_tariff
+from scrapers.utils.parsing import DocumentPage
+
+ONX_FIXTURE = Path(__file__).resolve().parent / "fixtures" / "oeb_tariff_next_editions.json"
+ONX_CNPI = "Canadian Niagara Power Inc."
+ONX_RSL = "Rideau St. Lawrence Distribution Inc."
+ONX_KEYS = {ONX_CNPI: ("cnpi_2026", "cnpi_2027"), ONX_RSL: ("rsl_2026", "rsl_2027")}
+ONX_BEFORE, ONX_FROM = date(2026, 12, 31), date(2027, 1, 1)
+ONX_RES_GS = {"TOU-R", "TIER-R", "ULO-R", "GS-TOU-S", "GS-TIER-S", "GS-ULO-S"}
+ONX_CNPI_MID = "GENERAL SERVICE Greater Than 50 kW to Less Than 1,000 kW"
+ONX_CNPI_LARGE = "GENERAL SERVICE GREATER THAN OR EQUAL TO 1,000 kW"
+ONX_CNPI_COVER_CASE = "CANADIAN NIAGARA POWER INC. EB-2026-0029"
+
+
+def ONX_doc(key):
+    return json.loads(ONX_FIXTURE.read_text(encoding="utf-8"))["documents"][key]
+
+
+def ONX_pages(key, *replacements):
+    pages = [DocumentPage(p["page"], p["text"]) for p in ONX_doc(key)["pages"]]
+    for old, new in replacements:
+        assert any(old in p.text for p in pages), old
+        pages = [DocumentPage(p.page_number, p.text.replace(old, new)) for p in pages]
+    return pages
+
+
+def ONX_sheet(key, pages=None, today="2027-01-01"):
+    zones = oeb_tariff.parse_tariff_zones(pages or ONX_pages(key), ONX_doc(key)["url"], today)
+    assert list(zones) == [None]
+    return zones[None]
+
+
+def ONX_patch(monkeypatch, name, pages=None):
+    """Serve both configured editions from the fixture, recording the extract options asked for.
+
+    The OEB RPP page is moved to November 1, 2026 so that its prices (not under test here) are current on the test
+    dates; ``pages`` replaces the saved pages of one edition key.
+    """
+    rpp = ONL_load_fixture()["rpp_html"].replace("November 1, 2025", "November 1, 2026")
+    ONL_patch_sources(monkeypatch, rpp_html=rpp)
+    served = {ONX_doc(key)["url"]: (pages or {}).get(key) or ONX_pages(key) for key in ONX_KEYS[name]}
+    seen = []
+
+    def fake_pages(self, url, **options):
+        seen.append((url, options))
+        return served[url]
+
+    monkeypatch.setattr(ONL_OntarioLDCScraper, "_fetch_tariff_pages", fake_pages)
+    return seen
+
+
+def ONX_run(monkeypatch, name, today, pages=None):
+    ONX_patch(monkeypatch, name, pages)
+    monkeypatch.setattr(ontario_ldc, "_today", lambda: today)
+    scraper = ONL_OntarioLDCScraper(registry_entry={"name": name})
+    try:
+        return scraper, scraper.scrape()
+    finally:
+        ontario_ldc.clear_oeb_cache()
+
+
+def ONX_values(record):
+    return {(c.component_name, c.charge_unit): c.charge_value for c in record.components}
+
+
+def test_onx_cnpi_2027_schedule_a_parses_every_building_class():
+    sheet = ONX_sheet("cnpi_2027")
+    assert sheet.errors == [] and sheet.distributor == ONX_CNPI
+    assert (sheet.effective_date, sheet.implementation_date, sheet.issued_date) == (
+        "2027-01-01", "2027-01-01", "2026-12-03")
+    # The tariff pages print no case number; the Schedule A cover prints it beside the distributor's name.
+    assert sheet.case_number == "EB-2026-0029"
+    assert any("Schedule A cover (PDF page 9)" in n for n in sheet.notes)
+    assert oeb_tariff.numbering_gap(sheet) is None
+    built = {c.name: (oeb_tariff.classify_classification(c), c.demand_min_kw, c.demand_max_kw)
+             for c in sheet.classifications if oeb_tariff.classify_classification(c) != "excluded"}
+    assert built == {
+        "RESIDENTIAL": ("residential", None, None),
+        "GENERAL SERVICE LESS THAN 50 KW": ("gs_energy", None, 50.0),
+        ONX_CNPI_MID: ("gs_demand", 50.0, 1000.0),
+        ONX_CNPI_LARGE: ("gs_demand", 1000.0, None),
+    }
+    assert not [c.name for c in sheet.classifications if c.unparsed]
+    by_name = {c.name: c for c in sheet.classifications}
+    assert [(c.value, c.unit) for c in by_name["RESIDENTIAL"].charges if c.kind == "service"] == [(52.20, "$/month")]
+    assert [(c.value, c.unit) for c in by_name["GENERAL SERVICE LESS THAN 50 KW"].charges
+            if c.kind == "distribution"] == [(0.0377, "$/kWh")]
+    records = {r.tariff_code: r for r in oeb_tariff.build_demand_records(sheet, ONX_CNPI, today="2027-01-01")}
+    assert set(records) == {"GS 50-999 kW", "GS 1,000+ kW"} and sheet.rejections == {}
+    mid, large = ONX_values(records["GS 50-999 kW"]), ONX_values(records["GS 1,000+ kW"])
+    assert mid[("Service Charge", "$/month")] == large[("Service Charge", "$/month")] == 194.73
+    assert (mid[("Distribution Volumetric Rate", "$/kW")], large[("Distribution Volumetric Rate", "$/kW")]) == (
+        9.6697, 9.46)
+    assert mid[("Retail Transmission Rate - Network Service Rate", "$/kW")] == 4.3104
+    assert mid[("Retail Transmission Rate - Line and Transformation Connection Service Rate", "$/kW")] == 3.4213
+    assert (records["GS 50-999 kW"].demand_min_kw, records["GS 50-999 kW"].demand_max_kw) == (50, 1000)
+    assert (records["GS 1,000+ kW"].customer_class, records["GS 1,000+ kW"].demand_max_kw) == ("commercial", None)
+
+
+@pytest.mark.parametrize("old, new", [
+    ("Less Than 1,000 kW SERVICE\nCLASSIFICATION\n", "Less Than 1,000 kW SERVICE\nCLASSIFICATIONS\n"),  # no lone word
+    ("Greater Than 50 kW to Less Than 1,000 kW SERVICE", "Greater Than 50 kW served by others SERVICE"),  # prose
+])
+def test_onx_wrapped_heading_is_rejoined_only_when_it_stays_a_heading(old, new):
+    sheet = ONX_sheet("cnpi_2027", ONX_pages("cnpi_2027", (old, new)))
+    # The unrecognised heading starts no class: the class above absorbs its lines and fails closed.
+    assert ONX_CNPI_MID not in {c.name for c in sheet.classifications}
+    gs50 = next(c for c in sheet.classifications if c.name == "GENERAL SERVICE LESS THAN 50 KW")
+    assert ONL_validate_energy_charges(gs50.charges, "gs", gs50.unparsed).startswith("expected exactly one Service")
+
+
+@pytest.mark.parametrize("old, new", [
+    (ONX_CNPI_COVER_CASE, "NIAGARA PENINSULA ENERGY INC. EB-2026-0029"),  # another distributor's cover
+    ("DECEMBER 3, 2026", "DECEMBER 4, 2026"),                             # not dated as the tariff is issued
+    (ONX_CNPI_COVER_CASE, ONX_CNPI_COVER_CASE + "\nEB-2025-0050"),         # two case numbers on the cover
+    ("SCHEDULE A\nTARIFF OF RATES AND CHARGES\n", "SCHEDULE A\nSETTLEMENT PROPOSAL\n"),  # not a tariff cover
+])
+def test_onx_cnpi_cover_case_number_is_read_only_from_its_own_dated_cover(old, new):
+    sheet = ONX_sheet("cnpi_2027", ONX_pages("cnpi_2027", (old, new)))
+    assert sheet.case_number is None and not any("Schedule A cover" in n for n in sheet.notes)
+
+
+def test_onx_cnpi_cover_must_immediately_precede_the_tariff():
+    pages = ONX_pages("cnpi_2027")
+    assert ONX_sheet("cnpi_2027", pages[1:]).case_number is None
+    moved = [DocumentPage(8 if p.page_number == 9 else p.page_number, p.text) for p in pages]
+    assert ONX_sheet("cnpi_2027", moved).case_number is None
+
+
+def test_onx_extract_reads_only_the_configured_page_range(monkeypatch):
+    import pdfplumber
+
+    class FakePage:
+        def __init__(self, number):
+            self.number = number
+
+        def extract_text(self, **options):
+            return f"PDF page {self.number} with enough text to keep"
+
+    class FakePdf:
+        def __init__(self):
+            self.pages = [FakePage(n) for n in range(1, 6)]
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    monkeypatch.setattr(pdfplumber, "open", lambda stream: FakePdf())
+    assert [p.page_number for p in oeb_tariff.extract_tariff_pages(b"pdf", page_range=[2, 4])] == [2, 3, 4]
+    assert [p.page_number for p in oeb_tariff.extract_tariff_pages(b"pdf")] == [1, 2, 3, 4, 5]
+    assert oeb_tariff.extract_tariff_pages(b"pdf", page_range=[4, 6]) == []  # beyond the PDF: fails closed
+
+
+def test_onx_cnpi_preview_switches_to_the_2027_edition_on_its_date(monkeypatch):
+    seen = ONX_patch(monkeypatch, ONX_CNPI)
+    before, rejected_before = ontario_ldc.preview(ONX_CNPI, ONX_BEFORE)
+    after, rejected_after = ontario_ldc.preview(ONX_CNPI, ONX_FROM)
+    assert rejected_before == {} and rejected_after == {}
+    old_url, new_url = (ONX_doc(key)["url"] for key in ONX_KEYS[ONX_CNPI])
+    # Only the Schedule A pages of the 402-page order are read.
+    assert (new_url, {"page_range": [9, 21]}) in seen and (old_url, {}) in seen
+    assert {r.tariff_code for r in ONL_live(before)} == ONX_RES_GS | {"GS 50-4,999 kW"}
+    assert {r.source_url for r in ONL_live(before)} == {old_url}
+    assert ONL_comp(ONL_record(before, "TOU-R"), "Service Charge").charge_value == 46.08
+    current = [r for r in ONL_live(after) if r.end_date is None]
+    assert {r.tariff_code for r in current} == ONX_RES_GS | {"GS 50-999 kW", "GS 1,000+ kW"}
+    assert {r.source_url for r in current} == {new_url}
+    # The 2026 class the 2027 tariff splits is stored once more, ended (test_onx_cnpi_dropped_class_is_ended_...).
+    assert [(r.tariff_code, r.end_date) for r in ONL_live(after) if r.end_date] == [("GS 50-4,999 kW", "2026-12-31")]
+    tou = ONL_record(after, "TOU-R")
+    assert (ONL_comp(tou, "Service Charge").charge_value, tou.effective_date) == (52.2, "2027-01-01")
+    assert ONX_values(ONL_record(after, "GS 1,000+ kW"))[("Distribution Volumetric Rate", "$/kW")] == 9.46
+    assert {r.tariff_code for r in ONL_seed(after)} == {"SL"}
+
+
+def test_onx_cnpi_2027_edition_is_pending_before_its_date(monkeypatch):
+    scraper, records = ONX_run(monkeypatch, ONX_CNPI, ONX_BEFORE)
+    assert scraper.tariff_rejections == {}
+    assert set(scraper.pending_editions) == {""} and "2027-01-01 is in the future" in scraper.pending_editions[""]
+    assert ONX_doc("cnpi_2026")["url"] in {r.source_url for r in ONL_live(records)}
+    assert scraper.superseded_editions == [] and not [r for r in records if r.end_date]
+
+
+def test_onx_cnpi_dropped_class_is_ended_the_day_before_the_2027_edition(monkeypatch):
+    """Every OEB tariff page: "This schedule supersedes and replaces all previously approved schedules". The 2026
+    GS 50 to 4,999 kW class, which the 2027 tariff splits, must not stay current beside its two successors."""
+    _, before = ONX_run(monkeypatch, ONX_CNPI, ONX_BEFORE)
+    scraper, after = ONX_run(monkeypatch, ONX_CNPI, ONX_FROM)
+    assert scraper.tariff_rejections == {}
+    assert [(doc["case_number"], sheet.effective_date, successor.case_number)
+            for doc, sheet, successor in scraper.superseded_editions] == [("EB-2025-0050", "2026-01-01", "EB-2026-0029")]
+    stored, ended = ONL_record(before, "GS 50-4,999 kW"), ONL_record(after, "GS 50-4,999 kW")
+    # The same stored version (name, effective date, source and every value), now with its end date.
+    assert (ended.tariff_name, ended.effective_date, ended.source_url) == (
+        stored.tariff_name, stored.effective_date, stored.source_url)
+    assert ONX_values(ended) == ONX_values(stored) and len(ended.components) == len(stored.components)
+    assert stored.end_date is None and ended.end_date == "2026-12-31"
+    assert all(c.end_date is not None and c.end_date <= "2026-12-31" for c in ended.components)
+    assert "Provenance: live_parsed" in ended.notes
+    assert "Ended 2026-12-31: the approved tariff EB-2026-0029 in effect from 2027-01-01 supersedes" in ended.notes
+    # Classes the 2027 tariff still prints are replaced by their 2027 versions, never ended.
+    assert [r.tariff_code for r in after if r.end_date] == ["GS 50-4,999 kW"]
+    assert ONL_record(after, "TOU-R").effective_date == "2027-01-01"
+
+
+def test_onx_rsl_2027_edition_ends_no_class(monkeypatch):
+    scraper, records = ONX_run(monkeypatch, ONX_RSL, ONX_FROM)
+    assert [sheet.effective_date for _, sheet, _ in scraper.superseded_editions] == ["2026-05-01"]
+    assert not [r for r in records if r.end_date]  # every 2026 class name is printed again in 2027
+
+
+def test_onx_rsl_preview_switches_to_the_2027_edition_on_its_date(monkeypatch):
+    ONX_patch(monkeypatch, ONX_RSL)
+    before, rejected_before = ontario_ldc.preview(ONX_RSL, ONX_BEFORE)
+    after, rejected_after = ontario_ldc.preview(ONX_RSL, ONX_FROM)
+    assert rejected_before == {} and rejected_after == {}
+    codes = ONX_RES_GS | {"GS 50-4,999 kW"}
+    assert {r.tariff_code for r in ONL_live(before)} == codes == {r.tariff_code for r in ONL_live(after)}
+    assert {r.source_url for r in ONL_live(after)} == {ONX_doc("rsl_2027")["url"]}
+    old, new = ONL_record(before, "GS 50-4,999 kW"), ONL_record(after, "GS 50-4,999 kW")
+    # The 2027 cost-of-service order moves the rate year from May 1 to January 1.
+    assert (old.effective_date, new.effective_date) == ("2026-05-01", "2027-01-01")
+    assert ONX_values(old)[("Distribution Volumetric Rate", "$/kW")] == 3.536
+    assert ONX_values(new)[("Distribution Volumetric Rate", "$/kW")] == 4.6041
+    assert ONL_comp(ONL_record(after, "TOU-R"), "Service Charge").charge_value == 43.57
+    # 2026 riders reprinted in the 2027 tariff keep their own printed end date.
+    carried = [c for c in new.components if "(2026) - effective until April 30, 2027" in c.component_name]
+    assert carried and {c.end_date for c in carried} == {"2027-04-30"}
+
+
+@pytest.mark.parametrize("name, key, replacements, configured", [
+    (ONX_CNPI, "cnpi_2027", (), "EB-2026-0099"),
+    (ONX_CNPI, "cnpi_2027", ((ONX_CNPI_COVER_CASE, "CANADIAN NIAGARA POWER INC."),), None),
+    (ONX_RSL, "rsl_2027", (), "EB-2026-0099"),
+    (ONX_RSL, "rsl_2027", (("Loss Factors EB-2026-0069", "Loss Factors"),
+                           ("DISTRIBUTION INC. EB-2026-0069", "DISTRIBUTION INC.")), None),
+])
+def test_onx_wrong_or_missing_case_number_rejects_the_next_edition(monkeypatch, name, key, replacements, configured):
+    if configured:
+        docs = [dict(d) for d in ontario_ldc.OEB_TARIFF_DOCUMENTS[name]]
+        docs[1]["case_number"] = configured
+        monkeypatch.setitem(ontario_ldc.OEB_TARIFF_DOCUMENTS, name, docs)
+    pages = {key: ONX_pages(key, *replacements)}
+    scraper, records = ONX_run(monkeypatch, name, ONX_BEFORE, pages)
+    assert not scraper.pending_editions and "sheet:" in scraper.tariff_rejections
+    scraper, records = ONX_run(monkeypatch, name, ONX_FROM, pages)
+    assert "case number" in scraper.tariff_rejections["sheet:"]
+    assert ONX_doc(key)["url"] not in {r.source_url for r in records}
+
+
+def test_onx_cnpi_page_range_must_hold_one_complete_tariff(monkeypatch):
+    cut = [p for p in ONX_pages("cnpi_2027") if p.page_number != 21]
+    assert "read: 1 of 12, 2 of 12" in oeb_tariff.numbering_gap(ONX_sheet("cnpi_2027", cut))
+    scraper, records = ONX_run(monkeypatch, ONX_CNPI, ONX_FROM, {"cnpi_2027": cut})
+    assert scraper.tariff_rejections["sheet:"].startswith("configured PDF pages 9-21: the tariff pages read")
+    assert ONX_doc("cnpi_2027")["url"] not in {r.source_url for r in records}
 
 
 # ======================================================================

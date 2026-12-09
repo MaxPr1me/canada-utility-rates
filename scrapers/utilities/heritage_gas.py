@@ -35,6 +35,9 @@ MONTHS = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUS
           "OCTOBER", "NOVEMBER", "DECEMBER"]
 MONEY = r"\$(\d[\d,]*\.\d+)"
 DATE = r"([A-Z][a-z]+ \d{1,2}, \d{4})"
+# Page summaries may print an ordinal day: the business page's "as of December 1st, 2026" (December 2026; it had read
+# "as of November 1, 2026"). The suffix is dropped before the date is read.
+SUMMARY_DATE = r"([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)?(, \d{4})"
 
 
 def _month_end(day: date) -> date:
@@ -186,12 +189,12 @@ class HeritageGasScraper(BaseScraper):
 
     def _summary(self, text: str, heading: str, fixed_label: str) -> tuple[date, float, float, float]:
         match = re.search(
-            heading + r" as of " + DATE + r"\..{0,300}?" + fixed_label + r" " + MONEY + r" .{0,40}?Variable Charge per GJ "
-            + MONEY + r" .{0,40}?Commodity Charge per GJ " + MONEY, text)
-        effective = self._long_date(match.group(1)) if match else None
+            heading + r" as of " + SUMMARY_DATE + r"\..{0,300}?" + fixed_label + r" " + MONEY
+            + r" .{0,40}?Variable Charge per GJ " + MONEY + r" .{0,40}?Commodity Charge per GJ " + MONEY, text)
+        effective = self._long_date(match.group(1) + match.group(2)) if match else None
         if not effective:
             raise ValueError(f"'{heading}' summary missing or changed")
-        return effective, self._money(match.group(2)), self._money(match.group(3)), self._money(match.group(4))
+        return effective, self._money(match.group(3)), self._money(match.group(4)), self._money(match.group(5))
 
     def parse_pages(self, pages: dict[str, str], today: Optional[date] = None,
                     table_url: Optional[str] = None, tariff_url: Optional[str] = None) -> list[TariffRecord]:

@@ -1119,6 +1119,12 @@
           "is_primary": false
         },
         {
+          "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/966645/File/document",
+          "source_type": "pdf",
+          "description": "OEB-approved Tariff of Rates and Charges (EB-2026-0029, Decision and Rate Order Schedule A on PDF pages 9-21, effective January 1, 2027); delivery value source from that date",
+          "is_primary": false
+        },
+        {
           "url": "https://www.oeb.ca/consumer-information-and-protection/electricity-rates",
           "source_type": "html",
           "description": "OEB electricity rate information for Ontario LDCs",
@@ -1995,6 +2001,12 @@
           "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/937200/File/document",
           "source_type": "pdf",
           "description": "OEB-approved Tariff of Rates and Charges (EB-2025-0010); delivery value source",
+          "is_primary": false
+        },
+        {
+          "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/967239/File/document",
+          "source_type": "pdf",
+          "description": "OEB-approved Tariff of Rates and Charges (EB-2026-0069, effective January 1, 2027); delivery value source from that date",
           "is_primary": false
         },
         {

@@ -13,8 +13,8 @@ development resource monitor).
 
 | Workstream | Status | Next step or gate |
 |---|---|---|
-| Phase closeout: live sources, dated reviews, renewals | All 89 active utilities have live output and the coverage gate passes; the twelve December 15 ledger reviews were done December 8. Monitoring issue #11 lists two items: EPCOR Distribution's December 2 run stored only estimates (dry run 5 live), and Énergir's December supply price is withheld from Rate History by decision 21's cross-check | EPCOR: confirm that the next run stores it live (the owner can read the December 2 job log). Énergir: owner decision. The scoped "coverage complete" wording follows the January renewals |
-| January 1 readiness | Alberta default-rate scrapers select the term covering the run date; Yukon stays live after its relief ends March 31, 2027; a next Ontario tariff edition can be configured before its date and previewed with `python -m scrapers.utilities.ontario_ldc --utility NAME --as-of DATE` (all December 8) | Add the 2027 Ontario January rate orders (21 distributors) as the OEB issues them; the January runs (calendar below) |
+| Phase closeout: live sources, dated reviews, renewals | All 89 active utilities have live output and the coverage gate passes; the twelve December 15 ledger reviews were done December 8. Monitoring issue #11 lists two items: EPCOR Distribution's December 2 run stored only estimates (dry run 5 live), and Énergir's December supply price is withheld by the owner's November 20 cross-check (its price-history workbooks do not list December yet), so the Québec gas models and Rate History lack December. Found and fixed December 9 (not yet stored): Eastward Energy's General Service (its page's "December 1st" date; Nova Scotia's commercial gas models are not computable until a run stores it) and Hydro-Québec's Demand Response Commitment wording | EPCOR: confirm that the next run stores it live (the owner can read the December 2 job log). Énergir: owner decision. Heritage Gas: an owner-started Monthly Scrape stores December, else January 1. The scoped "coverage complete" wording follows the January renewals |
+| January 1 readiness | Alberta default-rate scrapers select the term covering the run date; Yukon stays live after its relief ends March 31, 2027; a next Ontario tariff edition can be configured before its date and previewed with `python -m scrapers.utilities.ontario_ldc --utility NAME --as-of DATE` (all December 8). December 9: Canadian Niagara Power (EB-2026-0029, Schedule A pages only) and Rideau St. Lawrence (EB-2026-0069, its rate year moves from May 1 to January 1) are configured for January 1; a demand class a new edition no longer prints is ended the day before (CNPI's GS 50-4,999 kW) | Add the other 20 January rate orders as the OEB issues them (none final on December 9; last year most came on December 11, and CNPI's, Alectra's and Hydro One's final orders on December 22-23); the January runs (calendar below) |
 | Live-only rate views and Copy | Done and published December 8 | None |
 | Download packages (JSONL and CSV) | Built (Data Exports workflow, `pipeline/export_packages.py`); the first run failed on an empty file, fixed December 8 | First release after the December 15 data run or an owner dispatch; the site link waits for the navigation decision |
 | Broader comparisons | Not built | Owner decisions: navigation placement, gas unit conversions, time-of-use, tier and demand charts |
@@ -28,8 +28,9 @@ development resource monitor).
 
 1. Lethbridge 2027-2028 price: stored as one total with its energy and non-energy parts in a note
    (provisional, December 8); confirm, or choose separate charges.
-2. Énergir Rate History cross-check (decision 21): keep withholding a month until Énergir's
-   price-history workbook lists it, or accept the supply page and the tariff when they agree.
+2. Énergir supply cross-check (owner rule of November 20): keep withholding a month's supply price
+   (and with it the Québec gas models and the Rate History line) until Énergir's price-history
+   workbooks list it, or accept the supply page and the tariff when they agree.
 3. Navigation: where the site links the downloads, the calculator and the comparison panels.
 4. Comparisons: gas unit conversions (m³ and GJ), and time-of-use, tier and demand charts.
 5. Large users (D1-D10): which tariffs count as building service, reference and sensitivity demand,
@@ -48,6 +49,8 @@ and are presented for approval.
 **Calendar (upcoming dated checks):**
 
 - **December 15:** Ontario Price Archive and Source Health; the first Data Exports package.
+- **Around December 11-12 and 22-23:** check the OEB document search for the remaining Ontario January
+  rate orders (query in the maintainer's task list) and configure each one issued.
 - **December 31:** the Alberta Rate of Last Resort term ends. The UCA table lists the 2027-2028
   prices (checked December 8: DERS 10.82, ENMAX 10.85, EPCOR 10.81 cents/kWh) and Lethbridge's page
   prints its own ($0.10756/kWh); the providers', Red Deer's and Medicine Hat's pages do not yet, so
@@ -55,7 +58,9 @@ and are presented for approval.
   Penticton's yearly prices end; NS Power is expected to return estimates until it posts a complete
   2027 book.
 - **January 1:** Monthly Scrape; Alberta quarterly riders; Enbridge and EPCOR Ontario QRAM; the
-  Ontario January rate orders.
+  Ontario January rate orders (Canadian Niagara Power and Rideau St. Lawrence configured; Canadian
+  Niagara Power's 2026 GS 50-4,999 kW class is stored as ended on December 31). Remove their 2026
+  entries once a run on or after January 1 has stored the 2027 records and that ended class.
 - **January 4:** the monthly-price run; Medicine Hat recalculates its rate that day (the owner starts
   a Medicine Hat run if it posts later).
 - **January 8:** ledger reviews for DERS, ENMAX Energy, EPCOR Energy Alberta and Medicine Hat;
@@ -65,7 +70,8 @@ and are presented for approval.
 - **February 4 and 27:** 14 and 61 ledger audits expire under the gate's 120-day rule.
 - **March 15:** Qulliq and Naka Power reviews; **March 25:** the Yukon relief end (both Yukon
   utilities); **April 15:** the Yukon rate book; **June 15:** NTPC Snare.
-- **May 1, 2027:** 2027 tariffs for Ontario distributors with May rate years.
+- **May 1, 2027:** 2027 tariffs for Ontario distributors with May rate years (Rideau St. Lawrence
+  now has a January rate year).
 - **August 2027:** the Ontario Price archive holds 12 complete months, enough for an Ontario
   Price-era hourly shape.
 - **September 1, 2027:** Maritime Electric's manual-update review.

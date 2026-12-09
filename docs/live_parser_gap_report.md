@@ -6,7 +6,10 @@ manual-update utility (owner decision November 19): its labelled estimates mirro
 and are reviewed yearly by hand. December 8 changes: Lethbridge's new two-term rate table is read
 again, the Alberta default-rate scrapers select the term covering the run date, the Yukon utilities
 stay live after their relief ends (March 31, 2027) and Naka Power's Thermal general service is
-stored. The scoped coverage-complete claim still awaits the owner's approval.
+stored. December 9 changes: Canadian Niagara Power's and Rideau St. Lawrence's 2027 Ontario tariffs are
+configured for January 1 (a class a new edition no longer prints is ended the day before), and
+Hydro-Québec's revised Demand Response Commitment wording is read again. The scoped coverage-complete
+claim still awaits the owner's approval.
 See the [current queue](phase5_completion_matrix.md#where-things-stand) and
 [README figures](../README.md#current-status).
 The older counts and queues below are historical evidence, not the current publication state.
@@ -150,6 +153,7 @@ other live utilities still have catalogue, component or verification gaps.
 - **Fixture and verification:** [hydro_quebec_domestic.json](../tests/fixtures/hydro_quebec_domestic.json) covers domestic options, shared definitions, credits and proration. DM/DN multiplier continuations were visually checked for arithmetic omitted by text extraction. Batch 9: 25 live records and 801 passing tests; signed values, source context, dates and independent failures are tested.
 - **Remaining:** Rate F/FP (unmetered) excluded by decision; MA absent from this edition. Load Retention (case-by-case contract), Additional Electricity (monthly announced price), closed Economic Development and project-specific Industrial Revitalization rates are not general published building prices. GD backup, BR EV and LD/LP auxiliary/standby are excluded; crop-production options remain excluded.
 - **Batch 10:** business Demand Response Commitment Option (articles 6.13-6.36, PDF pp83-93): 20 mutually exclusive sub-options with winter fixed credits and event-hour variable credits, multi-year and short-notice credits, and capped overrun deductions, all conditional adjustments to G/M/L/LG (26 live).
+- **December 9, 2026:** Hydro-Québec revised the 2026 document mid-year: Commitment article 6.16 added exclusions (Net Metering Option I, Winter Credit Option, Rate Flex G, M and G9) and article 6.20 new notice times. The parser failed closed from scrape run 34, so the stored Commitment record had not been refreshed. The parser and its fixture now read the revised wording (dry run 26 live, credit and deduction values unchanged); the next Monthly Scrape stores the record again.
 
 ## SaskPower: October 1 Implementation
 

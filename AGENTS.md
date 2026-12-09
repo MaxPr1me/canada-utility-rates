@@ -913,7 +913,11 @@ apply to all of them:
   Monthly Scrape stores the new price, and the Rate Browser tags the price "Ended" (it is never hidden;
   owner decision, November 23, 2026). A price with no set period, which changes only when a regulator
   approves a new one (FortisBC, SaskEnergy), stays open-ended. The gas list is in the
-  [gas rules](.github/instructions/gas-utilities.instructions.md#all-gas-utilities).
+  [gas rules](.github/instructions/gas-utilities.instructions.md#all-gas-utilities). When an Ontario
+  distributor's new approved tariff no longer prints a class (Canadian Niagara Power splits its
+  50-4,999 kW class in 2027), the old class ends the day before the new tariff starts, because every
+  OEB tariff "supersedes and replaces all previously approved schedules" (December 9, 2026); the
+  [Ontario rules](.github/instructions/ontario-electricity.instructions.md) explain how.
 - **Up to date within months; a year is the alarm (owner decision, November 23, 2026).** Rates
   should be kept up to date, but being a few months behind (for example a utility posting its
   January prices late) is acceptable. Data that has not been updated in a year is the real problem.

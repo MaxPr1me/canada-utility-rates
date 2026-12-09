@@ -42,6 +42,21 @@ logger = logging.getLogger(__name__)
 PDF_URL = "https://www.hydroquebec.com/data/documents-donnees/pdf/electricity-rates.pdf"
 RATE_D_URL = "https://www.hydroquebec.com/residential/customer-space/rates/rate-d.html"
 
+# Demand Response - Commitment Option rules summarised in its record (2026 document as revised, checked 2026-12-09):
+# Article 6.16 excludes contracts on Net Metering Option I, the Winter Credit Option or Rate Flex G, M or G9, and
+# Article 6.20 sets the notice times. The parser requires this wording, so a later revision fails closed instead of
+# leaving the record's eligibility and notes outdated.
+_DR_COMMITMENT_EXCLUSIONS_RE = re.compile(
+    r"must not, for the same service contract, be benefiting from the options or conditions described in sections "
+    r"2, 3 and 4 of Chapter 3 \(Net Metering for Customer-Generators \W Option I, Winter Credit Option and Rate Flex "
+    r"G\), sections 6, 7 and 8 of Chapter 4 \(Net Metering for Customer-Generators \W Option I, Rate Flex M and Rate "
+    r"Flex G9\)")
+_DR_COMMITMENT_NOTICE_RULES = (
+    "No later than 15:00 on the day preceding a peak demand event scheduled for before noon",
+    "No later than noon and at least 4 hours prior to a peak demand event scheduled for after noon",
+    "No later than 15:00 on the day preceding 2 peak demand events scheduled for the same day",
+)
+
 # ── Seed data — verified from electricity-rates.pdf, effective 2026-04-01 ─
 SEED_RATE_D = {
     "effective_date": "2026-04-01",
@@ -1473,8 +1488,9 @@ class HydroQuebecScraper(BaseScraper):
                     or "Demand Response - Leeway Option" not in text.replace("\u2013", "-") \
                     or "load factor that is higher than 60%" not in text or "must not be less than 10 kilowatts" not in text \
                     or "before September 30" not in text or "comes into effect December 1" not in text \
-                    or "No later than 15:00 on the business day preceding" not in text \
-                    or "No later than noon of the same day" not in text or "minimum of 2 hours prior" not in text \
+                    or not _DR_COMMITMENT_EXCLUSIONS_RE.search(text) \
+                    or any(rule not in text for rule in _DR_COMMITMENT_NOTICE_RULES) \
+                    or "minimum of 2 hours prior" not in text \
                     or "cannot exceed 150% of the total fixed credits" not in text \
                     or "maximum of three consecutive winter periods" not in text:
                 raise ValueError("Missing Demand Response Commitment eligibility, event, notice or penalty rules")
@@ -1548,10 +1564,10 @@ class HydroQuebecScraper(BaseScraper):
                 sub_class="conditional adjustment to eligible base tariff", rate_structure="mixed",
                 effective_date=effective_date, source_url=PDF_URL, source_page=detail,
                 eligibility="Only accepted Rate G, M, L or LG contracts with a load factor above 60% over the prior 12 consumption periods; interruptible power at least 10 kW and not above maximum contract/available power; "
-                "not under a special interruptible contract or sections 7-8 (running in/testing equipment); no simultaneous Leeway Option. Hydro-Quebec may limit or prorate total interruptible power.",
+                "not under a special interruptible contract or sections 7-8 (running in/testing equipment); no simultaneous Leeway Option, Net Metering Option I, Winter Credit Option or Rate Flex G, M or G9 on the same contract. Hydro-Quebec may limit or prorate total interruptible power.",
                 notes="Base-rate energy and demand charges remain separate; credits are conditional adjustments, not replacement prices. Sign-up before September 30 with a 30-day review; commitment runs December 1 for the winter period (up to three consecutive winters) and the sub-option cannot change. "
                 "Article 6.19 sub-options set 1-2 events/day, 4- or 12-hour minimum intervals, 5-25 events and 20-100 planned hours per winter, with weekend inclusion by sub-option; Hydro-Quebec may exceed planned hours by up to 4 hours. "
-                "Notices by 15:00 the prior business day for events before 16:00 or two same-day events, by noon same day for events at 16:00 or later; two November test notices earn no credit. "
+                "Notices by 15:00 the day before for an event before noon or for two events the same day, and by noon and at least 4 hours ahead for an event after noon; two test notices in November earn no credit. "
                 "Rate L recovery-period consumption is billed at Rate L energy up to the credited kWh, then at the Article 6.52 additional-electricity price. Hydro-Quebec may terminate after overruns in 4 or more events. "
                 "The Additional Interruptible Load Trial (Articles 6.27-6.36; at least 1,000 kW prior maximum demand and 500 kW added load) uses the same sub-option credits, requires at least one compliant event, and has no fixed-credit deductions. No bill total or automatic credit is calculated. " + detail,
                 components=components,

@@ -1,5 +1,5 @@
 ---
-description: "Use when changing Ontario electricity scrapers or OEB tariff-sheet parsing: scrapers/utilities/ontario_ldc.py (OEB_TARIFF_DOCUMENTS, every Ontario LDC), scrapers/utils/oeb_tariff.py and the legacy scrapers/utilities/toronto_hydro.py. Covers the OEB RPP page, Tariff of Rates and Charges PDFs, rate zones, RPP energy for residential and GS<50, the value-less Market Energy line for demand classes, Algoma and Hydro One readings, per-document extract settings, PUC Distribution, class rejections, seed suppression and merged distributors."
+description: "Use when changing Ontario electricity scrapers or OEB tariff-sheet parsing: scrapers/utilities/ontario_ldc.py (OEB_TARIFF_DOCUMENTS, every Ontario LDC), scrapers/utils/oeb_tariff.py and the legacy scrapers/utilities/toronto_hydro.py. Covers the OEB RPP page, Tariff of Rates and Charges PDFs, rate zones, RPP energy for residential and GS<50, the value-less Market Energy line for demand classes, Algoma and Hydro One readings, per-document extract settings (y_tolerance, page_range), next editions configured ahead and the classes they drop, PUC Distribution, class rejections, seed suppression and merged distributors."
 applyTo: "scrapers/utilities/ontario_ldc.py, scrapers/utilities/toronto_hydro.py, scrapers/utils/oeb_tariff.py"
 ---
 # Ontario electricity distributors
@@ -30,8 +30,18 @@ Market history: [market-data.instructions.md](market-data.instructions.md).
   its zone); from its date the newest edition in effect per rate zone is used (`_newest_per_zone`), so
   the Monthly Scrape on that date switches by itself. Check it before its date with
   `python -m scrapers.utilities.ontario_ldc --utility "NAME" --as-of YYYY-MM-DD` (`preview()`: the run as
-  of that date, writing nothing; a normal dry run cannot read an edition before its date), and remove
-  the superseded entry after the switch (left in place, it is rejected as stale after 500 days).
+  of that date, writing nothing; a normal dry run cannot read an edition before its date). Remove the
+  superseded entry only after a Monthly Scrape on or after the switch has stored any class it drops (next
+  bullet); left in place, it is rejected as stale after 500 days.
+- A demand class that the newer edition no longer prints (split, renamed or dropped; Canadian Niagara
+  Power 2027 splits GS 50-4,999 kW into 50-999 kW and 1,000 kW and over) ends the day before that
+  edition's rates began to be billed. Every OEB tariff page prints "This schedule supersedes and replaces
+  all previously approved schedules of Rates, Charges and Loss Factors". While both editions stay
+  configured, `_dropped_class_records` stores the class's last version once more, read as of its last day
+  in effect, with that end date on the record and every charge and an "Ended ..." note. The site then tags
+  it "Ended" and the models leave it out (decision 34); without this it would stay current and be priced
+  beside its successors. Residential and GS<50 names are fixed per zone, so only demand classes can be
+  dropped this way. The preview lists ended classes separately.
 - Each rate zone gets its own records: the legacy codes (`TOU-R`, `GS-TOU-S`, ...) in the default
   zone and "[zone]" names elsewhere.
 
@@ -40,12 +50,25 @@ Market history: [market-data.instructions.md](market-data.instructions.md).
 - Use `extract_tariff_pages`, not `normalize_document_text`, which drops repeated lines.
 - An overprinted "Applicable only for ..." tail attaches to the preceding rider.
 - A lone Transformation Connection line is the standard connection rate; a lone Line line still fails.
-- Take the case number from the Schedule A cover only when its date equals the Issued date.
+- Take the case number from the Schedule A cover immediately before the tariff only when the cover
+  prints exactly one EB number and one date equal to the Issued date. Two layouts:
+  - "TARIFF OF RATES AND CHARGES EB-..." (Northern Ontario Wires 2026);
+  - the title alone, then "<DISTRIBUTOR> EB-..." naming the tariff's own distributor (Canadian Niagara
+    Power 2027).
+- A heading whose last word "CLASSIFICATION" wraps onto its own line is rejoined, and must still pass
+  the heading checks. Headings may print the lower-case range words "Greater Than", "Less Than",
+  "Equal To", "to" and "or"; any other lower-case word marks prose. "GREATER THAN 50 KW TO LESS THAN
+  1,000 KW" is a GS demand range with an exclusive upper bound (code `GS 50-999 kW`).
 - "EQUAL TO OR GREATER THAN" open GS and INTERMEDIATE USER (inside 50-5,000 kW) are GS demand classes.
 - In-scope classes that classify as "other" surface as rejections.
 - Keep every document strict. The only per-document settings are:
   - `"extract": {"y_tolerance": N}` for PDFs whose values print slightly above their labels
     (Kingston 6, Midland 1, Grimsby 4). Never fix such a PDF with a guessed value.
+  - `"extract": {"page_range": [first, last]}` (PDF pages, inclusive) for a Decision and Rate Order that
+    also reprints other tariffs, for example a settlement proposal with the old tariff and draft pages
+    (Canadian Niagara Power 2027: Schedule A on pages 9-21 of 402). The pages read must hold one
+    complete "Page 1 of N" to "Page N of N" tariff (`numbering_gap`), else the document is rejected; a
+    range beyond the PDF reads nothing.
   - `"connection_rate": "not_printed"` for PUC Distribution only: its approved tariff prints no
     Retail Transmission Connection rate, so every PUC record carries a note saying so.
 

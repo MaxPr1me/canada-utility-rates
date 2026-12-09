@@ -30,7 +30,8 @@ PDF, exposed as rate zones by ``parse_tariff_zones`` (main area key ``None``).
 Other distributor layouts handled (fail closed otherwise): tariff copies under a
 "Proposed/Draft Tariff of Rates and Charges" cover are ignored and remaining repeated
 classes must publish identical values (else rejected); "... SERVICE" headings without
-"CLASSIFICATION"; labels wrapped after their value ("... $/kW 0.1765" / "(2026) -
+"CLASSIFICATION", or with it wrapped onto the next line; GS ranges in words ("Greater Than 50 kW
+to Less Than 1,000 kW"); labels wrapped after their value ("... $/kW 0.1765" / "(2026) -
 effective until ..."); interval-metered transmission rates split by demand size and
 distribution rates split by meter type (conditional alternatives); separate Line and
 Transformation Connection rates; open-ended GS classes ("GREATER THAN 50 KW"). Classes
@@ -152,6 +153,9 @@ _FINAL_SCHEDULE_FOOTER_RE = re.compile(r"(?:^|\s+)\d+\.\s+Final Tariff Schedule 
 _PAGE_OF_RE = re.compile(r"^(?:Page\s+)?(\d+)\s+of\s+(\d+)$", re.I)
 _PROPOSED_COVER_RE = re.compile(r"\b(?:Proposed|Draft)\s+Tariff of Rates and Charges\b", re.I)
 _CLASS_RE = re.compile(r"^(?P<name>\S.{1,120}?) SERVICE CLASSIFICATION\b\s*(?P<rest>.*)$")
+# Lower-case text a class heading may print; any other lower-case word marks a prose line, not a heading. Demand-size
+# words: Canadian Niagara Power 2027 "GENERAL SERVICE Greater Than 50 kW to Less Than 1,000 kW SERVICE CLASSIFICATION".
+_HEADING_LOWER_OK_RE = re.compile(r"(?i:micro)|kW|\b(?:Greater Than|Less Than|Equal To|to|or)\b")
 # Heading without "CLASSIFICATION" (London: "GENERAL SERVICE 1,000 TO 4,999 KW (CO-GENERATION) SERVICE").
 _SERVICE_HEADING_RE = re.compile(r"^(?P<name>[A-Z][A-Z0-9 ,.()&/\-]{2,120}?) SERVICE$")
 _SERVICE_HEADING_NAME_RE = re.compile(r"GENERAL SERVICE|LARGE USE|RESIDENTIAL|STANDBY|LIGHTING|GENERATION|LOAD")
@@ -235,12 +239,19 @@ _GS_OPEN_RE = re.compile(
     r"(?P<a>[\d,]+) KW|"
     r"(?P<b>[\d,]+) KW (?:AND|OR) (?:GREATER|OVER|ABOVE|MORE))$", re.I)
 _GS_BELOW_RE = re.compile(r"^GENERAL SERVICE (?:LESS THAN|UNDER|BELOW) ([\d,]+) KW$", re.I)
+# A bounded range in words (Canadian Niagara Power 2027 "Greater Than 50 kW to Less Than 1,000 kW", whose eligibility
+# reads "between 50 kW to 999 kW"): the upper bound is exclusive.
+_GS_BETWEEN_RE = re.compile(r"^GENERAL SERVICE (?:EQUAL TO OR )?GREATER THAN ([\d,]+) KW TO LESS THAN ([\d,]+) KW$", re.I)
 # Unbounded GS classes with a lower bound above this are built as large-use (industrial) classes.
 _OPEN_GS_COMMERCIAL_MAX_FLOOR_KW = 1000
 _DEDICATED_STATION_RE = re.compile(r"DEDICATED TRANSFORMER STATION", re.I)
 _IN_SCOPE_NAME_RE = re.compile(r"GENERAL SERVICE|LARGE USE|INTERMEDIATE|RESIDENTIAL", re.I)
 # Schedule A cover sheet before the approved tariff: "TARIFF OF RATES AND CHARGES EB-2025-0017" / "March 19, 2026".
 _COVER_CASE_RE = re.compile(rf"^TARIFF OF RATES AND CHARGES\s+(?P<case>EB-\d{{4}}-\d{{4}})\s*$")
+# 2027 cover layout (Canadian Niagara Power EB-2026-0029): the title alone, then "<DISTRIBUTOR> EB-2026-0029" and a
+# capitalised date ("DECEMBER 3, 2026"; dates are matched title-cased).
+_COVER_TITLE = "TARIFF OF RATES AND CHARGES"
+_COVER_NAME_CASE_RE = re.compile(r"^(?P<name>[A-Z][A-Z0-9 .,&'()\-]+?)\s+(?P<case>EB-\d{4}-\d{4})$")
 _COVER_DATE_RE = re.compile(rf"^(?P<d>{_DATE})$")
 _EXCLUDED_CLASS_RE = re.compile(
     r"LIGHTING|SENTINEL|UNMETERED|EMBEDDED|MICRO\s*FIT|\bFIT\b|STANDBY|GENERATION|DGEN|"
@@ -382,6 +393,8 @@ class TariffSheet:
     notes: list[str] = field(default_factory=list)          # sheet-level notes (e.g. ST allowance text)
     footnotes: dict[str, str] = field(default_factory=dict)  # numbered NOTES section, keyed "1", "2", ...
     exclusions: dict[str, str] = field(default_factory=dict)  # excluded class name -> reason (build_demand_records)
+    # Printed "Page X of N" of each tariff page read, in order (None where not printed); see ``numbering_gap``.
+    page_numbering: list[tuple[Optional[int], Optional[int]]] = field(default_factory=list)
 
     def classification(self, name: str) -> Optional[Classification]:
         wanted = _norm_name(name)
@@ -487,6 +500,8 @@ def _name_bounds(name: Optional[str]) -> tuple[Optional[float], Optional[float]]
         return _num(m.group("a") or m.group("b")), None
     if m := _GS_BELOW_RE.match(norm):
         return None, _num(m.group(1))
+    if m := _GS_BETWEEN_RE.match(norm):
+        return _num(m.group(1)), _num(m.group(2))
     return None, None
 
 
@@ -606,6 +621,7 @@ def _split_page(page: DocumentPage) -> Optional[dict]:
         "zone": " ".join(preamble[1:]) or None,
         "effective": None, "implementation": None, "case": None, "issued": None,
         "page_of": int(page_of.group(1)) if page_of else None,
+        "page_total": int(page_of.group(2)) if page_of else None,
     }
     if m := _EFF_IMPL_RE.search(header_window):
         info["effective"] = info["implementation"] = _iso(m.group("d"))
@@ -643,6 +659,11 @@ def _split_page(page: DocumentPage) -> Optional[dict]:
             issued.append(_iso(m.group("d")) or "")
             line = line[:m.start()].strip()
         if not line:
+            continue
+        if line == "CLASSIFICATION" and body and body[-1].endswith(" SERVICE"):
+            # A heading wrapped before its last word (Canadian Niagara Power 2027: "GENERAL SERVICE GREATER THAN OR
+            # EQUAL TO 1,000 kW SERVICE" / "CLASSIFICATION"); rejoined, it still has to pass the heading checks.
+            body[-1] = f"{body[-1]} {line}"
             continue
         body.append(line)
     issued = [d for d in issued if d]
@@ -799,7 +820,12 @@ def _dedupe_classifications(sheet: TariffSheet) -> None:
 
 
 def _cover_case_number(sheet: TariffSheet, pages: Sequence[DocumentPage], first_page: int) -> Optional[str]:
-    """Case number from the Schedule A cover immediately before the tariff, only if dated as issued."""
+    """Case number from the Schedule A cover immediately before the tariff, only if dated as issued.
+
+    The cover must print exactly one EB number and one date, equal to the tariff's Issued date. Two layouts:
+    "TARIFF OF RATES AND CHARGES EB-..." (Northern Ontario Wires 2026), or the title alone with the number after
+    the distributor's name, which must be the tariff's distributor (Canadian Niagara Power 2027 EB-2026-0029).
+    """
     cover = next((p for p in pages if p.page_number == first_page - 1), None)
     if cover is None or sheet.issued_date is None or _split_page(cover):
         return None
@@ -807,8 +833,11 @@ def _cover_case_number(sheet: TariffSheet, pages: Sequence[DocumentPage], first_
     if not lines or lines[0] != "SCHEDULE A" or len(" ".join(lines)) > 600:
         return None
     cases = [m.group("case") for line in lines if (m := _COVER_CASE_RE.match(line))]
-    dates = [_iso(m.group("d")) for line in lines if (m := _COVER_DATE_RE.match(line))]
-    if len(cases) != 1 or dates != [sheet.issued_date]:
+    if not cases and _COVER_TITLE in lines:
+        cases = [m.group("case") for line in lines if (m := _COVER_NAME_CASE_RE.match(line))
+                 and _norm_name(m.group("name")) == _norm_name(sheet.distributor or "")]
+    dates = [_iso(m.group("d")) for line in lines if (m := _COVER_DATE_RE.match(line.title()))]
+    if len(cases) != 1 or len(_CASE_RE.findall(cover.text)) != 1 or dates != [sheet.issued_date]:
         return None
     sheet.notes.append(f"OEB case number {cases[0]} taken from the Schedule A cover (PDF page {cover.page_number}), "
                        f"dated {sheet.issued_date} like the tariff; tariff page headers print no case number.")
@@ -841,6 +870,7 @@ def parse_tariff_pages(
     infos = _approved_copies(sheet, pages, infos)
     if not infos:
         return sheet
+    sheet.page_numbering = [(i["page_of"], i["page_total"]) for _, i in infos]
 
     def single(key: str, label: str) -> Optional[str]:
         values = Counter(i[key] for _, i in infos if i[key])
@@ -1084,7 +1114,7 @@ def parse_tariff_pages(
                 continue
             if m := _CLASS_RE.match(line):
                 name = m.group("name")
-                if not re.search(r"[a-z]", re.sub(r"(?i:micro)|kW", "", name)):
+                if not re.search(r"[a-z]", _HEADING_LOWER_OK_RE.sub("", name)):
                     start_class(Classification(name=re.sub(r"\s+", " ", name).strip()),
                                 m.group("rest"), page_number)
                     continue
@@ -1191,10 +1221,14 @@ def normalize_tariff_text(text: str) -> str:
     return "\n".join(output)
 
 
-def extract_tariff_pages(pdf_bytes: bytes, minimum_characters: int = 20, y_tolerance: float = 3) -> list[DocumentPage]:
+def extract_tariff_pages(pdf_bytes: bytes, minimum_characters: int = 20, y_tolerance: float = 3,
+                         page_range: Optional[Sequence[int]] = None) -> list[DocumentPage]:
     """Extract tariff PDF pages like ``extract_pdf_pages`` but keep repeated lines; fails closed.
 
     ``y_tolerance`` is a per-document override for layouts whose values print offset from their labels.
+    ``page_range`` (``[first, last]``, PDF page numbers, inclusive) reads only those pages: a Decision and Rate
+    Order can bundle other tariffs after its Schedule A (Canadian Niagara Power 2027: Schedule B reprints the 2026
+    tariff and draft pages). A range outside the PDF returns no pages; page numbers stay the PDF's.
     """
     try:
         import pdfplumber
@@ -1204,14 +1238,33 @@ def extract_tariff_pages(pdf_bytes: bytes, minimum_characters: int = 20, y_toler
     pages: list[DocumentPage] = []
     try:
         with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
-            for number, page in enumerate(pdf.pages, 1):
-                text = normalize_tariff_text(page.extract_text(x_tolerance=2, y_tolerance=y_tolerance) or "")
+            first, last = page_range or (1, len(pdf.pages))
+            if page_range and not 1 <= first <= last <= len(pdf.pages):
+                logger.warning("OEB tariff PDF has %d pages; configured pages %d-%d not found (failed closed)",
+                               len(pdf.pages), first, last)
+                return []
+            for number in range(first, last + 1):
+                text = normalize_tariff_text(
+                    pdf.pages[number - 1].extract_text(x_tolerance=2, y_tolerance=y_tolerance) or "")
                 if len(re.sub(r"\W", "", text)) >= minimum_characters:
                     pages.append(DocumentPage(number, text))
     except Exception as exc:
         logger.warning("OEB tariff PDF extraction failed closed: %s", exc)
         return []
     return pages
+
+
+def numbering_gap(sheet: TariffSheet) -> Optional[str]:
+    """Why the tariff pages read are not one complete "Page 1 of N" to "Page N of N" run (None if they are).
+
+    Checked for documents read from a configured page range, so a range that cuts or repeats a tariff page fails
+    closed instead of silently losing a class, its loss factors or its allowances.
+    """
+    total = sheet.page_numbering[0][1] if sheet.page_numbering else None
+    if total and sheet.page_numbering == [(number, total) for number in range(1, total + 1)]:
+        return None
+    printed = ", ".join(f"{number or '?'} of {count or '?'}" for number, count in sheet.page_numbering)
+    return f"the tariff pages read are not one complete 'Page 1 of N' to 'Page N of N' run (read: {printed or 'none'})"
 
 
 def residential_demand_floor(cls: Classification) -> Optional[float]:
@@ -1234,7 +1287,8 @@ def classify_classification(cls: Classification) -> str:
     "residential_demand": a RESIDENTIAL-named class with $/kW distribution rates whose eligibility says it is
     billed on a demand basis at or above a stated kW floor (Algoma R2); built as a delivery-only demand record.
     "gs_energy": GS less than 50 kW and Hydro One UGe, GSe, AUGe, AGSe (energy-billed).
-    "gs_demand": GS ranges within 50-4,999 kW and Hydro One UGd, GSd, AUGd, AGSd; open-ended GS classes
+    "gs_demand": GS ranges within 50-4,999 kW (including ranges in words, "GREATER THAN 50 KW TO LESS THAN 1,000 KW")
+    and Hydro One UGd, GSd, AUGd, AGSd; open-ended GS classes
     ("GREATER THAN 50 KW", "1,000 KW AND GREATER") whose eligibility caps them below 5,000 kW or whose
     lower bound is at most 1,000 kW.
     "large_use": LARGE USE variants, and open-ended GS classes with no upper bound starting above
@@ -1256,6 +1310,10 @@ def classify_classification(cls: Classification) -> str:
     if m := _GS_RANGE_RE.match(name):
         lo, hi = (int(x.replace(",", "")) for x in m.groups())
         if lo >= 50 and hi <= 4999:
+            return "gs_demand"
+    if m := _GS_BETWEEN_RE.match(name):
+        lo, hi = (_num(x) for x in m.groups())
+        if 50 <= lo < hi <= 5000:
             return "gs_demand"
     if m := _GS_OPEN_RE.match(name):
         lo = _num(m.group("a") or m.group("b"))
@@ -1545,6 +1603,9 @@ def _tariff_code(name: str, code: Optional[str] = None,
         return f"GS {lo:,.0f}-{hi - 1 if hi % 10 == 0 else hi:,.0f} kW"
     if m := _GS_RANGE_RE.match(norm):
         return f"GS {m.group(1)}-{m.group(2)} kW"
+    if _GS_BETWEEN_RE.match(norm):
+        lo, hi = _name_bounds(norm)
+        return f"GS {lo:,.0f}-{hi - 1 if hi % 10 == 0 else hi:,.0f} kW"
     if m := _GS_OPEN_RE.match(norm):
         return f"GS {m.group('a') or m.group('b')}+ kW"
     return "LU" if norm == "LARGE USE" else re.sub(r"[^A-Z0-9]+", "-", norm).strip("-")

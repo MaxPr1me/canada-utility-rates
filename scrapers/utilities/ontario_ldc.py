@@ -34,7 +34,7 @@ import logging
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import replace
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 
 from scrapers.base import EXCLUDED_CLASS_FALLBACK_REASON, BaseScraper, TariffRecord, RateComponent
@@ -908,7 +908,12 @@ OEB_DEFAULT_ZONES: dict[str, dict[str, str]] = {
 #   default_zone  zone/class label keeping the legacy names and codes: a string
 #                 for all groups or {"residential": ..., "gs": ..., "demand": ...};
 #                 "" = the distributor's plain standard class
-#   extract       optional text-extraction options, e.g. {"y_tolerance": 6}
+#   extract       optional text-extraction options:
+#                 {"y_tolerance": N} for values printed slightly above their labels;
+#                 {"page_range": [first, last]} (PDF pages, inclusive) reads only the Schedule A of a
+#                 Decision and Rate Order that also reprints other tariffs; those pages must hold one
+#                 complete "Page 1 of N" to "Page N of N" tariff (oeb_tariff.numbering_gap), else the
+#                 document is rejected
 #   connection_rate optional "not_printed" (oeb_tariff.CONNECTION_RATE_NOT_PRINTED):
 #                 the approved tariff prints no Retail Transmission Connection rate, so
 #                 classes without any connection line are accepted (with a note);
@@ -1010,10 +1015,21 @@ OEB_TARIFF_DOCUMENTS: dict[str, list[dict]] = {
         "url": _OEB_RDS_DOC.format(947598),
         "case_number": "EB-2025-0014", "zones": None, "default_zone": "",
     }],
-    "Canadian Niagara Power Inc.": [{
-        "url": _OEB_RDS_DOC.format(927499),
-        "case_number": "EB-2025-0050", "zones": None, "default_zone": "",
-    }],
+    # The 2027 Decision and Rate Order (issued 2026-12-03) is a 402-page PDF: decision (pages 1-8), Schedule A
+    # (cover page 9, the only page printing the case number; tariff pages 10-21, "Page 1 of 12" to "12 of 12",
+    # effective and implemented January 1, 2027), then Schedule B, the settlement proposal, which reprints the
+    # 2026 tariff and draft pages with blank dates; only Schedule A is read.
+    "Canadian Niagara Power Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(927499),
+            "case_number": "EB-2025-0050", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(966645),
+            "case_number": "EB-2026-0029", "zones": None, "default_zone": "",
+            "extract": {"page_range": [9, 21]},
+        },
+    ],
     "Grimsby Power Inc.": [{
         "url": _OEB_RDS_DOC.format(925220),
         "case_number": "EB-2025-0035", "zones": None, "default_zone": "",
@@ -1075,10 +1091,20 @@ OEB_TARIFF_DOCUMENTS: dict[str, list[dict]] = {
         "url": _OEB_RDS_DOC.format(936459),
         "case_number": "EB-2025-0013", "zones": None, "default_zone": "",
     }],
-    "Rideau St. Lawrence Distribution Inc.": [{
-        "url": _OEB_RDS_DOC.format(937200),
-        "case_number": "EB-2025-0010", "zones": None, "default_zone": "",
-    }],
+    # The 2027 cost-of-service Decision and Rate Order (issued 2026-12-08) moves the rate year from May 1 to
+    # January 1: its Schedule A (cover page 11; tariff pages 12-27, "Page 1 of 16" to "16 of 16") is effective and
+    # implemented January 1, 2027 and prints the case number on every tariff page; Schedule B (the settlement
+    # proposal) holds no tariff page.
+    "Rideau St. Lawrence Distribution Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(937200),
+            "case_number": "EB-2025-0010", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967239),
+            "case_number": "EB-2026-0069", "zones": None, "default_zone": "",
+        },
+    ],
     "Hearst Power Distribution Co. Ltd.": [{
         "url": _OEB_RDS_DOC.format(939278),
         "case_number": "EB-2025-0033", "zones": None, "default_zone": "",
@@ -1680,6 +1706,9 @@ class OntarioLDCScraper(BaseScraper):
         self.tariff_rejections: dict[str, str] = {}
         # Configured editions whose own effective date has not come yet: zone -> reason (see _load_sheets).
         self.pending_editions: dict[str, str] = {}
+        # Editions in effect but replaced by a newer one for the same zone: (doc, sheet, successor sheet); their
+        # classes the successor no longer prints are ended (see _dropped_class_records).
+        self.superseded_editions: list[tuple[dict, "oeb_tariff.TariffSheet", "oeb_tariff.TariffSheet"]] = []
         self.xml_discrepancies: list[str] = []
 
         # Look up delivery charges
@@ -1811,6 +1840,7 @@ class OntarioLDCScraper(BaseScraper):
                 entries.extend(self._energy_entries(doc, sheet, today))
             out["demand"].extend(self._tariff_demand_records(doc, sheet, today))
         out["demand"] = self._drop_duplicate_demand(out["demand"])
+        out["demand"].extend(self._dropped_class_records(out["demand"]))
         if rpp is not None:
             entries = self._drop_duplicate_labels(entries)
             for group in ("residential", "gs"):
@@ -1882,21 +1912,56 @@ class OntarioLDCScraper(BaseScraper):
 
     def _newest_per_zone(self, sheets: list) -> list:
         """Keep, per rate zone, the newest edition in effect: a configured next edition supersedes the previous
-        one from its effective date, so both can stay configured across a rate-year change."""
-        newest: dict[str, str] = {}
+        one from its effective date, so both can stay configured across a rate-year change. Each superseded
+        sheet is remembered with its successor in ``superseded_editions``."""
+        newest: dict[str, "oeb_tariff.TariffSheet"] = {}
         for _, sheet in sheets:
             zone = clean_zone(sheet.rate_zone).casefold()
-            newest[zone] = max(newest.get(zone, ""), sheet.effective_date)
+            if zone not in newest or sheet.effective_date > newest[zone].effective_date:
+                newest[zone] = sheet
         kept = []
         for doc, sheet in sheets:
-            latest = newest[clean_zone(sheet.rate_zone).casefold()]
-            if sheet.effective_date == latest:
+            successor = newest[clean_zone(sheet.rate_zone).casefold()]
+            if sheet.effective_date == successor.effective_date:
                 kept.append((doc, sheet))
             else:
+                self.superseded_editions.append((doc, sheet, successor))
                 self.logger.info("OEB tariff %s for %s (%s, effective %s) is superseded by the edition effective %s",
                                  doc["url"], self._ldc_name, clean_zone(sheet.rate_zone) or "standard",
-                                 sheet.effective_date, latest)
+                                 sheet.effective_date, successor.effective_date)
         return kept
+
+    def _dropped_class_records(self, current: list[TariffRecord]) -> list[TariffRecord]:
+        """Demand classes of a superseded edition that its successor no longer prints, ended the day before the
+        successor's rates began to be billed.
+
+        Every OEB tariff page prints "This schedule supersedes and replaces all previously approved schedules of
+        Rates, Charges and Loss Factors", so from that date a class the new schedule drops or splits (Canadian
+        Niagara Power 2027: GS 50 to 4,999 kW became 50 to 999 kW and 1,000 kW and over) is no longer approved.
+        Without an end date its last stored version would stay current, shown as live and priced beside its
+        successors. It is stored once more with the end date on the record and every charge (as of its last day in
+        effect, so it keeps the riders it carried then): the site tags it "Ended" and the models leave it out (owner
+        decision 34, 2026-11-23). Classes whose name the successor still prints are replaced by its newer version.
+        """
+        names = {record.tariff_name for record in current}
+        ended: list[TariffRecord] = []
+        for doc, sheet, successor in self.superseded_editions:
+            start = self._delivery_date(successor)
+            last_day = (date.fromisoformat(start) - timedelta(days=1)).isoformat()
+            replacement = f"{successor.case_number} " if successor.case_number else ""
+            for record in self._tariff_demand_records(doc, sheet, date.fromisoformat(last_day), record_rejections=False):
+                if record.tariff_name in names:
+                    continue
+                record.end_date = min(record.end_date or last_day, last_day)
+                for component in record.components:
+                    component.end_date = min(component.end_date or last_day, last_day)
+                record.notes = (record.notes or "") + (
+                    f" Ended {last_day}: the approved tariff {replacement}in effect from {start} supersedes and "
+                    "replaces all previously approved schedules and no longer prints this classification.")
+                self.logger.info("%s %s ended %s: not printed by the approved tariff in effect from %s",
+                                 self._ldc_name, record.tariff_code, last_day, start)
+                ended.append(record)
+        return ended
 
     def _sheet_problem(self, doc: dict, sheet, today: date, ignore_future: bool = False) -> Optional[str]:
         errors = [e for e in sheet.errors if not (ignore_future and _FUTURE_SHEET_ERROR.fullmatch(e))]
@@ -1909,6 +1974,9 @@ class OntarioLDCScraper(BaseScraper):
             return f"distributor {sheet.distributor!r} is not {expected!r}"
         if doc.get("case_number") and sheet.case_number != doc["case_number"]:
             return f"case number {sheet.case_number!r} is not the configured {doc['case_number']!r}"
+        page_range = doc.get("extract", {}).get("page_range")
+        if page_range and (gap := oeb_tariff.numbering_gap(sheet)):
+            return f"configured PDF pages {page_range[0]}-{page_range[1]}: {gap}"
         if (today - date.fromisoformat(sheet.effective_date)).days > _TARIFF_STALE_DAYS:
             return f"tariff effective {sheet.effective_date} is stale (likely superseded)"
         return None
@@ -2142,8 +2210,12 @@ class OntarioLDCScraper(BaseScraper):
                      "not part of these records.")
         return " ".join(notes)
 
-    def _tariff_demand_records(self, doc: dict, sheet, today: date) -> list[TariffRecord]:
-        """Delivery-only demand-class records from oeb_tariff, dated like the RPP records."""
+    def _tariff_demand_records(self, doc: dict, sheet, today: date,
+                               record_rejections: bool = True) -> list[TariffRecord]:
+        """Delivery-only demand-class records from oeb_tariff, dated like the RPP records.
+
+        ``record_rejections=False`` (a superseded edition read again for its dropped classes) leaves the class
+        rejections of the edition in effect unchanged."""
         try:
             records = oeb_tariff.build_demand_records(sheet, self._ldc_name, today=today,
                                                       connection_rate=doc.get("connection_rate"))
@@ -2151,8 +2223,9 @@ class OntarioLDCScraper(BaseScraper):
             self.logger.warning("OEB demand classes failed for %s: %s", self._ldc_name, exc)
             return []
         zone = clean_zone(sheet.rate_zone)
-        for cls_name, reason in sheet.rejections.items():
-            self.tariff_rejections[f"demand:{zone or 'standard'}:{cls_name}"] = reason
+        if record_rejections:
+            for cls_name, reason in sheet.rejections.items():
+                self.tariff_rejections[f"demand:{zone or 'standard'}:{cls_name}"] = reason
         when = self._delivery_date(sheet)
         suffix = zone and zone != _zone_default(doc, "demand", self._oeb_distributor)
         for record in records:
@@ -2790,6 +2863,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
     found, rejected = preview(args.utility, args.as_of)
     live = [record for record in found if "live_parsed" in (record.notes or "")]
-    print(f"{args.utility} as of {args.as_of}: {len(live)} live, {len(found) - len(live)} estimated")
+    # Classes a newer edition no longer prints are stored once more with an end date (_dropped_class_records).
+    ended = [record for record in live if record.end_date and record.end_date < args.as_of.isoformat()]
+    print(f"{args.utility} as of {args.as_of}: {len(live) - len(ended)} live, {len(ended)} ended, "
+          f"{len(found) - len(live)} estimated")
+    for record in ended:
+        print(f"  ended {record.end_date}: {record.tariff_code} ({record.tariff_name})")
     for key, reason in sorted(rejected.items()):
         print(f"  rejected {key}: {reason}")
