@@ -159,15 +159,16 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
   for screen readers, contrast, 24-pixel targets and no sideways scrolling. A manual review with a
   screen reader and high zoom is still to do, so the site is not described as certified.
 
-**Downloads:** the Data Exports workflow builds versioned JSONL and CSV packages (current and past
-live tariffs, same-date corrections and a separate, labelled model package). Its first run failed
-on an empty file (fixed December 8), so the first package is published after the next data run (the
-Ontario Price Archive on December 15) or when the owner starts **Data Exports** by hand. The website
-does not link to the packages yet: that placement awaits the owner's navigation decision.
+**Downloads:** the Data Exports workflow publishes versioned JSONL and CSV packages (current and past
+live tariffs, same-date corrections and a separate, labelled model package) as `data-exports-...`
+releases after each data run that changes them. The first,
+[data-exports-2026-12-09-05a6fb2bf04d](https://github.com/MaxPr1me/canada-utility-rates/releases/tag/data-exports-2026-12-09-05a6fb2bf04d),
+was published on December 9. The website does not link to the packages yet: that placement awaits the
+owner's navigation decision.
 
 **Coming up**
 
-- **December 15:** the Ontario Price Archive and Source Health runs; the first download package.
+- **December 15:** the Ontario Price Archive and Source Health runs.
 - **December 31:** the Alberta Rate of Last Resort term ends. The Utilities Consumer Advocate already
   lists the 2027-2028 prices (DERS 10.82, ENMAX 10.85, EPCOR 10.81 cents/kWh) and Lethbridge prints
   its own ($0.10756/kWh). The providers', Red Deer's and Medicine Hat's default prices stop counting
@@ -897,7 +898,7 @@ One line per phase; the work queue and the decisions it waits for are in the
 - **Phase 6: Market Integration** — done: Ontario and Alberta market history, market-linked charges stored as "Variable", the market-indexed products and gas supply prices with their own periods (6A-6E).
 - **Phase 7: Representative Models** — in progress: electricity models for the provinces and territories (with labelled estimated market energy for the larger Ontario and Alberta businesses) and natural gas models for homes and small and mid-size buildings are done. The 5,000 kW and over models wait for an approved method; contract, interruptible and seasonal gas classes come later with their own decision.
 - **Phase 8: Representative Model Refresh Automation** — done: public change history and problem-only monitoring under the [approved policy](.github/instructions/representative-models.instructions.md#change-monitoring-phase-8-owner-decision-2026-11-17).
-- **Phase 9: Product Follow-up** — in progress. Done: the Across-Canada comparison with the spark gap, the Rate History and Building Archetypes tabs, live-only rate views with Copy buttons, the download packages (first release pending), automated accessibility checks and the French interface (`?lang=fr`). Next: French for the texts the pipeline writes and the visible language link, then comparison panels and the cost calculator once their decisions are made (no hosted API is planned), and the handover to a Canmet repository.
+- **Phase 9: Product Follow-up** — in progress. Done: the Across-Canada comparison with the spark gap, the Rate History and Building Archetypes tabs, live-only rate views with Copy buttons, the download packages (first release December 9), automated accessibility checks and the French version (`?lang=fr`, pipeline texts included). Next: the visible language link once its placement is approved, then comparison panels and the cost calculator once their decisions are made (no hosted API is planned), and the handover to a Canmet repository.
 
 ---
 
