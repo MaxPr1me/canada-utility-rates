@@ -605,6 +605,46 @@
       "size": 6055,
       "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261202_v1.xml"
     },
+    "PUB_DAHourlyOntarioZonalPrice_20261203_v1.xml.dd30284cc512a29e65ffdb3bd5c837952a974c18476b2d220420877ccd441176.gz": {
+      "sha256": "dd30284cc512a29e65ffdb3bd5c837952a974c18476b2d220420877ccd441176",
+      "size": 6005,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261203_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261204_v1.xml.5354aab5e4e3ab5cb14068ef66497e6f6d37d79cf9b4c00d648ddda58ecef0ac.gz": {
+      "sha256": "5354aab5e4e3ab5cb14068ef66497e6f6d37d79cf9b4c00d648ddda58ecef0ac",
+      "size": 6013,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261204_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261205_v1.xml.0b5b58c298e9b07823f2b348f6945b114843a74462e065e2c925ebd2b8fd2a82.gz": {
+      "sha256": "0b5b58c298e9b07823f2b348f6945b114843a74462e065e2c925ebd2b8fd2a82",
+      "size": 5990,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261205_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261206_v1.xml.96b6ef70ef143e9c5c3d7b1c23864042be24f71bfe1c8d830f56cd361f019470.gz": {
+      "sha256": "96b6ef70ef143e9c5c3d7b1c23864042be24f71bfe1c8d830f56cd361f019470",
+      "size": 6001,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261206_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261207_v1.xml.8df71794105bce083c16f5d972252ef1334e167d17d8f9207c2f6a4db5e7d606.gz": {
+      "sha256": "8df71794105bce083c16f5d972252ef1334e167d17d8f9207c2f6a4db5e7d606",
+      "size": 6018,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261207_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261208_v1.xml.5e6b1da7dd01220fbba55f2078849768eab1a35c7669d30a731991749ba99b3f.gz": {
+      "sha256": "5e6b1da7dd01220fbba55f2078849768eab1a35c7669d30a731991749ba99b3f",
+      "size": 6020,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261208_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261209_v1.xml.291b8f1937ac1bf3e8353bb64c8ef88c7b1bf1a3e9e5c33a97fa7c08a96f83f1.gz": {
+      "sha256": "291b8f1937ac1bf3e8353bb64c8ef88c7b1bf1a3e9e5c33a97fa7c08a96f83f1",
+      "size": 6001,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261209_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261210_v1.xml.0fc755fd2bcdf856ad7d1195a83f5b4adb5bfa0fb25a107e7869fcc665bba1f5.gz": {
+      "sha256": "0fc755fd2bcdf856ad7d1195a83f5b4adb5bfa0fb25a107e7869fcc665bba1f5",
+      "size": 6004,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261210_v1.xml"
+    },
     "PUB_HourlyLFDA_2025_v1.csv.2454e4689c6eb7536f0e845ae3ea778ef9e0936ae5099c663b44611a329a6747.gz": {
       "sha256": "2454e4689c6eb7536f0e845ae3ea778ef9e0936ae5099c663b44611a329a6747",
       "size": 145471,
@@ -618,6 +658,11 @@
     "PUB_HourlyLFDA_2026_v1.csv.1da316079fe9829df81afc4a9b691d96701313f9bd9357395728796306d63932.gz": {
       "sha256": "1da316079fe9829df81afc4a9b691d96701313f9bd9357395728796306d63932",
       "size": 200640,
+      "source_url": "https://reports-public.ieso.ca/public/HourlyLFDA/PUB_HourlyLFDA_2026_v1.csv"
+    },
+    "PUB_HourlyLFDA_2026_v1.csv.3e79822a22ec59c6ddd689c1c90d60b7deb882b005d5045e78272dbc1b6379ad.gz": {
+      "sha256": "3e79822a22ec59c6ddd689c1c90d60b7deb882b005d5045e78272dbc1b6379ad",
+      "size": 205457,
       "source_url": "https://reports-public.ieso.ca/public/HourlyLFDA/PUB_HourlyLFDA_2026_v1.csv"
     },
     "PUB_HourlyLFDA_2026_v1.csv.4ea9c6e32602434914e30cb60674730f39edcc9ff3bcaf9ae8943051840d0797.gz": {
