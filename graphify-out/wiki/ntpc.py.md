@@ -1,14 +1,11 @@
 # ntpc.py
 
-> 59 nodes
+> 47 nodes
 
 ## Key Concepts
 
 - **ntpc.py** (48 connections) — `scrapers/utilities/ntpc.py`
-- **._try_live_scrape()** (16 connections) — `scrapers/utilities/ntpc.py`
-- **NTPCScraper** (12 connections) — `scrapers/utilities/ntpc.py`
 - **_Reject** (12 connections) — `scrapers/utilities/ntpc.py`
-- **._interruptible()** (11 connections) — `scrapers/utilities/ntpc.py`
 - **_page_subsidies()** (10 connections) — `scrapers/utilities/ntpc.py`
 - **parse_residential_page()** (10 connections) — `scrapers/utilities/ntpc.py`
 - **parse_schedule()** (9 connections) — `scrapers/utilities/ntpc.py`
@@ -21,7 +18,6 @@
 - **_Schedule** (7 connections) — `scrapers/utilities/ntpc.py`
 - **build_records()** (7 connections) — `scrapers/utilities/ntpc.py`
 - **_iso()** (7 connections) — `scrapers/utilities/ntpc.py`
-- **.scrape()** (7 connections) — `scrapers/utilities/ntpc.py`
 - **parse_schedule_index()** (7 connections) — `scrapers/utilities/ntpc.py`
 - **_Block** (6 connections) — `scrapers/utilities/ntpc.py`
 - **_content()** (6 connections) — `scrapers/utilities/ntpc.py`
@@ -29,19 +25,22 @@
 - **parse_tpsp()** (6 connections) — `scrapers/utilities/ntpc.py`
 - **_ResidentialPage** (5 connections) — `scrapers/utilities/ntpc.py`
 - **_schedule_component()** (5 connections) — `scrapers/utilities/ntpc.py`
-- *... and 34 more nodes in this community*
+- **_norm()** (5 connections) — `scrapers/utilities/ntpc.py`
+- **parse_rider_page()** (5 connections) — `scrapers/utilities/ntpc.py`
+- **_dollars_per_kwh()** (4 connections) — `scrapers/utilities/ntpc.py`
+- **unicodedata** (4 connections)
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (18 shared connections)
-- [BaseScraper](BaseScraper.md) (12 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (12 shared connections)
 - [re](re.md) (12 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (6 shared connections)
-- [.fetch_page](fetch_page.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (8 shared connections)
+- [RateComponent](RateComponent.md) (5 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (4 shared connections)
+- [DocumentPage](DocumentPage.md) (4 shared connections)
 - [run_scrape.py](run_scrape.py.md) (2 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
+- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 178 (96%)
-- INFERRED: 8 (4%)
+- EXTRACTED: 147 (97%)
+- INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,6 +1,6 @@
 # archive_ontario_price.py
 
-> 63 nodes
+> 71 nodes
 
 ## Key Concepts
 
@@ -25,26 +25,24 @@
 - **serialize()** (6 connections) — `scripts/archive_ontario_price.py`
 - **MonthStatus** (5 connections) — `scripts/archive_ontario_price.py`
 - **Row** (5 connections) — `scripts/archive_ontario_price.py`
+- **SiteApiSource** (5 connections) — `scripts/archive_ontario_price.py`
 - **_by_month()** (5 connections) — `scripts/archive_ontario_price.py`
 - **_check_days()** (5 connections) — `scripts/archive_ontario_price.py`
 - **_hour()** (5 connections) — `scripts/archive_ontario_price.py`
-- **load_lfda()** (5 connections) — `scripts/archive_ontario_price.py`
-- *... and 38 more nodes in this community*
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [generate_market_pricing.py](generate_market_pricing.py.md) (6 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (5 shared connections)
-- [io](io.md) (5 shared connections)
+- [io](io.md) (10 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (7 shared connections)
+- [argparse](argparse.md) (6 shared connections)
 - [re](re.md) (4 shared connections)
-- [run_scrape.py](run_scrape.py.md) (4 shared connections)
-- [json](json.md) (4 shared connections)
-- [SiteApiSource](SiteApiSource.md) (3 shared connections)
 - [BaseScraper](BaseScraper.md) (3 shared connections)
+- [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
+- [hashlib](hashlib.md) (2 shared connections)
 - [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
 - [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
-- [hashlib](hashlib.md) (1 shared connections)
+- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 205 (100%)
+- EXTRACTED: 213 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

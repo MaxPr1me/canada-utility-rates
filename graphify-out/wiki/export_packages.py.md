@@ -1,6 +1,6 @@
 # export_packages.py
 
-> 54 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -15,6 +15,7 @@
 - **tariff_document()** (7 connections) — `pipeline/export_packages.py`
 - **tariff_documents()** (6 connections) — `pipeline/export_packages.py`
 - **shutil** (6 connections)
+- **tempfile** (6 connections)
 - **check_generation()** (5 connections) — `pipeline/export_packages.py`
 - **_csv()** (5 connections) — `pipeline/export_packages.py`
 - **csv_cell()** (5 connections) — `pipeline/export_packages.py`
@@ -28,23 +29,22 @@
 - **model_documents()** (4 connections) — `pipeline/export_packages.py`
 - **schema_document()** (4 connections) — `pipeline/export_packages.py`
 - **tariff_key()** (4 connections) — `pipeline/export_packages.py`
-- **_stat()** (3 connections) — `pipeline/export_packages.py`
-- *... and 29 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [json](json.md) (6 shared connections)
-- [io](io.md) (4 shared connections)
-- [run_scrape.py](run_scrape.py.md) (4 shared connections)
+- [io](io.md) (6 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (5 shared connections)
+- [argparse](argparse.md) (5 shared connections)
 - [hashlib](hashlib.md) (4 shared connections)
-- [graphify_hook.py](graphify_hook.py.md) (3 shared connections)
 - [representative_models.py](representative_models.py.md) (2 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (2 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (2 shared connections)
+- [HookError](HookError.md) (2 shared connections)
 - [market_pricing.py](market_pricing.py.md) (2 shared connections)
 - [check_db_history.py](check_db_history.py.md) (2 shared connections)
 - [BaseScraper](BaseScraper.md) (2 shared connections)
-- [re](re.md) (1 shared connections)
+- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (2 shared connections)
+- [status](status.md) (2 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (2 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 136 (100%)
+- EXTRACTED: 142 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

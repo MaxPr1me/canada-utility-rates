@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [archive_ontario_price.py](archive_ontario_price.py.md) (6 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (7 shared connections)
+- [argparse](argparse.md) (6 shared connections)
 - [market_pricing.py](market_pricing.py.md) (6 shared connections)
+- [io](io.md) (6 shared connections)
 - [re](re.md) (5 shared connections)
-- [run_scrape.py](run_scrape.py.md) (4 shared connections)
-- [io](io.md) (4 shared connections)
-- [json](json.md) (4 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (3 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
+- [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
 - [hashlib](hashlib.md) (2 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
 - [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
-- [SiteApiSource](SiteApiSource.md) (1 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
+- [main](main.md) (1 shared connections)
+- [parse_html](parse_html.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (1 shared connections)
 
 ## Source Files
 

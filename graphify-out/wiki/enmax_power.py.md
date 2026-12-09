@@ -33,11 +33,12 @@
 
 ## Relationships
 
-- [re](re.md) (17 shared connections)
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (15 shared connections)
+- [re](re.md) (18 shared connections)
+- [DocumentPage](DocumentPage.md) (15 shared connections)
 - [BaseScraper](BaseScraper.md) (9 shared connections)
-- [TariffRecord](TariffRecord.md) (6 shared connections)
-- [FortisAlbertaScraper](FortisAlbertaScraper.md) (4 shared connections)
+- [RateComponent](RateComponent.md) (3 shared connections)
+- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) (3 shared connections)
+- [FortisAlbertaScraper](FortisAlbertaScraper.md) (3 shared connections)
 - [io](io.md) (3 shared connections)
 - [hashlib](hashlib.md) (1 shared connections)
 

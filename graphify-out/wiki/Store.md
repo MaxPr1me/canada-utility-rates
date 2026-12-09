@@ -31,7 +31,8 @@
 
 ## Relationships
 
-- [resource_monitor.py](resource_monitor.py.md) (9 shared connections)
+- [resource_monitor.py](resource_monitor.py.md) (6 shared connections)
+- [Gate](Gate.md) (3 shared connections)
 
 ## Source Files
 

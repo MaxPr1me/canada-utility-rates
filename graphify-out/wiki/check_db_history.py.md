@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [run_scrape.py](run_scrape.py.md) (9 shared connections)
+- [argparse](argparse.md) (8 shared connections)
 - [BaseScraper](BaseScraper.md) (5 shared connections)
-- [json](json.md) (5 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (4 shared connections)
+- [status](status.md) (3 shared connections)
 - [hashlib](hashlib.md) (3 shared connections)
 - [archetype_costs.py](archetype_costs.py.md) (2 shared connections)
 - [math](math.md) (2 shared connections)
 - [export_packages.py](export_packages.py.md) (2 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
+- [run_scrape.py](run_scrape.py.md) (2 shared connections)
 - [io](io.md) (2 shared connections)
-- [graphify_hook.py](graphify_hook.py.md) (2 shared connections)
-- [status](status.md) (2 shared connections)
 - [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (2 shared connections)
+- [main](main.md) (1 shared connections)
 
 ## Source Files
 
