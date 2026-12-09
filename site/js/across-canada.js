@@ -1,9 +1,14 @@
 /**
  * Residential comparisons consume published model totals only; no bill calculation or synthetic sidecar.
+ *
+ * Interface text, numbers and dates follow the page language (site/js/i18n.js; brief section 11, 2026-12-09). Utility
+ * names and the texts the pipeline writes without a French version ("<key>_fr") stay as published and are marked
+ * lang="en" on French pages.
  */
 (function () {
     "use strict";
 
+    const { t, lang, numberFormat, collator, markSource, dataText } = window.CUC_I18N;
     const shared = window.CanadaUtilityModels;
     const list = value => Array.isArray(value) ? value.filter(item => item != null) : [];
     const finite = value => typeof value === "number" && Number.isFinite(value);
@@ -14,27 +19,95 @@
     let data = null;
     let loading = null;
 
+    function nodes(value) {
+        return [value].flat(Infinity).filter(item => item != null);
+    }
+
+    // text: a string, an element, or a list of both (from fill()).
     function el(tag, text) {
         const node = document.createElement(tag);
-        if (text != null) node.textContent = text;
+        if (Array.isArray(text) || text instanceof Node) node.append(...nodes(text));
+        else if (text != null) node.textContent = text;
         return node;
+    }
+
+    // Source text inside interface text: on a French page its own element, marked lang="en" (WCAG 3.1.2).
+    function src(text, source = true) {
+        const value = text == null ? "" : String(text);
+        return source && lang !== "en" && value ? markSource(el("span", value)) : value;
+    }
+
+    // A text the pipeline writes for this page: its French version ("<key>_fr") when there is one, else the English text.
+    function dataNode(record, key) {
+        const value = dataText(record, key);
+        return src(value.text, value.source);
+    }
+
+    function dataEl(tag, record, key) {
+        const value = dataText(record, key);
+        const node = el(tag, value.text);
+        if (value.source) markSource(node);
+        return node;
+    }
+
+    // The texts of a list the pipeline writes; its French version is the list "<key>_fr", item for item.
+    function dataItems(record, key) {
+        const english = record && Array.isArray(record[key]) ? record[key] : [];
+        const french = record && Array.isArray(record[`${key}_fr`]) && record[`${key}_fr`].length === english.length
+            ? record[`${key}_fr`] : [];
+        return english.map((text, index) => (typeof text === "string" && text
+            ? dataText({ text, text_fr: french[index] }, "text") : null)).filter(Boolean);
+    }
+
+    // A translated sentence (t() without params) as text and elements: each {name} placeholder receives text, an element
+    // (source text in its own language) or a list of both, so a sentence that quotes a name is still translated whole.
+    function fill(text, params) {
+        const out = [];
+        let run = "";
+        const put = value => {
+            if (Array.isArray(value)) {
+                value.forEach(put);
+            } else if (value instanceof Node) {
+                if (run) out.push(run);
+                run = "";
+                out.push(value);
+            } else if (value != null) {
+                run += String(value);
+            }
+        };
+        text.split(/(\{\w+\})/).forEach(part => {
+            const name = /^\{(\w+)\}$/.exec(part);
+            put(name && params && Object.prototype.hasOwnProperty.call(params, name[1]) ? params[name[1]] : part);
+        });
+        if (run) out.push(run);
+        return out;
+    }
+
+    function joinWith(items, separator) {
+        return items.flatMap((item, index) => (index ? [separator, item] : [item]));
     }
 
     function context(model) {
         const details = el("details");
-        details.append(el("summary", "Method, assumptions and sources"));
-        details.append(el("p", model.method || "No method was published for this model."));
+        details.append(el("summary", t("Method, assumptions and sources")));
+        details.append(model.method ? dataEl("p", model, "method") : el("p", t("No method was published for this model.")));
         const coverage = model.coverage || {};
         const names = list(coverage.contributing_utilities).filter(name => typeof name === "string");
-        if (names.length) details.append(el("p", `Contributors: ${names.join(", ")}`));
+        if (names.length) {
+            details.append(el("p", fill(t("Contributors: {names}"), { names: joinWith(names.map(name => src(name)), ", ") })));
+        }
         const dates = list(coverage.effective_dates);
-        if (dates.length) details.append(el("p", `Tariffs effective: ${dates.join(", ")}`));
+        if (dates.length) details.append(el("p", t("Tariffs effective: {dates}", { dates: dates.join(", ") })));
         list(model.fixed_charge_variants).forEach(item => {
             if (typeof item.reference === "string") {
-                details.append(el("p", `Model assumption: ${item.reference}`));
+                details.append(el("p", fill(t("Model assumption: {assumption}"), { assumption: dataNode(item, "reference") })));
             }
         });
-        list(model.warnings).forEach(warning => details.append(el("p", String(warning))));
+        dataItems(model, "warnings").forEach(warning => {
+            const note = el("p", warning.text);
+            if (warning.source) markSource(note);
+            details.append(note);
+        });
         const sources = el("ul");
         const seen = new Set();
         list(model.utilities).forEach(utility => list(utility.records).forEach(record => {
@@ -42,7 +115,7 @@
             const link = shared.sourceLink(record.source_url);
             if (!link || seen.has(key)) return;
             seen.add(key);
-            const item = el("li", `${utility.utility || "Utility"} `);
+            const item = el("li", [utility.utility ? src(utility.utility) : t("Utility"), " "]);
             item.append(link);
             sources.append(item);
         }));
@@ -64,12 +137,13 @@
         // Method 7T-1 (owner decisions 67 and 74, 2026-11-24): a territorial model's totals are before subsidies.
         const subsidies = model && model.subsidies && typeof model.subsidies === "object" ? model.subsidies : null;
         let state = ["YT", "NT", "NU"].includes(province)
-            ? "Not modelled yet (live tariffs are separate)" : "No representative model";
-        if (model) {
-            state = complete ? (model.state === "single_source" ? "Single source" : "Modeled")
-                : model.state === "market_energy_pending" ? "Market energy pending - not a full cost"
-                    : "Not computable at this usage - not a full cost";
-            if (complete && subsidies) state += " - before subsidies";
+            ? t("Not modelled yet (live tariffs are separate)") : t("No representative model");
+        if (model && complete) {
+            if (model.state === "single_source") state = subsidies ? t("Single source - before subsidies") : t("Single source");
+            else state = subsidies ? t("Modeled - before subsidies") : t("Modeled");
+        } else if (model) {
+            state = model.state === "market_energy_pending" ? t("Market energy pending - not a full cost")
+                : t("Not computable at this usage - not a full cost");
         }
         return { province, model, structure, label, complete: Boolean(complete), state, before, after, level, subsidies };
     }
@@ -82,12 +156,19 @@
         const stats = afterSubsidy.without_tax || {};
         let text;
         if (subsidies.after_subsidy !== true) {
-            text = `Before subsidies only: ${subsidies.reason || "no automatic subsidy with a published price applies."}`;
+            text = fill(t("Before subsidies only: {reason}"), { reason: subsidies.reason
+                ? dataNode(subsidies, "reason") : t("no automatic subsidy with a published price applies.") });
         } else if (afterSubsidy.available === true && finite(stats.median)) {
-            text = `After automatic subsidies: ${shared.money(stats.median)} before tax`
-                + (finite(stats.n) ? ` (median of ${stats.n})` : "") + ". Tax on subsidised bills is not shown yet.";
+            const amount = shared.money(stats.median);
+            text = finite(stats.n)
+                ? t("After automatic subsidies: {amount} before tax (median of {n}). Tax on subsidised bills is not shown "
+                    + "yet.", { amount, n: stats.n })
+                : t("After automatic subsidies: {amount} before tax. Tax on subsidised bills is not shown yet.", { amount });
+        } else if (afterSubsidy.reason) {
+            text = fill(t("After automatic subsidies: not available at this usage ({reason})."),
+                { reason: dataNode(afterSubsidy, "reason") });
         } else {
-            text = `After automatic subsidies: not available at this usage${afterSubsidy.reason ? ` (${afterSubsidy.reason})` : ""}.`;
+            text = t("After automatic subsidies: not available at this usage.");
         }
         const note = el("p", text);
         note.className = "across-subsidy";
@@ -117,25 +198,27 @@
 
     function renderChart(rows, kwh) {
         const taxed = byId("across-tax").value === "with_tax";
-        const basis = taxed ? "after tax and rebates" : "before tax and rebates";
         const value = item => (taxed ? item.after : item.before).median;
         const values = rows.filter(item => item.complete).map(value);
         const lower = Math.floor(Math.min(0, ...values) / 50) * 50;
         const upper = Math.max(50, Math.ceil(Math.max(0, ...values) / 50) * 50);
         const span = upper - lower;
-        const title = el("h3", `Monthly cost ${basis} at ${kwh.toLocaleString("en-CA")} kWh`);
+        const usage = numberFormat().format(kwh);
+        const title = el("h3", taxed ? t("Monthly cost after tax and rebates at {kwh} kWh", { kwh: usage })
+            : t("Monthly cost before tax and rebates at {kwh} kWh", { kwh: usage }));
         title.id = "across-chart-title";
-        const note = el("p", "CAD per month. All provinces use the same dollar scale. "
-            + "Shades distinguish rate structures; labels give their exact costs. Details and both tax amounts are below.");
-        const rebateNotes = [...new Set(rows.filter(item => item.complete)
-            .map(item => shared.rebateExplanation(item.level)).filter(Boolean))].map(text => {
-            const note = el("p", text);
-            note.className = "rm-note rm-rebate-note";
-            return note;
+        const note = el("p", t("CAD per month. All provinces use the same dollar scale. Shades distinguish rate structures; "
+            + "labels give their exact costs. Details and both tax amounts are below."));
+        // One note per distinct explanation, with the rebate names in their own language (models.js rebateNote).
+        const explained = new Map();
+        rows.filter(item => item.complete).forEach(item => {
+            const text = shared.rebateExplanation(item.level);
+            if (text && !explained.has(text)) explained.set(text, item.level);
         });
+        const rebateNotes = [...explained.values()].map(level => shared.rebateNote(level));
         if (rows.some(item => item.complete && item.subsidies)) {
-            const note = el("p", "Territorial bars show the published tariff cost before territorial subsidies "
-                + "(with tax where selected). The cost after automatic subsidies, before tax, is in the table below.");
+            const note = el("p", t("Territorial bars show the published tariff cost before territorial subsidies (with tax "
+                + "where selected). The cost after automatic subsidies, before tax, is in the table below."));
             note.className = "rm-note across-subsidy-note";
             rebateNotes.push(note);
         }
@@ -153,7 +236,8 @@
                 const line = el("div");
                 line.className = "across-chart-row";
                 line.dataset.structure = item.structure;
-                line.append(el("span", item.complete && item.subsidies ? `${item.label} (before subsidies)` : item.label));
+                line.append(el("span", item.complete && item.subsidies
+                    ? fill(t("{name} (before subsidies)"), { name: item.label }) : item.label));
                 if (!item.complete) {
                     const unavailable = el("span", item.state);
                     unavailable.className = "across-chart-unavailable";
@@ -188,11 +272,12 @@
         const kwh = Number(byId("across-usage").value);
         const table = el("table");
         table.className = "rm-table across-table";
-        table.append(el("caption", `Residential electricity at ${kwh.toLocaleString("en-CA")} kWh/month; `
-            + "one row per jurisdiction and published rate structure. No cross-structure ranking."));
+        table.append(el("caption", t("Residential electricity at {kwh} kWh/month; one row per jurisdiction and published "
+            + "rate structure. No cross-structure ranking.", { kwh: numberFormat().format(kwh) })));
         const thead = el("thead");
         const headers = el("tr");
-        ["Jurisdiction", "Rate structure", "Before tax and rebates", "With tax and rebates", "Contributors", "Status", "Context"]
+        [t("Jurisdiction"), t("Rate structure"), t("Before tax and rebates"), t("With tax and rebates"), t("Contributors"),
+            t("Status"), t("Context")]
             .forEach(text => {
                 const th = el("th", text);
                 th.scope = "col";
@@ -203,10 +288,12 @@
         const rows = [];
         const models = list(data.models).filter(model => model.key && model.key.fuel === "electricity"
             && model.key.sector === "residential" && typeof model.key.structure === "string");
+        // Jurisdictions in the alphabetical order of their names in the page language.
+        const order = collator();
         Object.keys(shared.provinceNames).sort((a, b) =>
-            shared.provinceNames[a].localeCompare(shared.provinceNames[b], "en-CA")).forEach(province => {
+            order.compare(shared.provinceNames[a], shared.provinceNames[b])).forEach(province => {
             const matches = models.filter(model => model.key.province === province)
-                .sort((a, b) => a.key.structure.localeCompare(b.key.structure, "en-CA"));
+                .sort((a, b) => order.compare(a.key.structure, b.key.structure));
             if (matches.length) matches.forEach(model => rows.push(rowData(province, model, kwh)));
             else rows.push(rowData(province, null, kwh));
         });
@@ -214,14 +301,14 @@
         table.append(thead, tbody);
         byId("across-content").replaceChildren(table);
         renderChart(rows, kwh);
-        byId("across-asof").textContent = `Data as of ${shared.formatDate(data.as_of)}; `
-            + `method version ${data.method_version}.`;
+        byId("across-asof").textContent = t("Data as of {date}; method version {version}.",
+            { date: shared.formatDate(data.as_of), version: data.method_version });
     }
 
     function load() {
         if (data) return;
         if (loading) return loading;
-        byId("across-status").textContent = "Loading representative models...";
+        byId("across-status").textContent = t("Loading representative models...");
         loading = shared.load().then(json => {
             data = json;
             render();
@@ -232,8 +319,8 @@
             byId("across-content").replaceChildren();
             byId("across-chart").replaceChildren();
             byId("across-chart").removeAttribute("aria-labelledby");
-            byId("across-status").textContent = "Across-Canada comparisons are not available: the model file "
-                + "could not be read. Reopen this tab to retry. Other views are not affected.";
+            byId("across-status").textContent = t("Across-Canada comparisons are not available: the model file could not "
+                + "be read. Reopen this tab to retry. Other views are not affected.");
         }).finally(() => { loading = null; });
         return loading;
     }

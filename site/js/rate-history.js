@@ -8,6 +8,13 @@
  * Estimates (provenance "seed") are never charted. Charts are hand-built SVG: Chart.js cannot draw bars as wide as a
  * price period lasts, and SVG keeps working when the Chart.js CDN fails. The DOM is built with createElement and
  * textContent only, and links are made only for http(s) URLs.
+ *
+ * English/French (brief section 11, 2026-12-09): interface text goes through t() and tp() with the English text as its
+ * key (French in js/i18n/fr-rate-history.js). Source evidence stays as stored: utility, tariff and charge names, stored
+ * values with their units, quoted wording, and the texts of the reviewed lists and data files that have no French
+ * version yet ("<key>_fr", read by window.CUC_I18N.dataText); on a French page it is marked lang="en". The project's
+ * own numbers and dates follow the page language. Hash routes, CSV column names, file names and machine values
+ * (numbers, ISO dates, "current") are the same in both languages.
  */
 (function () {
     "use strict";
@@ -16,6 +23,88 @@
     if (!root) return;
     const site = window.CanadaUtilitySite || null;
     const shared = window.CanadaUtilityModels || null;
+    const I18N = window.CUC_I18N;
+    const { t, tp, lang, numberFormat, monthName, formatMonth, formatDay, markSource, dataText } = I18N;
+
+    // ── Interface text and source parts (English/French) ──────
+
+    // Source text shown as stored or published: names, stored values with their units, quoted wording, and the reviewed
+    // lists' or data files' texts without a French version. On a French page it gets an element of its own, lang="en".
+    function src(text, source) {
+        const value = text == null ? "" : String(text);
+        return { text: value, source: source !== false && lang !== "en" && value !== "" };
+    }
+
+    // A display text of a reviewed list or data file: its "<key>_fr" sibling on a French page when one was written.
+    function srcData(record, key, fallback) {
+        const found = dataText(record, key);
+        return found.text ? src(found.text, found.source) : fallback === undefined ? src("") : fallback;
+    }
+
+    // The same for a list of texts (the reasons of a model's method change): "<key>_fr" must match it item for item.
+    function srcList(record, key) {
+        const english = list(record && record[key]).filter(item => typeof item === "string");
+        const french = lang === "fr" && record ? record[`${key}_fr`] : null;
+        if (Array.isArray(french) && french.length === english.length && french.every(item => typeof item === "string" && item.trim())) {
+            return french.map(text => src(text, false));
+        }
+        return english.map(text => src(text));
+    }
+
+    // A sentence with source parts: a translated template (t() or tp() called without those parts, so their {names}
+    // stay) or a plain format, and its parts (strings, src() values or other phrases).
+    function phrase(template, parts) {
+        return { template: String(template), parts: parts || {} };
+    }
+
+    // Parts joined by a separator, for example " \u00b7 " in subtitles (no wording of its own).
+    function joined(parts, separator) {
+        const named = {};
+        parts.forEach((part, index) => {
+            named[`p${index}`] = part;
+        });
+        return phrase(parts.map((part, index) => `{p${index}}`).join(separator), named);
+    }
+
+    function isSource(value) {
+        return Boolean(value && typeof value === "object" && value.template === undefined && value.source);
+    }
+
+    // A phrase's template split at its parts: [text, part value, text, ...].
+    function pieces(value) {
+        return value.template.split(/(\{\w+\})/).map(piece => {
+            const name = /^\{(\w+)\}$/.exec(piece);
+            return name && Object.prototype.hasOwnProperty.call(value.parts, name[1]) ? { part: value.parts[name[1]] } : piece;
+        });
+    }
+
+    // Plain text of a string, src() value or phrase: attributes, SVG titles, options, sorting and CSV cells.
+    function textOf(value) {
+        if (value == null) return "";
+        if (typeof value !== "object") return String(value);
+        if (value.template === undefined) return value.text;
+        return pieces(value).map(piece => (typeof piece === "string" ? piece : textOf(piece.part))).join("");
+    }
+
+    // DOM nodes of a string, src() value or phrase; in English a phrase is one text, as before the translation.
+    function nodesFor(value) {
+        if (value == null || value === "") return [];
+        if (typeof value !== "object") return [String(value)];
+        if (value.template === undefined) return [value.source ? markSource(el("span", null, value.text)) : value.text];
+        const out = [];
+        let text = "";
+        pieces(value).forEach(piece => (typeof piece === "string" ? [piece] : nodesFor(piece.part)).forEach(node => {
+            if (typeof node === "string") {
+                text += node;
+            } else {
+                if (text) out.push(text);
+                text = "";
+                out.push(node);
+            }
+        }));
+        if (text) out.push(text);
+        return out;
+    }
 
     // ── Constants ─────────────────────────────────────────────
 
@@ -35,32 +124,45 @@
     };
     const FAMILIES = ["tariff", "regulated", "market", "model"];
     const PROVINCE_NAMES = {
-        BC: "British Columbia", AB: "Alberta", SK: "Saskatchewan", MB: "Manitoba", ON: "Ontario", QC: "Quebec",
-        NB: "New Brunswick", NS: "Nova Scotia", PE: "Prince Edward Island", NL: "Newfoundland & Labrador",
-        YT: "Yukon", NT: "Northwest Territories", NU: "Nunavut",
+        BC: t("British Columbia"), AB: t("Alberta"), SK: t("Saskatchewan"), MB: t("Manitoba"), ON: t("Ontario"),
+        QC: t("Quebec"), NB: t("New Brunswick"), NS: t("Nova Scotia"), PE: t("Prince Edward Island"),
+        NL: t("Newfoundland & Labrador"), YT: t("Yukon"), NT: t("Northwest Territories"), NU: t("Nunavut"),
     };
-    const FUEL_LABELS = { electricity: "Electricity", gas: "Natural gas" };
+    const FUEL_LABELS = { electricity: t("Electricity"), gas: t("Natural gas") };
+    // The stored customer classes (the project's own categories, not published wording).
+    const CLASS_LABELS = { residential: t("Residential"), commercial: t("Commercial"), industrial: t("Industrial"),
+        other: t("Other") };
     // The Across-Canada province hues (across-canada.js), so a province keeps its colour across views (decision 54).
     const HUES = { AB: 28, BC: 208, MB: 155, NB: 350, NL: 185, NS: 275, ON: 235,
         PE: 8, QC: 305, SK: 85, NT: 60, NU: 120, YT: 325 };
     // The Market Pricing palette (decision 54).
     const MARKET_COLOURS = { energy: "#1f77b4", ga_class_b: "#2ca02c", total: "#d62728" };
-    const MARKET_LABELS = { energy: "Energy", ga_class_b: "Class B GA", total: "Total (energy + Class B GA)" };
-    const ERA_NAMES = { hoep: "legacy HOEP", oemp: "Ontario Price" };
+    const MARKET_LABELS = { energy: t("Energy"), ga_class_b: t("Class B GA"), total: t("Total (energy + Class B GA)") };
+    // CSV column names are a data schema: the same English names in both languages.
+    const CSV_LABELS = { energy: "Energy", ga_class_b: "Class B GA", total: "Total (energy + Class B GA)", pool: "Pool energy",
+        base: "Model cost (median)", benchmark: "Market benchmark" };
+    const ERA_NAMES = { hoep: t("legacy HOEP"), oemp: t("Ontario Price") };
+    // The usual combinations as whole phrases, so each language writes its own ("ancien HOEP et prix de l'Ontario").
+    const ERA_TEXTS = { hoep: t("energy: legacy HOEP"), oemp: t("energy: Ontario Price"),
+        "hoep,oemp": t("energy: legacy HOEP and Ontario Price") };
     const SOURCE_LABELS = {
-        hoep_hourly: "hourly legacy HOEP", hoep_monthly_report: "legacy HOEP monthly report",
-        oemp_monthly_table: "Ontario Price monthly table", ga_workbook: "GA workbook", ga_monthly_report: "GA monthly report",
+        hoep_hourly: t("hourly legacy HOEP"), hoep_monthly_report: t("legacy HOEP monthly report"),
+        oemp_monthly_table: t("Ontario Price monthly table"), ga_workbook: t("GA workbook"),
+        ga_monthly_report: t("GA monthly report"),
     };
     const SEGMENT_LABELS = {
-        residential: "Residential", commercial_small: "Commercial under 50 kW", commercial_medium: "Commercial 50-499 kW",
-        commercial_large: "Commercial 500-4,999 kW", commercial_xlarge: "Commercial 5,000 kW and over",
+        residential: t("Residential"), commercial_small: t("Commercial under 50 kW"),
+        commercial_medium: t("Commercial 50-499 kW"), commercial_large: t("Commercial 500-4,999 kW"),
+        commercial_xlarge: t("Commercial 5,000 kW and over"),
     };
     const STRUCTURE_LABELS = {
-        tou: "Time-of-use (TOU)", ulo: "Ultra-low overnight (ULO)", tiered: "Tiered", flat: "Flat", demand: "Demand-billed",
+        tou: t("Time-of-use (TOU)"), ulo: t("Ultra-low overnight (ULO)"), tiered: t("Tiered"), flat: t("Flat"),
+        demand: t("Demand-billed"),
     };
     const UNIT_LABELS = { m3: "m\u00b3", GJ: "GJ" };
     const MODEL_FIELDS = ["province", "fuel", "segment", "structure"];
-    const MODEL_FIELD_LABELS = { province: "Province", fuel: "Fuel", segment: "Customer type", structure: "Rate structure" };
+    const MODEL_FIELD_LABELS = { province: t("Province"), fuel: t("Fuel"), segment: t("Customer type"),
+        structure: t("Rate structure") };
     const MODEL_DEFAULTS = { province: "ON", fuel: "electricity", segment: "residential", structure: "tou" };
     const TYPE_ORDER = ["energy", "commodity", "fixed", "demand", "distribution", "delivery", "transmission", "regulatory",
         "rider", "adjustment", "credit", "minimum", "tax"];
@@ -70,17 +172,17 @@
     // The fields of a revision in rate_history_revisions.json (pipeline/export_json.py REVISION_LINE_FIELDS).
     const REVISION_FIELDS = ["component_type", "component_name", "charge_unit", "tier_number", "tou_period", "season",
         "sub_component"];
-    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const DASH = "\u2014";
     const SEP = "\u001f";
     const SVG_NS = "http://www.w3.org/2000/svg";
-    const CENTS = new Intl.NumberFormat("en-CA", { minimumFractionDigits: 1, maximumFractionDigits: 4 });
-    const MARKET_CENTS = new Intl.NumberFormat("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const PCT = new Intl.NumberFormat("en-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" });
-    const MONEY = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" });
-    const QUANTITY = new Intl.NumberFormat("en-CA", { maximumFractionDigits: 2 });
-    const collator = new Intl.Collator("en-CA", { sensitivity: "base", numeric: true });
-    const numberFormats = new Map();
+    // The project's own numbers follow the page language (window.CUC_I18N.numberFormat in the page's locale).
+    const CENTS = numberFormat({ minimumFractionDigits: 1, maximumFractionDigits: 4 });
+    const MARKET_CENTS = numberFormat({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const PCT = numberFormat({ minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" });
+    const MONEY = numberFormat({ style: "currency", currency: "CAD" });
+    const QUANTITY = numberFormat({ maximumFractionDigits: 2 });
+    const COUNT = numberFormat();
+    const collator = I18N.collator({ sensitivity: "base", numeric: true });
 
     // ── State ─────────────────────────────────────────────────
 
@@ -117,10 +219,23 @@
         return document.getElementById(id);
     }
 
-    function el(tag, className, text) {
+    // content: a string, a src() value (the element is marked lang="en" on a French page) or a phrase.
+    function el(tag, className, content) {
         const node = document.createElement(tag);
         if (className) node.className = className;
-        if (text != null) node.textContent = text;
+        if (content != null) setContent(node, content);
+        return node;
+    }
+
+    function setContent(node, content) {
+        if (typeof content !== "object") {
+            node.textContent = content;
+        } else if (isSource(content)) {
+            node.textContent = content.text;
+            markSource(node);
+        } else {
+            node.replaceChildren(...nodesFor(content));
+        }
         return node;
     }
 
@@ -129,12 +244,15 @@
         Object.keys(attrs || {}).forEach(name => {
             if (attrs[name] != null) node.setAttribute(name, String(attrs[name]));
         });
-        if (text != null) node.textContent = text;
+        if (text != null) {
+            node.textContent = textOf(text);
+            if (isSource(text)) markSource(node);
+        }
         return node;
     }
 
     function titled(node, text) {
-        node.append(svgEl("title", null, text));
+        node.append(svgEl("title", null, textOf(text)));
         return node;
     }
 
@@ -147,8 +265,10 @@
 
     // Links only for http(s) URLs; anything else stays plain text.
     function link(url, text) {
-        if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return document.createTextNode(text || "");
-        const node = el("a", null, text || url);
+        if (typeof url !== "string" || !/^https?:\/\//i.test(url)) {
+            return isSource(text) ? el("span", null, text) : document.createTextNode(textOf(text));
+        }
+        const node = el("a", null, textOf(text) ? text : url);
         node.href = url;
         node.target = "_blank";
         node.rel = "noopener";
@@ -191,16 +311,25 @@
         return fold(text).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "chart";
     }
 
-    function plural(count, one, many) {
-        return `${count} ${count === 1 ? one : many}`;
+    function provinceName(code) {
+        return PROVINCE_NAMES[code] || code;
     }
 
-    function numberFormat(decimals) {
-        if (!numberFormats.has(decimals)) {
-            numberFormats.set(decimals, new Intl.NumberFormat("en-CA",
-                { minimumFractionDigits: decimals, maximumFractionDigits: decimals }));
-        }
-        return numberFormats.get(decimals);
+    function fuelLabel(fuel) {
+        return FUEL_LABELS[fuel] || src(humanize(fuel));
+    }
+
+    function fixedFormat(decimals) {
+        return numberFormat({ minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    // "a or b or c" and "a and b" with the page language's conjunction.
+    function orList(items) {
+        return items.reduce((first, second) => t("{first} or {second}", { first, second }));
+    }
+
+    function andList(items) {
+        return items.reduce((first, second) => t("{first} and {second}", { first, second }));
     }
 
     function selectGroup(id, labelText, onChange) {
@@ -215,7 +344,11 @@
     }
 
     function fillSelect(select, options, value) {
-        select.replaceChildren(...options.map(([optionValue, text]) => new Option(text, optionValue)));
+        select.replaceChildren(...options.map(([optionValue, text]) => {
+            const option = new Option(textOf(text), optionValue);
+            if (isSource(text)) markSource(option);
+            return option;
+        }));
         select.value = options.some(([optionValue]) => optionValue === value) ? value : (options[0] ? options[0][0] : "");
     }
 
@@ -270,21 +403,25 @@
         return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     }
 
+    // "Jan 5, 2026" / "5 janv. 2026" (window.CUC_I18N.formatDay).
     function fmtDate(iso) {
-        const [year, month, day] = iso.split("-").map(Number);
-        return `${MONTHS[month - 1]} ${day}, ${year}`;
+        return formatDay(iso);
     }
 
     // end is exclusive (the day after the last day the price applies); null means current.
     function periodText(start, end, today) {
         if (start > today) {
-            return end ? `${fmtDate(start)} \u2013 ${fmtDate(addDays(end, -1))} (future)` : `from ${fmtDate(start)} (future)`;
+            return end ? t("{start} \u2013 {end} (future)", { start: fmtDate(start), end: fmtDate(addDays(end, -1)) })
+                : t("from {start} (future)", { start: fmtDate(start) });
         }
-        if (!end) return `${fmtDate(start)} \u2013 current`;
+        if (!end) return t("{start} \u2013 current", { start: fmtDate(start) });
         const last = addDays(end, -1);
         if (last <= start) return fmtDate(start);
         if (start.slice(0, 7) === last.slice(0, 7)) {
-            return `${MONTHS[Number(start.slice(5, 7)) - 1]} ${Number(start.slice(8))}\u2013${Number(last.slice(8))}, ${start.slice(0, 4)}`;
+            // French writes the first day of a month "1er", as formatDay does.
+            const first = Number(start.slice(8));
+            return t("{month} {start}\u2013{end}, {year}", { month: monthName(start.slice(5, 7)),
+                start: lang === "fr" && first === 1 ? "1er" : first, end: Number(last.slice(8)), year: start.slice(0, 4) });
         }
         return `${fmtDate(start)} \u2013 ${fmtDate(last)}`;
     }
@@ -311,7 +448,7 @@
 
     function quarterLabel(quarter) {
         const match = QUARTER.exec(quarter);
-        return match ? `Q${match[2]} ${match[1]}` : quarter;
+        return match ? t("Q{quarter} {year}", { quarter: match[2], year: match[1] }) : quarter;
     }
 
     function quarterRange(first, last) {
@@ -338,8 +475,16 @@
     function unitInfo(fuel, unit) {
         const stored = typeof unit === "string" ? unit.trim() : "";
         // Decision 51: electricity $/kWh is shown in ¢/kWh (display only; the stored value stays in $/kWh).
-        if (fuel === "electricity" && stored === "$/kWh") return { stored, display: "\u00a2/kWh", factor: 100, kind: "cents" };
-        return { stored, display: stored || "no unit", factor: 1, kind: stored.startsWith("$") ? "dollar" : "plain" };
+        if (fuel === "electricity" && stored === "$/kWh") {
+            return { stored, display: "\u00a2/kWh", factor: 100, kind: "cents", source: false };
+        }
+        // Any other unit is shown as stored (source evidence).
+        return { stored, display: stored || t("no unit"), factor: 1, kind: stored.startsWith("$") ? "dollar" : "plain",
+            source: Boolean(stored) };
+    }
+
+    function unitText(info) {
+        return info.source ? src(info.display) : info.display;
     }
 
     function shown(value, info) {
@@ -365,19 +510,25 @@
         return info.stored.startsWith("%") ? `${number}${info.stored}` : `${number} ${info.stored}`;
     }
 
+    // A price as published ("$9.65/GJ", like the Rate Browser) is source evidence; ¢/kWh is the project's display.
+    function valueRich(value, info) {
+        return isNum(value) && info.kind !== "cents" ? src(valueText(value, info)) : valueText(value, info);
+    }
+
     function pctChange(value, baseValue) {
         return isNum(value) && isNum(baseValue) && baseValue !== 0 ? ((value - baseValue) / Math.abs(baseValue)) * 100 : null;
     }
 
     function pctText(value) {
-        return isNum(value) ? `${PCT.format(value)}%` : "n/a";
+        return isNum(value) ? t("{value}%", { value: PCT.format(value) }) : t("n/a");
     }
 
     function changeText(before, after, info) {
-        const values = info.kind === "cents"
-            ? `${CENTS.format(shown(before, info))} \u2192 ${CENTS.format(shown(after, info))} \u00a2/kWh`
-            : `${valueText(before, info)} \u2192 ${valueText(after, info)}`;
-        return `${values} (${pctText(pctChange(after, before))})`;
+        const pct = pctText(pctChange(after, before));
+        if (info.kind === "cents") {
+            return `${CENTS.format(shown(before, info))} \u2192 ${CENTS.format(shown(after, info))} \u00a2/kWh (${pct})`;
+        }
+        return phrase("{before} \u2192 {after} ({pct})", { before: valueRich(before, info), after: valueRich(after, info), pct });
     }
 
     // ── Optional files ────────────────────────────────────────
@@ -499,12 +650,18 @@
         });
         utilities.forEach(entry => entry.tariffs.sort((a, b) => collator.compare(a.name, b.name)));
         const provinces = [...new Set([...utilities.values()].map(entry => entry.province))]
-            .sort((a, b) => collator.compare(PROVINCE_NAMES[a] || a, PROVINCE_NAMES[b] || b));
+            .sort((a, b) => collator.compare(provinceName(a), provinceName(b)));
         return { tariffs, utilities, provinces };
     }
 
     function lineKeyOf(component) {
         return LINE_FIELDS.map(field => (component[field] == null ? "" : String(component[field]))).join(SEP);
+    }
+
+    // A charge's stored name (source evidence), or the interface's words for a charge stored without one.
+    function chargeName(component) {
+        const name = str(component.component_name);
+        return name ? src(name) : t("Unnamed charge");
     }
 
     // Price lines of a run of versions (oldest first). accept narrows the components (a regulated series line).
@@ -527,15 +684,15 @@
                     // pick one of them.
                     const known = repeated.get(key);
                     if (!known || known.count < components.length) {
-                        repeated.set(key, { key, name: str(component.component_name) || "Unnamed charge",
-                            unit: unitInfo(fuel, component.charge_unit), count: components.length });
+                        repeated.set(key, { key, name: chargeName(component), unit: unitInfo(fuel, component.charge_unit),
+                            count: components.length });
                     }
                     return;
                 }
                 const start = isoDay(component.effective_date) || isoDay(version.effective_date);
                 if (!start) return;
                 if (!lines.has(key)) {
-                    lines.set(key, { key, name: str(component.component_name) || "Unnamed charge",
+                    lines.set(key, { key, name: textOf(chargeName(component)), nameSource: Boolean(str(component.component_name)),
                         type: str(component.component_type), unit: unitInfo(fuel, component.charge_unit), fuel,
                         entries: [], last: -1, marketReference: "" });
                 }
@@ -617,7 +774,8 @@
         return index < 0 ? TYPE_ORDER.length : index;
     }
 
-    // Lines sharing a component name get the qualifiers that tell them apart.
+    // Lines sharing a component name get the qualifiers that tell them apart. A label is source text (labelSource) unless
+    // the interface added words of its own ("tier 2", "over 50 kW").
     function labelLines(tariff) {
         const byName = new Map();
         tariff.lines.forEach(line => {
@@ -627,22 +785,45 @@
         tariff.lines.forEach(line => {
             const same = byName.get(line.name);
             line.label = line.name;
+            line.labelSource = line.nameSource;
             if (same.length < 2) return;
             const differs = field => new Set(same.map(item => String(item.fields[field] ?? ""))).size > 1;
             const fields = line.fields;
             const bits = [];
-            if (differs("charge_unit")) bits.push(line.unit.display);
-            if (differs("tier_number") && fields.tier_number != null) bits.push(`tier ${fields.tier_number}`);
+            let worded = false;
+            const word = text => {
+                worded = true;
+                bits.push(text);
+            };
+            if (differs("charge_unit")) {
+                if (line.unit.source || line.unit.kind === "cents") bits.push(line.unit.display);
+                else word(line.unit.display);
+            }
+            if (differs("tier_number") && fields.tier_number != null) word(t("tier {n}", { n: fields.tier_number }));
             if (differs("tier_threshold") && isNum(fields.tier_threshold)) {
-                bits.push(`threshold ${QUANTITY.format(fields.tier_threshold)} ${str(fields.tier_unit)}`.trim());
+                word(t("threshold {amount} {unit}", { amount: QUANTITY.format(fields.tier_threshold), unit: str(fields.tier_unit) })
+                    .trim());
             }
             if (differs("tou_period") && fields.tou_period) bits.push(String(fields.tou_period));
             if (differs("season") && fields.season) bits.push(String(fields.season));
             if (differs("sub_component") && fields.sub_component) bits.push(humanize(fields.sub_component).toLowerCase());
-            if (differs("demand_threshold_kw") && isNum(fields.demand_threshold_kw)) bits.push(`over ${QUANTITY.format(fields.demand_threshold_kw)} kW`);
+            if (differs("demand_threshold_kw") && isNum(fields.demand_threshold_kw)) {
+                word(t("over {amount} kW", { amount: QUANTITY.format(fields.demand_threshold_kw) }));
+            }
             if (differs("component_type") && fields.component_type) bits.push(String(fields.component_type));
             if (bits.length) line.label = `${line.name} (${bits.join(", ")})`;
+            if (worded) line.labelSource = false;
         });
+    }
+
+    // A line's label for display: an element of its own, marked lang="en", when it is source text only.
+    function lineLabel(line) {
+        return src(line.label, line.labelSource);
+    }
+
+    // A price line in a drop-down: its label and unit.
+    function lineOption(line) {
+        return src(`${line.label} (${line.unit.display})`, line.labelSource && (line.unit.source || line.unit.kind === "cents"));
     }
 
     function sortedLines(tariff) {
@@ -709,9 +890,12 @@
                     || !Array.isArray(def.lines) || !def.lines.length || compiled.some(item => item.id === def.id)) {
                     throw new Error("malformed series");
                 }
+                // group, label: English identities (a change's grouping); *Text: what the page shows (dataText).
                 compiled.push({
                     id: def.id, order: compiled.length, group: str(def.group) || "Regulated and default prices",
-                    label: str(def.label) || def.id, province: str(def.province), fuel: str(def.fuel), note: str(def.note),
+                    label: str(def.label) || def.id, province: str(def.province), fuel: str(def.fuel),
+                    groupText: srcData(def, "group", t("Regulated and default prices")),
+                    labelText: srcData(def, "label", src(def.id)), noteText: srcData(def, "note"),
                     match: {
                         province: match.province, utility_type: match.utility_type, utility_name: match.utility_name,
                         requires: list(match.requires).map(compileSelector), excludes: list(match.excludes).map(compileSelector),
@@ -719,7 +903,8 @@
                     lines: def.lines.map(line => {
                         if (!line || typeof line.name_regex !== "string" || !line.id) throw new Error("malformed line");
                         return {
-                            id: String(line.id), label: str(line.label) || String(line.id), type: line.component_type,
+                            id: String(line.id), label: str(line.label) || String(line.id),
+                            labelText: srcData(line, "label", src(String(line.id))), type: line.component_type,
                             tou: line.tou_period, name: new RegExp(line.name_regex),
                             code: typeof line.tariff_code_regex === "string" ? new RegExp(line.tariff_code_regex) : null,
                         };
@@ -828,9 +1013,11 @@
                 sourceUrl: items[0].period.sourceUrl,
             };
         });
+        const text = textOf(lineDef.labelText);
         return {
             key: [def.id, lineDef.id, unit.stored].join(SEP), name: lineDef.label,
-            label: splitUnits ? `${lineDef.label} (${unit.display})` : lineDef.label,
+            label: splitUnits ? `${text} (${unit.display})` : text,
+            labelSource: isSource(lineDef.labelText) && (!splitUnits || unit.source || unit.kind === "cents"),
             unit, fuel: def.fuel, periods, marketReference: "",
             tariffKeys: [...new Set(contributions.map(item => item.tariff.key))],
             utilities: [...new Set(contributions.map(item => item.tariff.utility))],
@@ -839,16 +1026,19 @@
 
     // ── Event markers (decision 53) ───────────────────────────
 
+    // The reviewed list's label, detail and source titles are display texts (dataText); a checked quote is source
+    // evidence and stays as published.
     function compileEvents(file) {
         return list(file.events)
             .filter(event => typeof event === "object" && typeof event.id === "string" && isoDay(event.date)
                 && typeof event.label === "string" && event.applies_to && typeof event.applies_to === "object")
             .map(event => ({
-                id: event.id, date: isoDay(event.date), label: event.label, detail: str(event.detail),
+                id: event.id, date: isoDay(event.date), label: srcData(event, "label"), detail: srcData(event, "detail"),
                 provinces: list(event.applies_to.provinces).map(String), fuels: list(event.applies_to.fuels).map(String),
                 families: list(event.applies_to.families).map(String),
                 sources: list(event.sources).filter(source => typeof source === "object")
-                    .map(source => ({ label: str(source.label) || str(source.url), url: str(source.url), quote: str(source.quote) })),
+                    .map(source => ({ label: srcData(source, "label", src(str(source.url))), url: str(source.url),
+                        quote: src(str(source.quote)) })),
             }))
             .sort((a, b) => compare(a.date, b.date));
     }
@@ -882,8 +1072,8 @@
                 const groups = buckets.get(key);
                 let group = groups.find(item => sameValue(item.before, before.value) && sameValue(item.after, after.value));
                 if (!group) {
-                    group = { province: tariff.province, fuel: tariff.fuel, name: line.name, unit: line.unit,
-                        date: after.start, before: before.value, after: after.value, members: [] };
+                    group = { province: tariff.province, fuel: tariff.fuel, name: line.name, nameSource: line.nameSource,
+                        unit: line.unit, date: after.start, before: before.value, after: after.value, members: [] };
                     groups.push(group);
                 }
                 group.members.push({ tariff, line });
@@ -893,7 +1083,12 @@
         buckets.forEach(groups => groups.forEach(group => items.push(describeChange(group, membership))));
         return items.sort((a, b) => compare(b.date, a.date)
             || (a.family === b.family ? 0 : a.family === "regulated" ? -1 : 1)
-            || b.tariffCount - a.tariffCount || collator.compare(a.label, b.label));
+            || b.tariffCount - a.tariffCount || collator.compare(textOf(a.label), textOf(b.label)));
+    }
+
+    // "Label: value" with the page language's punctuation (French puts a space before the colon).
+    function colon(label, value) {
+        return phrase(t("{label}: {value}"), { label, value });
     }
 
     // Identical changes are one line, named after their regulated series when every member belongs to one series group
@@ -906,31 +1101,39 @@
         const groupNames = new Set(found.flat().map(entry => entry.def.group));
         const item = { date: group.date, before: group.before, after: group.after, unit: group.unit, province: group.province,
             fuel: group.fuel, utilities, tariffCount, members: group.members };
+        const name = src(group.name, group.nameSource);
         if (found.every(entries => entries.length) && groupNames.size === 1) {
             const tally = new Map();
             found.forEach(entries => new Set(entries.map(entry => entry.def)).forEach(def => tally.set(def, (tally.get(def) || 0) + 1)));
             const defs = [...tally.keys()].sort((a, b) => tally.get(b) - tally.get(a) || a.order - b.order);
             const best = defs[0];
-            const lineLabels = [...new Set(found.flat().map(entry => entry.lineDef.label))];
-            const lineLabel = lineLabels.length === 1 ? lineLabels[0] : group.name;
-            let label = defs.length === 1
-                ? `${best.group}: ${best.label}${best.lines.length > 1 ? `, ${lineLabel}` : ""}`
-                : `${best.group}: ${lineLabel}`;
+            // English labels identify the series line; labelText is what the page shows.
+            const lineTexts = new Map();
+            found.flat().forEach(entry => lineTexts.set(entry.lineDef.label, entry.lineDef.labelText));
+            const lineLabels = [...lineTexts.keys()];
+            const lineLabel = lineLabels.length === 1 ? lineTexts.get(lineLabels[0]) : name;
+            const identity = defs.length === 1
+                ? `${best.group}: ${best.label}${best.lines.length > 1 ? `, ${lineLabels.length === 1 ? lineLabels[0] : group.name}` : ""}`
+                : `${best.group}: ${lineLabels.length === 1 ? lineLabels[0] : group.name}`;
+            let label = defs.length !== 1 ? colon(best.groupText, lineLabel)
+                : best.lines.length > 1 ? colon(best.groupText, phrase("{series}, {line}", { series: best.labelText, line: lineLabel }))
+                    : colon(best.groupText, best.labelText);
             const seasons = new Set(group.members.map(member => str(member.line.fields.season)));
             const season = seasons.size === 1 ? [...seasons][0] : "";
-            if (season && !fold(label).includes(fold(season))) label += ` (${season})`;
+            if (season && !fold(identity).includes(fold(season))) label = phrase("{label} ({season})", { label, season: src(season) });
             Object.assign(item, { family: "regulated", label, target: { family: "regulated", series: best.id } });
         } else {
             const first = group.members[0];
             Object.assign(item, {
                 family: "tariff",
-                label: utilities.length === 1 ? `${utilities[0]}: ${group.name}` : `${group.name} at ${utilities.length} utilities`,
+                label: utilities.length === 1 ? colon(src(utilities[0]), name)
+                    : phrase(tp("{line} at {n} utility", "{line} at {n} utilities", utilities.length), { line: name }),
                 target: { family: "tariff", tariff: first.tariff.key, line: first.line.key },
             });
         }
-        item.where = [PROVINCE_NAMES[group.province] || group.province,
-            utilities.length === 1 ? utilities[0] : `${utilities.length} utilities`,
-            tariffCount === 1 ? group.members[0].tariff.name : `${tariffCount} tariffs`].join(" \u00b7 ");
+        item.where = joined([provinceName(group.province),
+            utilities.length === 1 ? src(utilities[0]) : tp("{n} utility", "{n} utilities", utilities.length),
+            tariffCount === 1 ? src(group.members[0].tariff.name) : tp("{n} tariff", "{n} tariffs", tariffCount)], " \u00b7 ");
         return item;
     }
 
@@ -996,13 +1199,14 @@
         return {
             family: "tariff",
             key: tariff.key,
-            title: `${tariff.utility}: ${tariff.name}`,
-            subtitle: [PROVINCE_NAMES[tariff.province] || tariff.province, FUEL_LABELS[tariff.fuel] || humanize(tariff.fuel),
-                humanize(tariff.customerClass), tariff.code ? `tariff code ${tariff.code}` : ""].filter(Boolean).join(" \u00b7 "),
+            title: colon(src(tariff.utility), src(tariff.name)),
+            subtitle: joined([provinceName(tariff.province), fuelLabel(tariff.fuel), classLabel(tariff.customerClass),
+                tariff.code ? phrase(t("tariff code {code}"), { code: src(tariff.code) }) : ""].filter(part => textOf(part)),
+            " \u00b7 "),
             province: tariff.province,
             fuel: tariff.fuel,
             lines: chosen.filter(line => line.periods.some(period => isNum(period.value))).map(line => ({
-                id: line.key, line, label: line.label, title: line.label, info: line.unit, periods: line.periods,
+                id: line.key, line, label: lineLabel(line), title: lineLabel(line), info: line.unit, periods: line.periods,
                 province: tariff.province, fuel: tariff.fuel, compare: false })),
             variable: chosen.filter(line => !line.periods.some(period => isNum(period.value))),
             repeated: lineKey ? [] : tariff.repeated,
@@ -1011,19 +1215,23 @@
         };
     }
 
+    function classLabel(customerClass) {
+        return CLASS_LABELS[customerClass] || src(humanize(customerClass));
+    }
+
     function seriesSpec(built) {
         const def = built.def;
         return {
             family: "regulated",
             key: def.id,
-            title: `${def.group}: ${def.label}`,
-            subtitle: [PROVINCE_NAMES[def.province] || def.province, FUEL_LABELS[def.fuel] || humanize(def.fuel),
-                `${plural(built.tariffs, "live tariff", "live tariffs")} at ${plural(built.utilities, "utility", "utilities")}`]
-                .join(" \u00b7 "),
-            note: def.note,
+            title: colon(def.groupText, def.labelText),
+            subtitle: joined([provinceName(def.province), fuelLabel(def.fuel),
+                tp("{n} live tariff at {utilities}", "{n} live tariffs at {utilities}", built.tariffs,
+                    { utilities: tp("{n} utility", "{n} utilities", built.utilities) })], " \u00b7 "),
+            note: def.noteText,
             province: def.province,
             fuel: def.fuel,
-            lines: built.lines.map(line => ({ id: line.key, line, label: line.label, title: line.label, info: line.unit,
+            lines: built.lines.map(line => ({ id: line.key, line, label: lineLabel(line), title: lineLabel(line), info: line.unit,
                 periods: line.periods, province: def.province, fuel: def.fuel, compare: false })),
             variable: [],
             repeated: built.repeated,
@@ -1041,8 +1249,10 @@
             if (!line || !units.has(line.unit.display) || !line.periods.some(period => isNum(period.value))) return;
             views.push({
                 id: `cmp${SEP}${item.tariff}${SEP}${item.line}`, line, tariff, compare: true,
-                label: `${tariff.utility}: ${line.label}`,
-                title: `${tariff.utility}, ${tariff.name}: ${line.label} (${PROVINCE_NAMES[tariff.province] || tariff.province})`,
+                label: colon(src(tariff.utility), lineLabel(line)),
+                title: phrase("{line} ({province})", { province: provinceName(tariff.province),
+                    line: colon(phrase("{utility}, {tariff}", { utility: src(tariff.utility), tariff: src(tariff.name) }),
+                        lineLabel(line)) }),
                 info: line.unit, periods: line.periods, province: tariff.province, fuel: tariff.fuel,
                 colour: compareColour(tariff.province, views.length),
             });
@@ -1098,9 +1308,11 @@
             if (period.end === null) return;
             const next = view.periods[index + 1];
             if (next) {
-                if (period.end < next.start) gaps.push({ start: period.end, end: next.start, trailing: false, label: "No price stored" });
+                if (period.end < next.start) {
+                    gaps.push({ start: period.end, end: next.start, trailing: false, label: t("No price stored") });
+                }
             } else if (period.end <= range.today) {
-                gaps.push({ start: period.end, end: addDays(range.today, 1), trailing: true, label: "No current price stored",
+                gaps.push({ start: period.end, end: addDays(range.today, 1), trailing: true, label: t("No current price stored"),
                     reason: period.endReason });
             }
         });
@@ -1128,14 +1340,19 @@
             const earlier = list(period.revision.earlier).filter(item => typeof item === "object").map(item => {
                 const first = isoDay(item.first_stored);
                 const last = isoDay(item.last_stored);
-                const when = first ? ` stored ${fmtDate(first)}${last && last !== first ? ` to ${fmtDate(last)}` : ""}` : "";
-                return `${valueText(item.value, info)}${when}`;
+                const value = valueText(item.value, info);
+                if (!first) return value;
+                return last && last !== first ? t("{value} stored {first} to {last}", { value, first: fmtDate(first), last: fmtDate(last) })
+                    : t("{value} stored {first}", { value, first: fmtDate(first) });
             });
-            notes.push(`revised on ${fmtDate(isoDay(period.revision.revised_on))}${earlier.length ? ` (earlier: ${earlier.join("; ")})` : ""}`);
+            const date = fmtDate(isoDay(period.revision.revised_on));
+            notes.push(earlier.length ? t("revised on {date} (earlier: {earlier})", { date, earlier: earlier.join("; ") })
+                : t("revised on {date}", { date }));
         }
         if (period.earlier.length) {
-            notes.push(`revised: an earlier stored version had ${period.earlier.map(item =>
-                `${valueText(item.value, info)}${item.effective ? ` (version effective ${fmtDate(item.effective)})` : ""}`).join("; ")}`);
+            notes.push(t("revised: an earlier stored version had {values}", { values: period.earlier.map(item => (item.effective
+                ? t("{value} (version effective {date})", { value: valueText(item.value, info), date: fmtDate(item.effective) })
+                : valueText(item.value, info))).join("; ") }));
         }
         return notes;
     }
@@ -1165,10 +1382,10 @@
     }
 
     function tickLabel(value, step, kind) {
-        const text = numberFormat(Math.min(8, decimalsOf(step))).format(Math.abs(value));
+        const text = fixedFormat(Math.min(8, decimalsOf(step))).format(Math.abs(value));
         const sign = value < 0 ? "-" : "";
-        if (kind === "pct") return `${sign}${text}%`;
-        if (kind === "dollar") return `${sign}$${text}`;
+        if (kind === "pct") return t("{value}%", { value: `${sign}${text}` });
+        if (kind === "dollar") return `${sign}${t("${amount}", { amount: text })}`;
         return `${sign}${text}`;
     }
 
@@ -1225,7 +1442,7 @@
             group.append(svgEl("line", { x1: x, x2: x, y1: box.top, y2: box.height - box.bottom }),
                 svgEl("circle", { cx, cy: box.top - 13, r: 8 }),
                 svgEl("text", { x: cx, y: box.top - 9, "text-anchor": "middle" }, String(number)));
-            titled(group, `${number}. ${fmtDate(event.date)}: ${event.label}`);
+            titled(group, t("{number}. {date}: {label}", { number, date: fmtDate(event.date), label: textOf(event.label) }));
             chart.append(group);
         });
     }
@@ -1266,19 +1483,23 @@
         return chosen.map((item, index) => ({
             iso: item.iso,
             label: step >= 12 ? String(item.year)
-                : index === 0 || item.month === 1 ? `${MONTHS[item.month - 1]} ${item.year}` : MONTHS[item.month - 1],
+                : index === 0 || item.month === 1 ? formatMonth(item.year, item.month) : monthName(item.month),
         }));
     }
 
     function barTitle(bar, range) {
         const { view, period } = bar;
-        const parts = [`${view.title}: ${valueText(bar.item.value, view.info)}`];
-        if (bar.split) parts.push(`stored at ${plural(bar.item.count, "tariff", "tariffs")}; the tariffs' values differ`);
-        if (state.pct) parts.push(`${pctText(bar.value)} since the first period shown`);
+        const parts = [t("{label}: {value}", { label: textOf(view.title), value: valueText(bar.item.value, view.info) })];
+        if (bar.split) parts.push(storedAtText(bar.item.count));
+        if (state.pct) parts.push(t("{pct} since the first period shown", { pct: pctText(bar.value) }));
         parts.push(periodText(period.start, period.end, range.today));
-        if (period.firstCollected) parts.push(`first collected ${fmtDate(period.firstCollected)}`);
-        if (unchanged(view, range)) parts.push("unchanged since we started collecting");
+        if (period.firstCollected) parts.push(t("first collected {date}", { date: fmtDate(period.firstCollected) }));
+        if (unchanged(view, range)) parts.push(t("unchanged since we started collecting"));
         return parts.concat(revisionNotes(period, view.info)).join("; ");
+    }
+
+    function storedAtText(count) {
+        return tp("stored at {n} tariff; the tariffs' values differ", "stored at {n} tariffs; the tariffs' values differ", count);
     }
 
     function drawBar(chart, bar, zero, yOf, ids, range) {
@@ -1303,7 +1524,7 @@
             chart.append(svgEl("rect", { class: "rh-overlay", x, y, width, height, fill: `url(#${ids.stripe})` }));
             if (width >= 74) {
                 chart.append(svgEl("text", { class: "rh-bar-label", x: x + width / 2, y: Math.min(top, zero) - 6,
-                    "text-anchor": "middle" }, `from ${fmtDate(bar.period.start)}`));
+                    "text-anchor": "middle" }, t("from {date}", { date: fmtDate(bar.period.start) })));
             }
         }
         if (bar.period.earlier.length || bar.period.revision) {
@@ -1357,12 +1578,19 @@
         });
         const { scale, yOf } = yScale(bars.map(bar => bar.value), box);
         const { defs, ids } = patternDefs();
-        const title = state.pct ? "% change since the first period shown" : panel.info.display;
-        const chart = chartSvg(box, `Bar chart in ${title}: ${plural(visible.length, "price line", "price lines")} from `
-            + `${fmtDate(range.start)} to ${fmtDate(addDays(range.end, -1))}, one bar per published price period. `
-            + "The table below lists every period.");
+        const period = { start: fmtDate(range.start), end: fmtDate(addDays(range.end, -1)) };
+        const chart = chartSvg(box, state.pct
+            ? tp("Bar chart in % change since the first period shown: {n} price line from {start} to {end}, one bar per "
+                + "published price period. The table below lists every period.", "Bar chart in % change since the first "
+                + "period shown: {n} price lines from {start} to {end}, one bar per published price period. The table below "
+                + "lists every period.", visible.length, period)
+            : tp("Bar chart in {unit}: {n} price line from {start} to {end}, one bar per published price period. The table "
+                + "below lists every period.", "Bar chart in {unit}: {n} price lines from {start} to {end}, one bar per "
+                + "published price period. The table below lists every period.", visible.length,
+            { unit: panel.info.display, ...period }));
         chart.append(defs);
-        yAxis(chart, box, scale, yOf, state.pct ? "pct" : panel.info.kind === "dollar" ? "dollar" : "plain", title);
+        yAxis(chart, box, scale, yOf, state.pct ? "pct" : panel.info.kind === "dollar" ? "dollar" : "plain",
+            state.pct ? t("% change since the first period shown") : unitText(panel.info));
         dateTicks(range, plotW).forEach(tick => {
             const x = xOf(tick.iso);
             chart.append(svgEl("line", { x1: x, x2: x, y1: box.top + plotH, y2: box.top + plotH + 5, class: "rh-axis-line" }),
@@ -1371,8 +1599,11 @@
         gaps.forEach(item => {
             const rect = svgEl("rect", { class: "rh-gap", x: item.left, y: box.top, width: Math.max(1, item.width), height: plotH,
                 fill: `url(#${ids.hatch})`, "data-line": item.view.id });
-            chart.append(titled(rect, `${item.view.title}: ${item.gap.label} `
-                + `(${item.gap.trailing ? `since ${fmtDate(item.gap.start)}` : periodText(item.gap.start, item.gap.end, range.today)})`));
+            const line = textOf(item.view.title);
+            chart.append(titled(rect, item.gap.trailing
+                ? t("{line}: {gap} (since {date})", { line, gap: item.gap.label, date: fmtDate(item.gap.start) })
+                : t("{line}: {gap} ({period})", { line, gap: item.gap.label,
+                    period: periodText(item.gap.start, item.gap.end, range.today) })));
             gapLabel(chart, item.gap.label, item.left, item.width, box.top, plotH);
         });
         const zero = yOf(0);
@@ -1384,17 +1615,18 @@
             const x = xOf(tomorrow);
             const group = svgEl("g", { class: "rh-today" });
             group.append(svgEl("line", { x1: x, x2: x, y1: box.top, y2: box.top + plotH }),
-                svgEl("text", { x: x - 4, y: box.top + plotH - 6, "text-anchor": "end" }, "today"));
+                svgEl("text", { x: x - 4, y: box.top + plotH - 6, "text-anchor": "end" }, t("today")));
             chart.append(group);
         }
         const clipped = [...new Set(bars.filter(bar => bar.period.start < range.start).map(bar => bar.period.start))].sort();
         if (clipped.length) {
             chart.append(svgEl("text", { class: "rh-clip-label", x: box.left + 4, y: box.top + 12 }, clipped.length === 1
-                ? `\u2190 from ${fmtDate(clipped[0])}` : `\u2190 earlier starts from ${fmtDate(clipped[0])}: see the table`));
+                ? t("\u2190 from {date}", { date: fmtDate(clipped[0]) })
+                : t("\u2190 earlier starts from {date}: see the table", { date: fmtDate(clipped[0]) })));
         }
         if (visible.length === 1 && unchanged(visible[0], range)) {
             chart.append(svgEl("text", { class: "rh-chart-label", x: box.left + plotW / 2, y: box.top + 30, "text-anchor": "middle" },
-                "unchanged since we started collecting"));
+                t("unchanged since we started collecting")));
         }
         return chart;
     }
@@ -1419,11 +1651,16 @@
     }
 
     function quarterBarTitle(spec, bar) {
-        const parts = [`${bar.line.label}, ${quarterLabel(bar.quarter)}: ${spec.format(bar.point.value)}`];
-        if (state.pct) parts.push(`${pctText(bar.value)} since the first quarter shown`);
-        if (bar.point.inProgress) parts.push("quarter in progress: the latest recorded value");
-        if (bar.point.recordingGap) parts.push("recording gap: an unrecorded refresh may have changed it before the quarter ended");
+        const parts = [t("{line}, {quarter}: {value}", { line: bar.line.label, quarter: quarterLabel(bar.quarter),
+            value: spec.format(bar.point.value) })];
+        if (state.pct) parts.push(t("{pct} since the first quarter shown", { pct: pctText(bar.value) }));
+        if (bar.point.inProgress) parts.push(t("quarter in progress: the latest recorded value"));
+        if (bar.point.recordingGap) parts.push(t("recording gap: an unrecorded refresh may have changed it before the quarter ended"));
         return parts.join("; ");
+    }
+
+    function reasonsText(reasons) {
+        return reasons.map(textOf).join("; ");
     }
 
     // Decision 50: equal quarterly slots, the lines side by side in each. A "method changed" break (decision 80) is a
@@ -1452,7 +1689,8 @@
         const holes = [];
         quarterSlots.forEach(slot => {
             if (spec.missing.has(slot.quarter)) {
-                holes.push({ left: slot.left, width: slot.width, title: `${quarterLabel(slot.quarter)}: not available (${spec.missingReason})` });
+                holes.push({ left: slot.left, width: slot.width, title: t("{quarter}: not available ({reason})",
+                    { quarter: quarterLabel(slot.quarter), reason: spec.missingReason }) });
                 return;
             }
             const pad = slot.width * 0.12;
@@ -1463,7 +1701,8 @@
                 const left = slot.left + pad + (k * inner) / count;
                 const width = inner / count;
                 if (!isNum(point.value)) {
-                    holes.push({ left, width, title: `${line.label}, ${quarterLabel(slot.quarter)}: not available (never shown as zero)` });
+                    holes.push({ left, width, title: t("{line}, {quarter}: not available (never shown as zero)",
+                        { line: line.label, quarter: quarterLabel(slot.quarter) }) });
                     return;
                 }
                 const amount = spec.toShown(point.value);
@@ -1473,19 +1712,26 @@
         });
         const { scale, yOf } = yScale(bars.map(bar => bar.value), box);
         const { defs, ids } = patternDefs();
-        const title = state.pct ? "% change since the first quarter shown" : spec.axisTitle;
-        const chart = chartSvg(box, `Quarterly bar chart in ${title}: ${plural(visible.length, "line", "lines")} from `
-            + `${quarterLabel(quarters[0])} to ${quarterLabel(quarters[quarters.length - 1])}. The table below lists every quarter.`);
+        const span = { first: quarterLabel(quarters[0]), last: quarterLabel(quarters[quarters.length - 1]) };
+        const chart = chartSvg(box, state.pct
+            ? tp("Quarterly bar chart in % change since the first quarter shown: {n} line from {first} to {last}. The table "
+                + "below lists every quarter.", "Quarterly bar chart in % change since the first quarter shown: {n} lines from "
+                + "{first} to {last}. The table below lists every quarter.", visible.length, span)
+            : tp("Quarterly bar chart in {unit}: {n} line from {first} to {last}. The table below lists every quarter.",
+                "Quarterly bar chart in {unit}: {n} lines from {first} to {last}. The table below lists every quarter.",
+                visible.length, { unit: spec.axisTitle, ...span }));
         chart.append(defs);
-        yAxis(chart, box, scale, yOf, state.pct ? "pct" : spec.tickKind, title);
+        yAxis(chart, box, scale, yOf, state.pct ? "pct" : spec.tickKind,
+            state.pct ? t("% change since the first quarter shown") : spec.axisTitle);
         const unit = plotW / total;
         const firstYear = quarterSlots.findIndex(slot => slot.quarter.endsWith("Q1"));
         quarterSlots.forEach((slot, index) => {
             const year = slot.quarter.slice(0, 4);
             const number = slot.quarter.slice(5);
             if (unit >= 46) {
-                chart.append(svgEl("text", { class: "rh-tick", x: slot.left + slot.width / 2, y: bottom + 16, "text-anchor": "middle" }, `Q${number}`),
-                    svgEl("text", { class: "rh-tick", x: slot.left + slot.width / 2, y: bottom + 30, "text-anchor": "middle" }, year));
+                chart.append(svgEl("text", { class: "rh-tick", x: slot.left + slot.width / 2, y: bottom + 16, "text-anchor": "middle" },
+                    t("Q{quarter}", { quarter: number })),
+                svgEl("text", { class: "rh-tick", x: slot.left + slot.width / 2, y: bottom + 30, "text-anchor": "middle" }, year));
             } else if (number === "1" || (index === 0 && (firstYear < 0 || firstYear >= 3))) {
                 chart.append(svgEl("line", { class: "rh-axis-line", x1: slot.left, x2: slot.left, y1: bottom, y2: bottom + 5 }));
                 if (unit * 4 >= 34 || Number(year) % 2 === 0 || index === 0) {
@@ -1497,17 +1743,19 @@
             const reasons = spec.breaks.get(slot.quarter) || [];
             const rect = svgEl("rect", { class: "rh-gap rh-break", x: slot.left, y: box.top, width: slot.width, height: plotH,
                 fill: `url(#${ids.hatch})`, "data-quarter": slot.quarter });
-            chart.append(titled(rect, `Method changed before ${quarterLabel(slot.quarter)}${reasons.length ? `: ${reasons.join("; ")}` : ""}`));
+            chart.append(titled(rect, reasons.length
+                ? t("Method changed before {quarter}: {reasons}", { quarter: quarterLabel(slot.quarter), reasons: reasonsText(reasons) })
+                : t("Method changed before {quarter}", { quarter: quarterLabel(slot.quarter) })));
             const x = slot.left + slot.width / 2 + 4;
             const y = box.top + plotH / 2;
             chart.append(svgEl("text", { class: "rh-gap-label", x, y, "text-anchor": "middle", transform: `rotate(-90 ${x} ${y})` },
-                "method changed"));
+                t("method changed")));
         });
         holes.forEach(hole => {
             const rect = svgEl("rect", { class: "rh-gap", x: hole.left, y: box.top, width: Math.max(1, hole.width), height: plotH,
                 fill: `url(#${ids.hatch})` });
             chart.append(titled(rect, hole.title));
-            gapLabel(chart, "not available", hole.left, hole.width, box.top, plotH);
+            gapLabel(chart, t("not available"), hole.left, hole.width, box.top, plotH);
         });
         const zero = yOf(0);
         bars.forEach(bar => {
@@ -1529,12 +1777,12 @@
             if (bar.point.inProgress) chart.append(svgEl("rect", { class: "rh-overlay", x, y, width, height, fill: `url(#${ids.stripe})` }));
             if (bar.point.recordingGap) {
                 const marker = svgEl("circle", { class: "rh-revised", cx: x + width / 2, cy: Math.min(top, zero) - 4, r: 3 });
-                chart.append(titled(marker, "Recording gap: an unrecorded refresh may have changed this value before the quarter ended"));
+                chart.append(titled(marker, t("Recording gap: an unrecorded refresh may have changed this value before the quarter ended")));
             }
         });
         chart.append(svgEl("line", { x1: box.left, x2: box.width - box.right, y1: zero, y2: zero, class: "rh-zero" }));
         quarterSlots.filter(slot => bars.some(bar => bar.quarter === slot.quarter && bar.point.inProgress)).forEach(slot => {
-            const text = slot.width >= 118 ? "quarter in progress" : slot.width >= 70 ? "in progress" : "";
+            const text = slot.width >= 118 ? t("quarter in progress") : slot.width >= 70 ? t("in progress") : "";
             if (text) {
                 chart.append(svgEl("text", { class: "rh-chart-label", x: slot.left + slot.width / 2, y: box.top + 12, "text-anchor": "middle" }, text));
             }
@@ -1556,27 +1804,32 @@
         const ontario = region === "ON";
         return {
             family: "market", key: region, province: region, fuel: "electricity",
-            title: ontario ? "Ontario electricity market: quarterly energy, Class B Global Adjustment and total"
-                : "Alberta electricity market: quarterly pool energy",
-            subtitle: `${PROVINCE_NAMES[region]} \u00b7 all stored history, ${quarterLabel(quarters[0])} to `
-                + `${quarterLabel(quarters[quarters.length - 1])} \u00b7 \u00a2/kWh (stored in $/kWh)`,
+            title: ontario ? t("Ontario electricity market: quarterly energy, Class B Global Adjustment and total")
+                : t("Alberta electricity market: quarterly pool energy"),
+            subtitle: joined([provinceName(region), t("all stored history, {first} to {last}",
+                { first: quarterLabel(quarters[0]), last: quarterLabel(quarters[quarters.length - 1]) }),
+            t("\u00a2/kWh (stored in $/kWh)")], " \u00b7 "),
             explain: ontario
-                ? "Each bar is a quarter's average of the stored monthly market history, each month weighted by its hours; a "
+                ? t("Each bar is a quarter's average of the stored monthly market history, each month weighted by its hours; a "
                     + "quarter appears only when all three of its months are complete (decision 50). Energy is the legacy HOEP "
                     + "until April 2025, then the Ontario Price; Class B GA is the actual monthly rate; the total is the "
-                    + "published energy + Class B GA, never added here. For comparison only: not a tariff, a bill or a forecast."
-                : "Each bar is a quarter's average of the stored monthly AESO pool price, each month weighted by its observed "
+                    + "published energy + Class B GA, never added here. For comparison only: not a tariff, a bill or a forecast.")
+                : t("Each bar is a quarter's average of the stored monthly AESO pool price, each month weighted by its observed "
                     + "hours; a quarter appears only when all three of its months are complete (decision 50). Wholesale pool "
                     + "energy only: no delivery, retailer fees, losses or taxes, and no Ontario Global Adjustment. For "
-                    + "comparison only: not a tariff, a bill or a forecast.",
-            caption: "Quarterly averages in \u00a2/kWh (stored in $/kWh)",
-            extraNotes: [file.weighting, file.source ? `Source: ${file.source}` : ""].filter(item => typeof item === "string" && item),
+                    + "comparison only: not a tariff, a bill or a forecast."),
+            caption: t("Quarterly averages in \u00a2/kWh (stored in $/kWh)"),
+            legendLabel: t("Quarterly averages in \u00a2/kWh (stored in $/kWh): switch each line on or off"),
+            // The file's weighting sentence is a display text (dataText); its source is a repository path.
+            extraNotes: [typeof file.weighting === "string" && file.weighting ? srcData(file, "weighting") : "",
+                file.source ? phrase(t("Source: {source}"), { source: src(file.source) }) : ""].filter(item => textOf(item)),
             quarters, byQuarter, breaks: new Map(),
             missing: new Set(quarters.filter(quarter => !byQuarter.has(quarter))),
-            missingReason: "a month of this quarter is not complete in the stored history; never filled",
+            missingReason: t("a month of this quarter is not complete in the stored history; never filled"),
             lines: measures.map(measure => ({
                 id: measure, colour: MARKET_COLOURS[measure],
-                label: !ontario && measure === "energy" ? "Pool energy" : MARKET_LABELS[measure],
+                label: !ontario && measure === "energy" ? t("Pool energy") : MARKET_LABELS[measure],
+                csvLabel: !ontario && measure === "energy" ? CSV_LABELS.pool : CSV_LABELS[measure],
                 points: new Map(known.map(quarter => [quarter, { value: byQuarter.get(quarter)[measure] }])),
             })),
             toShown: value => clean(value * 100),
@@ -1596,48 +1849,55 @@
             points.set(point.quarter, {
                 value: available ? point[tax] : null, inProgress: point.in_progress === true,
                 recordingGap: point.recording_gap === true, recordedAt: isoDay(point.recorded_at),
-                breakReasons: broken ? list(broken.reasons).filter(reason => typeof reason === "string") : null,
+                // The reasons are pipeline texts (model monitoring): "reasons_fr" when it writes French ones.
+                breakReasons: broken ? srcList(broken, "reasons") : null,
             });
         });
-        return { id, label, colour, outline, points };
+        return { id, label, csvLabel: CSV_LABELS[id], colour, outline, points };
     }
 
     function modelSpec(entry, level) {
         const tax = state.model.tax === "before" ? "without_tax" : "with_tax";
         const hue = HUES[entry.key.province] ?? 210;
         const lines = [];
-        if (level.series.base) lines.push(modelLine("base", "Model cost (median)", `hsl(${hue}, 60%, 38%)`, level.series.base, tax, false));
+        if (level.series.base) {
+            lines.push(modelLine("base", t("Model cost (median)"), `hsl(${hue}, 60%, 38%)`, level.series.base, tax, false));
+        }
         // Decision 55: an observed market benchmark is its own series, labelled "market benchmark".
         if (level.series.benchmark) {
-            lines.push(modelLine("benchmark", "Market benchmark", `hsl(${(hue + 40) % 360}, 45%, 60%)`, level.series.benchmark, tax, true));
+            lines.push(modelLine("benchmark", t("Market benchmark"), `hsl(${(hue + 40) % 360}, 45%, 60%)`, level.series.benchmark,
+                tax, true));
         }
         const known = [...new Set(lines.flatMap(line => [...line.points.keys()]))].sort();
         const breaks = new Map();
         lines.forEach(line => line.points.forEach((point, quarter) => {
             if (!point.breakReasons) return;
             const reasons = breaks.get(quarter) || [];
-            (point.breakReasons.length ? point.breakReasons : ["no detail recorded"]).forEach(reason => {
-                const text = lines.length > 1 ? `${line.label}: ${reason}` : reason;
-                if (!reasons.includes(text)) reasons.push(text);
+            (point.breakReasons.length ? point.breakReasons : [t("no detail recorded")]).forEach(reason => {
+                const text = lines.length > 1 ? colon(line.label, reason) : reason;
+                if (!reasons.some(item => textOf(item) === textOf(text))) reasons.push(text);
             });
             breaks.set(quarter, reasons);
         }));
+        const before = state.model.tax === "before";
         return {
             family: "model", key: entry.id, province: entry.key.province, fuel: entry.key.fuel,
-            title: `${entry.label}: ${level.label}`,
-            subtitle: [state.model.tax === "before" ? "Before tax and rebates" : "With tax and rebates", "CAD a month",
-                `recorded since ${fmtDate(MODEL_TRACKING_START)}`].join(" \u00b7 "),
-            explain: "A quarter shows the published model cost in effect at its end (its last recorded refresh); the current "
+            title: colon(entry.labelText, level.label),
+            subtitle: joined([before ? t("Before tax and rebates") : t("With tax and rebates"), t("CAD a month"),
+                t("recorded since {date}", { date: fmtDate(MODEL_TRACKING_START) })], " \u00b7 "),
+            explain: t("A quarter shows the published model cost in effect at its end (its last recorded refresh); the current "
                 + "quarter shows the latest recorded value, labelled \u201cquarter in progress\u201d (decision 50). Representative "
                 + "models are comparison aids, not bills: the median monthly cost across utilities at this example usage, "
                 + "never recalculated here. Since method 7S-2 (November 25, 2026) the Ontario and Alberta 50-499 kW and "
                 + "500-4,999 kW model costs include estimated market energy; the market benchmark line prices the same use "
-                + "in every hour.",
-            caption: `Monthly cost in CAD, ${state.model.tax === "before" ? "before tax and rebates" : "with tax and rebates"}`,
+                + "in every hour."),
+            caption: before ? t("Monthly cost in CAD, before tax and rebates") : t("Monthly cost in CAD, with tax and rebates"),
+            legendLabel: before ? t("Monthly cost in CAD, before tax and rebates: switch each line on or off")
+                : t("Monthly cost in CAD, with tax and rebates: switch each line on or off"),
             extraNotes: [], quarters: known.length ? quarterRange(known[0], known[known.length - 1]) : [], breaks,
             missing: new Set(), missingReason: "", lines,
             toShown: value => clean(value), format: value => MONEY.format(value),
-            axisTitle: "$ a month", tickKind: "dollar", unitStored: "CAD a month", unitShown: "CAD a month", rangeable: true,
+            axisTitle: t("$ a month"), tickKind: "dollar", unitStored: "CAD a month", unitShown: "CAD a month", rangeable: true,
             csvName: `rate-history-model-${slug(entry.id)}-${slug(level.id)}-${state.model.tax}`,
         };
     }
@@ -1668,8 +1928,8 @@
         title.id = "rh-chart-title";
         title.tabIndex = -1;
         nodes.push(title);
-        if (spec.subtitle) nodes.push(el("p", "section-desc rh-subtitle", spec.subtitle));
-        if (spec.note) nodes.push(el("p", "rh-series-note", spec.note));
+        if (textOf(spec.subtitle)) nodes.push(el("p", "section-desc rh-subtitle", spec.subtitle));
+        if (textOf(spec.note)) nodes.push(el("p", "rh-series-note", spec.note));
         return nodes;
     }
 
@@ -1678,8 +1938,9 @@
         if (range.older) {
             const group = el("div", "rh-range");
             group.setAttribute("role", "group");
-            group.setAttribute("aria-label", "Chart range");
-            [["since", `Since ${fmtDate(COLLECTION_START)}`], ["1y", "1Y"], ["5y", "5Y"], ["all", "All"]].forEach(([value, text]) => {
+            group.setAttribute("aria-label", t("Chart range"));
+            [["since", t("Since {date}", { date: fmtDate(COLLECTION_START) })], ["1y", t("1Y")], ["5y", t("5Y")],
+                ["all", t("All")]].forEach(([value, text]) => {
                 const option = button(text, "rh-range-btn", () => {
                     state.range = value;
                     redraw();
@@ -1701,18 +1962,19 @@
             state.pct = input.checked;
             redraw();
         });
-        label.append(input, ` % change since the first ${range.quarterly ? "quarter" : "period"} shown`);
-        const download = button("Download CSV", "btn-secondary rh-csv", onDownload);
+        label.append(input, ` ${range.quarterly ? t("% change since the first quarter shown") : t("% change since the first period shown")}`);
+        const download = button(t("Download CSV"), "btn-secondary rh-csv", onDownload);
         download.dataset.rhFocus = "csv";
         bar.append(label, download);
         return bar;
     }
 
-    // Decision 49: each line can be switched on or off from the legend.
-    function legend(lines, caption) {
+    // Decision 49: each line can be switched on or off from the legend. label names the group ("...: switch each line
+    // on or off").
+    function legend(lines, label) {
         const wrap = el("div", "rh-legend");
         wrap.setAttribute("role", "group");
-        wrap.setAttribute("aria-label", `${caption}: switch each line on or off`);
+        wrap.setAttribute("aria-label", label);
         lines.forEach(view => {
             const toggle = button(null, "rh-legend-btn", () => {
                 if (state.hidden.has(view.id)) state.hidden.delete(view.id);
@@ -1722,7 +1984,10 @@
             toggle.setAttribute("aria-pressed", String(!state.hidden.has(view.id)));
             toggle.dataset.line = view.id;
             toggle.dataset.rhFocus = `legend:${view.id}`;
-            toggle.title = view.title || view.label;
+            const title = view.title || view.label;
+            toggle.title = textOf(title);
+            // A line named only by source text (a charge name) is pronounced in English, its title included.
+            if (isSource(title)) markSource(toggle);
             const swatch = el("span", view.compare || view.outline ? "rh-swatch rh-swatch-outline" : "rh-swatch");
             swatch.style.background = view.colour;
             swatch.setAttribute("aria-hidden", "true");
@@ -1743,25 +2008,27 @@
 
     function eventsBlock(events) {
         if (!data.events.ok) {
-            return notice(data.events.missing ? "Event markers are not available yet."
-                : "Event markers are not available: the reviewed list could not be read. The prices are not affected.");
+            return notice(data.events.missing ? t("Event markers are not available yet.")
+                : t("Event markers are not available: the reviewed list could not be read. The prices are not affected."));
         }
         if (!events.length) return null;
         const wrap = el("div", "rh-events");
-        wrap.append(el("h4", null, "Regulator and government decisions marked on the chart"));
+        wrap.append(el("h4", null, t("Regulator and government decisions marked on the chart")));
         const items = el("ol", "rh-event-list");
         events.forEach((event, index) => {
             const item = el("li");
             item.dataset.event = event.id;
-            item.append(el("span", "rh-event-num", String(index + 1)), " ", el("strong", null, `${fmtDate(event.date)}: ${event.label}.`));
-            if (event.detail) item.append(` ${event.detail}`);
+            item.append(el("span", "rh-event-num", String(index + 1)), " ",
+                el("strong", null, phrase(t("{date}: {label}.", { date: fmtDate(event.date) }), { label: event.label })));
+            if (textOf(event.detail)) item.append(" ", ...nodesFor(event.detail));
             if (event.sources.length) {
                 const sources = el("span", "rh-event-sources");
-                sources.append(event.sources.length > 1 ? " Sources: " : " Source: ");
+                sources.append(` ${event.sources.length > 1 ? t("Sources:") : t("Source:")} `);
                 event.sources.forEach((source, position) => {
                     if (position) sources.append("; ");
                     sources.append(link(source.url, source.label));
-                    if (source.quote) sources.append(` (\u201c${source.quote}\u201d)`);
+                    // The checked quote stays in the source's words; the quotation marks follow the page language.
+                    if (textOf(source.quote)) sources.append(" ", ...nodesFor(phrase(t("(\u201c{quote}\u201d)"), { quote: source.quote })));
                 });
                 item.append(sources);
             }
@@ -1772,14 +2039,14 @@
     }
 
     function explainPrice(spec, panels) {
-        const parts = ["Each bar is one published price period, as wide as the period lasts and starting at its effective date; "
-            + "the table gives the date the project first collected it. Price lines sit side by side and are never added "
-            + "together; switch them on or off in each legend."];
+        const parts = [t("Each bar is one published price period, as wide as the period lasts and starting at its effective "
+            + "date; the table gives the date the project first collected it. Price lines sit side by side and are never added "
+            + "together; switch them on or off in each legend.")];
         if (spec.family === "regulated") {
-            parts.push("Each series is shown once, from every live tariff that carries it. Where stored values differ between "
-                + "tariffs, each value is drawn with the number of tariffs carrying it (\u00d7N); none is picked.");
+            parts.push(t("Each series is shown once, from every live tariff that carries it. Where stored values differ between "
+                + "tariffs, each value is drawn with the number of tariffs carrying it (\u00d7N); none is picked."));
         }
-        if (panels.length > 1) parts.push("Prices in different units have separate panels and are never converted.");
+        if (panels.length > 1) parts.push(t("Prices in different units have separate panels and are never converted."));
         return parts.join(" ");
     }
 
@@ -1787,39 +2054,52 @@
         const nodes = [];
         const visible = views.filter(view => !state.hidden.has(view.id));
         const first = visible.flatMap(view => view.periods.map(period => period.firstCollected)).filter(Boolean).sort()[0];
-        if (first && spec.family === "tariff") nodes.push(el("p", "rh-note", `The project first collected this tariff on ${fmtDate(first)}.`));
+        if (first && spec.family === "tariff") {
+            nodes.push(el("p", "rh-note", t("The project first collected this tariff on {date}.", { date: fmtDate(first) })));
+        }
         const steady = visible.filter(view => !view.compare && unchanged(view, range));
         const own = visible.filter(view => !view.compare);
         if (steady.length && steady.length === own.length) {
-            nodes.push(el("p", "rh-note rh-unchanged", own.length === 1 ? "Unchanged since we started collecting."
-                : "Every price line shown is unchanged since we started collecting."));
+            nodes.push(el("p", "rh-note rh-unchanged", own.length === 1 ? t("Unchanged since we started collecting.")
+                : t("Every price line shown is unchanged since we started collecting.")));
         } else if (steady.length) {
             nodes.push(el("p", "rh-note rh-unchanged", steady.length <= 4
-                ? `Unchanged since we started collecting: ${steady.map(view => view.label).join("; ")}.`
-                : `${steady.length} of ${own.length} price lines are unchanged since we started collecting.`));
+                ? phrase(t("Unchanged since we started collecting: {lines}."),
+                    { lines: joined(steady.map(view => view.label), "; ") })
+                : t("{count} of {total} price lines are unchanged since we started collecting.",
+                    { count: COUNT.format(steady.length), total: COUNT.format(own.length) })));
         }
         if (visible.some(view => view.periods.some(period => period.start < range.start && drawEnd(period, range) > range.start))) {
-            nodes.push(el("p", "rh-note", `Bars at the left edge started before ${fmtDate(range.start)} and are clipped there; `
-                + "each start date is in the table."));
+            nodes.push(el("p", "rh-note", t("Bars at the left edge started before {date} and are clipped there; each start date "
+                + "is in the table.", { date: fmtDate(range.start) })));
         }
-        const gaps = visible.flatMap(view => lineGaps(view, range).filter(gap => gap.trailing)
-            .map(gap => `${view.title}: no current price stored since ${fmtDate(gap.start)} (the last stored price ended `
-                + `${fmtDate(addDays(gap.start, -1))}${gap.reason === "dropped" ? " when a newer version of the tariff left it out"
-                    : gap.reason === "tariff_end" ? " with its tariff version" : ""}).`));
-        if (gaps.length) nodes.push(noteList("No current price stored (left as a gap, never extended)", gaps, "rh-gaps"));
+        const gaps = visible.flatMap(view => lineGaps(view, range).filter(gap => gap.trailing).map(gap => {
+            const dates = { date: fmtDate(gap.start), ended: fmtDate(addDays(gap.start, -1)) };
+            return phrase(gap.reason === "dropped"
+                ? t("{line}: no current price stored since {date} (the last stored price ended {ended} when a newer version of "
+                    + "the tariff left it out).", dates)
+                : gap.reason === "tariff_end"
+                    ? t("{line}: no current price stored since {date} (the last stored price ended {ended} with its tariff "
+                        + "version).", dates)
+                    : t("{line}: no current price stored since {date} (the last stored price ended {ended}).", dates),
+            { line: view.title });
+        }));
+        if (gaps.length) nodes.push(noteList(t("No current price stored (left as a gap, never extended)"), gaps, "rh-gaps"));
         const splits = visible.flatMap(view => view.periods.filter(period => period.values.filter(item => isNum(item.value)).length > 1)
-            .map(period => `${view.title} from ${fmtDate(period.start)}: ${period.values.filter(item => isNum(item.value))
-                .map(item => `${valueText(item.value, view.info)} at ${plural(item.count, "tariff", "tariffs")}`).join("; ")}.`));
-        if (splits.length) nodes.push(noteList("Stored values differ between tariffs (each is shown; none is picked)", splits, "rh-splits"));
+            .map(period => phrase(t("{line} from {date}: {values}.", { date: fmtDate(period.start),
+                values: period.values.filter(item => isNum(item.value)).map(item => tp("{value} at {n} tariff",
+                    "{value} at {n} tariffs", item.count, { value: valueText(item.value, view.info) })).join("; ") }),
+            { line: view.title })));
+        if (splits.length) nodes.push(noteList(t("Stored values differ between tariffs (each is shown; none is picked)"), splits, "rh-splits"));
         const market = spec.variable.filter(line => line.marketReference);
         const unpublished = spec.variable.filter(line => !line.marketReference);
         if (market.length) {
-            const wrap = noteList("Market-following prices (Variable, not drawn)",
-                market.map(line => `${line.label}: follows ${line.marketReference}.`), "rh-variable");
+            const wrap = noteList(t("Market-following prices (Variable, not drawn)"), market.map(line => phrase(
+                t("{line}: follows {reference}."), { line: lineLabel(line), reference: src(line.marketReference) })), "rh-variable");
             const region = spec.province === "AB" ? "AB" : "ON";
-            wrap.append(button(spec.province === "ON" || spec.province === "AB"
-                ? `See the ${PROVINCE_NAMES[region]} market history in the Market sub-tab`
-                : "See the Market sub-tab (Ontario and Alberta market history)", "btn-secondary rh-market-link", () => {
+            wrap.append(button(spec.province === "ON" ? t("See the Ontario market history in the Market sub-tab")
+                : spec.province === "AB" ? t("See the Alberta market history in the Market sub-tab")
+                    : t("See the Market sub-tab (Ontario and Alberta market history)"), "btn-secondary rh-market-link", () => {
                 state.notice = "";
                 state.family = "market";
                 state.market.region = region;
@@ -1829,16 +2109,24 @@
             nodes.push(wrap);
         }
         if (unpublished.length) {
-            nodes.push(noteList("Prices with no published value (not drawn)", unpublished.map(line => `${line.label}.`), "rh-variable"));
+            nodes.push(noteList(t("Prices with no published value (not drawn)"),
+                unpublished.map(line => phrase("{line}.", { line: lineLabel(line) })), "rh-variable"));
         }
         if (spec.repeated.length) {
-            nodes.push(noteList("Not charted", spec.repeated.map(item => `${item.tariff ? `${item.tariff.utility}, ${item.tariff.name}: ` : ""}`
-                + `${item.name} (${item.unit.display}). Not charted: ${item.count} prices share this description in the same tariff `
-                + "version; see the tariff details in the Rate Browser."), "rh-repeated"));
+            nodes.push(noteList(t("Not charted"), spec.repeated.map(item => {
+                const parts = { line: item.name, unit: unitText(item.unit) };
+                const count = { count: COUNT.format(item.count) };
+                return item.tariff
+                    ? phrase(t("{utility}, {tariff}: {line} ({unit}). Not charted: {count} prices share this description in the "
+                        + "same tariff version; see the tariff details in the Rate Browser.", count),
+                    { ...parts, utility: src(item.tariff.utility), tariff: src(item.tariff.name) })
+                    : phrase(t("{line} ({unit}). Not charted: {count} prices share this description in the same tariff version; "
+                        + "see the tariff details in the Rate Browser.", count), parts);
+            }), "rh-repeated"));
         }
         if (!data.revisions.ok) {
-            nodes.push(el("p", "rh-note rh-revisions-note", data.revisions.missing ? "Revision notes are not available yet."
-                : "Revision notes could not be read; the prices shown are not affected."));
+            nodes.push(el("p", "rh-note rh-revisions-note", data.revisions.missing ? t("Revision notes are not available yet.")
+                : t("Revision notes could not be read; the prices shown are not affected.")));
         }
         const block = eventsBlock(events);
         if (block) nodes.push(block);
@@ -1855,7 +2143,8 @@
         details.addEventListener("toggle", () => {
             state.compareOpen = details.open;
         });
-        const summary = el("summary", null, `Compare with\u2026 (up to ${MAX_COMPARE} lines from other utilities or provinces, same unit only)`);
+        const summary = el("summary", null, t("Compare with\u2026 (up to {count} lines from other utilities or provinces, same unit only)",
+            { count: MAX_COMPARE }));
         summary.addEventListener("click", () => {
             state.compareOpen = !details.open;
         });
@@ -1873,7 +2162,7 @@
                     state.hidden.delete(view.id);
                     redraw();
                 });
-                remove.setAttribute("aria-label", `Remove ${view.title}`);
+                remove.setAttribute("aria-label", t("Remove {line}", { line: textOf(view.title) }));
                 chip.append(swatch, el("span", null, view.title), remove);
                 chips.append(chip);
             });
@@ -1881,7 +2170,7 @@
         }
         const units = new Set(spec.lines.map(view => view.info.display));
         if (!units.size) {
-            details.append(el("p", "rh-hint", "This chart has no drawn price line to compare with."));
+            details.append(el("p", "rh-hint", t("This chart has no drawn price line to compare with.")));
             return details;
         }
         const index = data.index;
@@ -1894,13 +2183,13 @@
         if (!candidates.some(line => line.key === pick.line)) pick.line = candidates.length ? candidates[0].key : "";
         const controls = el("div", "rh-controls");
         const pickers = [
-            ["rh-cmp-province", "Province", () => Object.assign(pick, { province: byId("rh-cmp-province").value, utility: "", tariff: "", line: "" })],
-            ["rh-cmp-utility", "Utility", () => {
+            ["rh-cmp-province", t("Province"), () => Object.assign(pick, { province: byId("rh-cmp-province").value, utility: "", tariff: "", line: "" })],
+            ["rh-cmp-utility", t("Utility"), () => {
                 const entry = index.utilities.get(pick.province + SEP + byId("rh-cmp-utility").value);
                 Object.assign(pick, { utility: byId("rh-cmp-utility").value, tariff: entry ? entry.tariffs[0].key : "", line: "" });
             }],
-            ["rh-cmp-tariff", "Tariff", () => Object.assign(pick, { tariff: byId("rh-cmp-tariff").value, line: "" })],
-            ["rh-cmp-line", "Price line", () => Object.assign(pick, { line: byId("rh-cmp-line").value })],
+            ["rh-cmp-tariff", t("Tariff"), () => Object.assign(pick, { tariff: byId("rh-cmp-tariff").value, line: "" })],
+            ["rh-cmp-line", t("Price line"), () => Object.assign(pick, { line: byId("rh-cmp-line").value })],
         ].map(([id, text, change]) => {
             const group = selectGroup(id, text, () => {
                 change();
@@ -1910,19 +2199,20 @@
             controls.append(group);
             return group.querySelector("select");
         });
-        fillSelect(pickers[0], [["", "Choose a province"], ...index.provinces.map(code => [code, PROVINCE_NAMES[code] || code])], pick.province);
+        fillSelect(pickers[0], [["", t("Choose a province")], ...index.provinces.map(code => [code, provinceName(code)])], pick.province);
         const utilities = [...index.utilities.values()].filter(entry => entry.province === pick.province)
             .sort((a, b) => collator.compare(a.utility, b.utility));
-        fillSelect(pickers[1], [["", pick.province ? "Choose a utility" : "Choose a province first"],
-            ...utilities.map(entry => [entry.utility, entry.utility])], pick.utility);
+        fillSelect(pickers[1], [["", pick.province ? t("Choose a utility") : t("Choose a province first")],
+            ...utilities.map(entry => [entry.utility, src(entry.utility)])], pick.utility);
         const entry = index.utilities.get(pick.province + SEP + pick.utility);
-        fillSelect(pickers[2], entry ? entry.tariffs.map(item => [item.key, item.name]) : [["", "Choose a utility first"]], pick.tariff);
-        fillSelect(pickers[3], candidates.length ? candidates.map(line => [line.key, `${line.label} (${line.unit.display})`])
-            : [["", tariff ? "No price line in the same unit" : "Choose a tariff first"]], pick.line);
+        fillSelect(pickers[2], entry ? entry.tariffs.map(item => [item.key, src(item.name)]) : [["", t("Choose a utility first")]],
+            pick.tariff);
+        fillSelect(pickers[3], candidates.length ? candidates.map(line => [line.key, lineOption(line)])
+            : [["", tariff ? t("No price line in the same unit") : t("Choose a tariff first")]], pick.line);
         pickers[1].disabled = !pick.province;
         pickers[2].disabled = !entry;
         pickers[3].disabled = !candidates.length;
-        const add = button("Add line", "btn-secondary rh-cmp-add", () => {
+        const add = button(t("Add line"), "btn-secondary rh-cmp-add", () => {
             if (!tariff || !pick.line || state.compare.length >= MAX_COMPARE) return;
             state.compare.push({ tariff: tariff.key, line: pick.line });
             pick.line = "";
@@ -1931,8 +2221,8 @@
         add.dataset.rhFocus = "compare-add";
         add.disabled = !pick.line || state.compare.length >= MAX_COMPARE;
         details.append(controls, add, el("p", "rh-hint", state.compare.length >= MAX_COMPARE
-            ? `${MAX_COMPARE} comparison lines are shown, the most allowed; remove one to add another.`
-            : `Only price lines in ${[...units].join(" or ")} can be added; units are never converted.`));
+            ? t("{count} comparison lines are shown, the most allowed; remove one to add another.", { count: MAX_COMPARE })
+            : t("Only price lines in {units} can be added; units are never converted.", { units: orList([...units]) })));
         return details;
     }
 
@@ -1940,24 +2230,30 @@
 
     function changeCell(before, after, info) {
         if (!isNum(before) || !isNum(after)) return "";
-        if (sameValue(before, after)) return "no change";
+        if (sameValue(before, after)) return t("no change");
         const delta = after - before;
-        return `${delta > 0 ? "+" : "-"}${valueText(Math.abs(delta), info)} (${pctText(pctChange(after, before))})`;
+        return phrase("{sign}{value} ({pct})", { sign: delta > 0 ? "+" : "-", value: valueRich(Math.abs(delta), info),
+            pct: pctText(pctChange(after, before)) });
     }
 
     function periodNotes(view, period, range) {
         const notes = [];
-        if (period.firstCollected) notes.push(`first collected ${fmtDate(period.firstCollected)}`);
-        if (period.start < range.start) notes.push(`starts before the chart's range (${fmtDate(range.start)})`);
-        if (period.start > range.today) notes.push(`future price, from ${fmtDate(period.start)}`);
+        if (period.firstCollected) notes.push(t("first collected {date}", { date: fmtDate(period.firstCollected) }));
+        if (period.start < range.start) notes.push(t("starts before the chart's range ({date})", { date: fmtDate(range.start) }));
+        if (period.start > range.today) notes.push(t("future price, from {date}", { date: fmtDate(period.start) }));
         if (period.endReason === "end_date" && period.end) {
-            notes.push(period.end <= range.today ? `ended ${fmtDate(addDays(period.end, -1))}` : `until ${fmtDate(addDays(period.end, -1))}`);
+            const date = fmtDate(addDays(period.end, -1));
+            notes.push(period.end <= range.today ? t("ended {date}", { date }) : t("until {date}", { date }));
         }
         if (period.endReason === "tariff_end" && period.end) {
-            notes.push(`${period.end <= range.today ? "ended" : "until"} ${fmtDate(addDays(period.end, -1))} (the end date of its tariff version)`);
+            const date = fmtDate(addDays(period.end, -1));
+            notes.push(period.end <= range.today ? t("ended {date} (the end date of its tariff version)", { date })
+                : t("until {date} (the end date of its tariff version)", { date }));
         }
-        if (period.endReason === "dropped") notes.push(`not in the newer stored version of this tariff from ${fmtDate(period.end)}`);
-        if (unchanged(view, range) && period.values.some(item => isNum(item.value))) notes.push("unchanged since we started collecting");
+        if (period.endReason === "dropped") {
+            notes.push(t("not in the newer stored version of this tariff from {date}", { date: fmtDate(period.end) }));
+        }
+        if (unchanged(view, range) && period.values.some(item => isNum(item.value))) notes.push(t("unchanged since we started collecting"));
         return notes.concat(revisionNotes(period, view.info));
     }
 
@@ -1974,10 +2270,11 @@
                     const gap = entry.gap;
                     if (gap.end <= range.start) return;
                     rows.push({ view, start: gap.start, last: addDays(gap.end, -1), open: false, value: null, shownValue: null,
-                        period: gap.trailing ? `${fmtDate(gap.start)} \u2013 today` : periodText(gap.start, gap.end, range.today),
+                        period: gap.trailing ? t("{start} \u2013 today", { start: fmtDate(gap.start) })
+                            : periodText(gap.start, gap.end, range.today),
                         text: gap.label, change: "", changePct: null, sinceFirst: null, count: null, firstCollected: null, source: "",
-                        notes: [gap.trailing ? `the last stored price ended ${fmtDate(addDays(gap.start, -1))}; it is not extended`
-                            : "no price was stored for these dates"] });
+                        notes: [gap.trailing ? t("the last stored price ended {date}; it is not extended",
+                            { date: fmtDate(addDays(gap.start, -1)) }) : t("no price was stored for these dates")] });
                     return;
                 }
                 const period = entry.period;
@@ -1988,7 +2285,7 @@
                     if (inView) {
                         rows.push({ view, start: period.start, last: period.end ? addDays(period.end, -1) : null, open: !period.end,
                             period: periodText(period.start, period.end, range.today), value: null, shownValue: null,
-                            text: view.line.marketReference ? "Variable (not drawn)" : "No published price (not drawn)",
+                            text: view.line.marketReference ? t("Variable (not drawn)") : t("No published price (not drawn)"),
                             change: "", changePct: null, sinceFirst: null, count: null, firstCollected: period.firstCollected,
                             source: period.sourceUrl, notes });
                     }
@@ -2000,12 +2297,12 @@
                     if (!inView) return;
                     rows.push({ view, start: period.start, last: period.end ? addDays(period.end, -1) : null, open: !period.end,
                         period: periodText(period.start, period.end, range.today), value: item.value,
-                        shownValue: shown(item.value, view.info), text: valueText(item.value, view.info),
+                        shownValue: shown(item.value, view.info), text: valueRich(item.value, view.info),
                         change: single ? changeCell(previous, item.value, view.info) : "",
                         changePct: single && isNum(previous) ? pctChange(item.value, previous) : null,
                         sinceFirst: pctChange(shown(item.value, view.info), reference), count: single ? null : item.count,
                         firstCollected: period.firstCollected, source: period.sourceUrl,
-                        notes: single ? notes : [`stored at ${plural(item.count, "tariff", "tariffs")}; the tariffs' values differ`, ...notes] });
+                        notes: single ? notes : [storedAtText(item.count), ...notes] });
                 });
                 previous = numeric.length === 1 ? numeric[0].value : null;
             });
@@ -2029,7 +2326,7 @@
         const cell = el("td", "rh-notes-cell", notes.join("; "));
         if (source && /^https?:\/\//i.test(source)) {
             if (notes.length) cell.append(" ");
-            cell.append(link(source, "official source"));
+            cell.append(link(source, t("official source")));
         }
         return cell;
     }
@@ -2039,16 +2336,20 @@
         const rows = priceRows(views, range);
         const wrap = el("div", "rh-table-wrap");
         const table = el("table", "rh-table");
-        table.append(el("caption", null, `Every stored price period from ${fmtDate(range.start)}, oldest first for each price line. `
-            + `Values as published${views.some(view => view.info.kind === "cents") ? "; electricity prices per kWh in \u00a2/kWh" : ""}.`));
-        table.append(tableHead(["Price line", "Period", "Value", "Change from the previous period",
-            ...(state.pct ? ["% since the first period shown"] : []), "Notes"]));
+        const date = { date: fmtDate(range.start) };
+        table.append(el("caption", null, views.some(view => view.info.kind === "cents")
+            ? t("Every stored price period from {date}, oldest first for each price line. Values as published; electricity "
+                + "prices per kWh in \u00a2/kWh.", date)
+            : t("Every stored price period from {date}, oldest first for each price line. Values as published.", date)));
+        table.append(tableHead([t("Price line"), t("Period"), t("Value"), t("Change from the previous period"),
+            ...(state.pct ? [t("% since the first period shown")] : []), t("Notes")]));
         const body = el("tbody");
         rows.forEach(row => {
             const tr = el("tr", row.value === null ? "rh-row-gap" : null);
             const th = el("th", null, row.view.title);
             th.scope = "row";
-            tr.append(th, el("td", "rh-nowrap", row.period), el("td", "rh-num", row.count ? `${row.text} (\u00d7${row.count})` : row.text),
+            tr.append(th, el("td", "rh-nowrap", row.period),
+                el("td", "rh-num", row.count ? phrase("{value} (\u00d7{count})", { value: row.text, count: row.count }) : row.text),
                 el("td", "rh-num", row.change));
             if (state.pct) tr.append(el("td", "rh-num", row.value === null ? "" : pctText(row.sinceFirst)));
             tr.append(notesCell(row.notes, row.source));
@@ -2056,7 +2357,7 @@
         });
         if (!rows.length) {
             const tr = el("tr");
-            const td = el("td", null, "No stored price period in this range.");
+            const td = el("td", null, t("No stored price period in this range."));
             td.colSpan = state.pct ? 6 : 5;
             tr.append(td);
             body.append(tr);
@@ -2066,12 +2367,15 @@
         return wrap;
     }
 
+    // Column names, numbers, ISO dates and "current" are a data schema and never change with the language; the chart and
+    // line names, status words and notes are the table's, in the page language.
     function priceCsv(spec, views, range) {
         const header = ["Chart", "Price line", "Unit as published", "Unit shown", "Period start", "Period end (last day)",
             "Value as published", "Value shown", "Change from the previous period (%)", "% since the first period shown",
             "Tariffs carrying the value", "First collected", "Notes", "Source"];
-        return [header, ...priceRows(views, range).map(row => [spec.title, row.view.title, row.view.info.stored, row.view.info.display,
-            row.start, row.last || (row.open ? "current" : ""), row.value, row.value === null ? row.text : row.shownValue,
+        return [header, ...priceRows(views, range).map(row => [textOf(spec.title), textOf(row.view.title), row.view.info.stored,
+            row.view.info.display, row.start, row.last || (row.open ? "current" : ""), row.value,
+            row.value === null ? textOf(row.text) : row.shownValue,
             isNum(row.changePct) ? clean(row.changePct) : null, isNum(row.sinceFirst) ? clean(row.sinceFirst) : null, row.count,
             row.firstCollected, row.notes.join("; "), row.source])];
     }
@@ -2087,15 +2391,20 @@
         const nodes = headingNodes(spec);
         nodes.push(toolbar(range, () => downloadCsv(spec.csvName, priceCsv(spec, views, range))));
         nodes.push(el("p", "rh-explain", explainPrice(spec, panels)));
-        if (!panels.length) nodes.push(el("p", "rh-empty", "No price line of this selection has a published value to chart."));
+        if (!panels.length) nodes.push(el("p", "rh-empty", t("No price line of this selection has a published value to chart.")));
         panels.forEach(panel => {
             const figure = el("figure", "rh-panel");
             figure.dataset.unit = panel.info.display;
-            const caption = panel.info.kind === "cents" ? "Prices in \u00a2/kWh (stored in $/kWh)" : `Prices in ${panel.info.display}`;
-            figure.append(el("figcaption", "rh-panel-title", caption), legend(panel.lines, caption));
+            const cents = panel.info.kind === "cents";
+            const unit = { unit: panel.info.display };
+            const caption = cents ? t("Prices in \u00a2/kWh (stored in $/kWh)")
+                : phrase(t("Prices in {unit}"), { unit: unitText(panel.info) });
+            figure.append(el("figcaption", "rh-panel-title", caption), legend(panel.lines, cents
+                ? t("Prices in \u00a2/kWh (stored in $/kWh): switch each line on or off")
+                : t("Prices in {unit}: switch each line on or off", unit)));
             const visible = panel.lines.filter(view => !state.hidden.has(view.id));
             figure.append(visible.length ? drawPricePanel(panel, visible, range, events, width)
-                : el("p", "rh-empty", "Every line of this panel is switched off; switch one on above."));
+                : el("p", "rh-empty", t("Every line of this panel is switched off; switch one on above.")));
             nodes.push(figure);
         });
         nodes.push(...priceNotes(spec, views, range, events));
@@ -2111,29 +2420,30 @@
         const visible = spec.lines.filter(line => !state.hidden.has(line.id));
         const progress = view.quarters.filter(quarter => visible.some(line => (line.points.get(quarter) || {}).inProgress));
         if (progress.length) {
-            nodes.push(el("p", "rh-note", `${progress.map(quarterLabel).join(", ")}: quarter in progress, showing the latest `
-                + "recorded value rather than a completed quarter."));
+            nodes.push(el("p", "rh-note", t("{quarters}: quarter in progress, showing the latest recorded value rather than a "
+                + "completed quarter.", { quarters: progress.map(quarterLabel).join(", ") })));
         }
         const gaps = view.quarters.filter(quarter => visible.some(line => (line.points.get(quarter) || {}).recordingGap));
         if (gaps.length) {
-            nodes.push(el("p", "rh-note", `Recording gap in ${gaps.map(quarterLabel).join(", ")}: a model refresh that was not `
-                + "recorded may have changed the value before the quarter ended."));
+            nodes.push(el("p", "rh-note", t("Recording gap in {quarters}: a model refresh that was not recorded may have changed "
+                + "the value before the quarter ended.", { quarters: gaps.map(quarterLabel).join(", ") })));
         }
         const breaks = view.quarters.filter(quarter => spec.breaks.has(quarter)).map(quarter =>
-            `Before ${quarterLabel(quarter)}: ${spec.breaks.get(quarter).join("; ")}.`);
+            phrase(t("Before {quarter}: {reasons}.", { quarter: quarterLabel(quarter) }), { reasons: joined(spec.breaks.get(quarter), "; ") }));
         if (breaks.length) {
-            nodes.push(noteList("Method changed (a gap on the chart; the % change restarts after it)", breaks, "rh-breaks"));
+            nodes.push(noteList(t("Method changed (a gap on the chart; the % change restarts after it)"), breaks, "rh-breaks"));
         }
         const missing = view.quarters.filter(quarter => spec.missing.has(quarter));
         if (missing.length) {
-            nodes.push(el("p", "rh-note", `Not available: ${missing.map(quarterLabel).join(", ")} (${spec.missingReason}).`));
+            nodes.push(el("p", "rh-note", t("Not available: {quarters} ({reason}).",
+                { quarters: missing.map(quarterLabel).join(", "), reason: spec.missingReason })));
         }
         const unavailable = visible.flatMap(line => view.quarters.filter(quarter => {
             const point = line.points.get(quarter);
             return point && !isNum(point.value);
         }).map(quarter => `${line.label}, ${quarterLabel(quarter)}`));
         if (unavailable.length) {
-            nodes.push(el("p", "rh-note", `Not available (a gap, never zero): ${unavailable.join("; ")}.`));
+            nodes.push(el("p", "rh-note", t("Not available (a gap, never zero): {items}.", { items: unavailable.join("; ") })));
         }
         spec.extraNotes.forEach(text => nodes.push(el("p", "rh-note", text)));
         const block = eventsBlock(events);
@@ -2148,20 +2458,27 @@
         const entry = spec.byQuarter ? spec.byQuarter.get(quarter) : null;
         if (entry) {
             const months = list(entry.months).map(String);
-            if (isNum(entry.hours)) texts.push(`${QUANTITY.format(entry.hours)} hours`);
-            const eras = list(entry.eras).map(era => ERA_NAMES[era] || String(era));
-            if (eras.length) texts.push(`energy: ${eras.join(" and ")}`);
+            if (isNum(entry.hours)) texts.push(t("{hours} hours", { hours: QUANTITY.format(entry.hours) }));
+            const eras = list(entry.eras).map(String);
+            if (eras.length) {
+                const known = eras.join(",");
+                texts.push(Object.prototype.hasOwnProperty.call(ERA_TEXTS, known) ? ERA_TEXTS[known]
+                    : t("energy: {eras}", { eras: andList(eras.map(era => ERA_NAMES[era] || era)) }));
+            }
             const sources = [...list(entry.energy_sources), ...list(entry.ga_sources)].map(code => SOURCE_LABELS[code] || String(code));
-            if (sources.length) texts.push(`sources: ${sources.join(", ")}`);
-            list(entry.source_urls).forEach((url, position) => links.push({ url: String(url), label: months[position] || `source ${position + 1}` }));
+            if (sources.length) texts.push(t("sources: {sources}", { sources: sources.join(", ") }));
+            list(entry.source_urls).forEach((url, position) => links.push({ url: String(url),
+                label: months[position] || t("source {n}", { n: position + 1 }) }));
         }
         if (spec.family === "model") {
-            if (spec.lines.some(line => (line.points.get(quarter) || {}).inProgress)) texts.push("quarter in progress");
-            if (spec.lines.some(line => (line.points.get(quarter) || {}).recordingGap)) texts.push("recording gap");
-            if (point.recordedAt) texts.push(`recorded ${fmtDate(point.recordedAt)}`);
+            if (spec.lines.some(line => (line.points.get(quarter) || {}).inProgress)) texts.push(t("quarter in progress"));
+            if (spec.lines.some(line => (line.points.get(quarter) || {}).recordingGap)) texts.push(t("recording gap"));
+            if (point.recordedAt) texts.push(t("recorded {date}", { date: fmtDate(point.recordedAt) }));
         }
-        if (spec.breaks.has(quarter)) texts.push(`method changed before this quarter: ${spec.breaks.get(quarter).join("; ")}`);
-        if (spec.missing.has(quarter)) texts.push(`not available (${spec.missingReason})`);
+        if (spec.breaks.has(quarter)) {
+            texts.push(t("method changed before this quarter: {reasons}", { reasons: reasonsText(spec.breaks.get(quarter)) }));
+        }
+        if (spec.missing.has(quarter)) texts.push(t("not available ({reason})", { reason: spec.missingReason }));
         return { texts, links };
     }
 
@@ -2174,7 +2491,8 @@
             const cells = visible.map(line => {
                 const point = spec.missing.has(quarter) ? null : line.points.get(quarter);
                 if (!point || !isNum(point.value)) {
-                    return { line, raw: null, shownValue: null, text: point || spec.missing.has(quarter) ? "not available" : "not recorded" };
+                    return { line, raw: null, shownValue: null,
+                        text: point || spec.missing.has(quarter) ? t("not available") : t("not recorded") };
                 }
                 const before = previous.get(line.id);
                 previous.set(line.id, point.value);
@@ -2192,9 +2510,12 @@
         const visible = spec.lines.filter(line => !state.hidden.has(line.id));
         const wrap = el("div", "rh-table-wrap");
         const table = el("table", "rh-table");
-        table.append(el("caption", null, `Every quarter in the chart, oldest first. ${spec.caption}; the change in brackets is `
-            + `${state.pct ? "since the first quarter shown" : "from the previous quarter"}.`));
-        table.append(tableHead(["Quarter", ...visible.map(line => line.label), "Notes"]));
+        table.append(el("caption", null, state.pct
+            ? t("Every quarter in the chart, oldest first. {caption}; the change in brackets is since the first quarter shown.",
+                { caption: spec.caption })
+            : t("Every quarter in the chart, oldest first. {caption}; the change in brackets is from the previous quarter.",
+                { caption: spec.caption })));
+        table.append(tableHead([t("Quarter"), ...visible.map(line => line.label), t("Notes")]));
         const body = el("tbody");
         rows.forEach(row => {
             const tr = el("tr");
@@ -2218,11 +2539,12 @@
         return wrap;
     }
 
+    // Column names stay English in both languages (a data schema: CSV_LABELS); status words and notes are the table's.
     function quarterCsv(spec, view) {
         const visible = spec.lines.filter(line => !state.hidden.has(line.id));
-        const header = ["Quarter", "Start", "End (last day)", ...visible.flatMap(line => [`${line.label} (${spec.unitStored})`,
-            `${line.label} (${spec.unitShown})`, `${line.label}: change from the previous quarter (%)`,
-            `${line.label}: % since the first quarter shown`]), "Notes", "Sources"];
+        const header = ["Quarter", "Start", "End (last day)", ...visible.flatMap(line => [`${line.csvLabel} (${spec.unitStored})`,
+            `${line.csvLabel} (${spec.unitShown})`, `${line.csvLabel}: change from the previous quarter (%)`,
+            `${line.csvLabel}: % since the first quarter shown`]), "Notes", "Sources"];
         return [header, ...quarterCells(spec, view).map(row => [row.quarter, quarterStart(row.quarter),
             addDays(quarterEnd(row.quarter), -1), ...row.cells.flatMap(cell => [cell.raw, cell.raw === null ? cell.text : cell.shownValue,
                 isNum(cell.changePct) ? clean(cell.changePct) : null, isNum(cell.sinceFirst) ? clean(cell.sinceFirst) : null]),
@@ -2239,10 +2561,10 @@
         const end = view.quarters.length ? quarterEnd(view.quarters[view.quarters.length - 1]) : localToday();
         const events = chartEvents(spec.family, [spec.province], [spec.fuel], start, end);
         const figure = el("figure", "rh-panel");
-        figure.append(el("figcaption", "rh-panel-title", spec.caption), legend(spec.lines, spec.caption));
+        figure.append(el("figcaption", "rh-panel-title", spec.caption), legend(spec.lines, spec.legendLabel));
         const visible = spec.lines.filter(line => !state.hidden.has(line.id));
-        if (!view.quarters.length) figure.append(el("p", "rh-empty", "No quarter is recorded in this range."));
-        else if (!visible.length) figure.append(el("p", "rh-empty", "Every line is switched off; switch one on above."));
+        if (!view.quarters.length) figure.append(el("p", "rh-empty", t("No quarter is recorded in this range.")));
+        else if (!visible.length) figure.append(el("p", "rh-empty", t("Every line is switched off; switch one on above.")));
         else figure.append(drawQuarterPanel(spec, visible, view.quarters, events, chartWidth(box)));
         nodes.push(figure, ...quarterNotes(spec, view, events), quarterTable(spec, view));
         return nodes;
@@ -2291,14 +2613,18 @@
         return first < 0 || last <= first ? {} : { segment: text.slice(first + 3, last), structure: text.slice(last + 3) };
     }
 
+    // Segment and structure options read the model's label ("Ontario electricity - residential - time-of-use (TOU)"), a
+    // pipeline text: its French version when representative_models.json has one, else shown as published.
     function modelOptionLabel(entry, field) {
         const value = modelValue(entry, field);
-        if (field === "province") return PROVINCE_NAMES[value] || value;
-        if (field === "fuel") return FUEL_LABELS[value] || humanize(value);
-        const fromLabel = labelParts(entry.label)[field];
-        if (fromLabel) return humanize(fromLabel.replace(/>=/g, "\u2265").replace(/<=/g, "\u2264"));
-        if (field === "segment") return SEGMENT_LABELS[entry.key.size_band || entry.key.sector] || humanize(entry.key.size_band || entry.key.sector);
-        return STRUCTURE_LABELS[value] || humanize(value);
+        if (field === "province") return provinceName(value);
+        if (field === "fuel") return fuelLabel(value);
+        const fromLabel = labelParts(textOf(entry.labelText))[field];
+        if (fromLabel) return src(humanize(fromLabel.replace(/>=/g, "\u2265").replace(/<=/g, "\u2264")), isSource(entry.labelText));
+        if (field === "segment") {
+            return SEGMENT_LABELS[entry.key.size_band || entry.key.sector] || src(humanize(entry.key.size_band || entry.key.sector));
+        }
+        return STRUCTURE_LABELS[value] || src(humanize(value));
     }
 
     function usageText(usage) {
@@ -2306,7 +2632,7 @@
         if (isNum(usage.kwh)) parts.push(`${QUANTITY.format(usage.kwh)} kWh`);
         if (isNum(usage.kw)) parts.push(`${QUANTITY.format(usage.kw)} kW`);
         if (isNum(usage.quantity)) parts.push(`${QUANTITY.format(usage.quantity)} ${UNIT_LABELS[usage.unit] || str(usage.unit)}`.trim());
-        return parts.join(" at ");
+        return parts.length ? parts.reduce((first, second) => t("{first} at {second}", { first, second })) : "";
     }
 
     // Labels and order come from the published models when they load; costs only ever come from the quarterly file.
@@ -2322,8 +2648,10 @@
             if (!key) return;
             if (!entries.has(series.model_id)) {
                 const known = published.get(series.model_id);
-                entries.set(series.model_id, { id: series.model_id, key, order: known ? known.order : Infinity,
-                    label: known && typeof known.model.label === "string" ? known.model.label : series.model_id.replace(/\|/g, " - "),
+                const label = known && typeof known.model.label === "string" ? known.model.label : series.model_id.replace(/\|/g, " - ");
+                // label: the English identity; labelText: what the page shows (the model's label_fr when written).
+                entries.set(series.model_id, { id: series.model_id, key, order: known ? known.order : Infinity, label,
+                    labelText: known && typeof known.model.label === "string" ? srcData(known.model, "label", src(label)) : src(label),
                     model: known ? known.model : null, levels: new Map() });
             }
             const entry = entries.get(series.model_id);
@@ -2337,9 +2665,10 @@
         entries.forEach(entry => entry.levels.forEach(item => {
             const points = list((item.series.base || item.series.benchmark || {}).points);
             const latest = points.length ? points[points.length - 1].usage || {} : {};
-            const usage = usageText(item.level || latest) || `Level ${item.id}`;
+            const usage = usageText(item.level || latest) || t("Level {id}", { id: item.id });
             const role = item.level && item.level.role;
-            item.label = role === "reference" ? `${usage} (reference)` : role === "sensitivity" ? `${usage} (sensitivity)` : usage;
+            item.label = role === "reference" ? t("{usage} (reference)", { usage })
+                : role === "sensitivity" ? t("{usage} (sensitivity)", { usage }) : usage;
         }));
         return {
             current: String(file.current_quarter),
@@ -2406,7 +2735,7 @@
             box.replaceChildren(...(currentChart.kind === "price" ? priceChart(spec, box) : quarterChart(spec, box)));
         } catch (error) {
             console.error("Rate History could not draw this chart:", error);
-            box.replaceChildren(notice("This chart could not be drawn. The other parts of Rate History are not affected."));
+            box.replaceChildren(notice(t("This chart could not be drawn. The other parts of Rate History are not affected.")));
         }
         if (focusKey) {
             const target = [...box.querySelectorAll("[data-rh-focus]")].find(node => node.dataset.rhFocus === focusKey);
@@ -2424,7 +2753,7 @@
         const box = byId("rh-chooser");
         if (chooserFamily === family) return;
         chooserFamily = family;
-        const back = button("\u2190 Recent price changes", "btn-secondary rh-back", () => {
+        const back = button(t("\u2190 Recent price changes"), "btn-secondary rh-back", () => {
             state.notice = "";
             state.family = null;
             resetChart();
@@ -2437,13 +2766,13 @@
         const token = ++renderToken;
         root.querySelectorAll(".rh-subtab").forEach(item => item.setAttribute("aria-pressed", String(item.dataset.rhFamily === state.family)));
         const message = byId("rh-notice");
-        message.textContent = state.notice;
+        setContent(message, state.notice);
         message.classList.toggle("hidden", !state.notice);
         byId("rh-recent").classList.toggle("hidden", state.family !== null);
         byId("rh-chooser").classList.toggle("hidden", state.family === null);
         if (state.family === null) chooserFamily = null;
         if (!data) {
-            setStatus("Loading rate history\u2026");
+            setStatus(t("Loading rate history\u2026"));
             ensureBase().then(() => {
                 if (token === renderToken) render();
             });
@@ -2458,9 +2787,10 @@
         updateHash();
     }
 
-    // Decision 82: unknown or stale links show a notice and the landing.
-    function stale(reason) {
-        state.notice = `This link points to a chart that is not available (${reason}). Showing the recent price changes instead.`;
+    // Decision 82: unknown or stale links show a notice and the landing. message is the whole notice: "This link points to
+    // a chart that is not available (<why>). Showing the recent price changes instead."
+    function stale(message) {
+        state.notice = message;
         state.family = null;
         resetChart();
         render();
@@ -2504,25 +2834,29 @@
     function renderRecentList() {
         const today = localToday();
         const items = data.recent;
-        const heading = el("h3", null, "Recent price changes");
+        const heading = el("h3", null, t("Recent price changes"));
         heading.id = "rh-recent-title";
-        const nodes = [heading, el("p", "section-desc", `Real price changes that took effect from ${fmtDate(addDays(today, -RECENT_DAYS))} `
-            + `to ${fmtDate(today)} (the last ${RECENT_DAYS} days by your date), newest first. Identical changes at several `
-            + "tariffs are one line; corrections of a stored price are not listed. Tariff and regulated or default prices only.")];
-        if (!data.ratesOk) nodes.push(notice("Tariff history is not available: the rates file could not be read. "
-            + "The Market and Model costs sub-tabs are not affected."));
+        const nodes = [heading, el("p", "section-desc", t("Real price changes that took effect from {start} to {end} (the last "
+            + "{days} days by your date), newest first. Identical changes at several tariffs are one line; corrections of a "
+            + "stored price are not listed. Tariff and regulated or default prices only.",
+        { start: fmtDate(addDays(today, -RECENT_DAYS)), end: fmtDate(today), days: RECENT_DAYS }))];
+        if (!data.ratesOk) {
+            nodes.push(notice(t("Tariff history is not available: the rates file could not be read. The Market and Model costs "
+                + "sub-tabs are not affected.")));
+        }
         if (!items.length) {
-            nodes.push(el("p", "rh-empty", `No price changes in the last ${RECENT_DAYS} days.`));
+            nodes.push(el("p", "rh-empty", t("No price changes in the last {days} days.", { days: RECENT_DAYS })));
         } else {
             const ordered = el("ol", "rh-recent-list");
             ordered.setAttribute("aria-labelledby", "rh-recent-title");
             items.slice(0, state.recentShown).forEach(item => ordered.append(recentItem(item)));
             nodes.push(ordered);
             if (items.length > state.recentShown) {
-                nodes.push(button(`Show more (${items.length - state.recentShown} more)`, "btn-secondary rh-more", () => {
-                    state.recentShown += RECENT_STEP;
-                    renderRecentList();
-                }));
+                nodes.push(button(t("Show more ({count} more)", { count: COUNT.format(items.length - state.recentShown) }),
+                    "btn-secondary rh-more", () => {
+                        state.recentShown += RECENT_STEP;
+                        renderRecentList();
+                    }));
             }
         }
         byId("rh-recent").replaceChildren(...nodes);
@@ -2532,10 +2866,11 @@
         renderRecentList();
         const newest = data.recent[0];
         if (!newest) {
-            clearChart(el("p", "section-desc", "Choose a sub-tab above to see a chart."));
+            clearChart(el("p", "section-desc", t("Choose a sub-tab above to see a chart.")));
             return;
         }
-        showChart("price", () => Object.assign(chartSpecFor(newest.target), { lead: `Price behind the newest change: ${newest.label}` }));
+        showChart("price", () => Object.assign(chartSpecFor(newest.target),
+            { lead: phrase(t("Price behind the newest change: {label}"), { label: newest.label }) }));
     }
 
     // ── Tariff prices (decision 48) ───────────────────────────
@@ -2543,21 +2878,21 @@
     function syncTariffChooser() {
         const index = data.index;
         const pick = state.tariff;
-        fillSelect(byId("rh-province"), [["", "Choose a province"],
-            ...index.provinces.map(code => [code, PROVINCE_NAMES[code] || code])], pick.province);
+        fillSelect(byId("rh-province"), [["", t("Choose a province")],
+            ...index.provinces.map(code => [code, provinceName(code)])], pick.province);
         const utilities = [...index.utilities.values()].filter(entry => entry.province === pick.province)
             .sort((a, b) => collator.compare(a.utility, b.utility));
-        fillSelect(byId("rh-utility"), [["", pick.province ? "Choose a utility" : "Choose a province first"],
-            ...utilities.map(entry => [entry.utility, entry.utility])], pick.utility);
+        fillSelect(byId("rh-utility"), [["", pick.province ? t("Choose a utility") : t("Choose a province first")],
+            ...utilities.map(entry => [entry.utility, src(entry.utility)])], pick.utility);
         byId("rh-utility").disabled = !pick.province;
         const entry = index.utilities.get(pick.province + SEP + pick.utility);
-        fillSelect(byId("rh-tariff"), entry ? entry.tariffs.map(tariff => [tariff.key, tariff.name]) : [["", "Choose a utility first"]],
-            pick.tariff);
+        fillSelect(byId("rh-tariff"), entry ? entry.tariffs.map(tariff => [tariff.key, src(tariff.name)])
+            : [["", t("Choose a utility first")]], pick.tariff);
         byId("rh-tariff").disabled = !entry;
         const tariff = index.tariffs.get(pick.tariff);
         const lines = tariff ? sortedLines(tariff) : [];
-        fillSelect(byId("rh-lines"), tariff ? [["", `All price lines (${lines.length})`],
-            ...lines.map(line => [line.key, `${line.label} (${line.unit.display})`])] : [["", "Choose a tariff first"]], pick.line);
+        fillSelect(byId("rh-lines"), tariff ? [["", t("All price lines ({count})", { count: COUNT.format(lines.length) })],
+            ...lines.map(line => [line.key, lineOption(line)])] : [["", t("Choose a tariff first")]], pick.line);
         byId("rh-lines").disabled = !tariff;
     }
 
@@ -2568,35 +2903,38 @@
         const matches = [...data.index.utilities.values()].filter(entry => entry.folded.includes(needle))
             .sort((a, b) => collator.compare(a.utility, b.utility) || compare(a.province, b.province));
         if (!matches.length) {
-            target.append(el("li", "rh-hint", "No utility with live tariff history matches."));
+            target.append(el("li", "rh-hint", t("No utility with live tariff history matches.")));
             return;
         }
         matches.slice(0, 12).forEach(entry => {
             const item = el("li");
-            item.append(button(`${entry.utility} (${PROVINCE_NAMES[entry.province] || entry.province})`, "rh-search-result", () => {
-                state.notice = "";
-                resetChart();
-                state.tariff = { province: entry.province, utility: entry.utility, tariff: entry.tariffs[0].key, line: "" };
-                byId("rh-search").value = "";
-                target.replaceChildren();
-                renderTariffFamily();
-            }));
+            item.append(button(phrase("{utility} ({province})", { utility: src(entry.utility), province: provinceName(entry.province) }),
+                "rh-search-result", () => {
+                    state.notice = "";
+                    resetChart();
+                    state.tariff = { province: entry.province, utility: entry.utility, tariff: entry.tariffs[0].key, line: "" };
+                    byId("rh-search").value = "";
+                    target.replaceChildren();
+                    renderTariffFamily();
+                }));
             target.append(item);
         });
-        if (matches.length > 12) target.append(el("li", "rh-hint", `${matches.length - 12} more: type more of the name.`));
+        if (matches.length > 12) {
+            target.append(el("li", "rh-hint", t("{count} more: type more of the name.", { count: COUNT.format(matches.length - 12) })));
+        }
     }
 
     function buildTariffChooser() {
         const wrap = el("div", "rh-chooser-body");
         const search = el("div", "rh-search");
-        const label = el("label", null, "Search utilities");
+        const label = el("label", null, t("Search utilities"));
         label.htmlFor = "rh-search";
         const input = el("input");
         input.type = "search";
         input.id = "rh-search";
         input.autocomplete = "off";
-        input.placeholder = "Utility name, for example energir";
-        const hint = el("p", "rh-hint", "Matches utility names only; accents and capital letters are ignored.");
+        input.placeholder = t("Utility name, for example energir");
+        const hint = el("p", "rh-hint", t("Matches utility names only; accents and capital letters are ignored."));
         hint.id = "rh-search-hint";
         input.setAttribute("aria-describedby", "rh-search-hint");
         const found = el("ul", "rh-search-results");
@@ -2612,15 +2950,15 @@
             renderTariffFamily();
         };
         controls.append(
-            selectGroup("rh-province", "Province", picked(() => {
+            selectGroup("rh-province", t("Province"), picked(() => {
                 state.tariff = { province: byId("rh-province").value, utility: "", tariff: "", line: "" };
             })),
-            selectGroup("rh-utility", "Utility", picked(() => {
+            selectGroup("rh-utility", t("Utility"), picked(() => {
                 const entry = data.index.utilities.get(state.tariff.province + SEP + byId("rh-utility").value);
                 Object.assign(state.tariff, { utility: byId("rh-utility").value, tariff: entry ? entry.tariffs[0].key : "", line: "" });
             })),
-            selectGroup("rh-tariff", "Tariff", picked(() => Object.assign(state.tariff, { tariff: byId("rh-tariff").value, line: "" }))),
-            selectGroup("rh-lines", "Price lines", picked(() => {
+            selectGroup("rh-tariff", t("Tariff"), picked(() => Object.assign(state.tariff, { tariff: byId("rh-tariff").value, line: "" }))),
+            selectGroup("rh-lines", t("Price lines"), picked(() => {
                 state.tariff.line = byId("rh-lines").value;
             })),
         );
@@ -2633,11 +2971,16 @@
         const tariff = pick.tariff ? data.index.tariffs.get(pick.tariff) : null;
         if (pick.tariff && !tariff) {
             const [, utility, name] = pick.tariff.split(SEP);
-            stale(`no live tariff \u201c${name || ""}\u201d of ${utility || "this utility"} is stored`);
+            stale(utility
+                ? phrase(t("This link points to a chart that is not available (no live tariff \u201c{tariff}\u201d of {utility} is "
+                    + "stored). Showing the recent price changes instead."), { tariff: src(name || ""), utility: src(utility) })
+                : phrase(t("This link points to a chart that is not available (no live tariff \u201c{tariff}\u201d of this utility "
+                    + "is stored). Showing the recent price changes instead."), { tariff: src(name || "") }));
             return;
         }
         if (tariff && pick.line && !tariff.lines.has(pick.line)) {
-            stale(`that price line is not stored for ${tariff.utility}, ${tariff.name}`);
+            stale(phrase(t("This link points to a chart that is not available (that price line is not stored for {utility}, "
+                + "{tariff}). Showing the recent price changes instead."), { utility: src(tariff.utility), tariff: src(tariff.name) }));
             return;
         }
         if (tariff) Object.assign(pick, { province: tariff.province, utility: tariff.utility });
@@ -2645,8 +2988,8 @@
         syncTariffChooser();
         if (!tariff) {
             clearChart(el("p", "section-desc", data.index.tariffs.size
-                ? "Choose a province and a utility, or search for a utility, to see its price history."
-                : "No live tariff history is available."));
+                ? t("Choose a province and a utility, or search for a utility, to see its price history.")
+                : t("No live tariff history is available.")));
             updateHash();
             return;
         }
@@ -2659,7 +3002,7 @@
         const wrap = el("div", "rh-chooser-body");
         const controls = el("div", "rh-controls");
         const group = el("div", "filter-group rh-wide");
-        const label = el("label", null, "Series");
+        const label = el("label", null, t("Series"));
         label.htmlFor = "rh-series";
         const select = el("select");
         select.id = "rh-series";
@@ -2668,10 +3011,14 @@
             if (!groups.has(def.group)) groups.set(def.group, []);
             groups.get(def.group).push(def);
         });
-        groups.forEach((defs, name) => {
+        groups.forEach(defs => {
             const optgroup = el("optgroup");
-            optgroup.label = name;
-            defs.forEach(def => optgroup.append(new Option(`${def.label} (${PROVINCE_NAMES[def.province] || def.province})`, def.id)));
+            optgroup.label = textOf(defs[0].groupText);
+            if (isSource(defs[0].groupText)) markSource(optgroup);
+            defs.forEach(def => {
+                const option = new Option(`${textOf(def.labelText)} (${provinceName(def.province)})`, def.id);
+                optgroup.append(option);
+            });
             select.append(optgroup);
         });
         select.addEventListener("change", () => {
@@ -2683,7 +3030,10 @@
         group.append(label, select);
         controls.append(group);
         wrap.append(controls);
-        if (data.series.invalid) wrap.append(notice(`${plural(data.series.invalid, "series", "series")} in the reviewed list could not be read and are not shown.`));
+        if (data.series.invalid) {
+            wrap.append(notice(tp("{n} series in the reviewed list could not be read and are not shown.",
+                "{n} series in the reviewed list could not be read and are not shown.", data.series.invalid)));
+        }
         return wrap;
     }
 
@@ -2691,15 +3041,16 @@
         const series = data.series;
         if (!series.ok || !series.list.length) {
             ensureChooser("regulated-unavailable", () => notice(series.missing
-                ? "The reviewed list of regulated and default series is not available yet. The other sub-tabs are not affected."
-                : "The reviewed list of regulated and default series could not be read, so this sub-tab cannot show a chart. "
-                    + "The other sub-tabs are not affected."));
+                ? t("The reviewed list of regulated and default series is not available yet. The other sub-tabs are not affected.")
+                : t("The reviewed list of regulated and default series could not be read, so this sub-tab cannot show a chart. "
+                    + "The other sub-tabs are not affected.")));
             clearChart(null);
             return;
         }
         const id = state.regulated.series;
         if (id && !series.built.has(id)) {
-            stale(`no reviewed series \u201c${id}\u201d`);
+            stale(phrase(t("This link points to a chart that is not available (no reviewed series \u201c{series}\u201d). Showing "
+                + "the recent price changes instead."), { series: src(id) }));
             return;
         }
         if (!id) state.regulated.series = series.list[0].id;
@@ -2707,7 +3058,7 @@
         byId("rh-series").value = state.regulated.series;
         const built = series.built.get(state.regulated.series);
         if (!built.lines.length) {
-            clearChart(notice("No live stored price matches this series yet."));
+            clearChart(notice(t("No live stored price matches this series yet.")));
             updateHash();
             return;
         }
@@ -2719,13 +3070,13 @@
     function buildMarketChooser() {
         const wrap = el("div", "rh-chooser-body");
         const controls = el("div", "rh-controls");
-        const group = selectGroup("rh-market-region", "Market", () => {
+        const group = selectGroup("rh-market-region", t("Market"), () => {
             state.notice = "";
             resetChart();
             state.market.region = byId("rh-market-region").value;
             render();
         });
-        fillSelect(group.querySelector("select"), [["ON", "Ontario (IESO)"], ["AB", "Alberta (AESO)"]], state.market.region);
+        fillSelect(group.querySelector("select"), [["ON", t("Ontario (IESO)")], ["AB", t("Alberta (AESO)")]], state.market.region);
         controls.append(group);
         wrap.append(controls);
         return wrap;
@@ -2734,7 +3085,8 @@
     function renderMarketFamily(token) {
         const region = state.market.region;
         if (!URLS.market[region]) {
-            stale(`no stored market history for \u201c${region}\u201d`);
+            stale(phrase(t("This link points to a chart that is not available (no stored market history for \u201c{region}\u201d). "
+                + "Showing the recent price changes instead."), { region: src(region) }));
             return;
         }
         ensureChooser("market", buildMarketChooser);
@@ -2742,16 +3094,25 @@
         const url = URLS.market[region];
         const result = results[url];
         if (!result) {
-            clearChart(el("p", "rm-loading", "Loading the quarterly market history\u2026"));
+            clearChart(el("p", "rm-loading", t("Loading the quarterly market history\u2026")));
             optionalFile(url, json => checkMarket(json, region)).then(() => {
                 if (token === renderToken) renderMarketFamily(token);
             });
             return;
         }
         if (!result.ok) {
-            clearChart(notice(`Quarterly market history for ${PROVINCE_NAMES[region]} is not available `
-                + `${result.missing ? "yet: the market workflow has not published it" : "because its file could not be read"}. `
-                + "The other parts of Rate History are not affected; choose this sub-tab again to retry."));
+            const ontario = region === "ON";
+            clearChart(notice(result.missing
+                ? ontario
+                    ? t("Quarterly market history for Ontario is not available yet: the market workflow has not published it. The "
+                        + "other parts of Rate History are not affected; choose this sub-tab again to retry.")
+                    : t("Quarterly market history for Alberta is not available yet: the market workflow has not published it. The "
+                        + "other parts of Rate History are not affected; choose this sub-tab again to retry.")
+                : ontario
+                    ? t("Quarterly market history for Ontario is not available because its file could not be read. The other "
+                        + "parts of Rate History are not affected; choose this sub-tab again to retry.")
+                    : t("Quarterly market history for Alberta is not available because its file could not be read. The other "
+                        + "parts of Rate History are not affected; choose this sub-tab again to retry.")));
             updateHash();
             return;
         }
@@ -2775,13 +3136,13 @@
             state.model.level = defaultLevel(entry);
             renderModelFamily(renderToken);
         })));
-        controls.append(selectGroup("rh-model-level", "Level", () => {
+        controls.append(selectGroup("rh-model-level", t("Level"), () => {
             state.notice = "";
             resetChart();
             state.model.level = byId("rh-model-level").value;
             renderModelFamily(renderToken);
         }));
-        const tax = selectGroup("rh-model-tax", "Cost basis", () => {
+        const tax = selectGroup("rh-model-tax", t("Cost basis"), () => {
             state.model.tax = byId("rh-model-tax").value === "before" ? "before" : "with";
             renderModelFamily(renderToken);
         });
@@ -2803,13 +3164,13 @@
         const levels = [...entry.levels.values()].sort((a, b) => (a.order < 0 ? Infinity : a.order) - (b.order < 0 ? Infinity : b.order)
             || compare(a.id, b.id));
         fillSelect(byId("rh-model-level"), levels.map(item => [item.id, item.label]), state.model.level);
-        fillSelect(byId("rh-model-tax"), [["with", "With tax and rebates"], ["before", "Before tax and rebates"]], state.model.tax);
+        fillSelect(byId("rh-model-tax"), [["with", t("With tax and rebates")], ["before", t("Before tax and rebates")]], state.model.tax);
     }
 
     function renderModelFamily(token) {
         const result = results[URLS.model];
         if (!result || modelLabels === undefined) {
-            ensureChooser("model-loading", () => el("p", "rm-loading", "Loading model costs\u2026"));
+            ensureChooser("model-loading", () => el("p", "rm-loading", t("Loading model costs\u2026")));
             clearChart(null);
             loadModels().then(() => {
                 if (token === renderToken) renderModelFamily(token);
@@ -2817,9 +3178,11 @@
             return;
         }
         if (!result.ok) {
-            ensureChooser("model-unavailable", () => notice(`Quarterly model costs are not available `
-                + `${result.missing ? "yet: the next data workflow writes them" : "because their file could not be read"}. `
-                + "The other parts of Rate History are not affected; choose this sub-tab again to retry."));
+            ensureChooser("model-unavailable", () => notice(result.missing
+                ? t("Quarterly model costs are not available yet: the next data workflow writes them. The other parts of Rate "
+                    + "History are not affected; choose this sub-tab again to retry.")
+                : t("Quarterly model costs are not available because their file could not be read. The other parts of Rate "
+                    + "History are not affected; choose this sub-tab again to retry.")));
             clearChart(null);
             updateHash();
             return;
@@ -2829,17 +3192,19 @@
         }
         const catalog = modelCatalogCache;
         if (!catalog.entries.length) {
-            ensureChooser("model-unavailable", () => notice("The quarterly model cost file lists no model yet."));
+            ensureChooser("model-unavailable", () => notice(t("The quarterly model cost file lists no model yet.")));
             clearChart(null);
             return;
         }
         let entry = state.model.id ? catalog.entries.find(item => item.id === state.model.id) : null;
         if (state.model.id && !entry) {
-            stale(`no recorded model \u201c${state.model.id}\u201d`);
+            stale(phrase(t("This link points to a chart that is not available (no recorded model \u201c{model}\u201d). Showing the "
+                + "recent price changes instead."), { model: src(state.model.id) }));
             return;
         }
         if (entry && state.model.level && !entry.levels.has(state.model.level)) {
-            stale(`no recorded level \u201c${state.model.level}\u201d for ${entry.label}`);
+            stale(phrase(t("This link points to a chart that is not available (no recorded level \u201c{level}\u201d for {model}). "
+                + "Showing the recent price changes instead."), { level: src(state.model.level), model: entry.labelText }));
             return;
         }
         if (!entry) {
@@ -2933,7 +3298,7 @@
         state.pct = route.params.pct === "1";
         if (route.parts.some(part => part === null)) {
             state.family = null;
-            state.notice = "This link could not be read. Showing the recent price changes instead.";
+            state.notice = t("This link could not be read. Showing the recent price changes instead.");
             return;
         }
         if (!family) {
@@ -2942,7 +3307,7 @@
         }
         if (!FAMILIES.includes(family)) {
             state.family = null;
-            state.notice = "This link points to a chart that is not available. Showing the recent price changes instead.";
+            state.notice = t("This link points to a chart that is not available. Showing the recent price changes instead.");
             return;
         }
         state.family = family;

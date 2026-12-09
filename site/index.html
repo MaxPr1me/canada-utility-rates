@@ -12,43 +12,47 @@
     <link rel="stylesheet" href="css/archetypes.css">
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-i18n>Skip to main content</a>
     <header>
-        <h1>Canada Utility Rates</h1>
-        <p class="subtitle">Browse electricity and natural gas rates across Canada</p>
-        <nav class="main-nav" id="main-nav" aria-label="Views">
-            <button class="nav-tab active" data-view="rates" aria-current="page">Rate Browser</button>
-            <button class="nav-tab" data-view="rate-history">Rate History</button>
-            <button class="nav-tab" data-view="market">Market Pricing</button>
-            <button class="nav-tab" data-view="models">Representative Models</button>
-            <button class="nav-tab" data-view="archetypes">Building Archetypes <span class="arch-tab-badge">Simulated</span></button>
-            <button class="nav-tab" data-view="across-canada">Across-Canada</button>
-            <button class="nav-tab" data-view="compare">Compare <span id="compare-count">0/2</span></button>
+        <!-- Shows the other language (GCWeb pattern); hidden until every view is translated (js/i18n.js). -->
+        <a id="lang-toggle" class="lang-toggle" hidden></a>
+        <!-- Organization signature: empty until the deployment settings name an approved one (js/site-config.js). -->
+        <div id="site-brand" class="site-brand" hidden></div>
+        <h1 data-i18n>Canada Utility Rates</h1>
+        <p class="subtitle" data-i18n>Browse electricity and natural gas rates across Canada</p>
+        <nav class="main-nav" id="main-nav" aria-label="Views" data-i18n-attr="aria-label">
+            <button class="nav-tab active" data-view="rates" aria-current="page" data-i18n>Rate Browser</button>
+            <button class="nav-tab" data-view="rate-history" data-i18n>Rate History</button>
+            <button class="nav-tab" data-view="market" data-i18n>Market Pricing</button>
+            <button class="nav-tab" data-view="models" data-i18n>Representative Models</button>
+            <button class="nav-tab" data-view="archetypes"><span data-i18n>Building Archetypes</span> <span class="arch-tab-badge" data-i18n>Simulated</span></button>
+            <button class="nav-tab" data-view="across-canada" data-i18n>Across-Canada</button>
+            <button class="nav-tab" data-view="compare"><span data-i18n>Compare</span> <span id="compare-count">0/2</span></button>
         </nav>
     </header>
 
     <main id="main-content" tabindex="-1">
         <!-- ── Rate Browser View ──────────────────────────────── -->
         <div id="view-rates" class="view-panel">
-            <h2 class="sr-only">Rate Browser</h2>
+            <h2 class="sr-only" data-i18n>Rate Browser</h2>
 
             <!-- Summary stats -->
             <section id="summary" class="summary-bar">
                 <div class="stat">
                     <span class="stat-value" id="stat-utilities">&mdash;</span>
-                    <span class="stat-label">Utilities</span>
+                    <span class="stat-label" data-i18n>Utilities</span>
                 </div>
                 <div class="stat">
                     <span class="stat-value" id="stat-tariffs">&mdash;</span>
-                    <span class="stat-label">Tariffs</span>
+                    <span class="stat-label" data-i18n>Tariffs</span>
                 </div>
                 <div class="stat">
                     <span class="stat-value" id="stat-provinces">&mdash;</span>
-                    <span class="stat-label">Provinces</span>
+                    <span class="stat-label" data-i18n>Provinces</span>
                 </div>
                 <div class="stat">
                     <span class="stat-value" id="stat-updated">&mdash;</span>
-                    <span class="stat-label">Last Updated</span>
+                    <span class="stat-label" data-i18n>Last Updated</span>
                 </div>
             </section>
 
@@ -57,69 +61,69 @@
                 <!-- Each filter button is named by its visible label plus its current choice ("Province All
                      Provinces"), and states whether its list is open (WCAG 2.2: 1.3.1, 2.5.3, 4.1.2). -->
                 <div class="filter-group">
-                    <label id="filter-province-label" for="filter-province-btn">Province</label>
+                    <label id="filter-province-label" for="filter-province-btn" data-i18n>Province</label>
                     <div class="multi-select" id="filter-province" data-filter="province">
                         <button class="multi-select-btn" type="button" id="filter-province-btn"
                             aria-labelledby="filter-province-label filter-province-btn" aria-expanded="false"
-                            aria-controls="filter-province-list">All Provinces</button>
+                            aria-controls="filter-province-list" data-i18n>All Provinces</button>
                         <div class="multi-select-dropdown hidden" id="filter-province-list">
-                            <div class="ms-search"><input type="text" placeholder="Search..." class="ms-search-input" aria-label="Search provinces"></div>
+                            <div class="ms-search"><input type="text" placeholder="Search..." class="ms-search-input" aria-label="Search provinces" data-i18n-attr="placeholder aria-label"></div>
                             <div class="ms-options" role="group" aria-labelledby="filter-province-label"></div>
                         </div>
                     </div>
                 </div>
                 <div class="filter-group">
-                    <label id="filter-utility-label" for="filter-utility-btn">Utility</label>
+                    <label id="filter-utility-label" for="filter-utility-btn" data-i18n>Utility</label>
                     <div class="multi-select" id="filter-utility" data-filter="utility">
                         <button class="multi-select-btn" type="button" id="filter-utility-btn"
                             aria-labelledby="filter-utility-label filter-utility-btn" aria-expanded="false"
-                            aria-controls="filter-utility-list">All Utilities</button>
+                            aria-controls="filter-utility-list" data-i18n>All Utilities</button>
                         <div class="multi-select-dropdown hidden" id="filter-utility-list">
-                            <div class="ms-search"><input type="text" placeholder="Search..." class="ms-search-input" aria-label="Search utilities"></div>
+                            <div class="ms-search"><input type="text" placeholder="Search..." class="ms-search-input" aria-label="Search utilities" data-i18n-attr="placeholder aria-label"></div>
                             <div class="ms-options" role="group" aria-labelledby="filter-utility-label"></div>
                         </div>
                     </div>
                 </div>
                 <div class="filter-group">
-                    <label id="filter-fuel-label" for="filter-fuel-btn">Fuel Type</label>
+                    <label id="filter-fuel-label" for="filter-fuel-btn" data-i18n>Fuel Type</label>
                     <div class="multi-select" id="filter-fuel" data-filter="fuel">
                         <button class="multi-select-btn" type="button" id="filter-fuel-btn"
                             aria-labelledby="filter-fuel-label filter-fuel-btn" aria-expanded="false"
-                            aria-controls="filter-fuel-list">All Types</button>
+                            aria-controls="filter-fuel-list" data-i18n>All Types</button>
                         <div class="multi-select-dropdown hidden" id="filter-fuel-list">
                             <div class="ms-options" role="group" aria-labelledby="filter-fuel-label"></div>
                         </div>
                     </div>
                 </div>
                 <div class="filter-group">
-                    <label id="filter-class-label" for="filter-class-btn">Customer Class</label>
+                    <label id="filter-class-label" for="filter-class-btn" data-i18n>Customer Class</label>
                     <div class="multi-select" id="filter-class" data-filter="class">
                         <button class="multi-select-btn" type="button" id="filter-class-btn"
                             aria-labelledby="filter-class-label filter-class-btn" aria-expanded="false"
-                            aria-controls="filter-class-list">All Classes</button>
+                            aria-controls="filter-class-list" data-i18n>All Classes</button>
                         <div class="multi-select-dropdown hidden" id="filter-class-list">
                             <div class="ms-options" role="group" aria-labelledby="filter-class-label"></div>
                         </div>
                     </div>
                 </div>
                 <div class="filter-group">
-                    <label id="filter-structure-label" for="filter-structure-btn">Rate Structure</label>
+                    <label id="filter-structure-label" for="filter-structure-btn" data-i18n>Rate Structure</label>
                     <div class="multi-select" id="filter-structure" data-filter="structure">
                         <button class="multi-select-btn" type="button" id="filter-structure-btn"
                             aria-labelledby="filter-structure-label filter-structure-btn" aria-expanded="false"
-                            aria-controls="filter-structure-list">All Structures</button>
+                            aria-controls="filter-structure-list" data-i18n>All Structures</button>
                         <div class="multi-select-dropdown hidden" id="filter-structure-list">
                             <div class="ms-options" role="group" aria-labelledby="filter-structure-label"></div>
                         </div>
                     </div>
                 </div>
-                <button id="btn-clear-filters" class="btn-secondary">Clear Filters</button>
+                <button id="btn-clear-filters" class="btn-secondary" data-i18n>Clear Filters</button>
             </section>
 
             <!-- Results count (announced politely when the filters change) -->
             <section class="results-info">
-                <span id="results-count" role="status">Loading&hellip;</span>
-                <span class="results-note">Only rates read from an official source are shown.</span>
+                <span id="results-count" role="status" data-i18n>Loading&hellip;</span>
+                <span class="results-note" data-i18n>Only rates read from an official source are shown.</span>
             </section>
 
             <!-- Rate cards -->
@@ -129,8 +133,8 @@
 
             <!-- Missing data notice -->
             <section id="missing-notice" class="missing-notice hidden">
-                <h3>Data Gaps</h3>
-                <p>Some utilities or rate classes are not yet fully covered.</p>
+                <h3 data-i18n>Data Gaps</h3>
+                <p data-i18n>Some utilities or rate classes are not yet fully covered.</p>
                 <ul id="missing-list"></ul>
             </section>
 
@@ -140,8 +144,8 @@
         <div id="view-rate-history" class="view-panel hidden">
 
             <section class="market-header">
-                <h2>Rate History</h2>
-                <p class="rh-intro">How stored prices changed. Tariff and regulated prices are the live prices this project
+                <h2 data-i18n>Rate History</h2>
+                <p class="rh-intro" data-i18n>How stored prices changed. Tariff and regulated prices are the live prices this project
                     has collected since September 29, 2026 (representative model costs since November 17, 2026); market
                     history goes back to January 2020 for Ontario and November 2021 for Alberta. The history is still
                     short, and official prices from before collection began are not back-filled. Estimates (rates not
@@ -151,14 +155,14 @@
             <p id="rh-status" class="rm-loading" role="status" aria-live="polite"></p>
             <section id="rh-notice" class="estimated-banner hidden" role="status"></section>
 
-            <nav class="rh-subtabs" aria-label="Rate History charts">
-                <button type="button" class="rh-subtab" data-rh-family="tariff" aria-pressed="false">Tariff prices</button>
-                <button type="button" class="rh-subtab" data-rh-family="regulated" aria-pressed="false">Regulated &amp; default</button>
-                <button type="button" class="rh-subtab" data-rh-family="market" aria-pressed="false">Market</button>
-                <button type="button" class="rh-subtab" data-rh-family="model" aria-pressed="false">Model costs</button>
+            <nav class="rh-subtabs" aria-label="Rate History charts" data-i18n-attr="aria-label">
+                <button type="button" class="rh-subtab" data-rh-family="tariff" aria-pressed="false" data-i18n>Tariff prices</button>
+                <button type="button" class="rh-subtab" data-rh-family="regulated" aria-pressed="false" data-i18n>Regulated &amp; default</button>
+                <button type="button" class="rh-subtab" data-rh-family="market" aria-pressed="false" data-i18n>Market</button>
+                <button type="button" class="rh-subtab" data-rh-family="model" aria-pressed="false" data-i18n>Model costs</button>
             </nav>
 
-            <section id="rh-chooser" class="rh-chooser hidden" aria-label="Choose a chart"></section>
+            <section id="rh-chooser" class="rh-chooser hidden" aria-label="Choose a chart" data-i18n-attr="aria-label"></section>
             <section id="rh-recent" class="market-section"></section>
             <section id="rh-chart" class="market-section"></section>
 
@@ -168,81 +172,81 @@
         <div id="view-market" class="view-panel hidden">
 
             <section class="market-header">
-                <h2>Electricity Market Pricing</h2>
-                <label for="market-region">Region</label>
+                <h2 data-i18n>Electricity Market Pricing</h2>
+                <label for="market-region" data-i18n>Region</label>
                 <select id="market-region">
-                    <option value="ontario">Ontario (IESO)</option>
-                    <option value="alberta">Alberta (AESO)</option>
+                    <option value="ontario" data-i18n>Ontario (IESO)</option>
+                    <option value="alberta" data-i18n>Alberta (AESO)</option>
                 </select>
-                <p id="market-intro">Observed Ontario wholesale electricity prices plus the Class B Global Adjustment (GA) for the latest 60 complete months: the legacy Hourly Ontario Energy Price (HOEP, retired April 30, 2025) up to April 2025, then the Ontario Price from May 1, 2025. Full cost = energy + Class B GA. For comparison only: not a tariff, a bill or a forecast.</p>
+                <p id="market-intro" data-i18n>Observed Ontario wholesale electricity prices plus the Class B Global Adjustment (GA) for the latest 60 complete months: the legacy Hourly Ontario Energy Price (HOEP, retired April 30, 2025) up to April 2025, then the Ontario Price from May 1, 2025. Full cost = energy + Class B GA. For comparison only: not a tariff, a bill or a forecast.</p>
                 <p id="market-window"></p>
             </section>
 
             <section id="market-note-ontario" class="estimated-banner" role="note">
-                <span>The Hourly Ontario Energy Price (HOEP) retired on April 30, 2025 (legacy market). Since May 1, 2025, market-billed customers pay the Ontario Electricity Market Price (the Ontario Price: Day-Ahead Ontario Zonal Price plus Load Forecast Deviation Adjustment) plus the Global Adjustment: Class B customers pay the actual monthly Class B rate per kWh, and Class A customers pay by their peak demand factor. <span id="market-note-scope"></span></span>
-                <a href="https://www.ieso.ca/Power-Data/Price-Overview/Ontario-Market-Prices" target="_blank" rel="noopener">Current Ontario Price (IESO) &rarr;</a>
+                <span data-i18n-html>The Hourly Ontario Energy Price (HOEP) retired on April 30, 2025 (legacy market). Since May 1, 2025, market-billed customers pay the Ontario Electricity Market Price (the Ontario Price: Day-Ahead Ontario Zonal Price plus Load Forecast Deviation Adjustment) plus the Global Adjustment: Class B customers pay the actual monthly Class B rate per kWh, and Class A customers pay by their peak demand factor. <span id="market-note-scope"></span></span>
+                <a href="https://www.ieso.ca/Power-Data/Price-Overview/Ontario-Market-Prices" target="_blank" rel="noopener" data-i18n>Current Ontario Price (IESO) &rarr;</a>
             </section>
 
             <section id="market-notice" class="estimated-banner hidden" role="status"></section>
             <section id="market-note-alberta" class="estimated-banner hidden" role="note">
-                <span>Alberta pool energy is a wholesale historical benchmark, not a retail quote or bill.
+                <span data-i18n>Alberta pool energy is a wholesale historical benchmark, not a retail quote or bill.
                     Delivery, retailer fees, losses and taxes are not included. It has no Ontario Global Adjustment.</span>
-                <a href="https://www.aeso.ca/market/market-and-system-reporting/" target="_blank" rel="noopener">AESO market reports &rarr;</a>
+                <a href="https://www.aeso.ca/market/market-and-system-reporting/" target="_blank" rel="noopener" data-i18n>AESO market reports &rarr;</a>
             </section>
 
             <div id="market-content">
             <section id="market-headline" class="market-section hidden" data-market-schema="rolling" aria-labelledby="market-headline-title">
-                <h3 id="market-headline-title">Average Full Cost (Energy + Class B GA)</h3>
+                <h3 id="market-headline-title" data-i18n>Average Full Cost (Energy + Class B GA)</h3>
                 <div id="market-headline-body" class="market-headline"></div>
             </section>
 
             <section id="market-monthly" class="market-section hidden" data-market-schema="rolling">
-                <h3 id="market-monthly-title">Monthly Energy, Class B GA and Total</h3>
-                <p id="market-monthly-description" class="section-desc">Monthly averages in &cent;/kWh for every month of the window. The dark vertical line marks May 2025, the first Ontario Price month; earlier months use the legacy HOEP, which retired on April 30, 2025. Hover the chart for each month's values and era.</p>
+                <h3 id="market-monthly-title" data-i18n>Monthly Energy, Class B GA and Total</h3>
+                <p id="market-monthly-description" class="section-desc" data-i18n>Monthly averages in &cent;/kWh for every month of the window. The dark vertical line marks May 2025, the first Ontario Price month; earlier months use the legacy HOEP, which retired on April 30, 2025. Hover the chart for each month's values and era.</p>
                 <div class="market-chart-container">
-                    <canvas id="market-monthly-canvas" role="img" aria-label="Line chart of monthly energy, Class B Global Adjustment and total in cents per kWh. The Monthly Summary table lists the same values."></canvas>
+                    <canvas id="market-monthly-canvas" role="img" aria-label="Line chart of monthly energy, Class B Global Adjustment and total in cents per kWh. The Monthly Summary table lists the same values." data-i18n-attr="aria-label"></canvas>
                 </div>
             </section>
 
             <section class="market-controls">
                 <div class="filter-group">
-                    <label for="market-day-type">Day Type</label>
+                    <label for="market-day-type" data-i18n>Day Type</label>
                     <select id="market-day-type">
-                        <option value="weekday">Weekday</option>
-                        <option value="weekend">Weekend</option>
+                        <option value="weekday" data-i18n>Weekday</option>
+                        <option value="weekend" data-i18n>Weekend</option>
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label for="market-display">Display</label>
+                    <label for="market-display" data-i18n>Display</label>
                     <select id="market-display">
-                        <option value="avg_energy_price">HOEP (legacy)</option>
-                        <option value="avg_ga_class_b">Class B GA (actual)</option>
-                        <option value="combined" selected>Combined</option>
+                        <option value="avg_energy_price" data-i18n>HOEP (legacy)</option>
+                        <option value="avg_ga_class_b" data-i18n>Class B GA (actual)</option>
+                        <option value="combined" selected data-i18n>Combined</option>
                     </select>
                 </div>
             </section>
 
             <section id="market-heatmap" class="market-section">
-                <h3>Hourly Price Heatmap</h3>
-                <p id="market-heatmap-description" class="section-desc">Rows = calendar months (each averaging every observed hour of that month in the window), columns = hour beginning (EST). Hover a cell for its value and observed hours, or open the values table below the heatmap.</p>
+                <h3 data-i18n>Hourly Price Heatmap</h3>
+                <p id="market-heatmap-description" class="section-desc" data-i18n>Rows = calendar months (each averaging every observed hour of that month in the window), columns = hour beginning (EST). Hover a cell for its value and observed hours, or open the values table below the heatmap.</p>
                 <p id="market-heatmap-basis" class="market-basis-note hidden" data-market-schema="rolling" role="note"></p>
                 <div id="heatmap-container"></div>
             </section>
 
             <section id="market-chart" class="market-section" data-market-schema="legacy">
-                <h3>Hourly Price Curves by Month</h3>
+                <h3 data-i18n>Hourly Price Curves by Month</h3>
                 <div class="market-chart-container">
-                    <canvas id="market-chart-canvas" role="img" aria-label="Line chart of the average price in each hour of the day, one line per month. The values table under the heatmap lists the same averages."></canvas>
+                    <canvas id="market-chart-canvas" role="img" aria-label="Line chart of the average price in each hour of the day, one line per month. The values table under the heatmap lists the same averages." data-i18n-attr="aria-label"></canvas>
                 </div>
             </section>
 
             <section id="market-table" class="market-section">
-                <h3>Monthly Summary</h3>
+                <h3 data-i18n>Monthly Summary</h3>
                 <div id="market-table-container"></div>
             </section>
 
             <section id="market-methodology" class="market-section">
-                <h3>Methodology &amp; Sources</h3>
+                <h3 data-i18n>Methodology &amp; Sources</h3>
                 <div id="methodology-container"></div>
             </section>
             </div><!-- /market-content -->
@@ -253,32 +257,32 @@
         <div id="view-models" class="view-panel hidden">
 
             <section class="market-header">
-                <h2>Representative Models</h2>
+                <h2 data-i18n>Representative Models</h2>
             </section>
 
             <section class="estimated-banner" role="note">
-                <span>Representative models are comparison indicators: the median monthly cost across utilities at set usage levels, built from live tariffs. They are not a rate anyone is billed. Where market energy has no published price (Ontario and Alberta businesses of 50 kW and over), an estimate is added and labelled.<span id="models-asof"></span></span>
+                <span data-i18n-html>Representative models are comparison indicators: the median monthly cost across utilities at set usage levels, built from live tariffs. They are not a rate anyone is billed. Where market energy has no published price (Ontario and Alberta businesses of 50 kW and over), an estimate is added and labelled.<span id="models-asof"></span></span>
             </section>
 
-            <p id="models-loading" class="rm-loading" role="status">Loading representative models&hellip;</p>
+            <p id="models-loading" class="rm-loading" role="status" data-i18n>Loading representative models&hellip;</p>
             <section id="models-notice" class="estimated-banner hidden" role="status"></section>
 
             <div id="models-content" class="hidden">
                 <section class="market-controls">
                     <div class="filter-group">
-                        <label for="models-province">Province</label>
+                        <label for="models-province" data-i18n>Province</label>
                         <select id="models-province"></select>
                     </div>
                     <div class="filter-group">
-                        <label for="models-fuel">Fuel</label>
+                        <label for="models-fuel" data-i18n>Fuel</label>
                         <select id="models-fuel"></select>
                     </div>
                     <div class="filter-group">
-                        <label for="models-segment">Sector</label>
+                        <label for="models-segment" data-i18n>Sector</label>
                         <select id="models-segment"></select>
                     </div>
                     <div class="filter-group">
-                        <label for="models-structure">Rate Structure</label>
+                        <label for="models-structure" data-i18n>Rate Structure</label>
                         <select id="models-structure"></select>
                     </div>
                 </section>
@@ -295,13 +299,13 @@
                 </section>
 
                 <details id="models-history" class="market-section rm-history">
-                    <summary>Model change log</summary>
+                    <summary data-i18n>Model change log</summary>
                     <p id="models-history-notice" role="status"></p>
-                    <button id="models-history-retry" class="hidden" type="button">Retry history</button>
-                    <label for="models-history-scope">Show changes for</label>
+                    <button id="models-history-retry" class="hidden" type="button" data-i18n>Retry history</button>
+                    <label for="models-history-scope" data-i18n>Show changes for</label>
                     <select id="models-history-scope">
-                        <option value="selected">Selected model</option>
-                        <option value="all">All models</option>
+                        <option value="selected" data-i18n>Selected model</option>
+                        <option value="all" data-i18n>All models</option>
                     </select>
                     <div id="models-history-events"></div>
                 </details>
@@ -314,39 +318,39 @@
         <div id="view-archetypes" class="view-panel hidden">
 
             <section class="market-header">
-                <h2>Building Archetypes <span class="arch-badge">Simulated</span></h2>
+                <h2><span data-i18n>Building Archetypes</span> <span class="arch-badge" data-i18n>Simulated</span></h2>
             </section>
 
             <section class="estimated-banner" role="note">
-                <span>Simulated buildings, not real buildings or bills: NECB 2020 archetype buildings simulated with NRCan's BTAP over a typical weather year (CWEC 2020), each priced month by month with the tariffs stored today for its city, in the rate class its own simulated load qualifies for. Shown for comparison only; never part of the representative models or any other view.</span>
+                <span data-i18n>Simulated buildings, not real buildings or bills: NECB 2020 archetype buildings simulated with NRCan's BTAP over a typical weather year (CWEC 2020), each priced month by month with the tariffs stored today for its city, in the rate class its own simulated load qualifies for. Shown for comparison only; never part of the representative models or any other view.</span>
             </section>
 
-            <p id="arch-loading" class="rm-loading hidden" role="status">Loading the simulated buildings&hellip;</p>
+            <p id="arch-loading" class="rm-loading hidden" role="status" data-i18n>Loading the simulated buildings&hellip;</p>
             <section id="arch-notice" class="estimated-banner hidden" role="status"></section>
 
             <div id="arch-content" class="hidden">
                 <section class="market-controls">
                     <div class="filter-group">
-                        <label for="arch-city">City</label>
+                        <label for="arch-city" data-i18n>City</label>
                         <select id="arch-city"></select>
                     </div>
                     <div class="filter-group">
-                        <label for="arch-type">Building type</label>
+                        <label for="arch-type" data-i18n>Building type</label>
                         <select id="arch-type"></select>
                     </div>
                     <div class="filter-group">
-                        <label for="arch-fuel">Heating</label>
+                        <label for="arch-fuel" data-i18n>Heating</label>
                         <select id="arch-fuel">
-                            <option value="">Electric and natural gas heating</option>
-                            <option value="Electricity">Electric heating</option>
-                            <option value="NaturalGas">Natural gas heating</option>
+                            <option value="" data-i18n>Electric and natural gas heating</option>
+                            <option value="Electricity" data-i18n>Electric heating</option>
+                            <option value="NaturalGas" data-i18n>Natural gas heating</option>
                         </select>
                     </div>
                     <div class="filter-group">
-                        <label for="arch-tax">Costs</label>
+                        <label for="arch-tax" data-i18n>Costs</label>
                         <select id="arch-tax">
-                            <option value="with_tax">With tax and rebates</option>
-                            <option value="without_tax">Before tax and rebates</option>
+                            <option value="with_tax" data-i18n>With tax and rebates</option>
+                            <option value="without_tax" data-i18n>Before tax and rebates</option>
                         </select>
                     </div>
                 </section>
@@ -363,27 +367,27 @@
         </div><!-- /view-archetypes -->
 
         <div id="view-across-canada" class="view-panel hidden">
-            <nav class="across-subtabs" aria-label="Across-Canada comparisons">
-                <button type="button" class="across-subtab" data-across-tab="residential" aria-pressed="true">Residential electricity</button>
-                <button type="button" class="across-subtab" data-across-tab="spark" aria-pressed="false">Spark gap</button>
+            <nav class="across-subtabs" aria-label="Across-Canada comparisons" data-i18n-attr="aria-label">
+                <button type="button" class="across-subtab" data-across-tab="residential" aria-pressed="true" data-i18n>Residential electricity</button>
+                <button type="button" class="across-subtab" data-across-tab="spark" aria-pressed="false" data-i18n>Spark gap</button>
             </nav>
             <div id="across-residential">
             <section class="market-header">
-                <h2>Across-Canada Residential Electricity</h2>
-                <p>Representative monthly costs in CAD, not billed tariffs or quotes.
+                <h2 data-i18n>Across-Canada Residential Electricity</h2>
+                <p data-i18n>Representative monthly costs in CAD, not billed tariffs or quotes.
                     Different rate structures and reference-customer assumptions are not interchangeable.
                     Synthetic estimates are never included.</p>
-                <label for="across-usage">Monthly electricity use</label>
+                <label for="across-usage" data-i18n>Monthly electricity use</label>
                 <select id="across-usage">
-                    <option value="500">500 kWh</option>
-                    <option value="1000" selected>1,000 kWh</option>
-                    <option value="2000">2,000 kWh</option>
+                    <option value="500" data-i18n>500 kWh</option>
+                    <option value="1000" selected data-i18n>1,000 kWh</option>
+                    <option value="2000" data-i18n>2,000 kWh</option>
                 </select>
                 <p id="across-asof"></p>
-                <label for="across-tax">Chart cost basis</label>
+                <label for="across-tax" data-i18n>Chart cost basis</label>
                 <select id="across-tax">
-                    <option value="with_tax" selected>With tax and rebates</option>
-                    <option value="without_tax">Before tax and rebates</option>
+                    <option value="with_tax" selected data-i18n>With tax and rebates</option>
+                    <option value="without_tax" data-i18n>Before tax and rebates</option>
                 </select>
             </section>
             <p id="across-status" role="status" aria-live="polite"></p>
@@ -392,20 +396,20 @@
             </div><!-- /across-residential -->
             <div id="across-spark" class="hidden">
             <section class="market-header">
-                <h2>Spark gap: electricity versus the usual heating fuel</h2>
-                <p>How many times more a kWh of electricity costs than a kWh of the region's usual heating fuel,
+                <h2 data-i18n>Spark gap: electricity versus the usual heating fuel</h2>
+                <p data-i18n>How many times more a kWh of electricity costs than a kWh of the region's usual heating fuel,
                     and the heat pump efficiency (COP) that would make up the difference. Running costs only,
                     from the stored tariffs and official prices: not a bill, a savings estimate or a forecast.</p>
-                <label for="spark-customer">Customer</label>
+                <label for="spark-customer" data-i18n>Customer</label>
                 <select id="spark-customer">
-                    <option value="residential" selected>Home</option>
-                    <option value="commercial_small">Small building</option>
-                    <option value="commercial_medium">Mid-size building</option>
+                    <option value="residential" selected data-i18n>Home</option>
+                    <option value="commercial_small" data-i18n>Small building</option>
+                    <option value="commercial_medium" data-i18n>Mid-size building</option>
                 </select>
-                <label for="spark-tax">Cost basis</label>
+                <label for="spark-tax" data-i18n>Cost basis</label>
                 <select id="spark-tax">
-                    <option value="with_tax" selected>With tax and rebates</option>
-                    <option value="without_tax">Before tax and rebates</option>
+                    <option value="with_tax" selected data-i18n>With tax and rebates</option>
+                    <option value="without_tax" data-i18n>Before tax and rebates</option>
                 </select>
                 <p id="spark-asof"></p>
             </section>
@@ -419,10 +423,10 @@
 
         <div id="view-compare" class="view-panel hidden">
             <section class="market-header">
-                <h2>Side-by-Side Tariff Comparison</h2>
-                <p>Compare published components without combining unlike charges into a misleading total.</p>
+                <h2 data-i18n>Side-by-Side Tariff Comparison</h2>
+                <p data-i18n>Compare published components without combining unlike charges into a misleading total.</p>
             </section>
-            <div id="comparison-empty" class="comparison-empty">
+            <div id="comparison-empty" class="comparison-empty" data-i18n>
                 Choose “Compare” on two current tariff cards. You can replace either selection at any time.
             </div>
             <section id="comparison-container" aria-live="polite"></section>
@@ -431,7 +435,7 @@
         <!-- Rate detail modal (shared, outside both views) -->
         <div id="modal-overlay" class="modal-overlay hidden">
             <div class="modal" role="dialog" aria-modal="true">
-                <button type="button" id="modal-close" class="modal-close" aria-label="Close details">&times;</button>
+                <button type="button" id="modal-close" class="modal-close" aria-label="Close details" data-i18n-attr="aria-label">&times;</button>
                 <div id="modal-content"></div>
             </div>
         </div>
@@ -441,22 +445,33 @@
 
     <footer>
         <p>
-            Data sourced from official utility and regulator websites.
-            <a id="repository-link" hidden>View on GitHub</a>
+            <span data-i18n>Data sourced from official utility and regulator websites.</span>
+            <a id="repository-link" hidden data-i18n>View on GitHub</a>
+            <!-- Contact: shown only when the deployment settings supply an approved address (js/site-config.js). -->
+            <a id="contact-link" hidden></a>
         </p>
-        <p class="licence-notice">
+        <p class="licence-notice" data-i18n-html>
             &copy; His Majesty the King in Right of Canada, as represented by the
             Minister of Natural Resources, 2026. Use is subject to the
             <a id="licence-link">NRCan End-User Licence Agreement</a>.
             Utility and regulator rates and documents remain the property of their publishers.
         </p>
-        <p class="disclaimer">
+        <p class="disclaimer" data-i18n>
             This tool is for informational purposes only. Always verify rates
             directly with your utility provider. Rates may not include all
             applicable taxes, fees, or adjustments.
         </p>
     </footer>
 
+    <!-- Language and French interface text first: js/i18n-apply.js translates the page before the views load. -->
+    <script src="js/i18n.js"></script>
+    <script src="js/i18n/fr-shell.js"></script>
+    <script src="js/i18n/fr-rate-browser.js"></script>
+    <script src="js/i18n/fr-rate-history.js"></script>
+    <script src="js/i18n/fr-models.js"></script>
+    <script src="js/i18n/fr-archetypes.js"></script>
+    <script src="js/i18n/fr-across-canada.js"></script>
+    <script src="js/i18n-apply.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
     <script src="js/site-config.js"></script>
     <script src="js/app.js"></script>

@@ -7,10 +7,16 @@
  * Method 7S-2: the Ontario and Alberta 50-499 kW and 500-4,999 kW models include estimated market energy in the table,
  * labelled estimated, with an always-visible note on its price and assumptions (owner decisions 119-123, 2026-11-25).
  * The DOM is built with createElement/textContent only, so no JSON string is ever parsed as HTML.
+ *
+ * Interface text, numbers and dates follow the page language (site/js/i18n.js; brief section 11, 2026-12-09). Source
+ * evidence (utility, tariff and charge names, codes, quoted wording) and the texts the pipeline writes without a French
+ * version ("<key>_fr") stay as published and are marked lang="en" on French pages.
  */
 
 (function () {
     "use strict";
+
+    const { t, tp, lang, locale, numberFormat, formatDay, formatMonth: monthYear, markSource, dataText } = window.CUC_I18N;
 
     const DATA_URL = "data/representative_models.json";
     const HISTORY_URL = "data/model_change_history.json";
@@ -22,26 +28,31 @@
     const DEFAULT_LEVEL_ID = "typical";
 
     const PROVINCE_NAMES = {
-        BC: "British Columbia", AB: "Alberta", SK: "Saskatchewan",
-        MB: "Manitoba", ON: "Ontario", QC: "Quebec",
-        NB: "New Brunswick", NS: "Nova Scotia", PE: "Prince Edward Island",
-        NL: "Newfoundland & Labrador", YT: "Yukon",
-        NT: "Northwest Territories", NU: "Nunavut",
+        BC: t("British Columbia"), AB: t("Alberta"), SK: t("Saskatchewan"),
+        MB: t("Manitoba"), ON: t("Ontario"), QC: t("Quebec"),
+        NB: t("New Brunswick"), NS: t("Nova Scotia"), PE: t("Prince Edward Island"),
+        NL: t("Newfoundland & Labrador"), YT: t("Yukon"),
+        NT: t("Northwest Territories"), NU: t("Nunavut"),
     };
-    const FUEL_LABELS = { electricity: "Electricity", gas: "Natural gas" };
-    // Phase 7D gas levels are in each utility's native billing unit (never converted between m³ and GJ).
-    const UNIT_LABELS = { m3: "m³", GJ: "GJ" };
-    // Fallbacks for model labels that do not read "<province fuel> - <sector> - <structure>".
+    const FUEL_LABELS = { electricity: t("Electricity"), gas: t("Natural gas") };
+    // The fuel inside a sentence ("7 Ontario electricity utilities have live tariffs").
+    const FUEL_WORDS = { electricity: t("electricity"), gas: t("gas") };
+    // Names of the model key's codes: the selector options when a model label does not read
+    // "<province fuel> - <sector> - <structure>", and every name on a French page without the pipeline's French label.
     const SEGMENT_LABELS = {
-        residential: "Residential",
-        commercial_small: "Commercial under 50 kW",
-        commercial_medium: "Commercial 50-499 kW",
-        commercial_large: "Commercial 500-4,999 kW",
-        commercial_xlarge: "Commercial 5,000 kW and over",
+        residential: t("Residential"),
+        commercial_small: t("Commercial under 50 kW"),
+        commercial_medium: t("Commercial 50-499 kW"),
+        commercial_large: t("Commercial 500-4,999 kW"),
+        commercial_xlarge: t("Commercial 5,000 kW and over"),
+    };
+    // Commercial gas models are sized by building (method 7D-2), not by kW.
+    const GAS_SEGMENT_LABELS = {
+        commercial_small: t("Commercial small building"), commercial_medium: t("Commercial mid-size building"),
     };
     const STRUCTURE_LABELS = {
-        tou: "Time-of-use (TOU)", ulo: "Ultra-low overnight (ULO)", tiered: "Tiered", flat: "Flat",
-        demand: "Demand-billed",
+        tou: t("Time-of-use (TOU)"), ulo: t("Ultra-low overnight (ULO)"), tiered: t("Tiered"), flat: t("Flat"),
+        demand: t("Demand-billed"),
     };
     const STATE_BADGE_CLASS = {
         modeled: "rm-badge",
@@ -49,31 +60,61 @@
         market_energy_pending: "rm-badge rm-badge-caution",
         market_energy_estimated: "rm-badge rm-badge-caution",
     };
-    const COST_BASIS_TEXT = {
-        delivery_and_energy: "Delivery and energy charges",
-        delivery_only_market_energy_pending: "Delivery charges only; market-priced energy is pending",
-        delivery_and_estimated_market_energy: "Delivery charges plus estimated market energy (not live)",
-        delivery_only_no_energy_component: "Delivery charges only; the tariffs publish no energy charge",
+    // The cost basis in words; a not-computable model's basis is "none".
+    const COST_BASIS_LABELS = {
+        delivery_and_energy: t("Delivery and energy charges"),
+        delivery_only_market_energy_pending: t("Delivery charges only; market-priced energy is pending"),
+        delivery_and_estimated_market_energy: t("Delivery charges plus estimated market energy (not live)"),
+        delivery_only_no_energy_component: t("Delivery charges only; the tariffs publish no energy charge"),
+        none: t("None"),
     };
     const TAX_BASE_TEXT = {
-        pre_tax_subtotal: "pre-tax subtotal",
-        pre_rebate_subtotal: "pre-rebate subtotal",
-        energy_charge_subtotal: "energy charge subtotal",
+        pre_tax_subtotal: t("pre-tax subtotal"),
+        pre_rebate_subtotal: t("pre-rebate subtotal"),
+        energy_charge_subtotal: t("energy charge subtotal"),
     };
     const DEFAULT_NOUN = { singular: "utility", plural: "utilities" };
-    const HEATING_TEXT = { Electricity: "Electric", NaturalGas: "Natural gas" };
-    const MONTHS = [
-        "January", "February", "March", "April", "May", "June",
-        "July", "August", "September", "October", "November", "December",
-    ];
+    // coverage.contributor_noun is one of these words (pipeline/representative_models.py); another word shows as written.
+    const NOUN_LABELS = {
+        utility: t("utility"), utilities: t("utilities"), distributor: t("distributor"), distributors: t("distributors"),
+        "service area": t("service area"), "service areas": t("service areas"),
+    };
+    const HEATING_TEXT = { Electricity: t("Electric"), NaturalGas: t("Natural gas") };
+    // The model change log's codes (pipeline/model_monitoring.py) in words; another code shows humanized.
+    const CHANGE_CATEGORY_LABELS = {
+        inputs: t("Inputs"), structure: t("Structure"), level: t("Level"), model_added: t("Model added"),
+        model_removed: t("Model removed"),
+    };
+    const COMPARISON_LABELS = {
+        comparable: t("Comparable"), basis_changed: t("Basis changed"), availability_changed: t("Availability changed"),
+        from_zero: t("From zero"), unchanged_zero: t("Unchanged zero"),
+    };
+    const FIELD_LABELS = {
+        after_subsidy: t("After subsidy"), assumptions: t("Assumptions"), available: t("Available"),
+        block_periods: t("Block periods"), buckets: t("Buckets"), closest_utility: t("Closest utility"),
+        cost_basis: t("Cost basis"), coverage: t("Coverage"), energy: t("Energy"), exclusions: t("Exclusions"),
+        fixed_charge_variants: t("Fixed charge variants"), id: t("Id"), input_fingerprints: t("Input fingerprints"),
+        interim: t("Interim"), key: t("Key"), kw: t("Kw"), kwh: t("Kwh"), label: t("Label"),
+        market_energy_cost: t("Market energy cost"), market_energy_estimate: t("Market energy estimate"),
+        market_energy_per_kwh: t("Market energy per kwh"), metadata: t("Metadata"), method: t("Method"),
+        method_version: t("Method version"), outliers: t("Outliers"), percentage_riders: t("Percentage riders"),
+        price_per_kwh: t("Price per kwh"), profile_backed: t("Profile backed"), province: t("Province"),
+        provenance: t("Provenance"), quantity: t("Quantity"), reason: t("Reason"),
+        reference_customer: t("Reference customer"), required_contributors: t("Required contributors"), role: t("Role"),
+        scope: t("Scope"), shared_rate_books: t("Shared rate books"), sources: t("Sources"), state: t("State"),
+        subsidies: t("Subsidies"), tiers: t("Tiers"), tou: t("Tou"), unit: t("Unit"), utilities: t("Utilities"),
+        warnings: t("Warnings"), window: t("Window"), with_tax: t("With tax"), withheld: t("Withheld"),
+        without_tax: t("Without tax"),
+    };
     const DASH = "\u2014";
 
-    const moneyFormat = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" });
-    const numberFormat = new Intl.NumberFormat("en-CA", { maximumFractionDigits: 2 });
-    const centsFormat = new Intl.NumberFormat("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const deviationFormat = new Intl.NumberFormat("en-CA", {
-        minimumFractionDigits: 1, maximumFractionDigits: 2, signDisplay: "exceptZero",
-    });
+    const moneyFormat = numberFormat({ style: "currency", currency: "CAD" });
+    const decimalFormat = numberFormat({ maximumFractionDigits: 2 });
+    const centsFormat = numberFormat({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const deviationFormat = numberFormat({ minimumFractionDigits: 1, maximumFractionDigits: 2, signDisplay: "exceptZero" });
+    // A stored percentage as written (a subsidy's -25), without grouping.
+    const plainFormat = numberFormat({ useGrouping: false, maximumFractionDigits: 6 });
+    const plural = new Intl.PluralRules(locale);
 
     let dataLoading = null;
     let loading = null;
@@ -91,11 +132,101 @@
         return document.getElementById(id);
     }
 
+    function nodes(value) {
+        return [value].flat(Infinity).filter(item => item != null);
+    }
+
+    // text: a string, an element, or a list of both (from fill()).
     function el(tag, className, text) {
         const node = document.createElement(tag);
         if (className) node.className = className;
-        if (text != null) node.textContent = text;
+        if (Array.isArray(text) || text instanceof Node) node.append(...nodes(text));
+        else if (text != null) node.textContent = text;
         return node;
+    }
+
+    function textOf(value) {
+        return nodes(value).map(item => (item instanceof Node ? item.textContent : String(item))).join("");
+    }
+
+    // Source text inside interface text (a name, a code, wording the pipeline wrote): on a French page its own element,
+    // marked lang="en" so screen readers read it in English (WCAG 3.1.2); plain text on an English page.
+    function src(text, source = true) {
+        const value = text == null ? "" : String(text);
+        return source && lang !== "en" && value ? markSource(el("span", null, value)) : value;
+    }
+
+    function sourced(node, source = true) {
+        if (source) markSource(node);
+        return node;
+    }
+
+    // A text the pipeline writes for this page: its French version ("<key>_fr") on a French page when the pipeline wrote
+    // one, otherwise the English text, marked as source.
+    function dataNode(record, key) {
+        const value = dataText(record, key);
+        return src(value.text, value.source);
+    }
+
+    function dataEl(tag, className, record, key) {
+        const value = dataText(record, key);
+        return sourced(el(tag, className, value.text), value.source);
+    }
+
+    // The texts of a list the pipeline writes; its French version is the list "<key>_fr", item for item.
+    function dataItems(record, key) {
+        const english = record && Array.isArray(record[key]) ? record[key] : [];
+        const french = record && Array.isArray(record[`${key}_fr`]) && record[`${key}_fr`].length === english.length
+            ? record[`${key}_fr`] : [];
+        return english.map((text, index) => (typeof text === "string" && text
+            ? dataText({ text, text_fr: french[index] }, "text") : null)).filter(Boolean);
+    }
+
+    // A translated sentence (t() without params) as text and elements: each {name} placeholder receives text, an element
+    // (source text in its own language) or a list of both, so a sentence that quotes a name is still translated whole.
+    function fill(text, params) {
+        const out = [];
+        let run = "";
+        const put = value => {
+            if (Array.isArray(value)) {
+                value.forEach(put);
+            } else if (value instanceof Node) {
+                if (run) out.push(run);
+                run = "";
+                out.push(value);
+            } else if (value != null) {
+                run += String(value);
+            }
+        };
+        text.split(/(\{\w+\})/).forEach(part => {
+            const name = /^\{(\w+)\}$/.exec(part);
+            put(name && params && Object.prototype.hasOwnProperty.call(params, name[1]) ? params[name[1]] : part);
+        });
+        if (run) out.push(run);
+        return out;
+    }
+
+    function joinWith(items, separator) {
+        return items.flatMap((item, index) => (index ? [separator, item] : [item]));
+    }
+
+    // "A, B and C" in the page language; the names may be elements (source text).
+    function joinNames(names) {
+        if (names.length < 2) return names.slice();
+        return fill(t("{first} and {second}"), {
+            first: joinWith(names.slice(0, -1), ", "), second: names[names.length - 1],
+        });
+    }
+
+    // "A and B and C", "A or B or C": every pair joined by the word.
+    function andList(items) {
+        return items.slice(1).reduce((all, item) => fill(t("{first} and {second}"), { first: all, second: item }),
+            items.slice(0, 1));
+    }
+
+    function orList(items) {
+        return items.slice(1).reduce((all, item) => fill(t("{first} or {second}"), { first: all, second: item }),
+            items.slice(0, 1));
     }
 
     function setHidden(id, hidden) {
@@ -120,7 +251,7 @@
     }
 
     function deviation(value) {
-        return isNum(value) ? `${deviationFormat.format(value)}%` : "n/a";
+        return isNum(value) ? t("{value}%", { value: deviationFormat.format(value) }) : t("n/a");
     }
 
     function sentenceCase(text) {
@@ -128,36 +259,46 @@
         return value.charAt(0).toUpperCase() + value.slice(1);
     }
 
+    function lowerFirst(text) {
+        const value = String(text || "");
+        return value.charAt(0).toLocaleLowerCase(locale) + value.slice(1);
+    }
+
     function humanize(text) {
         return sentenceCase(String(text || "").replace(/_/g, " "));
     }
 
-    // Parse "YYYY-MM-DD..." by hand so the browser time zone cannot shift the day.
+    // "YYYY-MM-DD..." is read by hand (site/js/i18n.js formatDay), so the browser time zone cannot shift the day.
     function formatDate(iso) {
-        const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
-        const month = match ? MONTHS[Number(match[2]) - 1] : null;
-        return month ? `${month} ${Number(match[3])}, ${match[1]}` : String(iso || "");
+        return formatDay(iso, "long");
     }
 
     function formatMonth(key) {
         const match = /^(\d{4})-(\d{2})/.exec(String(key || ""));
-        const month = match ? MONTHS[Number(match[2]) - 1] : null;
-        return month ? `${month} ${match[1]}` : String(key || "");
-    }
-
-    function joinNames(names) {
-        return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names.join("");
+        const month = match ? Number(match[2]) : 0;
+        return month >= 1 && month <= 12 ? monthYear(match[1], month, "long") : String(key || "");
     }
 
     // Both views explain published reductions using applied lines, without recalculating taxes.
-    function rebateExplanation(level) {
+    function rebateParts(level) {
         const withTax = level.with_tax || {};
         const without = (level.without_tax || {}).median;
         const rebates = list(withTax.lines).filter(line => line.kind === "rebate" && line.name)
-            .map(line => line.name);
-        if (!rebates.length || !isNum(withTax.median) || !isNum(without) || withTax.median >= without) return "";
-        return "Rebates can exceed sales taxes, making the total with tax and rebates lower than the amount "
-            + `before tax and rebates. Applied rebates: ${joinNames(rebates)}.`;
+            .map(line => dataNode(line, "name"));
+        if (!rebates.length || !isNum(withTax.median) || !isNum(without) || withTax.median >= without) return null;
+        return [t("Rebates can exceed sales taxes, making the total with tax and rebates lower than the amount before tax "
+            + "and rebates."), " ", ...fill(t("Applied rebates: {rebates}."), { rebates: joinNames(rebates) })];
+    }
+
+    function rebateExplanation(level) {
+        const parts = rebateParts(level);
+        return parts ? textOf(parts) : "";
+    }
+
+    // The explanation as a note beside the prices, the rebate names in their own language.
+    function rebateNote(level) {
+        const parts = rebateParts(level);
+        return parts ? el("p", "rm-note rm-rebate-note", parts) : null;
     }
 
     // coverage.contributor_noun names what a model counts once (a distributor, an Alberta service area...).
@@ -167,13 +308,18 @@
         return ok(noun.singular) && ok(noun.plural) ? { singular: noun.singular, plural: noun.plural } : DEFAULT_NOUN;
     }
 
+    function nounText(word) {
+        return NOUN_LABELS[word] || word;
+    }
+
+    // The singular for one in English, for zero and one in French (the page language's plural rules).
     function nounFor(count, noun) {
-        return count === 1 ? noun.singular : noun.plural;
+        return nounText(plural.select(count) === "one" ? noun.singular : noun.plural);
     }
 
     function sourceLink(url) {
         if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return null;
-        const link = el("a", null, "(source)");
+        const link = el("a", null, t("(source)"));
         link.href = url;
         link.target = "_blank";
         link.rel = "noopener";
@@ -182,17 +328,26 @@
 
     function usageText(level) {
         const parts = [];
-        if (isNum(level.kwh)) parts.push(`${numberFormat.format(level.kwh)} kWh`);
-        if (isNum(level.kw)) parts.push(`${numberFormat.format(level.kw)} kW`);
-        if (isNum(level.quantity)) parts.push(`${numberFormat.format(level.quantity)} ${UNIT_LABELS[level.unit] || level.unit || ""}`.trim());
-        return parts.length ? parts.join(" at ") : `Level ${level.id || "?"}`;
+        if (isNum(level.kwh)) parts.push(`${decimalFormat.format(level.kwh)} kWh`);
+        if (isNum(level.kw)) parts.push(`${decimalFormat.format(level.kw)} kW`);
+        if (isNum(level.quantity)) {
+            // Phase 7D gas levels are in each utility's native billing unit (never converted between m³ and GJ).
+            const quantity = decimalFormat.format(level.quantity);
+            if (level.unit === "m3") parts.push(t("{quantity} m\u00b3", { quantity }));
+            else if (level.unit === "GJ") parts.push(t("{quantity} GJ", { quantity }));
+            else parts.push(`${quantity} ${level.unit || ""}`.trim());
+        }
+        if (!parts.length) return t("Level {id}", { id: level.id || "?" });
+        return parts.reduce((usage, demand) => t("{usage} at {demand}", { usage, demand }));
     }
 
-    // " (reference)" for a reference level (residential electricity since 7D-2 and every gas set), " (typical)" for the
+    // "(reference)" for a reference level (residential electricity since 7D-2 and every gas set), "(typical)" for the
     // electricity default level of a file without roles.
-    function levelSuffix(level) {
-        if (level.role === "reference") return " (reference)";
-        return level.id === DEFAULT_LEVEL_ID && !level.role ? " (typical)" : "";
+    function levelLabel(level) {
+        const usage = usageText(level);
+        if (level.role === "reference") return fill(t("{usage} (reference)"), { usage });
+        if (level.id === DEFAULT_LEVEL_ID && !level.role) return fill(t("{usage} (typical)"), { usage });
+        return [usage];
     }
 
     // ── Loading ───────────────────────────────────────────────
@@ -252,8 +407,8 @@
         console.warn("Representative models unavailable:", error);
         const notice = byId("models-notice");
         if (notice) {
-            notice.textContent = "Representative models are not available: the models file is missing or "
-                + "could not be read. The other views are not affected.";
+            notice.textContent = t("Representative models are not available: the models file is missing or could not be "
+                + "read. The other views are not affected.");
         }
         setHidden("models-notice", false);
         setHidden("models-content", true);
@@ -262,10 +417,10 @@
     function renderBanner() {
         const target = byId("models-asof");
         if (!target) return;
-        const parts = [];
-        if (data.as_of) parts.push(`Data as of ${formatDate(data.as_of)}`);
-        parts.push(`method version ${data.method_version}`);
-        target.textContent = ` ${parts.join("; ")}.`;
+        const version = data.method_version;
+        target.textContent = ` ${data.as_of
+            ? t("Data as of {date}; method version {version}.", { date: formatDate(data.as_of), version })
+            : t("method version {version}.", { version })}`;
     }
 
     function validateHistory(json) {
@@ -347,8 +502,8 @@
             .catch(error => {
                 console.warn("Model change history unavailable:", error);
                 history = null;
-                historyError = "Change history is unavailable or does not match the loaded models. "
-                    + "The model prices remain available. Retry history or reload the page.";
+                historyError = t("Change history is unavailable or does not match the loaded models. The model prices "
+                    + "remain available. Retry history or reload the page.");
             })
             .finally(() => {
                 historyLoading = null;
@@ -368,60 +523,85 @@
         target.replaceChildren();
         retry.classList.toggle("hidden", !historyError);
         if (!history) {
-            lastChanged.textContent = historyError ? "Last changed: history unavailable." : "Loading change history...";
-            notice.textContent = historyError || "Loading change history...";
+            lastChanged.textContent = historyError ? t("Last changed: history unavailable.") : t("Loading change history...");
+            notice.textContent = historyError || t("Loading change history...");
             return;
         }
         const changed = history.last_changed[activeModel.id];
-        lastChanged.textContent = changed ? `Last changed: ${formatDate(changed)}.`
-            : `Last changed: not yet observed; tracking began ${formatDate(history.tracking_started_at)}.`;
-        notice.textContent = `Change comparison last checked ${formatDate(history.last_refresh.checked_at)}. `
-            + "Material means a 5% or greater change in the median with tax and rebates. Smaller and structural "
-            + "changes are also recorded. Simulated estimates are excluded.";
+        lastChanged.textContent = changed ? t("Last changed: {date}.", { date: formatDate(changed) })
+            : t("Last changed: not yet observed; tracking began {date}.", { date: formatDate(history.tracking_started_at) });
+        notice.textContent = t("Change comparison last checked {date}. Material means a 5% or greater change in the median "
+            + "with tax and rebates. Smaller and structural changes are also recorded. Simulated estimates are excluded.",
+        { date: formatDate(history.last_refresh.checked_at) });
         const all = byId("models-history-scope").value === "all";
         for (const event of [...history.events].reverse()) {
             const changes = event.changes.filter(change => all || change.model_id === null || change.model_id === activeModel.id);
             if (!changes.length && event.kind !== "baseline" && !event.history_gap) continue;
             const section = el("section", "rm-history-event");
             section.append(el("h4", null, formatDate(event.recorded_at)));
-            if (event.kind === "baseline") section.append(el("p", null, "Tracking started. Earlier changes are unknown."));
+            if (event.kind === "baseline") section.append(el("p", null, t("Tracking started. Earlier changes are unknown.")));
             if (event.history_gap) section.append(el("p", "rm-history-warning",
-                "History gap: one or more refreshes were not recorded. These changes compare with the last recorded baseline, not every intermediate refresh."));
+                t("History gap: one or more refreshes were not recorded. These changes compare with the last recorded "
+                    + "baseline, not every intermediate refresh.")));
             const rows = el("ul");
             for (const change of changes) {
                 const row = el("li");
-                const name = change.model_id ? (models.find(model => model.id === change.model_id) || {}).label
-                    || change.model_id.replace(/\|/g, " / ") : "Shared model inputs";
-                let text = `${name}: ${humanize(change.category)}`;
-                if (change.category === "level") {
-                    const before = change.before && change.before.with_tax;
-                    const after = change.after && change.after.with_tax;
-                    text = `${name} - ${change.level_id} (${change.kind === "benchmark" ? "observed historical benchmark" : "base model"}): `
-                        + `with tax and rebates ${money(before && before.median)} to ${money(after && after.median)}`;
-                    text += isNum(change.after_tax_percent) ? ` (${deviation(change.after_tax_percent)})`
-                        : `; ${humanize(change.comparison)} (no comparable percentage)`;
-                    if (change.before && change.after) {
-                        text += `; before tax and rebates ${money((change.before.without_tax || {}).median)} to `
-                            + money((change.after.without_tax || {}).median);
-                        if (list(change.fields).some(field => ["kwh", "kw", "quantity", "unit"].includes(field))) {
-                            text += `; usage ${usageText(change.before)} to ${usageText(change.after)}`;
-                        }
-                    }
-                }
-                if (list(change.fields).length) text += `. Changed: ${change.fields.map(humanize).join(", ")}`;
-                row.append(el("span", null, text + "."));
-                if (change.material) row.append(el("strong", "rm-history-material", " Material after-tax change"));
+                row.append(el("span", null, changeText(change)));
+                if (change.material) row.append(el("strong", "rm-history-material", ` ${t("Material after-tax change")}`));
                 rows.append(row);
             }
             section.append(rows);
             const source = sourceLink(event.run && event.run.url);
             if (source) {
-                source.textContent = "Refresh evidence";
+                source.textContent = t("Refresh evidence");
                 source.className = "rm-evidence-link";
                 section.append(source);
             }
             target.append(section);
         }
+    }
+
+    // One recorded change in words; amounts are the saved ones, never recalculated.
+    function changeText(change) {
+        const found = change.model_id ? models.find(model => model.id === change.model_id) : null;
+        const id = change.model_id ? change.model_id.replace(/\|/g, " / ") : "";
+        const name = !change.model_id ? t("Shared model inputs") : found ? modelTitle(found, id) : id;
+        let parts = fill(t("{model}: {change}"), {
+            model: name, change: CHANGE_CATEGORY_LABELS[change.category] || humanize(change.category),
+        });
+        if (change.category === "level") {
+            const before = change.before && change.before.with_tax;
+            const after = change.after && change.after.with_tax;
+            const params = {
+                model: name, level: src(change.level_id),
+                kind: change.kind === "benchmark" ? t("observed historical benchmark") : t("base model"),
+                before: money(before && before.median), after: money(after && after.median),
+                percent: isNum(change.after_tax_percent) ? deviation(change.after_tax_percent) : "",
+                comparison: COMPARISON_LABELS[change.comparison] || humanize(change.comparison),
+            };
+            parts = fill(isNum(change.after_tax_percent)
+                ? t("{model} - {level} ({kind}): with tax and rebates {before} to {after} ({percent})")
+                : t("{model} - {level} ({kind}): with tax and rebates {before} to {after}; {comparison} (no comparable "
+                    + "percentage)"), params);
+            if (change.before && change.after) {
+                parts.push(t("; before tax and rebates {before} to {after}", {
+                    before: money((change.before.without_tax || {}).median),
+                    after: money((change.after.without_tax || {}).median),
+                }));
+                if (list(change.fields).some(field => ["kwh", "kw", "quantity", "unit"].includes(field))) {
+                    parts.push(...fill(t("; usage {before} to {after}"), {
+                        before: usageText(change.before), after: usageText(change.after),
+                    }));
+                }
+            }
+        }
+        if (list(change.fields).length) {
+            parts.push(...fill(t(". Changed: {fields}"), {
+                fields: joinWith(change.fields.map(field => FIELD_LABELS[field] || humanize(field)), ", "),
+            }));
+        }
+        parts.push(".");
+        return parts;
     }
 
     // ── Cascading selectors ───────────────────────────────────
@@ -431,8 +611,15 @@
         return model.key.size_band ? `${model.key.sector}|${model.key.size_band}` : model.key.sector;
     }
 
+    function segmentLabel(model) {
+        const key = model.key.size_band || model.key.sector;
+        return (model.key.fuel === "gas" && GAS_SEGMENT_LABELS[key]) || SEGMENT_LABELS[key] || humanize(key);
+    }
+
     function labelParts(model) {
-        const label = typeof model.label === "string" ? model.label : "";
+        const value = dataText(model, "label");
+        // A French page without the pipeline's French label names the options from the model key instead.
+        const label = value.source ? "" : value.text;
         const first = label.indexOf(" - ");
         const last = label.lastIndexOf(" - ");
         if (first < 0 || last <= first) return {};
@@ -444,11 +631,22 @@
         if (field === "fuel") return FUEL_LABELS[value] || humanize(value);
         const fromLabel = labelParts(model)[field];
         if (fromLabel) return sentenceCase(fromLabel.replace(/>=/g, "\u2265").replace(/<=/g, "\u2264"));
-        if (field === "segment") {
-            const key = model.key.size_band || model.key.sector;
-            return SEGMENT_LABELS[key] || humanize(key);
-        }
+        if (field === "segment") return segmentLabel(model);
         return STRUCTURE_LABELS[value] || humanize(value);
+    }
+
+    // The model's name: the pipeline's label (its French "label_fr" on a French page); on a French page without one, the
+    // name built from the model key, whose codes all have interface names.
+    function modelTitle(model, fallback) {
+        const label = dataText(model, "label");
+        if (!label.source) return [label.text || fallback];
+        const key = model.key;
+        return fill(t("{province} {fuel} - {segment} - {structure}"), {
+            province: PROVINCE_NAMES[key.province] || key.province,
+            fuel: lowerFirst(FUEL_LABELS[key.fuel] || humanize(key.fuel)),
+            segment: lowerFirst(segmentLabel(model)),
+            structure: lowerFirst(STRUCTURE_LABELS[key.structure] || humanize(key.structure)),
+        });
     }
 
     function optionsAt(depth) {
@@ -494,7 +692,7 @@
         const levels = list(model.levels).filter(level => typeof level === "object");
         const typical = levels.findIndex(level => level.id === DEFAULT_LEVEL_ID || level.role === "reference");
         const highlight = typical >= 0 ? typical : Math.floor((levels.length - 1) / 2);
-        byId("models-title").textContent = model.label || model.id || "Representative model";
+        byId("models-title").replaceChildren(...nodes(modelTitle(model, model.id || t("Representative model"))));
         renderBadge(model, levels);
         renderTable(model, levels, highlight);
         renderNotes(model, levels[highlight] || null);
@@ -504,17 +702,20 @@
     function renderBadge(model, levels) {
         const badge = byId("models-badge");
         badge.className = STATE_BADGE_CLASS[model.state] || "rm-badge rm-badge-alert";
-        badge.textContent = stateText(model, levels);
+        badge.replaceChildren(...nodes(stateText(model, levels)));
         // Owner decision 72 (2026-11-24): interim rates are included and labelled.
         const interim = byId("models-interim");
         if (interim) {
             const utilities = [...new Set(list(model.interim).map(row => row.utility).filter(Boolean))];
-            interim.textContent = utilities.length ? `Interim rates: ${joinNames(utilities)}` : "";
+            interim.replaceChildren(...nodes(utilities.length
+                ? fill(t("Interim rates: {utilities}"), { utilities: joinNames(utilities.map(name => src(name))) }) : []));
             interim.classList.toggle("hidden", utilities.length === 0);
         }
         const reasons = model.state === "not_computable" ? notComputableReasons(model) : [];
         const target = byId("models-reasons");
-        target.textContent = reasons.length ? `Reasons: ${reasons.join("; ")}` : "";
+        target.replaceChildren(...nodes(reasons.length ? fill(t("Reasons: {reasons}"), {
+            reasons: joinWith(reasons.map(reason => src(reason.text, reason.source)), "; "),
+        }) : []));
         target.classList.toggle("hidden", reasons.length === 0);
     }
 
@@ -525,32 +726,35 @@
                 const n = isNum(contributing) ? contributing
                     : Math.max(0, ...levels.map(level => (level.without_tax || {}).n).filter(isNum));
                 const noun = nounOf(model);
-                return n ? `Median of ${n} ${nounFor(n, noun)}` : `Median across ${noun.plural}`;
+                return n ? fill(t("Median of {n} {noun}"), { n: String(n), noun: nounFor(n, noun) })
+                    : fill(t("Median across {nouns}"), { nouns: nounText(noun.plural) });
             }
             case "single_source":
-                return "Single source";
+                return [t("Single source")];
             case "market_energy_pending":
-                return "Delivery charges only: market energy pending";
+                return [t("Delivery charges only: market energy pending")];
             case "market_energy_estimated": {
                 const contributing = (model.coverage || {}).utilities_contributing;
                 const noun = nounOf(model);
                 return isNum(contributing) && contributing
-                    ? `Median of ${contributing} ${nounFor(contributing, noun)}, with estimated market energy`
-                    : "Includes estimated market energy";
+                    ? fill(t("Median of {n} {noun}, with estimated market energy"), {
+                        n: String(contributing), noun: nounFor(contributing, noun),
+                    })
+                    : [t("Includes estimated market energy")];
             }
             case "not_computable":
-                return "Not computable";
+                return [t("Not computable")];
             default:
-                return humanize(model.state || "unknown state");
+                return [model.state ? humanize(model.state) : t("Unknown state")];
         }
     }
 
     function notComputableReasons(model) {
         const reasons = [];
         list(model.exclusions).forEach(item => {
-            if ((item.scope === "record" || item.scope === "utility") && typeof item.reason === "string"
-                && item.reason && !reasons.includes(item.reason)) {
-                reasons.push(item.reason);
+            if ((item.scope === "record" || item.scope === "utility") && typeof item.reason === "string" && item.reason) {
+                const reason = dataText(item, "reason");
+                if (!reasons.some(known => known.text === reason.text)) reasons.push(reason);
             }
         });
         return reasons.slice(0, 3);
@@ -560,23 +764,31 @@
         const wrap = byId("models-table-wrap");
         wrap.replaceChildren();
         if (levels.length === 0) {
-            wrap.append(el("p", "section-desc",
-                "No usage level is defined for this group yet, so no monthly cost is modeled; see the method below."));
+            wrap.append(el("p", "section-desc", t("No usage level is defined for this group yet, so no monthly cost is "
+                + "modeled; see the method below.")));
             return;
         }
         const noun = nounOf(model);
-        [...new Set(levels.map(rebateExplanation).filter(Boolean))].forEach(text =>
-            wrap.append(el("p", "rm-note rm-rebate-note", text)));
+        const explained = new Map();
+        levels.forEach(level => {
+            const text = rebateExplanation(level);
+            if (text && !explained.has(text)) explained.set(text, level);
+        });
+        explained.forEach(level => wrap.append(rebateNote(level)));
         const table = el("table", "rm-table");
+        const caption = fill(t("Modeled monthly cost in Canadian dollars at each usage level. Spread, closest {noun} and "
+            + "outliers are based on costs before tax and rebates."), { noun: nounText(noun.singular) });
         // Decision 119: estimated market energy is part of these numbers, so the caption says so.
-        const estimated = model.state === "market_energy_estimated"
-            ? " Includes estimated market energy, not live: see \u201cMarket energy in this model\u201d below." : "";
-        table.append(el("caption", null, "Modeled monthly cost in Canadian dollars at each usage level. "
-            + `Spread, closest ${noun.singular} and outliers are based on costs before tax and rebates.${estimated}`));
+        if (model.state === "market_energy_estimated") {
+            caption.push(" ", t("Includes estimated market energy, not live: see \u201cMarket energy in this model\u201d "
+                + "below."));
+        }
+        table.append(el("caption", null, caption));
         const headRow = el("tr");
         [
-            "Monthly usage", "Median before tax and rebates", "Median with tax and rebates", `${sentenceCase(noun.plural)} (n)`,
-            "Middle half (p25\u2013p75)", "Range (min\u2013max)", "Closest to median", "Outliers",
+            t("Monthly usage"), t("Median before tax and rebates"), t("Median with tax and rebates"),
+            fill(t("{nouns} (n)"), { nouns: sentenceCase(nounText(noun.plural)) }),
+            t("Middle half (p25\u2013p75)"), t("Range (min\u2013max)"), t("Closest to median"), t("Outliers"),
         ].forEach(text => {
             const th = el("th", null, text);
             th.scope = "col";
@@ -605,12 +817,12 @@
         const usage = el("th", null, usageText(level));
         usage.scope = "row";
         // Owner decision 29 (2026-11-20): reference and sensitivity tags for every level that has a role.
-        if (level.role === "reference") usage.append(" ", el("span", "rm-tag", "Reference"));
-        else if (level.role === "sensitivity") usage.append(" ", el("span", "rm-tag", "Sensitivity"));
-        else if (level.id === DEFAULT_LEVEL_ID) usage.append(" ", el("span", "rm-tag", "Typical"));
+        if (level.role === "reference") usage.append(" ", el("span", "rm-tag", t("Reference")));
+        else if (level.role === "sensitivity") usage.append(" ", el("span", "rm-tag", t("Sensitivity")));
+        else if (level.id === DEFAULT_LEVEL_ID) usage.append(" ", el("span", "rm-tag", t("Typical")));
         const estimate = level.market_energy_estimate;
         if (estimate && typeof estimate === "object" && isNum(estimate.cost)) {
-            usage.append(" ", el("span", "rm-tag rm-tag-estimated", "Estimated energy"));
+            usage.append(" ", el("span", "rm-tag rm-tag-estimated", t("Estimated energy")));
         }
         const range = cell(moneyRange(without.min, without.max), "rm-num");
         const bar = rangeBar(without);
@@ -647,17 +859,17 @@
 
     function closestCell(closest) {
         if (!closest || typeof closest !== "object" || !closest.utility) return cell(DASH);
-        return cell(`${closest.utility} (${deviation(closest.deviation_pct)})`);
+        return cell([src(closest.utility), ` (${deviation(closest.deviation_pct)})`]);
     }
 
     function outliersCell(outliers) {
         const items = list(outliers).filter(item => item.utility)
             .sort((a, b) => Math.abs(isNum(b.deviation_pct) ? b.deviation_pct : 0)
                 - Math.abs(isNum(a.deviation_pct) ? a.deviation_pct : 0));
-        if (items.length === 0) return cell("None");
+        if (items.length === 0) return cell(t("None"));
         const td = cell(null);
         const ul = el("ul", "rm-outliers");
-        items.forEach(item => ul.append(el("li", null, `${item.utility} ${deviation(item.deviation_pct)}`)));
+        items.forEach(item => ul.append(el("li", null, [src(item.utility), " ", deviation(item.deviation_pct)])));
         td.append(ul);
         return td;
     }
@@ -673,12 +885,14 @@
         if (classes) box.append(classes);
         if (level) box.append(...taxBlock(level));
         box.append(...territorialNotes(model));
-        box.append(el("h3", null, "Method"),
-            el("p", "methodology-summary rm-text", model.method || "No method text was published for this model."));
-        const warnings = list(model.warnings).filter(item => typeof item === "string" && item);
+        box.append(el("h3", null, t("Method")), model.method
+            ? dataEl("p", "methodology-summary rm-text", model, "method")
+            : el("p", "methodology-summary rm-text", t("No method text was published for this model.")));
+        const warnings = dataItems(model, "warnings");
         if (warnings.length) {
             const ul = el("ul", "rm-lines rm-text");
-            warnings.forEach(item => ul.append(el("li", null, `Warning: ${item}`)));
+            warnings.forEach(item => ul.append(el("li", null,
+                fill(t("Warning: {warning}"), { warning: src(item.text, item.source) }))));
             box.append(ul);
         }
         box.append(factsGrid(model), contributorsDetails(model, level), exclusionsDetails(model));
@@ -688,22 +902,28 @@
         const variants = list(model.fixed_charge_variants).filter(item => item && typeof item.reference === "string");
         if (!variants.length) return null;
         const section = el("section", "rm-fixed-assumptions");
-        section.append(el("h3", null, "Fixed-charge model assumptions"),
-            el("p", "rm-text", "These reference services are modeling assumptions, not eligibility rules "
-                + "or a description of your actual service."));
+        section.append(el("h3", null, t("Fixed-charge model assumptions")),
+            el("p", "rm-text", t("These reference services are modeling assumptions, not eligibility rules or a "
+                + "description of your actual service.")));
         const entries = el("ul", "rm-lines rm-text");
         variants.forEach(variant => {
             const levels = list(variant.levels).map(id => {
                 const level = list(model.levels).find(item => item.id === id);
-                return level ? usageText(level) : String(id);
+                return level ? usageText(level) : src(String(id));
             });
-            entries.append(el("li", null, [
-                variant.reference,
-                levels.length ? `Usage: ${levels.join("; ")}` : "",
-                list(variant.utilities).length ? `Utilities: ${variant.utilities.join(", ")}` : "",
-                list(variant.components).length ? `Selected charge: ${variant.components.join("; ")}` : "",
-                variant.decided ? `Decision: ${variant.decided}` : "",
-            ].filter(Boolean).join(". ")));
+            const utilities = list(variant.utilities);
+            const components = list(variant.components);
+            entries.append(el("li", null, joinWith([
+                variant.reference ? [dataNode(variant, "reference")] : null,
+                levels.length ? fill(t("Usage: {levels}"), { levels: joinWith(levels, "; ") }) : null,
+                utilities.length ? fill(t("Utilities: {utilities}"), {
+                    utilities: joinWith(utilities.map(name => src(name)), ", "),
+                }) : null,
+                components.length ? fill(t("Selected charge: {charges}"), {
+                    charges: joinWith(components.map(name => src(name)), "; "),
+                }) : null,
+                variant.decided ? fill(t("Decision: {decision}"), { decision: dataNode(variant, "decided") }) : null,
+            ].filter(Boolean), ". ")));
         });
         section.append(entries);
         return section;
@@ -717,18 +937,25 @@
     function classSelectionNote(model) {
         if (!isCommercialGas(model)) return null;
         const section = el("section", "rm-class-selection");
-        section.append(el("h3", null, "Class used at each level"));
-        const lines = ["Each utility is priced on its general-service class whose published limits contain the "
-            + "level: the level's annual volume (12 x the monthly level), or its peak month where the class "
-            + "follows the monthly peak. The contributing table names the class used at the selected level."];
+        section.append(el("h3", null, t("Class used at each level")));
+        const lines = [t("Each utility is priced on its general-service class whose published limits contain the level: "
+            + "the level's annual volume (12 x the monthly level), or its peak month where the class follows the monthly "
+            + "peak. The contributing table names the class used at the selected level.")];
         const peak = model.peak_month_factor;
         if (peak && isNum(peak.factor)) {
-            lines.push(`Peak month: ${numberFormat.format(peak.factor)} x the level`
-                + (peak.decided ? `; decided ${peak.decided}` : "") + ".");
+            const factor = decimalFormat.format(peak.factor);
+            lines.push(peak.decided
+                ? fill(t("Peak month: {factor} x the level; decided {decided}."), { factor, decided: dataNode(peak, "decided") })
+                : t("Peak month: {factor} x the level.", { factor }));
         }
         list(model.elective_classes).filter(entry => entry && entry.utility).forEach(entry => {
-            lines.push(`${entry.utility}: customers may elect ${list(entry.tariff_codes).join(" or ")}; the cheaper `
-                + "is used at each level" + (entry.decided ? `; decided ${entry.decided}` : "") + ".");
+            const params = {
+                utility: src(entry.utility), classes: orList(list(entry.tariff_codes).map(code => src(code))),
+                decided: entry.decided ? dataNode(entry, "decided") : "",
+            };
+            lines.push(fill(entry.decided
+                ? t("{utility}: customers may elect {classes}; the cheaper is used at each level; decided {decided}.")
+                : t("{utility}: customers may elect {classes}; the cheaper is used at each level."), params));
         });
         lines.forEach(text => section.append(el("p", "rm-text", text)));
         return section;
@@ -742,8 +969,11 @@
         }));
         const codes = [...new Set(list(row.records).map(id => briefs.get(id)).filter(Boolean))];
         const notes = list(row.elective_classes).filter(note => note && note.chosen).map(note =>
-            `cheaper of ${list(note.costs).map(item => `${item.tariff_code} ${money(item.cost_without_tax)}`).join(" and ")}`);
-        return [codes.join(", "), ...notes].filter(Boolean).join("; ") || DASH;
+            fill(t("cheaper of {options}"), {
+                options: andList(list(note.costs).map(item => [src(item.tariff_code), ` ${money(item.cost_without_tax)}`])),
+            }));
+        const parts = [codes.length ? joinWith(codes.map(code => src(code)), ", ") : null, ...notes].filter(Boolean);
+        return parts.length ? joinWith(parts, "; ") : DASH;
     }
 
     // ── Market energy note (method 7S-2, owner decisions 119-123, 2026-11-25) ──
@@ -768,14 +998,14 @@
     }
 
     function cents(value) {
-        return `${centsFormat.format(value * 100)} cents/kWh`;
+        return t("{value} cents/kWh", { value: centsFormat.format(value * 100) });
     }
 
     function windowText(span) {
         const win = span && typeof span === "object" ? span : {};
         if (![win.start_month, win.end_month].every(m => typeof m === "string" && m)) return "";
-        return `the ${isNum(win.months) ? `${win.months} ` : ""}months ${formatMonth(win.start_month)} to `
-            + `${formatMonth(win.end_month)}`;
+        const params = { n: win.months, start: formatMonth(win.start_month), end: formatMonth(win.end_month) };
+        return isNum(win.months) ? t("the {n} months {start} to {end}", params) : t("the months {start} to {end}", params);
     }
 
     function energyNote(model, level) {
@@ -789,54 +1019,76 @@
         section.setAttribute("aria-labelledby", "models-energy-title");
         const title = el("h3");
         title.id = "models-energy-title";
-        if (estimated) title.append(el("span", "rm-energy-badge", "Estimated"), " ");
-        title.append("Market energy in this model");
+        if (estimated) title.append(el("span", "rm-energy-badge", t("Estimated")), " ");
+        title.append(t("Market energy in this model"));
         section.append(title);
         const noun = nounOf(model);
         const grid = el("div", "methodology-grid rm-text");
         const add = (label, value) => {
-            if (value) grid.append(el("span", "meta-label", label), el("span", null, value));
+            if (textOf(value)) grid.append(el("span", "meta-label", label), el("span", null, value));
         };
         if (estimated) {
-            section.append(el("p", "rm-text", "These customers buy their energy at market prices, which have no "
+            section.append(el("p", "rm-text", t("These customers buy their energy at market prices, which have no "
                 + "published tariff price. The table above includes an estimate: the market price of the general load "
-                + "shape of simulated buildings of this size. It is not live and not a bill."));
+                + "shape of simulated buildings of this size. It is not live and not a bill.")));
             const shape = info.shape && typeof info.shape === "object" ? info.shape : {};
             const span = windowText(info.window);
             const costs = level.market_energy_estimate;
-            add("Estimated energy price", `${cents(info.price_per_kwh)}: the general load shape of `
-                + `${isNum(shape.buildings) ? `${shape.buildings} ` : ""}simulated buildings${span ? `, priced over ${span}` : ""}`);
-            add("Estimated energy amount", `${money(costs.cost)} a month (${usageText(level)} at that price), included `
-                + "in the table");
+            const params = {
+                price: cents(info.price_per_kwh), n: isNum(shape.buildings) ? String(shape.buildings) : "", window: span,
+            };
+            let priceText;
+            if (isNum(shape.buildings)) {
+                priceText = span ? t("{price}: the general load shape of {n} simulated buildings, priced over {window}")
+                    : t("{price}: the general load shape of {n} simulated buildings");
+            } else {
+                priceText = span ? t("{price}: the general load shape of simulated buildings, priced over {window}")
+                    : t("{price}: the general load shape of simulated buildings");
+            }
+            add(t("Estimated energy price"), fill(priceText, params));
+            add(t("Estimated energy amount"), fill(t("{amount} a month ({usage} at that price), included in the table"),
+                { amount: money(costs.cost), usage: usageText(level) }));
         } else if (pending) {
-            const reason = failed && typeof info.reason === "string" && info.reason ? info.reason.replace(/\.?$/, ".") : "";
-            section.append(el("p", "rm-text", (failed
-                ? `Estimated market energy unavailable${reason ? `: ${reason}` : "."} `
-                : "These customers buy their energy at market prices, which have no published tariff price. ")
-                + "The table shows delivery charges only (market energy pending), never a guessed energy price."));
+            const reason = failed && typeof info.reason === "string" && info.reason ? dataText(info, "reason") : null;
+            let opening = [t("These customers buy their energy at market prices, which have no published tariff price.")];
+            if (failed) {
+                opening = reason ? fill(t("Estimated market energy unavailable: {reason}"), {
+                    reason: src(reason.text.replace(/\.?$/, "."), reason.source),
+                }) : [t("Estimated market energy unavailable.")];
+            }
+            section.append(el("p", "rm-text", [...opening, " ",
+                t("The table shows delivery charges only (market energy pending), never a guessed energy price.")]));
         } else {
             // The export says the energy is estimated, but its details fail the checks: no number is shown.
-            section.append(el("p", "rm-text", "The details of this model's estimated market energy are not available."));
+            section.append(el("p", "rm-text", t("The details of this model's estimated market energy are not available.")));
         }
         if (bench) {
             const costs = level.market_benchmark;
-            add("Same use every hour", `${cents(costs.market_energy_per_kwh)}, ${money(costs.market_energy_cost)} a `
-                + `month: median ${money(costs.without_tax.median)} before tax and rebates, `
-                + `${money(costs.with_tax.median)} with tax and rebates (historical market benchmark across `
-                + `${isNum(costs.without_tax.n) ? `${costs.without_tax.n} ` : ""}${noun.plural}; a comparison, not in the table)`);
+            const counted = isNum(costs.without_tax.n);
+            add(t("Same use every hour"), fill(counted
+                ? t("{price}, {cost} a month: median {before} before tax and rebates, {withTax} with tax and rebates "
+                    + "(historical market benchmark across {n} {nouns}; a comparison, not in the table)")
+                : t("{price}, {cost} a month: median {before} before tax and rebates, {withTax} with tax and rebates "
+                    + "(historical market benchmark across {nouns}; a comparison, not in the table)"), {
+                price: cents(costs.market_energy_per_kwh), cost: money(costs.market_energy_cost),
+                before: money(costs.without_tax.median), withTax: money(costs.with_tax.median),
+                n: counted ? String(costs.without_tax.n) : "", nouns: nounText(noun.plural),
+            }));
         }
         const range = info.price_range && typeof info.price_range === "object" ? info.price_range : {};
         if (estimated && isNum(range.min) && isNum(range.max)) {
-            add("Simulated buildings' own prices", `${centsFormat.format(range.min * 100)} to ${cents(range.max)}`);
+            add(t("Simulated buildings' own prices"), t("{low} to {high} cents/kWh", {
+                low: centsFormat.format(range.min * 100), high: centsFormat.format(range.max * 100),
+            }));
         }
         if (grid.childElementCount) {
-            section.append(el("h4", null, `${usageText(level)}${levelSuffix(level)}`), grid);
+            section.append(el("h4", null, levelLabel(level)), grid);
         }
-        const assumptions = list(info.assumptions).filter(text => typeof text === "string" && text);
+        const assumptions = dataItems(info, "assumptions");
         if (estimated && assumptions.length) {
             const ul = el("ul", "rm-lines rm-text");
-            assumptions.forEach(text => ul.append(el("li", null, text)));
-            section.append(el("h4", null, "Assumptions"), ul);
+            assumptions.forEach(item => ul.append(sourced(el("li", null, item.text), item.source)));
+            section.append(el("h4", null, t("Assumptions")), ul);
         }
         if (estimated) section.append(...buildingsDetails(info));
         const shapes = ((data.assumptions || {}).market_energy_shapes || {}).profiles || {};
@@ -855,14 +1107,16 @@
             const link = sourceLink(source.url);
             if (!link) return;
             seen.add(source.url);
-            link.textContent = source.title || source.name || "Official source";
+            const title = source.title || source.name;
+            link.textContent = title || t("Official source");
+            if (title) markSource(link);
             const item = el("li");
             item.append(link);
             ul.append(item);
         });
         if (!ul.childElementCount) return null;
         const details = el("details", "rm-details");
-        details.append(el("summary", null, `Sources (${ul.childElementCount})`), ul);
+        details.append(el("summary", null, t("Sources ({n})", { n: ul.childElementCount })), ul);
         return details;
     }
 
@@ -871,7 +1125,7 @@
         const lines = list(withTax.lines);
         const skipped = list(withTax.not_applied);
         if (lines.length === 0 && skipped.length === 0) return [];
-        const title = `Taxes and rebates for ${usageText(level)}${levelSuffix(level)}`;
+        const title = fill(t("Taxes and rebates for {level}"), { level: levelLabel(level) });
         const ul = el("ul", "rm-lines rm-text");
         lines.forEach(line => {
             const li = el("li", null, taxLineText(line));
@@ -879,37 +1133,58 @@
             if (link) li.append(" ", link);
             ul.append(li);
         });
-        skipped.forEach(line => ul.append(el("li", null,
-            `Not applied: ${line.name || "tax line"}${line.reason ? ` (${line.reason})` : ""}.`)));
+        skipped.forEach(line => {
+            const name = line.name ? dataNode(line, "name") : t("tax line");
+            ul.append(el("li", null, line.reason
+                ? fill(t("Not applied: {name} ({reason})."), { name, reason: dataNode(line, "reason") })
+                : fill(t("Not applied: {name}."), { name })));
+        });
         return [el("h3", null, title), ul];
     }
 
     function taxLineText(line) {
         const base = TAX_BASE_TEXT[line.base] || humanize(line.base).toLowerCase();
-        const share = [isNum(line.rate) ? `${numberFormat.format(line.rate * 100)}%` : "", base ? `of the ${base}` : ""]
-            .filter(Boolean).join(" ");
-        let text = `${line.name || "Tax line"}${share ? `: ${share}` : ""}`;
-        if (line.kind === "rebate") text += ", subtracted";
-        if (isNum(line.median_amount)) text += `; median ${money(line.median_amount)}`;
-        return `${text}.`;
+        const rate = isNum(line.rate) ? decimalFormat.format(line.rate * 100) : "";
+        let share = [];
+        if (rate && base) share = fill(t("{rate}% of the {base}"), { rate, base });
+        else if (rate) share = [t("{value}%", { value: rate })];
+        else if (base) share = fill(t("of the {base}"), { base });
+        const params = {
+            name: line.name ? dataNode(line, "name") : t("Tax line"), share,
+            amount: isNum(line.median_amount) ? money(line.median_amount) : "",
+        };
+        const rebate = line.kind === "rebate";
+        const median = isNum(line.median_amount);
+        if (share.length) {
+            if (rebate) {
+                return fill(median ? t("{name}: {share}, subtracted; median {amount}.") : t("{name}: {share}, subtracted."),
+                    params);
+            }
+            return fill(median ? t("{name}: {share}; median {amount}.") : t("{name}: {share}."), params);
+        }
+        if (rebate) return fill(median ? t("{name}, subtracted; median {amount}.") : t("{name}, subtracted."), params);
+        return median ? fill(t("{name}; median {amount}."), params) : [params.name, "."];
     }
 
     function factsGrid(model) {
         const coverage = model.coverage || {};
         const grid = el("div", "methodology-grid rm-text");
         const add = (label, value) => {
-            if (value) grid.append(el("span", "meta-label", label), el("span", null, value));
+            if (textOf(value)) grid.append(el("span", "meta-label", label), el("span", null, value));
         };
-        add("Cost basis", COST_BASIS_TEXT[model.cost_basis] || (model.cost_basis ? humanize(model.cost_basis) : ""));
-        add("Coverage", coverageText(model, coverage));
+        add(t("Cost basis"), COST_BASIS_LABELS[model.cost_basis]
+            || (model.cost_basis ? humanize(model.cost_basis) : ""));
+        add(t("Coverage"), coverageText(model, coverage));
         if (isNum(coverage.records_used) && isNum(coverage.records_mapped)) {
-            add("Tariff records", `${coverage.records_used} of ${coverage.records_mapped} mapped records used`);
+            add(t("Tariff records"), t("{used} of {mapped} mapped records used", {
+                used: coverage.records_used, mapped: coverage.records_mapped,
+            }));
         }
-        add("No mapped record", list(coverage.missing_utilities).join(", "));
-        add("Tariffs effective", dateSpan(list(coverage.effective_dates).filter(d => typeof d === "string").sort()));
-        add("Data as of", data.as_of ? formatDate(data.as_of) : "");
-        add("Generated", data.generated_at ? formatDate(data.generated_at) : "");
-        add("Method version", data.method_version);
+        add(t("No mapped record"), joinWith(list(coverage.missing_utilities).map(name => src(name)), ", "));
+        add(t("Tariffs effective"), dateSpan(list(coverage.effective_dates).filter(d => typeof d === "string").sort()));
+        add(t("Data as of"), data.as_of ? formatDate(data.as_of) : "");
+        add(t("Generated"), data.generated_at ? formatDate(data.generated_at) : "");
+        add(t("Method version"), data.method_version);
         return grid;
     }
 
@@ -917,44 +1192,53 @@
         if (!isNum(coverage.utilities_contributing)) return "";
         const noun = nounOf(model);
         const mapped = coverage.utilities_mapped;
-        let text = `${coverage.utilities_contributing} contributing of `
-            + (isNum(mapped) ? `${mapped} mapped ${nounFor(mapped, noun)}` : `the mapped ${noun.plural}`);
+        const contributing = String(coverage.utilities_contributing);
+        const parts = isNum(mapped)
+            ? fill(t("{contributing} contributing of {mapped} mapped {noun}"), {
+                contributing, mapped: String(mapped), noun: nounFor(mapped, noun),
+            })
+            : fill(t("{contributing} contributing of the mapped {nouns}"), { contributing, nouns: nounText(noun.plural) });
         const total = coverage.utilities_in_province;
         if (isNum(total)) {
-            const province = PROVINCE_NAMES[model.key.province] || model.key.province;
-            text += `; ${total} ${province} ${model.key.fuel} ${nounFor(total, noun)} `
-                + `${total === 1 ? "has" : "have"} live tariffs`;
+            parts.push(...fill(tp("; {n} {province} {fuel} {noun} has live tariffs",
+                "; {n} {province} {fuel} {noun} have live tariffs", total), {
+                province: PROVINCE_NAMES[model.key.province] || model.key.province,
+                fuel: FUEL_WORDS[model.key.fuel] || model.key.fuel, noun: nounFor(total, noun),
+            }));
         }
-        return text;
+        return parts;
     }
 
     function dateSpan(dates) {
         if (dates.length === 0) return "";
         if (dates.length === 1) return formatDate(dates[0]);
-        return `${formatDate(dates[0])} to ${formatDate(dates[dates.length - 1])}`;
+        return t("{start} to {end}", { start: formatDate(dates[0]), end: formatDate(dates[dates.length - 1]) });
     }
 
     function contributorsDetails(model, level) {
         const names = list((model.coverage || {}).contributing_utilities).filter(name => typeof name === "string");
         const noun = nounOf(model);
         const details = el("details", "rm-details");
-        details.append(el("summary", null, `Contributing ${noun.plural} (${names.length})`));
+        details.append(el("summary", null, fill(t("Contributing {nouns} ({n})"), {
+            nouns: nounText(noun.plural), n: String(names.length),
+        })));
         const rows = new Map(list(level && level.utilities).map(row => [row.utility, row]));
         if (names.length === 0 || rows.size === 0) {
-            details.append(el("p", "rm-text", names.length ? `${names.join(", ")}.` : "None."));
+            details.append(el("p", "rm-text", names.length
+                ? [...joinWith(names.map(name => src(name)), ", "), "."] : t("None.")));
             return details;
         }
         const table = el("table", "rm-table rm-table-compact");
-        table.append(el("caption", null, `Modeled monthly cost for ${usageText(level)}`));
+        table.append(el("caption", null, fill(t("Modeled monthly cost for {usage}"), { usage: usageText(level) })));
         const headRow = el("tr");
         const hasVariants = [...rows.values()].some(row => list(row.fixed_charge_variants).length);
         const showClass = isCommercialGas(model);
         // Method 7T-1 (owner decision 67, 2026-11-24): each contributor's cost after automatic subsidies, before tax.
         const showAfter = (model.subsidies || {}).after_subsidy === true;
-        const headings = [sentenceCase(noun.singular), "Before tax and rebates", "With tax and rebates"];
-        if (showAfter) headings.push("After automatic subsidies (before tax)");
-        if (showClass) headings.push("Class used");
-        if (hasVariants) headings.push("Selected fixed charge (model assumption)");
+        const headings = [sentenceCase(nounText(noun.singular)), t("Before tax and rebates"), t("With tax and rebates")];
+        if (showAfter) headings.push(t("After automatic subsidies (before tax)"));
+        if (showClass) headings.push(t("Class used"));
+        if (hasVariants) headings.push(t("Selected fixed charge (model assumption)"));
         headings.forEach(text => {
             const th = el("th", null, text);
             th.scope = "col";
@@ -966,14 +1250,14 @@
         names.forEach(name => {
             const row = rows.get(name) || {};
             const tr = el("tr");
-            const th = el("th", null, name);
+            const th = sourced(el("th", null, name));
             th.scope = "row";
             tr.append(th, cell(money(row.cost_without_tax), "rm-num"), cell(money(row.cost_with_tax), "rm-num"));
             if (showAfter) tr.append(cell(money(row.cost_after_subsidy), "rm-num"));
             if (showClass) tr.append(cell(row.records ? classUsedText(model, row) : DASH));
             if (hasVariants) {
                 const chosen = list(row.fixed_charge_variants).map(item => item.component).filter(Boolean);
-                tr.append(cell(chosen.join("; ") || DASH));
+                tr.append(cell(chosen.length ? joinWith(chosen.map(component => src(component)), "; ") : DASH));
             }
             tbody.append(tr);
         });
@@ -987,9 +1271,9 @@
     function exclusionsDetails(model) {
         const items = list(model.exclusions).filter(item => typeof item === "object");
         const details = el("details", "rm-details");
-        details.append(el("summary", null, `Exclusions (${items.length})`));
+        details.append(el("summary", null, t("Exclusions ({n})", { n: items.length })));
         if (items.length === 0) {
-            details.append(el("p", null, "None."));
+            details.append(el("p", null, t("None.")));
             return details;
         }
         const ul = el("ul", "rm-lines rm-text");
@@ -1001,17 +1285,24 @@
     function exclusionText(item) {
         if (item.scope === "component") {
             const examples = list(item.examples).filter(example => typeof example === "string" && example);
-            const count = isNum(item.count) ? `${item.count} component${item.count === 1 ? "" : "s"}` : "components";
-            return `${sentenceCase(item.text || humanize(item.reason))}: ${count}`
-                + `${examples.length ? ` (e.g. ${examples.join("; ")})` : ""}.`;
+            const what = item.text ? dataText(item, "text") : { text: humanize(item.reason), source: false };
+            const params = {
+                text: src(sentenceCase(what.text), what.source),
+                count: isNum(item.count) ? tp("{n} component", "{n} components", item.count) : t("components"),
+                examples: joinWith(examples.map(example => src(example)), "; "),
+            };
+            return fill(examples.length ? t("{text}: {count} (e.g. {examples}).") : t("{text}: {count}."), params);
         }
         const who = [
-            item.utility,
-            item.tariff_code ? `[${item.tariff_code}]` : "",
-            item.zone && item.zone !== "default" ? `zone ${item.zone}` : "",
-            item.level ? `level ${item.level}` : "",
-        ].filter(Boolean).join(" ");
-        return `${who || humanize(item.scope || "exclusion")}: ${item.reason || "no reason given"}`;
+            item.utility ? src(item.utility) : null,
+            item.tariff_code ? src(`[${item.tariff_code}]`) : null,
+            item.zone && item.zone !== "default" ? t("zone {zone}", { zone: item.zone }) : null,
+            item.level ? t("level {level}", { level: item.level }) : null,
+        ].filter(Boolean);
+        return fill(t("{who}: {reason}"), {
+            who: who.length ? joinWith(who, " ") : (item.scope ? humanize(item.scope) : t("Exclusion")),
+            reason: item.reason ? dataNode(item, "reason") : t("no reason given"),
+        });
     }
 
     // energy.market_indexed_excluded: value-less market-indexed charges (e.g. a share of a pool price) left out.
@@ -1027,18 +1318,23 @@
             });
         });
         if (owners.size === 0) return null;
-        const items = [...owners].map(([name, who]) => (who.length ? `${name} for ${joinNames(who)}` : name));
-        return el("p", "rm-note rm-text", `Market-indexed ${items.length === 1 ? "charge" : "charges"} not included `
-            + `(no stored value; the market price is not modeled yet): ${items.join("; ")}.`);
+        const items = [...owners].map(([name, who]) => (who.length
+            ? fill(t("{charge} for {utilities}"), { charge: src(name), utilities: joinNames(who.map(owner => src(owner))) })
+            : [src(name)]));
+        return el("p", "rm-note rm-text", fill(tp("Market-indexed charge not included (no stored value; the market price "
+            + "is not modeled yet): {charges}.", "Market-indexed charges not included (no stored value; the market price "
+            + "is not modeled yet): {charges}.", items.length), { charges: joinWith(items, "; ") }));
     }
 
     // ── Method 7T-1 territorial fields (owner decisions 64-79, 2026-11-24) ──
 
-    const SUBSIDY_STATUS_TEXT = { applied: "applied", not_applied: "not applied", disclosed: "named only, not applied" };
+    const SUBSIDY_STATUS_TEXT = {
+        applied: t("applied"), not_applied: t("not applied"), disclosed: t("named only, not applied"),
+    };
     const RIDER_TREATMENT_TEXT = {
-        apply: "applied to",
-        subsidy: "a subsidy, applied only in the after-subsidy cost, to",
-        exclude: "not applied (a percentage of the whole bill or of revenues)",
+        apply: t("applied to"),
+        subsidy: t("a subsidy, applied only in the after-subsidy cost, to"),
+        exclude: t("not applied (a percentage of the whole bill or of revenues)"),
     };
 
     // The cost after automatic subsidies is published before tax only (decision 74); it never replaces the table above.
@@ -1046,18 +1342,19 @@
         const info = model.subsidies;
         if (!info || typeof info !== "object") return null;
         const section = el("section", "rm-subsidies");
-        section.append(el("h4", null, "After automatic subsidies (before tax)"));
+        section.append(el("h4", null, t("After automatic subsidies (before tax)")));
         if (info.after_subsidy !== true) {
-            section.append(el("p", "rm-note rm-text", "No cost after subsidies is shown. "
-                + (info.reason || "No automatic subsidy with a published price applies.")));
+            section.append(el("p", "rm-note rm-text", [t("No cost after subsidies is shown."), " ", info.reason
+                ? dataNode(info, "reason") : t("No automatic subsidy with a published price applies.")]));
         } else {
             const noun = nounOf(model);
             const table = el("table", "rm-table rm-table-compact");
-            table.append(el("caption", null, "Median monthly cost after the automatic subsidies listed below, before "
-                + "tax. The table above is the cost before subsidies."));
+            table.append(el("caption", null, t("Median monthly cost after the automatic subsidies listed below, before "
+                + "tax. The table above is the cost before subsidies.")));
             const headRow = el("tr");
-            ["Monthly usage", "Median after automatic subsidies (before tax)", `${sentenceCase(noun.plural)} (n)`,
-                "Range (min\u2013max)", "Closest to median"].forEach(text => {
+            [t("Monthly usage"), t("Median after automatic subsidies (before tax)"),
+                fill(t("{nouns} (n)"), { nouns: sentenceCase(nounText(noun.plural)) }),
+                t("Range (min\u2013max)"), t("Closest to median")].forEach(text => {
                 const th = el("th", null, text);
                 th.scope = "col";
                 headRow.append(th);
@@ -1079,45 +1376,78 @@
                     cell(available ? moneyRange(stats.min, stats.max) : DASH, "rm-num"),
                     available ? closestCell(after.closest_utility) : cell(DASH));
                 tbody.append(row);
-                if (!available && after.reason) reasons.push(`${usageText(level)}: ${after.reason}`);
+                if (!available && after.reason) {
+                    reasons.push(fill(t("Not available at {usage}: {reason}"), {
+                        usage: usageText(level), reason: dataNode(after, "reason"),
+                    }));
+                }
             });
             table.append(thead, tbody);
             section.append(table);
-            reasons.forEach(text => section.append(el("p", "rm-note rm-text", `Not available at ${text}`)));
+            reasons.forEach(text => section.append(el("p", "rm-note rm-text", text)));
         }
-        if (info.tax_note) section.append(el("p", "rm-note rm-text", info.tax_note));
+        if (info.tax_note) section.append(dataEl("p", "rm-note rm-text", info, "tax_note"));
         const lines = el("ul", "rm-lines rm-text");
         list(info.programs).forEach(program => {
             const where = list(program.applied_at).map(id => {
                 const level = levels.find(item => String(item.id) === String(id));
-                return level ? usageText(level) : String(id);
+                return level ? usageText(level) : src(String(id));
             });
-            const text = [`${program.name || "Subsidy"}${program.utility ? ` (${program.utility})` : ""}: `
-                + `${SUBSIDY_STATUS_TEXT[program.status] || humanize(program.status)}`
-                + (where.length ? ` at ${where.join("; ")}` : ""),
-            program.replaces ? `It replaces ${program.replaces}` : "",
-            program.reason || program.note || ""].filter(Boolean).join(". ");
-            const li = el("li", null, text.endsWith(".") ? text : `${text}.`);
+            const params = {
+                program: program.name ? dataNode(program, "name") : t("Subsidy"), utility: src(program.utility),
+                status: SUBSIDY_STATUS_TEXT[program.status] || humanize(program.status), levels: joinWith(where, "; "),
+            };
+            let head;
+            if (program.utility) {
+                head = where.length ? t("{program} ({utility}): {status} at {levels}") : t("{program} ({utility}): {status}");
+            } else {
+                head = where.length ? t("{program}: {status} at {levels}") : t("{program}: {status}");
+            }
+            const parts = [fill(head, params)];
+            if (program.replaces) parts.push(fill(t("It replaces {replaces}"), { replaces: dataNode(program, "replaces") }));
+            const closing = program.reason ? "reason" : program.note ? "note" : null;
+            if (closing) parts.push([dataNode(program, closing)]);
+            const text = joinWith(parts, ". ");
+            const li = el("li", null, textOf(text).endsWith(".") ? text : [text, "."]);
             const link = sourceLink(program.source_url);
             if (link) li.append(" ", link);
             lines.append(li);
         });
         list(info.percentage_subsidies).forEach(entry => {
-            const span = [entry.effective_date, entry.end_date].every(value => typeof value === "string")
-                ? ` from ${formatDate(entry.effective_date)} to ${formatDate(entry.end_date)}` : "";
-            const li = el("li", null, `${entry.name || entry.component || "Percentage subsidy"}`
-                + `${entry.utility ? ` (${entry.utility})` : ""}: ${list(entry.rates_percent).join(", ")}%${span}; `
-                + `${entry.in_force ? "in force on the model date" : "not in force on the model date"}.`);
+            let subsidy = t("Percentage subsidy");
+            if (entry.name) subsidy = dataNode(entry, "name");
+            else if (entry.component) subsidy = src(entry.component);
+            const dated = [entry.effective_date, entry.end_date].every(value => typeof value === "string");
+            const params = {
+                subsidy: entry.utility ? fill(t("{name} ({utility})"), { name: subsidy, utility: src(entry.utility) }) : subsidy,
+                rates: list(entry.rates_percent).map(value => (isNum(value) ? plainFormat.format(value) : String(value)))
+                    .join(", "),
+                start: dated ? formatDate(entry.effective_date) : "", end: dated ? formatDate(entry.end_date) : "",
+            };
+            let text;
+            if (dated) {
+                text = entry.in_force ? t("{subsidy}: {rates}% from {start} to {end}; in force on the model date.")
+                    : t("{subsidy}: {rates}% from {start} to {end}; not in force on the model date.");
+            } else {
+                text = entry.in_force ? t("{subsidy}: {rates}%; in force on the model date.")
+                    : t("{subsidy}: {rates}%; not in force on the model date.");
+            }
+            const li = el("li", null, fill(text, params));
             const link = sourceLink(entry.source_url);
             if (link) li.append(" ", link);
             lines.append(li);
         });
-        list(info.not_applied).forEach(row => lines.append(el("li", null,
-            `Not applied: ${row.name || "subsidy"}${row.utility ? ` (${row.utility})` : ""}`
-            + `${row.reason ? ` - ${row.reason}` : ""}.`)));
+        list(info.not_applied).forEach(row => {
+            const subsidy = row.name ? dataNode(row, "name") : t("subsidy");
+            const name = row.utility ? fill(t("{name} ({utility})"), { name: subsidy, utility: src(row.utility) }) : subsidy;
+            lines.append(el("li", null, row.reason
+                ? fill(t("Not applied: {name} - {reason}."), { name, reason: dataNode(row, "reason") })
+                : fill(t("Not applied: {name}."), { name })));
+        });
         if (lines.childElementCount) {
             const details = el("details", "rm-details");
-            details.append(el("summary", null, `Subsidies applied and not applied (${lines.childElementCount})`), lines);
+            details.append(el("summary", null, t("Subsidies applied and not applied ({n})", { n: lines.childElementCount })),
+                lines);
             section.append(details);
         }
         return section;
@@ -1125,35 +1455,48 @@
 
     // The joint rate book counted once (decision 66) and the reviewed percentage riders (decisions 64 and 79).
     function territorialNotes(model) {
-        const nodes = [];
+        const out = [];
         list(model.shared_rate_books).forEach(book => {
             const names = list(book.utilities).filter(name => typeof name === "string");
-            const text = `${names.length ? joinNames(names) : "These utilities"} publish one joint rate book, counted `
-                + `once${book.counted_as ? ` (as ${book.counted_as})` : ""}${book.note ? `. ${book.note}` : ""}.`;
-            const note = el("p", "rm-note rm-text", text.replace(/\.\.$/, "."));
+            const parts = fill(book.counted_as ? t("{utilities} publish one joint rate book, counted once (as {utility}).")
+                : t("{utilities} publish one joint rate book, counted once."), {
+                utilities: names.length ? joinNames(names.map(name => src(name))) : t("These utilities"),
+                utility: src(book.counted_as),
+            });
+            if (book.note) {
+                const note = dataText(book, "note");
+                parts.push(" ", src(note.text, note.source));
+                if (!note.text.endsWith(".")) parts.push(".");
+            }
+            const paragraph = el("p", "rm-note rm-text", parts);
             const link = sourceLink(book.source);
-            if (link) note.append(" ", link);
-            nodes.push(note);
+            if (link) paragraph.append(" ", link);
+            out.push(paragraph);
         });
         const riders = list(model.percentage_riders).filter(entry => entry && entry.component);
         if (riders.length) {
             const lines = el("ul", "rm-lines rm-text");
             riders.forEach(entry => {
-                const rates = list(entry.rates_percent).filter(isNum).map(value => `${numberFormat.format(value)}%`);
+                const rates = list(entry.rates_percent).filter(isNum)
+                    .map(value => t("{value}%", { value: decimalFormat.format(value) }));
+                const charge = src(entry.component);
                 const treatment = RIDER_TREATMENT_TEXT[entry.treatment] || humanize(entry.treatment);
-                const text = `${entry.utility ? `${entry.utility}: ` : ""}${entry.component}`
-                    + `${rates.length ? ` (${rates.join(", ")})` : ""} - ${treatment}`
-                    + `${entry.treatment !== "exclude" && entry.base ? ` ${entry.base}` : ""}.`;
-                const li = el("li", null, text);
+                const li = el("li", null, [
+                    entry.utility ? fill(t("{utility}: {charge}"), { utility: src(entry.utility), charge }) : charge,
+                    rates.length ? ` (${rates.join(", ")})` : "", " - ",
+                    entry.treatment !== "exclude" && entry.base
+                        ? fill(t("{treatment} {base}"), { treatment, base: dataNode(entry, "base") }) : treatment,
+                    ".",
+                ]);
                 const link = sourceLink(entry.source_url);
                 if (link) li.append(" ", link);
                 lines.append(li);
             });
             const details = el("details", "rm-details");
-            details.append(el("summary", null, `Percentage riders (${riders.length})`), lines);
-            nodes.push(details);
+            details.append(el("summary", null, t("Percentage riders ({n})", { n: riders.length })), lines);
+            out.push(details);
         }
-        return nodes;
+        return out;
     }
 
     // ── Simulated buildings behind an estimate (method 7S-2) ──
@@ -1170,27 +1513,31 @@
         if (!rows.length) return [];
         const cities = [...new Set(rows.map(b => b.city).filter(c => typeof c === "string" && c))];
         const details = el("details", "rm-energy-buildings");
-        details.append(el("summary", null, `Simulated buildings used (${rows.length}`
-            + `${cities.length ? `, ${cities.join(", ")}` : ""})`));
+        details.append(el("summary", null, cities.length
+            ? fill(t("Simulated buildings used ({n}, {cities})"), {
+                n: String(rows.length), cities: joinWith(cities.map(city => src(city)), ", "),
+            })
+            : t("Simulated buildings used ({n})", { n: rows.length })));
         const table = el("table", "rm-table rm-table-compact");
         const head = el("tr");
-        ["Building", "Space heating", "Average monthly peak", "kWh per kW", "Market energy price"].forEach(text => {
-            const th = el("th", null, text);
-            th.scope = "col";
-            head.append(th);
-        });
+        [t("Building"), t("Space heating"), t("Average monthly peak"), t("kWh per kW"), t("Market energy price")]
+            .forEach(text => {
+                const th = el("th", null, text);
+                th.scope = "col";
+                head.append(th);
+            });
         const thead = el("thead");
         thead.append(head);
         const tbody = el("tbody");
         rows.forEach(b => {
             const tr = el("tr");
-            const heating = HEATING_TEXT[b.heating_fuel] || "Not stated";
-            tr.append(el("td", null, buildingName(b.building_type) + (b.quality_flag === true ? " *" : "")),
+            const heating = HEATING_TEXT[b.heating_fuel] || t("Not stated");
+            tr.append(el("td", null, [src(buildingName(b.building_type)), b.quality_flag === true ? " *" : ""]),
                 el("td", null, heating),
                 el("td", null, isNum(b.average_monthly_peak_kw)
-                    ? `${numberFormat.format(b.average_monthly_peak_kw)} kW` : "n/a"),
-                el("td", null, isNum(b.kwh_per_kw) ? numberFormat.format(b.kwh_per_kw) : "n/a"),
-                el("td", null, `${centsFormat.format(b.price_per_kwh * 100)} cents/kWh`));
+                    ? `${decimalFormat.format(b.average_monthly_peak_kw)} kW` : t("n/a")),
+                el("td", null, isNum(b.kwh_per_kw) ? decimalFormat.format(b.kwh_per_kw) : t("n/a")),
+                el("td", null, cents(b.price_per_kwh)));
             tbody.append(tr);
         });
         table.append(thead, tbody);
@@ -1198,20 +1545,22 @@
         wrap.append(table);
         details.append(wrap);
         if (rows.some(b => b.quality_flag === true)) {
-            details.append(el("p", "rm-note rm-text", "* More than 300 occupied hours with unmet heating or cooling "
-                + "in the simulation (a quality flag)."));
+            details.append(el("p", "rm-note rm-text", t("* More than 300 occupied hours with unmet heating or cooling in "
+                + "the simulation (a quality flag).")));
         }
         return [details];
     }
 
     // ── Event listeners ───────────────────────────────────────
 
+    // Shared with Across-Canada and the spark gap. Labels, amounts and dates follow the page language.
     window.CanadaUtilityModels = Object.freeze({
         load: loadData,
         money,
         formatDate,
         sourceLink,
         rebateExplanation,
+        rebateNote,
         provinceNames: Object.freeze(PROVINCE_NAMES),
         structureLabels: Object.freeze(STRUCTURE_LABELS),
     });

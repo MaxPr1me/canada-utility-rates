@@ -448,3 +448,209 @@ def test_territorial_models_show_costs_before_and_after_subsidies(open_site, pay
     if width == 390:
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     assert not errors
+
+
+# ── French pages (bilingual interface, brief section 11, 2026-12-09) ──
+# The French walk of tests/test_site_i18n.py reaches each view's default state only. These tests open the other states
+# (gas and territorial models, the change log, opened details, failure notices) in French and, in the test-only pseudo
+# language, check that no visible interface text bypasses t(). Source evidence stays as published: utility and tariff
+# names, and the pipeline's texts until it writes their "<key>_fr" versions, are marked lang="en".
+
+PSEUDO_SCRIPT = "window.CUC_I18N_PSEUDO = true;"
+
+
+def french_page(open_site, payload, pseudo=False, **options):  # noqa: F811
+    """open_site's page loaded again in French (?lang=fr); pseudo=True marks every translated text (site/js/i18n.js)."""
+    page, requests, errors = open_site(payload, **options)
+    if pseudo:
+        page.add_init_script(PSEUDO_SCRIPT)
+    page.goto("http://utility.test/?lang=fr")
+    expect(page.locator(".compare-add")).to_have_count(2)
+    assert page.evaluate("document.documentElement.lang") == "fr"
+    return page, requests, errors
+
+
+def open_details(page, scope):
+    page.evaluate("scope => document.querySelectorAll(scope + ' details').forEach(d => { d.open = true; })", scope)
+
+
+def untranslated(page, *documents):
+    """Visible interface text of a pseudo-language page that bypassed t(): tests/test_site_i18n.py's collection and word
+    rules, with the strings of the served documents as source evidence."""
+    from tests.test_site_i18n import VISIBLE_TEXT, _untranslated
+
+    found = set()
+
+    def walk(value):
+        if isinstance(value, dict):
+            for item in value.values():
+                walk(item)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+        elif isinstance(value, str) and len(value) >= 3:
+            found.add(value)
+
+    for document in documents:
+        walk(document)
+    data = sorted(found, key=len, reverse=True)
+    return [f"{item['where']}: {item['text'][:120]!r}" for item in page.evaluate(VISIBLE_TEXT)
+            if not item["source"] and _untranslated(item["text"], data, item.get("rest"))]
+
+
+def _more_models_and_history(payload):
+    """Adds gas and territorial models, then records two refreshes: the Ontario residential TOU reference level's
+    median with tax and rebates goes from $100 to $105 (a material change)."""
+    from datetime import timedelta
+
+    from pipeline import model_monitoring as monitoring
+    from tests.test_models_7d2_gas import _build as build_gas
+    from tests.test_site_models import BUILDS
+
+    known = {model["id"] for model in payload["models"]}
+    gas = [model for model in build_gas()["models"] if model["id"] in (
+        "MB|gas|commercial|flat|commercial_small", "NB|gas|commercial|tiered|commercial_medium")]
+    payload["models"] += [copy.deepcopy(model) for model in gas + BUILDS["territorial"]["models"]
+                          if model["id"] not in known]
+    model = next(m for m in payload["models"] if m["id"] == "ON|electricity|residential|tou|-")
+    level = next(level for level in model["levels"] if level["id"] == "typical")
+    level["with_tax"]["median"] = 100
+    history = monitoring.record_refresh(None, payload,
+                                        monitoring.generation_receipt(payload, previous={"status": "absent"}))
+    level["with_tax"]["median"] = 105
+    payload["generated_at"] = (monitoring.timestamp(payload["generated_at"]) + timedelta(seconds=1)).isoformat()
+    receipt = monitoring.generation_receipt(payload, previous={
+        "status": "known", "generated_at": history["last_refresh"]["generated_at"],
+        "fingerprint": history["last_refresh"]["model_fingerprint"],
+    })
+    return monitoring.record_refresh(history, payload, receipt)
+
+
+MODEL_STATES = (("MB", "gas", "commercial|commercial_small"), ("NB", "gas", "commercial|commercial_medium"),
+                ("NT", "electricity", "residential"), ("NU", "electricity", "residential"),
+                ("YT", "electricity", "residential"), ("ON", "electricity", "commercial|commercial_small"))
+
+
+def _select_model(page, province, fuel, segment):
+    page.select_option("#models-province", province)
+    page.select_option("#models-fuel", fuel)
+    page.select_option("#models-segment", segment)
+    expect(page.locator("#models-table-wrap")).not_to_be_empty()
+
+
+def test_french_models_view_translates_gas_territorial_history_and_details(open_site, payload):
+    history = _more_models_and_history(payload)
+    page, _, errors = french_page(open_site, payload, history=history)
+    page.locator('[data-view="models"]').click()
+    # Without the pipeline's French label ("label_fr") the name is built from the model key's codes.
+    expect(page.locator("#models-title")).to_have_text("Ontario, électricité - résidentiel - selon l'heure (TOU)")
+    expect(page.locator("#models-segment option:checked")).to_have_text("Résidentiel")
+    expect(page.locator("#models-last-changed")).to_contain_text("Dernière modification")
+    page.locator("#models-history summary").click()
+    events = page.locator("#models-history-events")
+    expect(events).to_contain_text("Modification importante après taxes")
+    expect(events).to_contain_text(re.compile(r"de\s100,00\s\$\sà\s105,00\s\$\s\(\+5,0\s%\)"))
+    expect(page.locator("#models-table-wrap thead th").first).to_have_text("Consommation mensuelle")
+    expect(page.locator('#models-table-wrap [data-col="with"]').first).to_have_text(re.compile(r"^\d+,\d\d\s\$$"))
+    method = page.locator("#models-notes .methodology-summary")
+    expect(method).to_have_attribute("lang", "en")  # the pipeline's method text until it writes "method_fr"
+
+    _select_model(page, "MB", "gas", "commercial|commercial_small")
+    expect(page.locator("#models-title")).to_have_text("Manitoba, gaz naturel - commercial, petit bâtiment - uniforme")
+    table = page.locator("#models-table-wrap")
+    expect(table.locator("tbody tr").nth(1)).to_contain_text("Référence")
+    expect(table).to_contain_text(re.compile(r"1\s000\sm³"))
+    classes = page.locator("#models-notes .rm-class-selection")
+    expect(classes.locator("h3")).to_have_text("Catégorie utilisée à chaque niveau")
+    expect(classes).to_contain_text("les clients peuvent choisir COM-SGS ou COM-LGS; la moins chère est utilisée")
+    expect(classes.locator('[lang="en"]').first).to_have_text("Centra Gas Manitoba")
+    _select_model(page, "NB", "gas", "commercial|commercial_medium")
+    expect(classes).to_contain_text(re.compile(r"Mois de pointe\s:\s1,85\sx\sle niveau"))
+
+    _select_model(page, "NT", "electricity", "residential")
+    expect(page.locator("#models-interim")).to_contain_text(re.compile(r"^Tarifs provisoires\s:\sNaka Power Utilities"))
+    expect(page.locator('#models-interim [lang="en"]')).to_have_text("Naka Power Utilities (NWT)")
+    subsidies = page.locator(".rm-subsidies")
+    expect(subsidies.locator("h4")).to_have_text("Après les subventions automatiques (avant taxes)")
+    expect(subsidies.locator("caption")).to_contain_text("Coût mensuel médian après les subventions automatiques")
+    _select_model(page, "NU", "electricity", "residential")
+    expect(subsidies).to_contain_text("Aucun coût après subventions n'est présenté.")
+    _select_model(page, "YT", "electricity", "residential")
+    open_details(page, "#models-notes")
+    notes = page.locator("#models-notes")
+    expect(notes).to_contain_text("publient un recueil de tarifs commun, compté une seule fois")
+    summaries = [" ".join(text.split()) for text in notes.locator("details > summary").all_inner_texts()]
+    assert any(text.startswith("Avenants tarifaires en pourcentage (") for text in summaries), summaries
+    assert any(text.startswith("Liste des distributeurs qui contribuent (") for text in summaries), summaries
+    assert any(text.startswith("Exclusions (") for text in summaries), summaries
+    assert page.evaluate("window.CUC_I18N.missing()") == []
+    assert page.evaluate("window.CUC_I18N.conflicts()") == []
+    assert not errors
+
+
+def test_pseudo_language_covers_the_other_model_states(open_site, payload):
+    import json
+
+    history = _more_models_and_history(payload)
+    page, _, errors = french_page(open_site, payload, pseudo=True, history=history)
+    problems = {}
+
+    def check(state):
+        open_details(page, "#view-models")
+        found = untranslated(page, payload, history)
+        if found:
+            problems[state] = found
+
+    page.locator('[data-view="models"]').click()
+    expect(page.locator("#models-table-wrap table")).to_be_visible()
+    open_details(page, "#view-models")
+    page.locator("#models-history-scope").select_option("all")
+    check("Ontario residential with the change log")
+    for province, fuel, segment in MODEL_STATES:
+        _select_model(page, province, fuel, segment)
+        check(f"{province} {fuel} {segment}")
+    assert not problems, json.dumps(problems, indent=1, ensure_ascii=False)
+    assert not errors
+
+
+def test_french_across_canada_rows_pseudo_language_and_failure_notices(open_site, payload):
+    from tests.test_site_models import BUILDS
+
+    known = {model["id"] for model in payload["models"]}
+    payload["models"] += [copy.deepcopy(m) for m in BUILDS["territorial"]["models"] if m["id"] not in known]
+    page, _, errors = french_page(open_site, payload)
+    page.locator('[data-view="across-canada"]').click()
+    expect(page.locator("#across-content table")).to_be_visible()
+    expect(page.locator("#across-chart-title")).to_have_text(
+        re.compile(r"^Coût mensuel taxes et remises comprises, à 1\s000\skWh$"))
+    expect(page.locator("#across-content thead th")).to_have_text([
+        "Province ou territoire", "Structure tarifaire", "Avant taxes et remises", "Taxes et remises comprises",
+        "Contributeurs", "État", "Contexte"])
+    names = page.locator(".across-table tbody th").evaluate_all("cells => [...new Set(cells.map(c => c.textContent))]")
+    assert names[:2] == ["Alberta", "Colombie-Britannique"]  # the French names in French order
+    assert names.index("Île-du-Prince-Édouard") < names.index("Manitoba")
+    nt = page.locator('tr[data-province="NT"]')
+    expect(nt).to_contain_text("Modélisé - avant subventions")
+    expect(nt).to_contain_text("Après les subventions automatiques")
+    expect(page.locator('tr[data-province="NU"]')).to_contain_text("Avant subventions seulement")
+    expect(page.locator('tr[data-province="NU"] .across-subsidy [lang="en"]')).to_have_count(1)
+    expect(page.locator("#across-chart")).to_contain_text("(avant subventions)")
+    page.select_option("#across-tax", "without_tax")
+    expect(page.locator("#across-chart-title")).to_contain_text("avant taxes et remises")
+    assert page.evaluate("window.CUC_I18N.missing()") == []
+    assert not errors
+
+    pseudo, _, errors = french_page(open_site, payload, pseudo=True)
+    pseudo.locator('[data-view="across-canada"]').click()
+    expect(pseudo.locator("#across-content table")).to_be_visible()
+    open_details(pseudo, "#view-across-canada")
+    assert not untranslated(pseudo, payload)
+    assert not errors
+
+    failed, _, errors = french_page(open_site, payload, failures=["http", "http"])
+    failed.locator('[data-view="across-canada"]').click()
+    expect(failed.locator("#across-status")).to_contain_text("Les comparaisons partout au Canada ne sont pas disponibles")
+    failed.locator('[data-view="models"]').click()
+    expect(failed.locator("#models-notice")).to_contain_text("Les modèles représentatifs ne sont pas disponibles")
+    assert failed.evaluate("window.CUC_I18N.missing()") == []
+    assert not errors

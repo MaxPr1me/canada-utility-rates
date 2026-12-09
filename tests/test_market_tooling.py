@@ -98,25 +98,59 @@ def test_deploy_runs_only_after_successful_runs_and_checks_out_main():
     assert f"\n          {MAIN_CHECKOUT}\n" in text
 
 
+BRANDING_VARIABLES = ("ORGANIZATION_NAME_EN", "ORGANIZATION_NAME_FR", "ORGANIZATION_URL", "LOGO_URL", "LOGO_ALT_EN",
+                      "LOGO_ALT_FR", "CONTACT_URL", "CONTACT_LABEL_EN", "CONTACT_LABEL_FR")
+
+
+def _deploy_settings(tmp_path, monkeypatch, **variables):
+    """Runs the workflow's settings script with these repository variables; returns the written configuration."""
+    yaml = pytest.importorskip("yaml")
+    steps = yaml.safe_load(DEPLOY_WORKFLOW.read_text(encoding="utf-8"))["jobs"]["build"]["steps"]
+    step = steps[[step["name"] for step in steps].index("Write the deployment settings")]
+    script = step["run"].split("<<'PY'\n", 1)[1].rsplit("PY\n", 1)[0]
+    (tmp_path / "site" / "js").mkdir(parents=True, exist_ok=True)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("REPOSITORY_URL", "https://github.com/fork-owner/fork-rates")
+    for name in BRANDING_VARIABLES:  # an unset repository variable reaches the step as an empty string
+        monkeypatch.setenv(name, variables.get(name, ""))
+    exec(compile(script, "deploy.yml", "exec"), {})
+    written = (tmp_path / "site" / "js" / "site-config.js").read_text(encoding="utf-8")
+    return json.loads(written.split("window.CUC_SITE_CONFIG = ", 1)[1].rstrip().rstrip(";"))
+
+
 def test_deploy_writes_the_footer_settings_for_the_repository_it_publishes(tmp_path, monkeypatch):
     yaml = pytest.importorskip("yaml")
     steps = yaml.safe_load(DEPLOY_WORKFLOW.read_text(encoding="utf-8"))["jobs"]["build"]["steps"]
     names = [step["name"] for step in steps]
     step = steps[names.index("Write the deployment settings")]
     assert names.index("Write the deployment settings") < names.index("Upload site artifact")
-    assert step["env"] == {"REPOSITORY_URL": "${{ github.server_url }}/${{ github.repository }}"}
+    assert step["env"] == {"REPOSITORY_URL": "${{ github.server_url }}/${{ github.repository }}",
+                           **{name: f"${{{{ vars.CUC_{name} }}}}" for name in BRANDING_VARIABLES}}
     assert "${{" not in step["run"]
-    script = step["run"].split("<<'PY'\n", 1)[1].rsplit("PY\n", 1)[0]
-    (tmp_path / "site" / "js").mkdir(parents=True)
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("REPOSITORY_URL", "https://github.com/fork-owner/fork-rates")
-    exec(compile(script, "deploy.yml", "exec"), {})
-    written = (tmp_path / "site" / "js" / "site-config.js").read_text(encoding="utf-8")
-    config = json.loads(written.split("window.CUC_SITE_CONFIG = ", 1)[1].rstrip().rstrip(";"))
+    config = _deploy_settings(tmp_path, monkeypatch)
     assert config == {"repositoryUrl": "https://github.com/fork-owner/fork-rates",
-                      "licenceUrl": "https://github.com/fork-owner/fork-rates/blob/HEAD/LICENSE"}
+                      "licenceUrl": "https://github.com/fork-owner/fork-rates/blob/HEAD/LICENSE",
+                      "organization": None, "contact": None}
     tracked = (WORKFLOWS.parents[1] / "site" / "js" / "site-config.js").read_text(encoding="utf-8")
-    assert "repositoryUrl: null, licenceUrl: null" in tracked and "github.com" not in tracked
+    assert "repositoryUrl: null, licenceUrl: null, organization: null, contact: null" in tracked
+    assert "github.com" not in tracked
+
+
+def test_deploy_writes_only_safe_branding_and_contact_settings(tmp_path, monkeypatch):
+    config = _deploy_settings(tmp_path, monkeypatch, ORGANIZATION_NAME_EN="  Example   Agency ",
+                              ORGANIZATION_NAME_FR="Agence exemple", ORGANIZATION_URL="https://example.org/",
+                              LOGO_URL="img/signature.svg", LOGO_ALT_EN="Example Agency",
+                              CONTACT_URL="mailto:rates@example.org", CONTACT_LABEL_FR="Écrivez-nous")
+    assert config["organization"] == {"name": {"en": "Example Agency", "fr": "Agence exemple"},
+                                      "url": "https://example.org/",
+                                      "logo": {"src": "img/signature.svg", "alt": {"en": "Example Agency", "fr": ""}}}
+    assert config["contact"] == {"url": "mailto:rates@example.org", "label": {"en": "", "fr": "\u00c9crivez-nous"}}
+    # Scripts, other schemes and paths leaving the site are dropped; a contact needs an address.
+    unsafe = _deploy_settings(tmp_path, monkeypatch, ORGANIZATION_NAME_EN="Agency", ORGANIZATION_URL="javascript:alert(1)",
+                              LOGO_URL="../../secret.svg", CONTACT_URL="http://example.org/contact",
+                              CONTACT_LABEL_EN="Contact")
+    assert unsafe["organization"] == {"name": {"en": "Agency", "fr": ""}, "url": None, "logo": None}
+    assert unsafe["contact"] is None
 
 
 def test_deploy_publishes_the_artifact_in_a_later_job_than_the_upload():

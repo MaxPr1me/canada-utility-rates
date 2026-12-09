@@ -4,7 +4,8 @@ Every request is answered locally with the frozen documents of the other site te
 lists and quarterly files (tests/test_rate_history_site.py), the model, market, archetype and spark gap documents built
 from their fixtures. The live site/data files are never read, so a data run cannot make these checks fail.
 
-What a script can measure is checked at 1280 px and at 320 px (the reflow width of WCAG 1.4.10): every control has
+What a script can measure is checked at 1280 px and at 320 px (the reflow width of WCAG 1.4.10), in English and in
+French (?lang=fr, whose longer words must fit too): every control has
 an accessible name and form fields a label (4.1.2, 1.3.1, 3.3.2), text contrast (1.4.3), links inside sentences
 are not marked by colour alone (1.4.1), targets of at least 24 px (2.5.8, with its inline-link exception), no
 sideways page scrolling (1.4.10), ARIA references that resolve and no duplicate ids (4.1.2), named images, charts and
@@ -172,8 +173,9 @@ def files(built, document, result):  # noqa: F811
 def open_site(browser, model_template, files):  # noqa: F811
     contexts = []
 
-    def open_page(width=1280):
-        context, page, errors = new_page(browser, model_template, width=width, files=files)
+    def open_page(width=1280, lang="en", init_script=None):
+        context, page, errors = new_page(browser, model_template, width=width, files=files,
+                                         hash_="?lang=fr" if lang == "fr" else "", init_script=init_script)
         contexts.append(context)
         # Colours are measured at rest: a tab's 0.15 s colour transition would otherwise be caught half-way.
         page.add_style_tag(content="*, *::before, *::after { transition: none !important; animation: none !important; }")
@@ -184,66 +186,78 @@ def open_site(browser, model_template, files):  # noqa: F811
         context.close()
 
 
-def _every_view(page):
-    """Opens every view and the states that add content (lists, windows, sub-tabs) and audits each one."""
-    reports = {}
+def walk_views(page, visit):
+    """Opens every view and the states that add content (lists, windows, sub-tabs) and calls visit(state) in each.
 
-    def audit(state):
-        reports[state] = {key: items for key, items in page.evaluate(AUDIT).items() if items}
-
-    audit("Rate Browser")
+    The waits use elements, never English text, so the walk also serves the French pages (tests/test_site_i18n.py).
+    """
+    visit("Rate Browser")
     page.locator("#filter-province-btn").click()
     expect(page.locator("#filter-province-list")).to_be_visible()
-    audit("Rate Browser, province list open")
+    visit("Rate Browser, province list open")
     page.keyboard.press("Escape")
     page.locator(".rate-card .card-title").first.click()
     expect(page.locator("#modal-overlay")).to_be_visible()
-    audit("Rate Browser, details window")
+    visit("Rate Browser, details window")
     page.keyboard.press("Escape")
 
     page.locator('[data-view="rate-history"]').click()
     expect(page.locator(".rh-recent-item").first).to_be_visible()
     expect(page.locator("#rh-chart svg").first).to_be_visible()
-    audit("Rate History")
+    visit("Rate History")
 
     page.locator('[data-view="market"]').click()
-    expect(page.locator("#market-headline-title")).to_contain_text("Class B GA")
+    expect(page.locator(".market-headline-value")).to_be_visible()
     page.locator(".heatmap-values summary").click()
     expect(page.locator(".heatmap-table")).to_be_visible()
-    audit("Market Pricing, Ontario")
+    visit("Market Pricing, Ontario")
     page.select_option("#market-region", "alberta")
-    expect(page.locator("#market-headline-title")).to_have_text("Average Wholesale Pool Energy")
-    audit("Market Pricing, Alberta")
+    expect(page.locator("#market-note-alberta")).to_be_visible()
+    expect(page.locator("#market-note-ontario")).to_be_hidden()
+    expect(page.locator(".heatmap-hour-label").first).to_have_text("1")
+    visit("Market Pricing, Alberta")
 
     page.locator('[data-view="models"]').click()
     expect(page.locator("#models-table-wrap table")).to_be_visible()
-    audit("Representative Models")
+    visit("Representative Models")
 
     page.locator('[data-view="archetypes"]').click()
     expect(page.locator("#arch-content table")).to_be_visible()
     page.locator(".arch-open").first.click()
     expect(page.locator("#arch-detail")).to_be_visible()
-    audit("Building Archetypes, detail open")
+    visit("Building Archetypes, detail open")
 
     page.locator('[data-view="across-canada"]').click()
     expect(page.locator("#across-content table")).to_be_visible()
-    audit("Across-Canada")
+    visit("Across-Canada")
     page.locator('[data-across-tab="spark"]').click()
     expect(page.locator("#spark-content table")).to_be_visible()
-    audit("Across-Canada, spark gap")
+    visit("Across-Canada, spark gap")
 
     page.locator('[data-view="rates"]').click()
     page.locator(".rate-card .compare-add").nth(0).click()
     page.locator('[data-view="rates"]').click()
     page.locator(".rate-card .compare-add").nth(1).click()
     expect(page.locator(".comparison-table")).to_be_visible()
-    audit("Compare")
+    visit("Compare")
+
+
+def _every_view(page):
+    """Audits every view and opened state (walk_views); returns the failing checks per state."""
+    reports = {}
+
+    def audit(state):
+        reports[state] = {key: items for key, items in page.evaluate(AUDIT).items() if items}
+
+    walk_views(page, audit)
     return {state: report for state, report in reports.items() if report}
 
 
+@pytest.mark.parametrize("lang", ["en", "fr"])
 @pytest.mark.parametrize("width", [1280, 320])
-def test_every_view_passes_the_automated_wcag_checks(open_site, width):
-    page, errors = open_site(width=width)
+def test_every_view_passes_the_automated_wcag_checks(open_site, width, lang):
+    page, errors = open_site(width=width, lang=lang)
+    assert page.evaluate("document.documentElement.lang") == lang
     failures = _every_view(page)
     assert not failures, json.dumps(failures, indent=1, ensure_ascii=False)
     assert not errors

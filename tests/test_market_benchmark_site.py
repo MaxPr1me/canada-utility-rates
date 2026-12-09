@@ -139,3 +139,78 @@ def test_wrong_province_or_unflagged_values_never_display_amounts(open_site, pay
     text = note.inner_text()
     assert "$6,780" not in text and "10.80" not in text and "$2,700" not in text
     assert not errors
+
+
+# ── French pages (bilingual interface, brief section 11, 2026-12-09) ──
+# The estimate's pipeline texts (its reason and assumptions) stay in English, marked lang="en", until the pipeline writes
+# their "<key>_fr" versions.
+
+def open_model_french(open_site, payload, province, pseudo=False):  # noqa: F811
+    from tests.test_across_canada import french_page
+
+    page, _, errors = french_page(open_site, payload, pseudo=pseudo)
+    page.locator('[data-view="models"]').click()
+    page.select_option("#models-province", province)
+    page.select_option("#models-segment", "commercial|commercial_medium")
+    return page, errors
+
+
+def test_french_market_energy_note_translates_the_estimate_and_keeps_pipeline_text_as_source(open_site, payload):
+    add_estimate(payload, "ON")
+    page, errors = open_model_french(open_site, payload, "ON")
+    expect(page.locator("#models-badge")).to_contain_text("avec énergie du marché estimée")
+    expect(page.locator("#models-table-wrap caption")).to_contain_text(
+        "Comprend l'énergie du marché estimée, qui n'est pas en direct")
+    expect(page.locator("#models-table-wrap tbody tr").first.locator(".rm-tag-estimated")).to_have_text(
+        "Énergie estimée")
+    expect(page.locator("#models-table-wrap")).to_contain_text("7 006,00 $")
+    note = page.locator(".rm-energy")
+    expect(note.locator("h3")).to_have_text("Estimée Énergie du marché dans ce modèle")
+    expect(note).to_contain_text("10,80 ¢/kWh : profil de charge général des bâtiments simulés (nombre : 1)")
+    expect(note).to_contain_text("novembre 2021 à octobre 2026")
+    expect(note).to_contain_text("2 700,00 $ par mois")
+    expect(note).to_contain_text("point de repère historique du marché pour 2 distributeurs")
+    expect(note).to_contain_text("10,50 à 11,40 ¢/kWh")
+    assumptions = note.locator("ul.rm-lines").first.locator("li")
+    expect(assumptions.first).to_have_attribute("lang", "en")
+    expect(assumptions.nth(1)).to_have_text("<b>Load shape</b> as text")
+    buildings = note.locator("details.rm-energy-buildings")
+    buildings.locator("summary").click()
+    expect(buildings.locator("summary")).to_have_text("Bâtiments simulés utilisés (1, Toronto)")
+    expect(buildings).to_contain_text("Gaz naturel")
+    expect(buildings).to_contain_text("Plus de 300 heures d'occupation")
+    assert note.locator("b").count() == 0 and note.locator("img").count() == 0
+    assert note.locator("details.rm-details summary").inner_text().startswith("Sources (")
+    assert page.evaluate("window.CUC_I18N.missing()") == []
+    assert not errors
+
+
+def test_french_failed_estimate_gives_its_reason_as_source_text(open_site, payload):
+    add_estimate(payload, "ON", available=False)
+    page, errors = open_model_french(open_site, payload, "ON")
+    expect(page.locator("#models-badge")).to_have_text("Frais de livraison seulement : énergie du marché en attente")
+    note = page.locator(".rm-energy")
+    expect(note).to_contain_text("Énergie du marché estimée non disponible : stale market history: the window ends "
+                                 "2026-05. Le tableau présente seulement les frais de livraison (énergie du marché en "
+                                 "attente), jamais un prix de l'énergie deviné.")
+    expect(note.locator('p [lang="en"]')).to_have_text("stale market history: the window ends 2026-05.")
+    assert page.evaluate("window.CUC_I18N.missing()") == []
+    assert not errors
+
+
+@pytest.mark.parametrize("case", ["estimate", "failed", "benchmark"])
+def test_pseudo_language_covers_the_market_energy_note(open_site, payload, case):
+    import json
+
+    from tests.test_across_canada import open_details, untranslated
+
+    if case == "benchmark":
+        add_benchmark(payload, True, "AB")
+    else:
+        add_estimate(payload, "AB", available=case == "estimate")
+    page, errors = open_model_french(open_site, payload, "AB", pseudo=True)
+    expect(page.locator(".rm-energy")).to_be_visible()
+    open_details(page, "#view-models")
+    problems = untranslated(page, payload)
+    assert not problems, json.dumps(problems, indent=1, ensure_ascii=False)
+    assert not errors

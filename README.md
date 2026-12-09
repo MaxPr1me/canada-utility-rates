@@ -8,6 +8,8 @@ needed to understand building energy costs.
 
 ## Quick Start
 
+*En français : [Démarrage rapide](docs/fr/demarrage-rapide.md).*
+
 New to Python or the command line? Follow these steps in order. Type each command in a terminal
 opened in the project folder (Windows: press `Win + R`, type `cmd`, press Enter; Mac: open
 **Terminal**) and press Enter.
@@ -77,8 +79,8 @@ python -m http.server --directory site 8000
 
 Open http://localhost:8000 (pick another free port if 8000 is busy) to see seven views: Rate
 Browser, Rate History, Market Pricing, Representative Models, Building Archetypes, Across-Canada and
-Compare. Opening the HTML file directly (`file://`) does not load the data reliably. Press
-`Ctrl + C` to stop the server.
+Compare; http://localhost:8000/?lang=fr shows them in French. Opening the HTML file directly (`file://`)
+does not load the data reliably. Press `Ctrl + C` to stop the server.
 
 **Important limitations:**
 
@@ -142,10 +144,17 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
 - **Building Archetypes:** all 68 simulated buildings are priced at today's stored tariffs (36 are
   flagged for many unmet heating or cooling hours). The owner has reviewed and accepted the tab.
 - **Rate History, Market Pricing and the spark gap** follow the stored data and market history.
-- **Accessibility:** every view passes automated WCAG 2.2 level AA checks at desktop width and on a
-  320-pixel phone screen: keyboard use (with a skip link), names and states for screen readers,
-  contrast, 24-pixel targets and no sideways scrolling. A manual review with a screen reader and
-  high zoom is still to do, so the site is not described as certified.
+- **French:** adding `?lang=fr` to the address shows every view in French (1,067 interface texts,
+  agent-drafted and checked by tests: none missing, and none left in English). Tariff and charge
+  names, prices as published and other official wording stay as published, marked as English for
+  screen readers. Still in English: the texts the pipeline writes (model methods, exclusion and class
+  reasons, notes); the language link at the top of the page stays hidden until they are translated.
+- **Branding and contact:** places for an organization's name, logo and contact link are ready and
+  stay empty until approved assets are set as repository variables (see AGENTS.md, Deploy Site).
+- **Accessibility:** every view passes automated WCAG 2.2 level AA checks, in English and in French,
+  at desktop width and on a 320-pixel phone screen: keyboard use (with a skip link), names and states
+  for screen readers, contrast, 24-pixel targets and no sideways scrolling. A manual review with a
+  screen reader and high zoom is still to do, so the site is not described as certified.
 
 **Downloads:** the Data Exports workflow builds versioned JSONL and CSV packages (current and past
 live tariffs, same-date corrections and a separate, labelled model package). Its first run failed
@@ -190,10 +199,11 @@ matrix):
 - A proposed monitoring warning for a tariff its scraper stopped refreshing (the Hydro-Québec and
   Eastward problems above went unreported because each utility still had other live records).
 
-**Next approved work:** the French/English interface, a manual accessibility review (screen reader,
-zoom and text spacing), and the 2027 Ontario tariffs as they are issued.
+**Next approved work:** French for the texts the pipeline writes, then the visible language link and
+French handover notes; a manual accessibility review (screen reader, zoom and text spacing); and the
+2027 Ontario tariffs as they are issued.
 
-**Validation:** all 2,822 tests passed on Python 3.11 using `pytest tests`.
+**Validation:** all 2,869 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the
 [parser gap report](docs/live_parser_gap_report.md) lists class-level gaps and exclusions.
@@ -331,7 +341,9 @@ canada-utility-costs/
 │   ├── css/spark-gap.css     ← Across-Canada spark gap sub-tab
 │   ├── css/archetypes.css    ← Building Archetypes table, detail panel and phone cards
 │   ├── js/app.js             ← SPA logic: filters, cards, modal, market viz
-│   ├── js/site-config.js     ← Footer links for the deployed repository (written by Deploy Site; the saved copy names none)
+│   ├── js/i18n.js            ← Page language (?lang=fr), t()/tp() interface text, French numbers and dates
+│   ├── js/i18n/              ← French interface text, one dictionary per area (fr-shell.js, fr-rate-browser.js, ...)
+│   ├── js/site-config.js     ← Deployment settings: footer links, branding and contact slots (written by Deploy Site; the saved copy names none)
 │   ├── js/models.js          ← Representative Models, assumptions and shared lazy data loader
 │   ├── js/across-canada.js   ← Residential comparisons using published model totals only
 │   ├── js/rate-history.js    ← Rate History: recent changes and hand-built SVG history charts
@@ -374,7 +386,7 @@ canada-utility-costs/
 │
 ├── tests/                    ← Regression tests (run them with: pytest tests)
 │   └── fixtures/             ← Source-derived fixtures and frozen export samples; other tests also use inline text
-├── docs/                     ← Guides and reference
+├── docs/                     ← Guides and reference (docs/fr/: French quick start)
 ├── .github/
 │   ├── workflows/            ← GitHub Actions automation
 │   ├── copilot-instructions.md ← Development workflow for AI agents
@@ -881,7 +893,7 @@ One line per phase; the work queue and the decisions it waits for are in the
 - **Phase 6: Market Integration** — done: Ontario and Alberta market history, market-linked charges stored as "Variable", the market-indexed products and gas supply prices with their own periods (6A-6E).
 - **Phase 7: Representative Models** — in progress: electricity models for the provinces and territories (with labelled estimated market energy for the larger Ontario and Alberta businesses) and natural gas models for homes and small and mid-size buildings are done. The 5,000 kW and over models wait for an approved method; contract, interruptible and seasonal gas classes come later with their own decision.
 - **Phase 8: Representative Model Refresh Automation** — done: public change history and problem-only monitoring under the [approved policy](.github/instructions/representative-models.instructions.md#change-monitoring-phase-8-owner-decision-2026-11-17).
-- **Phase 9: Product Follow-up** — in progress. Done: the Across-Canada comparison with the spark gap, the Rate History and Building Archetypes tabs, live-only rate views with Copy buttons, and the download packages (first release pending). Next: the French/English interface and accessibility, then comparison panels and the cost calculator once their decisions are made (no hosted API is planned), and the handover to a Canmet repository.
+- **Phase 9: Product Follow-up** — in progress. Done: the Across-Canada comparison with the spark gap, the Rate History and Building Archetypes tabs, live-only rate views with Copy buttons, the download packages (first release pending), automated accessibility checks and the French interface (`?lang=fr`). Next: French for the texts the pipeline writes and the visible language link, then comparison panels and the cost calculator once their decisions are made (no hosted API is planned), and the handover to a Canmet repository.
 
 ---
 

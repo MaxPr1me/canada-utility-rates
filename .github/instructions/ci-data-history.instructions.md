@@ -87,7 +87,12 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   failed `deploy` job can be re-run on its own within a day, reusing the build job's artifact
   (`upload-pages-artifact` keeps it one day); later, dispatch Deploy Site. Before the upload, the build
   job writes `site/js/site-config.js` from `github.server_url`/`github.repository` (through `env`), so
-  the footer links name the repository being published (fork portability, 2026-12-08).
+  the footer links name the repository being published (fork portability, 2026-12-08). The same step reads
+  the optional repository variables `CUC_ORGANIZATION_NAME_EN`/`_FR`, `CUC_ORGANIZATION_URL`, `CUC_LOGO_URL`,
+  `CUC_LOGO_ALT_EN`/`_FR`, `CUC_CONTACT_URL` and `CUC_CONTACT_LABEL_EN`/`_FR` (branding and contact slots, brief
+  section 11, 2026-12-09) through `env` and keeps only https addresses (`mailto:` for the contact, an image path
+  inside the site for the logo); unset variables leave the slots empty. Setting them is a repository-setting
+  change for the owner; the workflow never needs them.
 - **Default branch (classified 2026-12-08, not changed):** the `on.push.branches: [main]` filters cannot
   use expressions, and removing them would let pushes to other branches queue skipped runs that can
   replace a pending run in the shared `utility-data-updates` group. A destination repository therefore

@@ -99,11 +99,11 @@ def test_market_site_view_has_every_element_the_script_uses():
 
 
 def test_market_site_restores_the_legacy_option_labels_and_renames_them_for_rolling_files():
-    assert ('legacy: { avg_energy_price: "HOEP (legacy)", avg_ga_class_b: "Class B GA (actual)", '
-            'combined: "Combined" }') in SECTION
+    assert ('legacy: { avg_energy_price: t("HOEP (legacy)"), avg_ga_class_b: t("Class B GA (actual)"), '
+            'combined: t("Combined") }') in SECTION
     for label in ("HOEP (legacy)", "Class B GA (actual)", "Combined"):
         assert f">{label}</option>" in VIEW
-    assert 'avg_energy_price: "Energy (legacy HOEP, then Ontario Price)"' in SECTION
+    assert 'avg_energy_price: t("Energy (legacy HOEP, then Ontario Price)")' in SECTION
 
 
 def test_market_site_explains_the_rolling_model_gap_and_limits():
@@ -121,9 +121,10 @@ def test_market_site_names_monthly_sources_and_discloses_unused_and_pending_mont
     labels = SECTION[SECTION.index("const MARKET_SOURCE_LABELS"):]
     labels = labels[:labels.index("};")]
     for code in SOURCE_CODES:
-        assert re.search(rf'\b{code}: "[^"]+"', labels), code
+        assert re.search(rf'\b{code}: t\("[^"]+"\)', labels), code
     assert "marketPricingON.metadata.source_codes" in SECTION, "full source descriptions come from the file"
-    assert 'headerRow(["Month", "Era", "Energy", "Class B GA", "Total", "Sources"]' in SECTION
+    assert 'const energy = t("Energy"), ga = t("Class B GA"), total = t("Total");' in SECTION
+    assert 'headerRow([t("Month"), t("Era"), energy, ga, total, t("Sources")]' in SECTION
     for text in ("is not used either", "Hourly legacy HOEP not used", "Not complete yet", "Monthly Sources",
                  "have no observed hourly price", "as of "):
         assert text in SECTION, text

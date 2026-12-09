@@ -80,6 +80,7 @@ select {
 /* ── Header ────────────────────────────────────────────────── */
 
 header {
+    position: relative;
     background: var(--color-surface);
     padding: 2rem 1.5rem 1rem;
     text-align: center;
@@ -96,6 +97,37 @@ header h1 {
     color: var(--color-text-secondary);
     font-size: 1rem;
     margin-top: 0.25rem;
+}
+
+/* Organization signature (js/site-config.js): an approved logo and name, empty and hidden until configured. */
+.site-brand {
+    margin-bottom: 0.75rem;
+}
+
+.site-brand a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 24px;
+    color: var(--color-text);
+}
+
+.site-brand-logo {
+    max-height: 2.5rem;
+    max-width: 100%;
+}
+
+.site-brand-name {
+    font-weight: 600;
+}
+
+/* The other language's link (js/i18n.js); stays hidden until every view is translated. */
+.lang-toggle {
+    position: absolute;
+    top: 0.75rem;
+    right: 1.5rem;
+    color: var(--color-primary);
+    text-decoration: underline;
 }
 
 /* ── Navigation tabs ──────────────────────────────────────── */

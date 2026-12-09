@@ -175,7 +175,7 @@ def _route(request):
 def open_site(browser):
     contexts = []
 
-    def open_page(width=1280, clipboard=None, site_config=None):
+    def open_page(width=1280, clipboard=None, site_config=None, query=""):
         context = browser.new_context(viewport={"width": width, "height": 900}, timezone_id="America/Toronto")
         contexts.append(context)
         context.clock.set_fixed_time(NOW)
@@ -189,7 +189,7 @@ def open_site(browser):
         errors = []
         page.on("console", lambda message: errors.append(message.text) if message.type == "error" else None)
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.goto("http://utility.test/")
+        page.goto("http://utility.test/" + query)
         expect(page.locator(".rate-card")).to_have_count(2)
         return page, errors
 
@@ -259,12 +259,16 @@ def test_details_copy_copies_the_selected_tariff_with_french_feedback(open_site)
     copy.click()
     expect(copy).to_have_text("Copied")
     assert page.evaluate("window.__copied") == [BETA_TEXT]
-    # The page language decides the labels: identifiers, values and source text stay as stored.
-    page.evaluate("document.documentElement.lang = 'fr'")
+    assert not errors
+    # The page language (?lang=fr) decides the labels: identifiers, values and source text stay as stored.
+    page, errors = open_site(clipboard=CLIPBOARD_OK, query="?lang=fr")
+    card(page, "Residential Service").locator(".card-title").click()
+    copy = page.locator("#modal-content .modal-actions .copy-tariff")
+    expect(copy).to_have_text("Copier")
     copy.click()
     expect(copy).to_have_text("Copi\u00e9")
     expect(page.locator("#copy-status")).to_have_text("Les d\u00e9tails de Residential Service ont \u00e9t\u00e9 copi\u00e9s.")
-    french = page.evaluate("window.__copied[1]").split("\n")
+    french = page.evaluate("window.__copied[0]").split("\n")
     assert french[0] == "D\u00e9tails du tarif de Canada Utility Rates (frais publi\u00e9s seulement; pas une facture)"
     for line in ("Province ou territoire : Manitoba (MB)", "\u00c9nergie : Gaz naturel (gas)",
                  "Cat\u00e9gorie de clients : R\u00e9sidentiel (residential)", "Structure tarifaire : Uniforme (flat)",
@@ -344,4 +348,49 @@ def test_footer_links_follow_the_deployment_settings_only(open_site, site_config
     assert licence_link.get_attribute("href") == licence
     expect(licence_link).to_have_text("NRCan End-User Licence Agreement")
     assert "MaxPr1me" not in page.locator("footer").inner_html()
+    assert not errors
+
+
+BRANDING = ('window.CUC_SITE_CONFIG = {"repositoryUrl": null, "licenceUrl": null, "organization": {"name": '
+            '{"en": "Example Agency", "fr": "Agence exemple"}, "url": "https://example.org/", "logo": {"src": '
+            '"https://example.org/signature.svg", "alt": {"en": "Example Agency signature", "fr": ""}}}, '
+            '"contact": {"url": "mailto:rates@example.org", "label": {"en": "", "fr": ""}}};')
+UNSAFE_BRANDING = ('window.CUC_SITE_CONFIG = {"organization": {"name": {"en": "Agency"}, "url": "javascript:alert(1)", '
+                   '"logo": {"src": "javascript:alert(1)", "alt": {"en": "Logo"}}}, '
+                   '"contact": {"url": "http://example.org/contact", "label": {"en": "Contact"}}};')
+
+
+def test_branding_and_contact_slots_stay_empty_until_configured(open_site):
+    # The tracked settings name no organization or contact: both slots stay empty and hidden.
+    page, errors = open_site()
+    expect(page.locator("#site-brand")).to_be_hidden()
+    expect(page.locator("#site-brand")).to_be_empty()
+    expect(page.locator("#contact-link")).to_be_hidden()
+    assert page.locator("#contact-link").get_attribute("href") is None
+    assert not errors
+
+    page, errors = open_site(site_config=BRANDING)
+    brand = page.locator("#site-brand a")
+    expect(brand).to_have_attribute("href", "https://example.org/")
+    expect(brand.locator(".site-brand-name")).to_have_text("Example Agency")
+    expect(brand.locator("img")).to_have_attribute("alt", "Example Agency signature")
+    contact = page.locator("#contact-link")
+    expect(contact).to_have_text("Contact us")
+    expect(contact).to_have_attribute("href", "mailto:rates@example.org")
+    assert not errors
+
+    # French page: the French name; a text with no French version shows the English one, marked as English.
+    page, errors = open_site(site_config=BRANDING, query="?lang=fr")
+    expect(page.locator("#site-brand .site-brand-name")).to_have_text("Agence exemple")
+    logo = page.locator("#site-brand img")
+    expect(logo).to_have_attribute("alt", "Example Agency signature")
+    expect(logo).to_have_attribute("lang", "en")
+    expect(page.locator("#contact-link")).to_have_text("Nous joindre")
+    assert not errors
+
+    # Scripts and other schemes are never linked or loaded.
+    page, errors = open_site(site_config=UNSAFE_BRANDING)
+    expect(page.locator("#site-brand")).to_have_text("Agency")
+    expect(page.locator("#site-brand a, #site-brand img")).to_have_count(0)
+    expect(page.locator("#contact-link")).to_be_hidden()
     assert not errors

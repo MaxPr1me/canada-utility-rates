@@ -240,10 +240,12 @@ def make_route(documents, missing):
     return route
 
 
-def new_page(browser, models_payload, *, width=1280, rates=None, files=None, missing=(), hash_=""):
+def new_page(browser, models_payload, *, width=1280, rates=None, files=None, missing=(), hash_="", init_script=None):
     context = browser.new_context(viewport={"width": width, "height": 900}, timezone_id="America/Toronto",
                                   accept_downloads=True)
     context.clock.set_fixed_time(NOW)
+    if init_script:
+        context.add_init_script(init_script)
     documents = {"data/rates.json": RATES if rates is None else rates, "data/rate_history_series.json": SERIES,
                  "data/rate_history_events.json": EVENTS, "data/representative_models.json": models_payload,
                  "data/model_change_history.json": {}}
@@ -738,4 +740,216 @@ def test_the_other_views_still_load(open_site):
             expect(page.locator("#across-content table")).to_be_visible()
         assert no_page_overflow(page), view
     expect(page.locator(".rate-card").first).to_be_visible()
+    assert not errors
+
+
+# ── French (brief section 11, 2026-12-09) ───────────────────────────────────────────────────────────────────────────
+# Pages open with ?lang=fr before the hash, as a shared French link does. Interface text comes from
+# site/js/i18n/fr-rate-history.js; source evidence (utility, tariff and charge names, stored values with their units, the
+# reviewed lists' texts without a French version) stays as stored and is marked lang="en". Hash routes, CSV column names
+# and file names are the same in both languages.
+
+PSEUDO = "window.CUC_I18N_PSEUDO = true;"
+
+
+def french_problems(page, models_payload, files=None):
+    """Visible English in the Rate History view that bypassed t() and is not source text (tests/test_site_i18n.py check).
+
+    The page footer is the shell's (checked by tests/test_site_i18n.py), so only the view is read.
+    """
+    from tests.test_site_i18n import VISIBLE_TEXT, _data_strings, _untranslated  # that module imports this one
+
+    page.add_style_tag(content="header, footer { display: none !important; }")
+    data = _data_strings(models_payload, ALL_FILES if files is None else files)
+    return [f"{item['where']}: {item['text'][:120]!r} ({', '.join(words)})" for item in page.evaluate(VISIBLE_TEXT)
+            if not item["source"] and (words := _untranslated(item["text"], data, item.get("rest")))]
+
+
+def assert_french(page):
+    assert page.evaluate("document.documentElement.lang") == "fr"
+    assert page.evaluate("window.CUC_I18N.missing()") == []
+
+
+def test_french_tariff_chart_revision_note_and_csv(open_site):
+    page, errors = open_site(hash_="?lang=fr" + tariff_hash("ON", TORONTO, TOU))
+    title = page.locator("#rh-chart-title")
+    expect(title).to_have_text(f"{TORONTO}\u00a0: {TOU}")
+    # Source names keep their words and are marked English (WCAG 3.1.2); the interface around them is French.
+    assert title.locator('[lang="en"]').all_text_contents() == [TORONTO, TOU]
+    expect(page.locator("#rh-chart .rh-subtitle")).to_have_text("Ontario \u00b7 \u00c9lectricit\u00e9 \u00b7 R\u00e9sidentiel"
+                                                                " \u00b7 code tarifaire TOU-R")
+    expect(page.locator("#rh-chart .rh-range-btn")).to_have_text(["Depuis le 29\u00a0sept. 2026", "1\u00a0an", "5\u00a0ans",
+                                                                  "Tout"])
+    expect(page.locator("#rh-chart .rh-csv")).to_have_text("T\u00e9l\u00e9charger (CSV)")
+    expect(page.locator("#rh-chart .rh-legend-btn").filter(has_text="On-Peak Energy")).to_have_attribute("lang", "en")
+    expect(page.locator("#rh-chart svg.rh-svg").first).to_have_attribute("aria-label", re.compile(
+        r"^Graphique \u00e0 barres en \u00a2/kWh\s:\s\d+\slignes de prix du 29\ssept\. 2026\sau 24\snov\. 2026"))
+    row = table_row(page, "On-Peak Energy", "1er\u00a0nov. 2026 \u2013 en cours")
+    expect(row).to_contain_text("18,9 \u00a2/kWh")
+    expect(row).to_contain_text("-1,4 \u00a2/kWh (-6,9\u00a0%)")
+    expect(row).to_contain_text("r\u00e9vis\u00e9 le 4\u00a0nov. 2026 (auparavant\u00a0: 19,8 \u00a2/kWh enregistr\u00e9 du "
+                                "1er\u00a0nov. 2026 au 3\u00a0nov. 2026)")
+    expect(page.locator("#rh-chart .rh-table thead th")).to_have_text(
+        ["Ligne de prix", "P\u00e9riode", "Valeur", "Variation par rapport \u00e0 la p\u00e9riode pr\u00e9c\u00e9dente", "Notes"])
+    # The address and the download keep their identifiers, column names, numbers and ISO dates.
+    assert page.evaluate("location.search") == "?lang=fr"
+    assert page.evaluate("location.hash").startswith("#rate-history/tariff/ON/Toronto%20Hydro-Electric%20System%20Ltd./")
+    with page.expect_download() as info:
+        page.locator("#rh-chart .rh-csv").click()
+    download = info.value
+    assert download.suggested_filename == "rate-history-toronto-hydro-electric-system-ltd-residential-time-of-use-tou.csv"
+    rows = list(csv.reader(io.StringIO(Path(download.path()).read_text(encoding="utf-8-sig"))))
+    assert rows[0] == ["Chart", "Price line", "Unit as published", "Unit shown", "Period start", "Period end (last day)",
+                       "Value as published", "Value shown", "Change from the previous period (%)",
+                       "% since the first period shown", "Tariffs carrying the value", "First collected", "Notes", "Source"]
+    on_peak = [row for row in rows if row[1] == "On-Peak Energy"]
+    assert [row[4:8] for row in on_peak] == [["2025-11-01", "2026-10-31", "0.203", "20.3"],
+                                             ["2026-11-01", "current", "0.189", "18.9"]]
+    assert "r\u00e9vis\u00e9 le 4\u00a0nov. 2026" in on_peak[1][12]
+    assert_french(page)
+    assert not errors
+
+
+def test_french_regulated_series_events_and_compare(open_site):
+    page, errors = open_site(hash_="?lang=fr#rate-history/regulated/on-rpp-tou?range=all")
+    expect(page.locator("#rh-chart-title")).to_have_text("Ontario Regulated Price Plan\u00a0: Time-of-Use")
+    expect(page.locator("#rh-chart .rh-subtitle")).to_contain_text("3\u00a0tarifs en direct chez 2\u00a0distributeurs")
+    expect(page.locator("#rh-chart .rh-series-note")).to_have_attribute("lang", "en")
+    event = page.locator('#rh-chart .rh-events li[data-event="on-rpp-2026-11-01"]')
+    expect(event.locator("strong")).to_have_text("1er\u00a0nov. 2026\u00a0: OEB Regulated Price Plan prices change.")
+    expect(event.locator("strong [lang='en']")).to_have_text("OEB Regulated Price Plan prices change")
+    expect(event).to_contain_text("Sources\u00a0:")
+    expect(event.locator(f'a[href="{OEB_RELEASE}"]')).to_have_attribute("lang", "en")
+    expect(event).to_contain_text("(\u00ab\u00a0Electricity prices")
+    page.locator("#rh-chart .rh-compare summary").click()
+    expect(page.locator("#rh-cmp-province option").first).to_have_text("Choisissez une province")
+    page.locator("#rh-cmp-province").select_option("AB")
+    page.locator("#rh-cmp-utility").select_option("ENMAX Energy Corporation")
+    expect(page.locator("#rh-cmp-utility option:checked")).to_have_attribute("lang", "en")
+    page.locator("#rh-cmp-tariff").select_option(label="Rate of Last Resort - Residential")
+    page.locator("#rh-chart .rh-cmp-add").click()
+    expect(page.locator("#rh-chart .rh-chip")).to_contain_text("(Alberta)")
+    expect(page.locator("#rh-chart .rh-chip-remove")).to_have_attribute("aria-label", re.compile("^Retirer ENMAX Energy"))
+    expect(page.locator("#rh-chart .rh-compare .rh-hint")).to_have_text(
+        "Seules les lignes de prix en \u00a2/kWh peuvent \u00eatre ajout\u00e9es; les unit\u00e9s ne sont jamais converties.")
+    assert "cmp=AB,ENMAX" in page.evaluate("location.hash")
+    assert_french(page)
+    assert not errors
+
+
+def test_french_market_and_model_quarters(open_site):
+    page, errors = open_site(hash_="?lang=fr#rate-history/market/ON")
+    expect(page.locator("#rh-chart-title")).to_have_text("March\u00e9 de l'\u00e9lectricit\u00e9 de l'Ontario\u00a0: \u00e9nergie, "
+                                                         "ajustement global de cat\u00e9gorie B et total par trimestre")
+    expect(page.locator("#rh-chart .rh-legend-btn")).to_have_text(["\u00c9nergie", "AG de cat\u00e9gorie B",
+                                                                   "Total (\u00e9nergie + AG de cat\u00e9gorie B)"])
+    q2 = page.locator("#rh-chart .rh-table tbody tr").filter(has_text="T2 2025")
+    expect(q2).to_contain_text("5,20 \u00a2/kWh (+79,3\u00a0%)")
+    expect(q2).to_contain_text("2\u00a0184\u00a0heures; \u00e9nergie\u00a0: ancien HOEP et prix de l'Ontario")
+    expect(page.locator("#rh-chart .rh-note").filter(has_text="Non disponible\u00a0: T1 2025")).to_have_count(1)
+    page.locator("#rh-market-region").select_option("AB")
+    expect(page.locator("#rh-chart .rh-legend-btn")).to_have_text(["\u00c9nergie du pool"])
+    assert page.evaluate("location.hash") == "#rate-history/market/AB"
+    with page.expect_download() as info:
+        page.locator("#rh-chart .rh-csv").click()
+    header = next(csv.reader(io.StringIO(Path(info.value.path()).read_text(encoding="utf-8-sig"))))
+    assert header == ["Quarter", "Start", "End (last day)", "Pool energy ($/kWh)", "Pool energy (\u00a2/kWh)",
+                      "Pool energy: change from the previous quarter (%)", "Pool energy: % since the first quarter shown",
+                      "Notes", "Sources"]
+    page.locator('.rh-subtab[data-rh-family="model"]').click()
+    expect(page.locator("#rh-model-tax option")).to_have_text(["Taxes et remises comprises", "Avant taxes et remises"])
+    expect(page.locator("#rh-model-level option:checked")).to_have_text("1\u00a0000 kWh (r\u00e9f\u00e9rence)")
+    expect(page.locator("#rh-chart .rh-legend-btn")).to_have_text(["Co\u00fbt du mod\u00e8le (m\u00e9diane)"])
+    expect(page.locator("#rh-chart .rh-breaks")).to_contain_text("Avant le T4 2026\u00a0: example customer changed")
+    expect(page.locator("#rh-chart .rh-breaks [lang='en']")).to_have_text("example customer changed: 1,000 kWh -> 1,200 kWh")
+    expect(page.locator("#rh-chart")).to_contain_text("Lacune d'enregistrement (T3 2026)")
+    expect(page.locator("#rh-chart .rh-table tbody tr").last).to_contain_text("128,75\u00a0$")
+    assert_french(page)
+    assert not errors
+
+
+def test_french_unavailable_files_and_stale_links(open_site):
+    page, errors = open_site(files={}, hash_="?lang=fr#rate-history")
+    expect(page.locator(".rh-recent-item").first).to_be_visible()
+    expect(page.locator("#rh-chart .rh-revisions-note")).to_have_text("Les notes de r\u00e9vision ne sont pas encore disponibles.")
+    page.locator('.rh-subtab[data-rh-family="market"]').click()
+    expect(page.locator("#rh-chart")).to_contain_text("L'historique trimestriel du march\u00e9 de l'Ontario n'est pas encore "
+                                                      "disponible")
+    page.locator('.rh-subtab[data-rh-family="model"]').click()
+    expect(page.locator("#rh-chooser")).to_contain_text("Les co\u00fbts trimestriels des mod\u00e8les ne sont pas encore "
+                                                        "disponibles")
+    assert_french(page)
+    # A file that cannot be read is a load failure, said so in its own part only.
+    broken = {**ALL_FILES, "data/market_quarterly_alberta.json": {"version": 2}, "data/model_cost_quarterly.json": []}
+    page, errors_broken = open_site(files=broken, hash_="?lang=fr#rate-history/market/AB")
+    expect(page.locator("#rh-chart")).to_contain_text("L'historique trimestriel du march\u00e9 de l'Alberta n'est pas disponible, "
+                                                      "car son fichier n'a pas pu \u00eatre lu.")
+    page.locator('.rh-subtab[data-rh-family="model"]').click()
+    expect(page.locator("#rh-chooser")).to_contain_text("car leur fichier n'a pas pu \u00eatre lu")
+    # Stale links: the notice names the missing chart; the names it quotes stay as written.
+    page.goto("http://utility.test/?lang=fr" + tariff_hash("AB", "ATCO Electric", "Large General Service Distribution (Rate D31)"))
+    notice = page.locator("#rh-notice")
+    expect(notice).to_contain_text("Ce lien m\u00e8ne \u00e0 un graphique non disponible (aucun tarif en direct "
+                                   "\u00ab\u00a0Large General Service Distribution (Rate D31)\u00a0\u00bb n'est enregistr\u00e9 "
+                                   "pour ATCO Electric)")
+    assert notice.locator('[lang="en"]').all_text_contents() == ["Large General Service Distribution (Rate D31)", "ATCO Electric"]
+    assert_french(page)
+    assert not errors and not errors_broken
+
+
+@pytest.mark.parametrize("hash_", [
+    "#rate-history",
+    tariff_hash("ON", TORONTO, TOU, "?range=all&pct=1"),
+    tariff_hash("ON", TORONTO, "General Service 50 to 999 kW"),
+    tariff_hash("BC", "BC Hydro", "Large General Service (Rate 1600)"),
+    tariff_hash("AB", "ATCO Gas", "Low Use Delivery Service (North)"),
+    tariff_hash("NS", "Heritage Gas", "General Service"),
+    "#rate-history/tariff",
+    "#rate-history/regulated/on-rpp-tou?range=all",
+    "#rate-history/market/ON?pct=1",
+    "#rate-history/market/AB",
+    "#rate-history/model/ON%7Celectricity%7Cresidential%7Ctou%7C-/low/with",
+    "#rate-history/model/ON%7Celectricity%7Ccommercial%7Cdemand%7Ccommercial_medium/m1/before",
+    "#rate-history/nothing-here",
+])
+def test_pseudo_language_leaves_no_untranslated_rate_history_text(open_site, models_payload, hash_):
+    page, errors = open_site(hash_="?lang=fr" + hash_, init_script=PSEUDO)
+    expect(page.locator("#view-rate-history")).to_be_visible()
+    expect(page.locator("#rh-chart svg.rh-svg, #rh-chart .rh-empty, #rh-chart .section-desc").first).to_be_visible()
+    if hash_ == "#rate-history/tariff":
+        page.locator("#rh-search").fill("hydro")
+        expect(page.locator(".rh-search-result").first).to_be_visible()
+    else:
+        expect(page.locator("#rh-chart .rh-table")).to_be_visible()
+        if "regulated" in hash_:
+            page.locator("#rh-chart .rh-compare summary").click()
+            page.locator("#rh-cmp-province").select_option("NS")
+            page.locator("#rh-cmp-utility").select_option("Heritage Gas")
+            expect(page.locator("#rh-cmp-line")).to_be_disabled()
+    assert not french_problems(page, models_payload)
+    assert page.evaluate("window.CUC_I18N.missing()") == []
+    assert not errors
+
+
+def test_pseudo_language_unavailable_states(open_site, models_payload):
+    page, errors = open_site(files={}, hash_="?lang=fr#rate-history/market/ON", init_script=PSEUDO)
+    expect(page.locator("#rh-chart .rh-notice")).to_be_visible()
+    assert not french_problems(page, models_payload, files={})
+    page.locator('.rh-subtab[data-rh-family="model"]').click()
+    expect(page.locator("#rh-chooser .rh-notice")).to_be_visible()
+    assert not french_problems(page, models_payload, files={})
+    assert not errors
+
+
+def test_french_phone_layout(open_site):
+    page, errors = open_site(width=390, hash_="?lang=fr" + tariff_hash("AB", "ATCO Gas", "Low Use Delivery Service (North)"))
+    expect(page.locator("#rh-chart .rh-gaps")).to_contain_text("aucun prix en vigueur enregistr\u00e9 depuis le 1er\u00a0nov. 2026")
+    assert no_page_overflow(page)
+    page.locator('.rh-subtab[data-rh-family="market"]').click()
+    expect(page.locator("#rh-chart .rh-bar").first).to_be_attached()
+    assert no_page_overflow(page)
+    page.locator('.rh-subtab[data-rh-family="model"]').click()
+    expect(page.locator("#rh-model-province")).to_have_value("ON")
+    assert no_page_overflow(page)
+    assert_french(page)
     assert not errors

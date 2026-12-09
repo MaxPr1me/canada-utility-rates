@@ -14,6 +14,12 @@
 (function () {
     "use strict";
 
+    // Interface text and formats follow the page language (site/js/i18n.js; brief section 11, 2026-12-09). Source
+    // evidence (tariff and charge names, stored values and units, eligibility, notes, ISO dates) stays as stored and
+    // is marked lang="en" on French pages.
+    const { t, tp, lang, locale, numberFormat, monthName, formatMonth, formatDay, dayNumber, markSource, sourceAttr,
+        dataText } = window.CUC_I18N;
+
     // ── State ─────────────────────────────────────────────────
     let allRates = [];
     let summaryData = {};
@@ -42,24 +48,59 @@
 
     // Province display names
     const PROVINCE_NAMES = {
-        BC: "British Columbia", AB: "Alberta", SK: "Saskatchewan",
-        MB: "Manitoba", ON: "Ontario", QC: "Quebec",
-        NB: "New Brunswick", NS: "Nova Scotia", PE: "Prince Edward Island",
-        NL: "Newfoundland & Labrador", YT: "Yukon",
-        NT: "Northwest Territories", NU: "Nunavut",
+        BC: t("British Columbia"), AB: t("Alberta"), SK: t("Saskatchewan"),
+        MB: t("Manitoba"), ON: t("Ontario"), QC: t("Quebec"),
+        NB: t("New Brunswick"), NS: t("Nova Scotia"), PE: t("Prince Edward Island"),
+        NL: t("Newfoundland & Labrador"), YT: t("Yukon"),
+        NT: t("Northwest Territories"), NU: t("Nunavut"),
     };
 
-    const MONTH_NAMES = [
-        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-    ];
+    // Display names of the stored codes, shared by the cards, filters, details, Compare and the copied text. A code
+    // without a name shows its capitalized identifier.
+    const FUEL_LABELS = { electricity: t("Electricity"), gas: t("Natural gas") };
+    const CLASS_LABELS = {
+        residential: t("Residential"), commercial: t("Commercial"), industrial: t("Industrial"),
+        institutional: t("Institutional"), agricultural: t("Agricultural"), general: t("General"), other: t("Other"),
+    };
+    const STRUCTURE_LABELS = {
+        flat: t("Flat"), tiered: t("Tiered"), tou: t("Time-of-use"), demand: t("Demand"), market: t("Market"),
+        mixed: t("Mixed"), seasonal: t("Seasonal"), other: t("Other"),
+    };
+    // Charge types keep their stored lower-case form in English.
+    const COMPONENT_TYPE_LABELS = {
+        energy: t("energy"), fixed: t("fixed"), demand: t("demand"), rider: t("rider"), transmission: t("transmission"),
+        distribution: t("distribution"), delivery: t("delivery"), regulatory: t("regulatory"), carbon: t("carbon"),
+        commodity: t("commodity"), rebate: t("rebate"), adjustment: t("adjustment"), other: t("other"),
+    };
+    const CONFIDENCE_NAMES = { high: t("High"), medium: t("Medium"), low: t("Low"), unverified: t("Unverified") };
+    const CONFIDENCE_LABELS = {
+        high: t("High confidence"), medium: t("Medium confidence"), low: t("Low confidence"),
+        unverified: t("Unverified confidence"),
+    };
+
+    function codeName(labels, value) {
+        return labels[value] || capitalize(value);
+    }
 
     const CONFIDENCE_DESC = {
-        high: "Official published rates from a direct utility or regulator source.",
-        medium: "Regulatory or market-variable source; values may change periodically.",
-        low: "Approximate, limited, or indirectly derived data.",
-        unverified: "Data has not yet been independently verified against the primary source.",
+        high: t("Official published rates from a direct utility or regulator source."),
+        medium: t("Regulatory or market-variable source; values may change periodically."),
+        low: t("Approximate, limited, or indirectly derived data."),
+        unverified: t("Data has not yet been independently verified against the primary source."),
     };
+
+    // An English source text inside an HTML string: marked lang="en" on French pages (WCAG 3.1.2).
+    function sourceHtml(text) {
+        const html = escapeHtml(text);
+        return html && sourceAttr ? `<span${sourceAttr}>${html}</span>` : html;
+    }
+
+    // A translated sentence inside an HTML string: the translation is escaped, then each {name} receives HTML the
+    // caller built safely (escaped data, a link).
+    function fillHtml(text, htmlParams) {
+        return escapeHtml(text).replace(/\{(\w+)\}/g, (match, name) =>
+            (Object.prototype.hasOwnProperty.call(htmlParams || {}, name) ? htmlParams[name] : match));
+    }
 
     // ── Data loading ──────────────────────────────────────────
 
@@ -93,7 +134,7 @@
 
             if (allRates.length === 0) {
                 document.getElementById("results-count").textContent =
-                    "No live-verified rate data loaded yet. Run the scraper and export JSON first.";
+                    t("No live-verified rate data loaded yet. Run the scraper and export JSON first.");
                 return;
             }
 
@@ -115,7 +156,7 @@
             console.error("Failed to load data:", err);
             resolveRawRates([]);
             document.getElementById("results-count").textContent =
-                "Error loading data. Check the browser console for details.";
+                t("Error loading data. Check the browser console for details.");
         }
     }
 
@@ -180,7 +221,7 @@
         el("stat-provinces").textContent = new Set(allRates.map(r => r.province)).size;
         if (summaryData.last_updated) {
             const d = new Date(summaryData.last_updated);
-            el("stat-updated").textContent = d.toLocaleDateString("en-CA");
+            el("stat-updated").textContent = d.toLocaleDateString(locale);
         }
     }
 
@@ -195,9 +236,9 @@
 
         fillMultiSelect("filter-province", provinces.map(p => ({ value: p, label: PROVINCE_NAMES[p] || p })));
         fillMultiSelect("filter-utility", utilities.map(u => ({ value: u, label: u })));
-        fillMultiSelect("filter-fuel", fuelTypes.map(f => ({ value: f, label: capitalize(f) })));
-        fillMultiSelect("filter-class", custClasses.map(c => ({ value: c, label: capitalize(c) })));
-        fillMultiSelect("filter-structure", structures.map(s => ({ value: s, label: capitalize(s) })));
+        fillMultiSelect("filter-fuel", fuelTypes.map(f => ({ value: f, label: codeName(FUEL_LABELS, f) })));
+        fillMultiSelect("filter-class", custClasses.map(c => ({ value: c, label: codeName(CLASS_LABELS, c) })));
+        fillMultiSelect("filter-structure", structures.map(s => ({ value: s, label: codeName(STRUCTURE_LABELS, s) })));
     }
 
     function fillMultiSelect(containerId, items) {
@@ -311,22 +352,23 @@
         const btn = ms.querySelector(".multi-select-btn");
         const selected = filterState[filterKey];
         const allLabels = {
-            province: "All Provinces",
-            utility: "All Utilities",
-            fuel: "All Types",
-            class: "All Classes",
-            structure: "All Structures",
+            province: t("All Provinces"),
+            utility: t("All Utilities"),
+            fuel: t("All Types"),
+            class: t("All Classes"),
+            structure: t("All Structures"),
         };
+        const names = { province: PROVINCE_NAMES, fuel: FUEL_LABELS, class: CLASS_LABELS, structure: STRUCTURE_LABELS };
         if (selected.size === 0) {
-            btn.textContent = allLabels[filterKey] || "All";
+            btn.textContent = allLabels[filterKey] || "";
             btn.classList.remove("has-selection");
         } else if (selected.size === 1) {
             const val = [...selected][0];
-            const label = filterKey === "province" ? (PROVINCE_NAMES[val] || val) : capitalize(val);
-            btn.textContent = label;
+            // A utility is shown by its own name; codes by their display names.
+            btn.textContent = filterKey === "utility" ? val : codeName(names[filterKey] || {}, val);
             btn.classList.add("has-selection");
         } else {
-            btn.textContent = `${selected.size} selected`;
+            btn.textContent = tp("{n} selected", "{n} selected", selected.size);
             btn.classList.add("has-selection");
         }
     }
@@ -392,13 +434,13 @@
         const visible = getFilteredRates();
 
         document.getElementById("results-count").textContent =
-            `Showing ${visible.length} of ${allRates.length} live-verified tariffs`;
+            t("Showing {shown} of {total} live-verified tariffs", { shown: visible.length, total: allRates.length });
 
         container.innerHTML = "";
         if (!visible.length) {
             const empty = document.createElement("p");
             empty.className = "rates-empty";
-            empty.textContent = "No live-verified tariffs match these filters.";
+            empty.textContent = t("No live-verified tariffs match these filters.");
             container.appendChild(empty);
             return;
         }
@@ -412,46 +454,48 @@
             card.addEventListener("click", () => showModal(rate, card.querySelector(".card-title")));
 
             const fuelBadge = rate.utility_type === "gas"
-                ? `<span class="card-badge badge-gas">Gas</span>`
-                : `<span class="card-badge badge-electricity">Elec</span>`;
+                ? `<span class="card-badge badge-gas">${escapeHtml(t("Gas"))}</span>`
+                : `<span class="card-badge badge-electricity">${escapeHtml(t("Elec"))}</span>`;
 
             // The dot's colour is repeated in words: colour alone must not carry the confidence (WCAG 1.4.1).
             const confidence = rate.confidence || "high";
             const confLabel = `<span class="card-confidence"><span class="conf-dot conf-dot-${escapeHtml(confidence)}" `
-                + `aria-hidden="true"></span>${escapeHtml(capitalize(confidence))} confidence</span>`;
+                + `aria-hidden="true"></span>${escapeHtml(CONFIDENCE_LABELS[confidence]
+                    || t("{level} confidence", { level: capitalize(confidence) }))}</span>`;
 
             const components = (rate.components || []).slice(0, 4);
             const moreCount = (rate.components || []).length - 4;
 
             const compRows = components.map(c => `
                 <div class="component-row">
-                    <span class="comp-name">${escapeHtml(c.component_name)}</span>
-                    <span class="comp-value">${escapeHtml(formatCharge(c))}${endedBadge(c)}</span>
+                    <span class="comp-name"${sourceAttr}>${escapeHtml(c.component_name)}</span>
+                    <span class="comp-value">${chargeHtml(c)}${endedBadge(c)}</span>
                 </div>
             `).join("");
 
             const moreText = moreCount > 0
-                ? `<div class="card-more">+ ${moreCount} more components — click for details</div>`
+                ? `<div class="card-more">${escapeHtml(tp("+ {n} more component — click for details",
+                    "+ {n} more components — click for details", moreCount))}</div>`
                 : "";
 
             card.innerHTML = `
                 <div class="card-header">
-                    <h3 class="card-heading"><button type="button" class="card-title">${escapeHtml(rate.name || rate.tariff_name || "Unnamed Tariff")}</button></h3>
+                    <h3 class="card-heading"><button type="button" class="card-title"${rate.name || rate.tariff_name ? sourceAttr : ""}>${escapeHtml(rate.name || rate.tariff_name || t("Unnamed Tariff"))}</button></h3>
                     ${fuelBadge}
                 </div>
                 <div class="card-meta">
                     ${confLabel}
                     <span>${escapeHtml(rate.utility_name || "")}</span>
-                    <span>${PROVINCE_NAMES[rate.province] || rate.province || ""}</span>
-                    <span>${capitalize(rate.customer_class || "")}</span>
-                    <span>${capitalize(rate.rate_structure || "")}</span>
+                    <span>${escapeHtml(PROVINCE_NAMES[rate.province] || rate.province || "")}</span>
+                    <span>${escapeHtml(codeName(CLASS_LABELS, rate.customer_class || ""))}</span>
+                    <span>${escapeHtml(codeName(STRUCTURE_LABELS, rate.rate_structure || ""))}</span>
                 </div>
                 <div class="card-components">
                     ${compRows}
                     ${moreText}
                 </div>
                 <div class="card-actions">
-                    <button type="button" class="btn-secondary compare-add">Compare</button>
+                    <button type="button" class="btn-secondary compare-add">${escapeHtml(t("Compare"))}</button>
                 </div>
             `;
 
@@ -488,11 +532,23 @@
         empty.classList.toggle("hidden", comparison.length > 0);
         if (!comparison.length) { container.innerHTML = ""; return; }
         const metadata = [
-            ["Utility", "utility_name"], ["Province", "province"], ["Fuel", "utility_type"],
-            ["Tariff", "name"], ["Tariff code", "tariff_code"], ["Customer class", "customer_class"],
-            ["Subclass", "sub_class"], ["Eligibility", "eligibility"], ["Effective date", "effective_date"],
-            ["Structure", "rate_structure"], ["Confidence", "confidence"], ["Source", "source_url"],
+            [t("Utility"), "utility_name"], [t("Province"), "province"], [t("Fuel"), "utility_type"],
+            [t("Tariff"), "name"], [t("Tariff code"), "tariff_code"], [t("Customer class"), "customer_class"],
+            [t("Subclass"), "sub_class"], [t("Eligibility"), "eligibility"], [t("Effective date"), "effective_date"],
+            [t("Structure"), "rate_structure"], [t("Confidence"), "confidence"], [t("Source"), "source_url"],
         ];
+        // Stored codes show their display names; stored wording (names, eligibility) is source text.
+        const fieldHtml = (rate, key) => {
+            const value = rate[key];
+            if (!value) return "—";
+            if (key === "source_url") {
+                return `<a href="${escapeHtml(value)}" target="_blank" rel="noopener">${escapeHtml(t("Official source"))}</a>`;
+            }
+            const labels = { province: PROVINCE_NAMES, utility_type: FUEL_LABELS, customer_class: CLASS_LABELS,
+                rate_structure: STRUCTURE_LABELS, confidence: CONFIDENCE_NAMES }[key];
+            if (labels) return escapeHtml(codeName(labels, value));
+            return ["name", "sub_class", "eligibility"].includes(key) ? sourceHtml(value) : escapeHtml(value);
+        };
         const unitSets = comparison.map(rate => [...new Set((rate.components || []).map(c => c.charge_unit).filter(Boolean))].sort().join("|"));
         const incompatible = comparison.length === 2 && (
             comparison[0].utility_type !== comparison[1].utility_type ||
@@ -501,17 +557,18 @@
         const componentKeys = [...new Set(comparison.flatMap(rate => (rate.components || []).map(c =>
             [c.component_type, c.component_name, c.charge_unit || "variable"].join("|"))))];
         container.innerHTML = `
-            ${incompatible ? '<p class="comparison-warning" role="status">These tariffs use different fuels, units, or structures. Components are shown separately and are not totalled.</p>' : ''}
-            <div class="comparison-actions">${comparison.map((rate, index) => `<button class="btn-secondary compare-remove" data-index="${index}">Remove ${escapeHtml(rate.utility_name)}</button>`).join("")}</div>
+            ${incompatible ? `<p class="comparison-warning" role="status">${escapeHtml(t("These tariffs use different fuels, units, or structures. Components are shown separately and are not totalled."))}</p>` : ''}
+            <div class="comparison-actions">${comparison.map((rate, index) => `<button class="btn-secondary compare-remove" data-index="${index}">${escapeHtml(t("Remove {utility}", { utility: rate.utility_name }))}</button>`).join("")}</div>
             <div class="comparison-scroll"><table class="comparison-table">
-            <thead><tr><th>Field / component</th>${comparison.map(rate => `<th>${escapeHtml(rate.utility_name)}</th>`).join("")}</tr></thead><tbody>
-            ${metadata.map(([label, key]) => `<tr><th scope="row">${label}</th>${comparison.map(rate => `<td>${key === "source_url" && rate[key] ? `<a href="${escapeHtml(rate[key])}" target="_blank" rel="noopener">Official source</a>` : escapeHtml(rate[key] || "—")}</td>`).join("")}</tr>`).join("")}
-            <tr class="comparison-section"><th colspan="${comparison.length + 1}">Published components (no calculated total)</th></tr>
+            <thead><tr><th>${escapeHtml(t("Field / component"))}</th>${comparison.map(rate => `<th>${escapeHtml(rate.utility_name)}</th>`).join("")}</tr></thead><tbody>
+            ${metadata.map(([label, key]) => `<tr><th scope="row">${escapeHtml(label)}</th>${comparison.map(rate => `<td>${fieldHtml(rate, key)}</td>`).join("")}</tr>`).join("")}
+            <tr class="comparison-section"><th colspan="${comparison.length + 1}">${escapeHtml(t("Published components (no calculated total)"))}</th></tr>
             ${componentKeys.map(key => {
                 const [type, name, unit] = key.split("|");
-                return `<tr><th scope="row"><span class="component-type">${escapeHtml(type)}</span>${escapeHtml(name)} <small>${escapeHtml(unit)}</small></th>${comparison.map(rate => {
+                const unitText = unit === "variable" ? t("variable") : unit;
+                return `<tr><th scope="row"><span class="component-type">${escapeHtml(codeName(COMPONENT_TYPE_LABELS, type))}</span>${sourceHtml(name)} <small>${unit === "variable" ? escapeHtml(unitText) : sourceHtml(unitText)}</small></th>${comparison.map(rate => {
                     const c = (rate.components || []).find(item => [item.component_type, item.component_name, item.charge_unit || "variable"].join("|") === key);
-                    return `<td>${c ? `${escapeHtml(formatCharge(c))}${c.market_reference ? ' <span class="market-ref-badge">Market-indexed</span>' : ''}${endedBadge(c)}<br><small>${escapeHtml(formatDetails(c))}</small>` : "—"}</td>`;
+                    return `<td>${c ? `${chargeHtml(c)}${c.market_reference ? ` <span class="market-ref-badge">${escapeHtml(t("Market-indexed"))}</span>` : ''}${endedBadge(c)}<br><small>${formatDetailsHtml(c)}</small>` : "—"}</td>`;
                 }).join("")}</tr>`;
             }).join("")}</tbody></table></div>`;
         container.querySelectorAll(".compare-remove").forEach(button => button.addEventListener("click", () => {
@@ -534,24 +591,24 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Type</th>
-                        <th>Component</th>
-                        <th>Charge</th>
-                        <th>Details</th>
+                        <th>${escapeHtml(t("Type"))}</th>
+                        <th>${escapeHtml(t("Component"))}</th>
+                        <th>${escapeHtml(t("Charge"))}</th>
+                        <th>${escapeHtml(t("Details"))}</th>
                     </tr>
                 </thead>
                 <tbody>
                     ${components.map(c => `
                         <tr>
-                            <td>${escapeHtml(c.component_type || "")}</td>
-                            <td>${escapeHtml(c.component_name || "")}${c.market_reference ? ` <span class="market-ref-badge">Market</span>` : ""}</td>
-                            <td>${c.charge_value == null && c.market_reference ? "<em>Variable</em>" : escapeHtml(formatCharge(c, true))}${endedBadge(c)}</td>
-                            <td>${escapeHtml(formatDetails(c))}</td>
+                            <td>${escapeHtml(codeName(COMPONENT_TYPE_LABELS, c.component_type || ""))}</td>
+                            <td>${sourceHtml(c.component_name || "")}${c.market_reference ? ` <span class="market-ref-badge">${escapeHtml(t("Market"))}</span>` : ""}</td>
+                            <td>${c.charge_value == null && c.market_reference ? `<em>${escapeHtml(t("Variable"))}</em>` : chargeHtml(c, true)}${endedBadge(c)}</td>
+                            <td>${formatDetailsHtml(c)}</td>
                         </tr>
                     `).join("")}
                 </tbody>
             </table>
-        ` : "<p>No rate components available.</p>";
+        ` : `<p>${escapeHtml(t("No rate components available."))}</p>`;
 
         // Confidence and what it means, always shown: a hover or focus tooltip vanished when the pointer moved onto
         // it, so its text was unreachable (WCAG 1.4.13).
@@ -559,54 +616,55 @@
         const confClass = `confidence-${conf}`;
         const confDesc = CONFIDENCE_DESC[conf] || "";
         const confHtml = `
-            <span class="confidence-badge ${escapeHtml(confClass)}">${escapeHtml(capitalize(conf))}</span>
+            <span class="confidence-badge ${escapeHtml(confClass)}">${escapeHtml(codeName(CONFIDENCE_NAMES, conf))}</span>
             ${confDesc ? `<span class="confidence-desc">${escapeHtml(confDesc)}</span>` : ""}
         `;
 
         // Source section — primary + backup from source review
         const reviewKey = (rate.utility_name || "") + "|" + (rate.province || "") + "|" + (rate.utility_type || "");
         const review = sourceLookup[reviewKey];
-        const sourceHtml = buildSourceSection(rate.source_url, review);
+        const sourceHtmlBlock = buildSourceSection(rate.source_url, review);
 
         // Market callout
         const marketCallout = buildMarketCallout(components);
 
         // Owner decision 48 (2026-11-23): every live tariff opens its price history (only live tariffs reach the modal).
         const historyButton = isLiveRate(rate)
-            ? `<button type="button" class="btn-secondary btn-rate-history" title="Open this tariff's price lines in the Rate History view">History</button>`
+            ? `<button type="button" class="btn-secondary btn-rate-history" title="${escapeHtml(t("Open this tariff's price lines in the Rate History view"))}">${escapeHtml(t("History"))}</button>`
             : "";
 
+        const tariffName = rate.name || rate.tariff_name;
         content.innerHTML = `
-            <h2 id="modal-title">${escapeHtml(rate.name || rate.tariff_name || "Tariff Details")}</h2>
-            <p class="modal-subtitle">${escapeHtml(rate.utility_name || "")} \u2014 ${PROVINCE_NAMES[rate.province] || rate.province || ""}</p>
+            <h2 id="modal-title"${tariffName ? sourceAttr : ""}>${escapeHtml(tariffName || t("Tariff Details"))}</h2>
+            <p class="modal-subtitle">${escapeHtml(rate.utility_name || "")} \u2014 ${escapeHtml(PROVINCE_NAMES[rate.province] || rate.province || "")}</p>
             <div class="modal-actions">${historyButton}</div>
 
             <div class="meta-grid">
-                <span class="meta-label">Fuel Type</span>
-                <span>${capitalize(rate.utility_type || "")}</span>
+                <span class="meta-label">${escapeHtml(t("Fuel Type"))}</span>
+                <span>${escapeHtml(codeName(FUEL_LABELS, rate.utility_type || ""))}</span>
 
-                <span class="meta-label">Customer Class</span>
-                <span>${capitalize(rate.customer_class || "")}</span>
+                <span class="meta-label">${escapeHtml(t("Customer Class"))}</span>
+                <span>${escapeHtml(codeName(CLASS_LABELS, rate.customer_class || ""))}</span>
 
-                <span class="meta-label">Rate Structure</span>
-                <span>${capitalize(rate.rate_structure || "")}</span>
+                <span class="meta-label">${escapeHtml(t("Rate Structure"))}</span>
+                <span>${escapeHtml(codeName(STRUCTURE_LABELS, rate.rate_structure || ""))}</span>
 
-                <span class="meta-label">Tariff Code</span>
+                <span class="meta-label">${escapeHtml(t("Tariff Code"))}</span>
                 <span>${escapeHtml(rate.tariff_code || "\u2014")}</span>
 
-                <span class="meta-label">Effective Date</span>
-                <span>${escapeHtml(rate.effective_date || "Unknown")}</span>
+                <span class="meta-label">${escapeHtml(t("Effective Date"))}</span>
+                <span>${escapeHtml(rate.effective_date || t("Unknown"))}</span>
 
-                <span class="meta-label">Confidence</span>
+                <span class="meta-label">${escapeHtml(t("Confidence"))}</span>
                 <span class="confidence-cell">${confHtml}</span>
             </div>
 
-            ${sourceHtml}
+            ${sourceHtmlBlock}
 
-            ${rate.eligibility ? `<p><strong>Eligibility:</strong> ${escapeHtml(rate.eligibility)}</p>` : ""}
-            ${rate.notes ? `<p><strong>Notes:</strong> ${escapeHtml(rate.notes)}</p>` : ""}
+            ${rate.eligibility ? `<p><strong>${escapeHtml(t("Eligibility:"))}</strong> ${sourceHtml(rate.eligibility)}</p>` : ""}
+            ${rate.notes ? `<p><strong>${escapeHtml(t("Notes:"))}</strong> ${sourceHtml(rate.notes)}</p>` : ""}
 
-            <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Charge Components</h3>
+            <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">${escapeHtml(t("Charge Components"))}</h3>
             ${componentTable}
             ${marketCallout}
         `;
@@ -662,8 +720,8 @@
         if (sourceUrl) {
             items.push(`
                 <div class="source-item">
-                    <span class="source-label">Data Source</span>
-                    <a class="source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener">${truncateUrl(sourceUrl)}</a>
+                    <span class="source-label">${escapeHtml(t("Data Source"))}</span>
+                    <a class="source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(truncateUrl(sourceUrl))}</a>
                 </div>
             `);
         }
@@ -671,14 +729,14 @@
         if (review && review.backup_url && review.backup_url !== sourceUrl) {
             items.push(`
                 <div class="source-item">
-                    <span class="source-label">Utility Website</span>
-                    <a class="source-link" href="${escapeHtml(review.backup_url)}" target="_blank" rel="noopener">${truncateUrl(review.backup_url)}</a>
+                    <span class="source-label">${escapeHtml(t("Utility Website"))}</span>
+                    <a class="source-link" href="${escapeHtml(review.backup_url)}" target="_blank" rel="noopener">${escapeHtml(truncateUrl(review.backup_url))}</a>
                 </div>
             `);
         }
 
         if (items.length === 0) {
-            items.push(`<div class="source-item"><span class="source-label">Source</span><span>Not available</span></div>`);
+            items.push(`<div class="source-item"><span class="source-label">${escapeHtml(t("Source"))}</span><span>${escapeHtml(t("Not available"))}</span></div>`);
         }
 
         return `<div class="source-section">${items.join("")}</div>`;
@@ -701,13 +759,14 @@
         if (hasIESO) {
             parts.push(`
                 <div class="callout-item">
-                    <strong>Ontario Electricity Market Price:</strong>
-                    Market-billed customers now pay the IESO Ontario Electricity Market Price (the Ontario Price) for each hour,
-                    plus the Global Adjustment: Class B customers pay the monthly Class B rate per kWh; Class A customers pay by their peak demand factor.
-                    Actual costs vary by hour and month. For context, the Market Pricing view shows the last five years
-                    of market prices plus Class B Global Adjustment: legacy HOEP history (the Hourly Ontario Energy Price,
-                    which the Ontario Price replaced after it retired on April 30, 2025) and the Ontario Price since May 1, 2025.
-                    <a href="#" class="btn-market-link" data-market="ontario">View Ontario market history &rarr;</a>
+                    <strong>${escapeHtml(t("Ontario Electricity Market Price:"))}</strong>
+                    ${escapeHtml(t("Market-billed customers now pay the IESO Ontario Electricity Market Price (the Ontario Price) "
+                        + "for each hour, plus the Global Adjustment: Class B customers pay the monthly Class B rate per kWh; "
+                        + "Class A customers pay by their peak demand factor. Actual costs vary by hour and month. For context, "
+                        + "the Market Pricing view shows the last five years of market prices plus Class B Global Adjustment: "
+                        + "legacy HOEP history (the Hourly Ontario Energy Price, which the Ontario Price replaced after it "
+                        + "retired on April 30, 2025) and the Ontario Price since May 1, 2025."))}
+                    <a href="#" class="btn-market-link" data-market="ontario">${escapeHtml(t("View Ontario market history"))} &rarr;</a>
                 </div>
             `);
         }
@@ -715,8 +774,8 @@
         if (hasAESO) {
             parts.push(`
                 <div class="callout-item">
-                    <strong>Alberta Electricity Market Pricing:</strong>
-                    This component is indexed to the AESO wholesale pool price, so actual charges vary with market conditions.
+                    <strong>${escapeHtml(t("Alberta Electricity Market Pricing:"))}</strong>
+                    ${escapeHtml(t("This component is indexed to the AESO wholesale pool price, so actual charges vary with market conditions."))}
                 </div>
             `);
         }
@@ -725,14 +784,15 @@
             const gasRefs = unique.filter(r => /portfolio|gas supply/i.test(r));
             parts.push(`
                 <div class="callout-item">
-                    <strong>Gas Commodity Pricing:</strong>
-                    The commodity/supply component references: ${gasRefs.map(r => `<em>${escapeHtml(r)}</em>`).join(", ")}.
-                    Rates are adjusted periodically based on wholesale gas market conditions.
+                    <strong>${escapeHtml(t("Gas Commodity Pricing:"))}</strong>
+                    ${fillHtml(t("The commodity/supply component references: {references}. Rates are adjusted periodically "
+                        + "based on wholesale gas market conditions."),
+                        { references: gasRefs.map(r => `<em${sourceAttr}>${escapeHtml(r)}</em>`).join(", ") })}
                 </div>
             `);
         }
 
-        return `<div class="market-callout"><div class="callout-header">&#9889; Market-Based Pricing</div>${parts.join("")}</div>`;
+        return `<div class="market-callout"><div class="callout-header">&#9889; ${escapeHtml(t("Market-Based Pricing"))}</div>${parts.join("")}</div>`;
     }
 
     function hideModal({ restoreFocus = true } = {}) {
@@ -770,30 +830,18 @@
     // such, never as a verification date. "Copied" is shown only after the browser confirms the copy; otherwise the
     // text is offered for manual copying. Labels and feedback follow the page language (English or French).
     const COPY_UI = {
-        en: {
-            button: "Copy",
-            label: (name, utility) => `Copy all details of ${name} (${utility}) as text`,
-            copied: "Copied",
-            announceCopied: name => `Copied the details of ${name}.`,
-            failed: "Automatic copy did not work: this browser blocked or does not offer clipboard access. The text "
-                + "is selected below; press Ctrl+C (\u2318C on a Mac) to copy it.",
-            announceFailed: "Copy did not work. The text is shown for manual copying.",
-            dialogTitle: "Copy tariff details",
-            close: "Close",
-        },
-        fr: {
-            button: "Copier",
-            label: (name, utility) => `Copier tous les détails de ${name} (${utility}) en texte`,
-            copied: "Copié",
-            announceCopied: name => `Les détails de ${name} ont été copiés.`,
-            failed: "La copie automatique n\u2019a pas fonctionné : ce navigateur a bloqué l\u2019accès au "
-                + "presse-papiers ou ne l\u2019offre pas. Le texte est sélectionné ci-dessous; appuyez sur Ctrl+C "
-                + "(\u2318C sur Mac) pour le copier.",
-            announceFailed: "La copie n\u2019a pas fonctionné. Le texte est affiché pour une copie manuelle.",
-            dialogTitle: "Copier les détails du tarif",
-            close: "Fermer",
-        },
+        button: t("Copy"),
+        label: (name, utility) => t("Copy all details of {name} ({utility}) as text", { name, utility }),
+        copied: t("Copied"),
+        announceCopied: name => t("Copied the details of {name}.", { name }),
+        failed: t("Automatic copy did not work: this browser blocked or does not offer clipboard access. The text "
+            + "is selected below; press Ctrl+C (\u2318C on a Mac) to copy it."),
+        announceFailed: t("Copy did not work. The text is shown for manual copying."),
+        dialogTitle: t("Copy tariff details"),
+        close: t("Close"),
     };
+    // The copied text's own labels: a plain-text format with its own spacing (" : " in French), kept apart from the
+    // interface dictionaries so the copied text stays stable. Code names come from the shared display tables above.
     const COPY_TEXT = {
         en: {
             heading: "Tariff details from Canada Utility Rates (published charges only; not a bill)",
@@ -851,36 +899,10 @@
                 + "des conditions, des taxes et des remises.",
         },
     };
-    const PROVINCE_NAMES_FR = {
-        BC: "Colombie-Britannique", AB: "Alberta", SK: "Saskatchewan", MB: "Manitoba", ON: "Ontario",
-        QC: "Québec", NB: "Nouveau-Brunswick", NS: "Nouvelle-Écosse", PE: "Île-du-Prince-Édouard",
-        NL: "Terre-Neuve-et-Labrador", YT: "Yukon", NT: "Territoires du Nord-Ouest", NU: "Nunavut",
-    };
-    const FUEL_NAMES = {
-        en: { electricity: "Electricity", gas: "Natural gas" },
-        fr: { electricity: "Électricité", gas: "Gaz naturel" },
-    };
-    const CLASS_NAMES = {
-        en: {},
-        fr: { residential: "Résidentiel", commercial: "Commercial", industrial: "Industriel",
-              institutional: "Institutionnel", agricultural: "Agricole", general: "Général" },
-    };
-    const STRUCTURE_NAMES = {
-        en: { flat: "Flat", tiered: "Tiered", tou: "Time-of-use", demand: "Demand", market: "Market", mixed: "Mixed",
-              seasonal: "Seasonal" },
-        fr: { flat: "Uniforme", tiered: "Par paliers", tou: "Selon l\u2019heure", demand: "Avec frais de puissance",
-              market: "Lié au marché", mixed: "Mixte", seasonal: "Saisonnier" },
-    };
-    const CONFIDENCE_NAMES_FR = { high: "Élevée", medium: "Moyenne", low: "Faible", unverified: "Non vérifiée" };
-    const CONFIDENCE_DESC_FR = {
-        high: "Tarifs officiels publiés par le distributeur ou l\u2019organisme de réglementation.",
-        medium: "Source réglementaire ou liée au marché; les valeurs peuvent changer périodiquement.",
-        low: "Données approximatives, limitées ou dérivées indirectement.",
-        unverified: "Les données n\u2019ont pas encore été vérifiées de façon indépendante auprès de la source.",
-    };
 
+    // The copied labels follow the page language, like the rest of the interface.
     function copyLanguage() {
-        return /^fr\b/i.test(document.documentElement.lang || "") ? "fr" : "en";
+        return lang === "fr" ? "fr" : "en";
     }
 
     // The stored notes begin with an internal provenance marker; the copy states provenance once instead.
@@ -888,10 +910,10 @@
         return String(text || "").replace(/^\s*Provenance:\s*[a-z_]+\.\s*/i, "").replace(/\s+/g, " ").trim();
     }
 
-    function storedLimits(t, min, max, unit) {
+    function storedLimits(labels, min, max, unit) {
         const has = value => value !== null && value !== undefined && value !== "";
         const suffix = unit ? ` ${unit}` : "";
-        return [has(min) ? `${t.minimum} ${min}${suffix}` : "", has(max) ? `${t.maximum} ${max}${suffix}` : ""]
+        return [has(min) ? `${labels.minimum} ${min}${suffix}` : "", has(max) ? `${labels.maximum} ${max}${suffix}` : ""]
             .filter(Boolean).join(", ");
     }
 
@@ -899,88 +921,84 @@
     // the copied text stays unambiguous in both languages ("Time-of-use (tou)", "Résidentiel (residential)").
     function codeLabel(names, value) {
         if (!value) return "";
-        const label = names[value] || capitalize(value);
+        const label = codeName(names, value);
         return label.toLowerCase() === String(value).replace(/_/g, " ").toLowerCase() ? label : `${label} (${value})`;
     }
 
-    function tariffCopyText(rate, language = copyLanguage(), copiedOn = localToday(),
-                            pageUrl = location.origin + location.pathname) {
-        const t = COPY_TEXT[language] || COPY_TEXT.en;
-        const lines = [t.heading, ""];
+    function tariffCopyText(rate, copiedOn = localToday(), pageUrl = location.origin + location.pathname) {
+        const L = COPY_TEXT[copyLanguage()];
+        const lines = [L.heading, ""];
         const add = (label, value) => {
-            if (value !== null && value !== undefined && String(value).trim() !== "") lines.push(`${label}${t.sep}${value}`);
+            if (value !== null && value !== undefined && String(value).trim() !== "") lines.push(`${label}${L.sep}${value}`);
         };
-        const provinceNames = language === "fr" ? PROVINCE_NAMES_FR : PROVINCE_NAMES;
         const conf = rate.confidence || "high";
-        add(t.tariff, rate.name || rate.tariff_name);
-        add(t.utility, rate.utility_name);
-        add(t.province, rate.province ? `${provinceNames[rate.province] || rate.province} (${rate.province})` : "");
-        add(t.fuel, codeLabel(FUEL_NAMES[language] || FUEL_NAMES.en, rate.utility_type));
-        add(t.customerClass, codeLabel(CLASS_NAMES[language] || CLASS_NAMES.en, rate.customer_class));
-        add(t.subClass, rate.sub_class);
-        add(t.structure, codeLabel(STRUCTURE_NAMES[language] || STRUCTURE_NAMES.en, rate.rate_structure));
-        add(t.code, rate.tariff_code);
-        add(t.description, rate.description);
-        add(t.eligibility, rate.eligibility);
-        add(t.demandLimits, storedLimits(t, rate.demand_min_kw, rate.demand_max_kw, "kW"));
-        add(t.usageLimits, storedLimits(t, rate.usage_min, rate.usage_max, rate.usage_unit));
-        add(t.effective, rate.effective_date);
+        add(L.tariff, rate.name || rate.tariff_name);
+        add(L.utility, rate.utility_name);
+        add(L.province, rate.province ? `${PROVINCE_NAMES[rate.province] || rate.province} (${rate.province})` : "");
+        add(L.fuel, codeLabel(FUEL_LABELS, rate.utility_type));
+        add(L.customerClass, codeLabel(CLASS_LABELS, rate.customer_class));
+        add(L.subClass, rate.sub_class);
+        add(L.structure, codeLabel(STRUCTURE_LABELS, rate.rate_structure));
+        add(L.code, rate.tariff_code);
+        add(L.description, rate.description);
+        add(L.eligibility, rate.eligibility);
+        add(L.demandLimits, storedLimits(L, rate.demand_min_kw, rate.demand_max_kw, "kW"));
+        add(L.usageLimits, storedLimits(L, rate.usage_min, rate.usage_max, rate.usage_unit));
+        add(L.effective, rate.effective_date);
         const tariffEnd = isoParts(rate.end_date) ? String(rate.end_date).slice(0, 10) : "";
-        add(t.end, !tariffEnd ? t.noEnd : tariffEnd < copiedOn ? `${tariffEnd} (${t.endedTariff})` : tariffEnd);
-        add(t.confidence, language === "fr"
-            ? `${CONFIDENCE_NAMES_FR[conf] || conf} (${CONFIDENCE_DESC_FR[conf] || ""})`
-            : `${capitalize(conf)} (${CONFIDENCE_DESC[conf] || ""})`);
-        add(t.provenance, t.live);
-        if (rate.created_at) add(t.firstStored, `${String(rate.created_at).slice(0, 16)} UTC`);
+        add(L.end, !tariffEnd ? L.noEnd : tariffEnd < copiedOn ? `${tariffEnd} (${L.endedTariff})` : tariffEnd);
+        add(L.confidence, `${codeName(CONFIDENCE_NAMES, conf)} (${CONFIDENCE_DESC[conf] || ""})`);
+        add(L.provenance, L.live);
+        if (rate.created_at) add(L.firstStored, `${String(rate.created_at).slice(0, 16)} UTC`);
         if (rate.scrape_run_id !== null && rate.scrape_run_id !== undefined) {
             const run = summaryData.last_scrape_run || {};
-            const runDate = run.id === rate.scrape_run_id && run.started_at ? ` ${t.on} ${String(run.started_at).slice(0, 10)}` : "";
-            add(t.lastStored, `${t.run} ${rate.scrape_run_id}${runDate}`);
+            const runDate = run.id === rate.scrape_run_id && run.started_at ? ` ${L.on} ${String(run.started_at).slice(0, 10)}` : "";
+            add(L.lastStored, `${L.run} ${rate.scrape_run_id}${runDate}`);
         }
-        add(t.source, rate.source_url ? `${rate.source_url}${rate.source_page ? ` (${rate.source_page})` : ""}` : "");
-        add(t.notes, cleanNotes(rate.notes));
-        lines.push(t.currency, "");
+        add(L.source, rate.source_url ? `${rate.source_url}${rate.source_page ? ` (${rate.source_page})` : ""}` : "");
+        add(L.notes, cleanNotes(rate.notes));
+        lines.push(L.currency, "");
 
         const components = rate.components || [];
-        lines.push(components.length ? t.charges(components.length) : t.noCharges);
+        lines.push(components.length ? L.charges(components.length) : L.noCharges);
         components.forEach((c, index) => {
             const currency = c.charge_currency && c.charge_currency !== "CAD" ? ` ${c.charge_currency}` : "";
             const value = c.charge_value === null || c.charge_value === undefined
-                ? (c.market_reference ? t.variable(c.market_reference) : t.noValue)
+                ? (c.market_reference ? L.variable(c.market_reference) : L.noValue)
                 : `${formatCharge(c, true)}${currency}`;
-            lines.push(`${index + 1}. ${c.component_name || t.unnamed} (${c.component_type || "?"})${t.sep}${value}`);
+            lines.push(`${index + 1}. ${c.component_name || L.unnamed} (${c.component_type || "?"})${L.sep}${value}`);
             const details = [];
-            if (c.sub_component) details.push(`${t.subComponent}${t.sep}${String(c.sub_component).replace(/_/g, " ")}`);
-            const tier = [c.tier_number !== null && c.tier_number !== undefined ? `${t.tier} ${c.tier_number}` : "",
+            if (c.sub_component) details.push(`${L.subComponent}${L.sep}${String(c.sub_component).replace(/_/g, " ")}`);
+            const tier = [c.tier_number !== null && c.tier_number !== undefined ? `${L.tier} ${c.tier_number}` : "",
                 c.tier_threshold !== null && c.tier_threshold !== undefined
-                    ? `${t.threshold} ${c.tier_threshold}${c.tier_unit ? ` ${c.tier_unit}` : ""}` : ""].filter(Boolean);
+                    ? `${L.threshold} ${c.tier_threshold}${c.tier_unit ? ` ${c.tier_unit}` : ""}` : ""].filter(Boolean);
             if (tier.length) details.push(tier.join("; "));
             if (c.tou_period || c.tou_hours) {
-                details.push([c.tou_period ? `${t.touPeriod}${t.sep}${c.tou_period}` : "",
-                    c.tou_hours ? `${t.hours}${t.sep}${c.tou_hours}` : ""].filter(Boolean).join("; "));
+                details.push([c.tou_period ? `${L.touPeriod}${L.sep}${c.tou_period}` : "",
+                    c.tou_hours ? `${L.hours}${L.sep}${c.tou_hours}` : ""].filter(Boolean).join("; "));
             }
-            if (c.season) details.push(`${t.season}${t.sep}${c.season}${c.season_months ? ` (${t.months} ${c.season_months})` : ""}`);
+            if (c.season) details.push(`${L.season}${L.sep}${c.season}${c.season_months ? ` (${L.months} ${c.season_months})` : ""}`);
             if (c.demand_threshold_kw !== null && c.demand_threshold_kw !== undefined) {
-                details.push(`${t.demandAbove} ${c.demand_threshold_kw} kW`);
+                details.push(`${L.demandAbove} ${c.demand_threshold_kw} kW`);
             }
-            if (c.demand_unit) details.push(`${t.demandUnit}${t.sep}${c.demand_unit}`);
-            if (c.market_source_url) details.push(`${t.marketSource}${t.sep}${c.market_source_url}`);
+            if (c.demand_unit) details.push(`${L.demandUnit}${L.sep}${c.demand_unit}`);
+            if (c.market_source_url) details.push(`${L.marketSource}${L.sep}${c.market_source_url}`);
             const end = isoParts(c.end_date) ? String(c.end_date).slice(0, 10) : "";
-            details.push([c.effective_date ? `${t.effectiveFrom} ${String(c.effective_date).slice(0, 10)}` : "",
-                end ? `${end < copiedOn ? t.ended : t.ends} ${end}` : t.noEndStored].filter(Boolean).join("; "));
+            details.push([c.effective_date ? `${L.effectiveFrom} ${String(c.effective_date).slice(0, 10)}` : "",
+                end ? `${end < copiedOn ? L.ended : L.ends} ${end}` : L.noEndStored].filter(Boolean).join("; "));
             if ((c.source_url && c.source_url !== rate.source_url) || (c.source_detail && c.source_detail !== rate.source_page)) {
-                details.push(`${t.source}${t.sep}${c.source_url || rate.source_url || ""}${c.source_detail ? ` (${c.source_detail})` : ""}`.trim());
+                details.push(`${L.source}${L.sep}${c.source_url || rate.source_url || ""}${c.source_detail ? ` (${c.source_detail})` : ""}`.trim());
             }
             const notes = cleanNotes(c.notes);
-            if (notes) details.push(`${t.notes}${t.sep}${notes}`);
+            if (notes) details.push(`${L.notes}${L.sep}${notes}`);
             details.forEach(detail => lines.push(`   ${detail}`));
         });
-        lines.push("", t.copied(pageUrl, copiedOn), t.caveat);
+        lines.push("", L.copied(pageUrl, copiedOn), L.caveat);
         return lines.join("\n");
     }
 
     function copyButton(rate) {
-        const ui = COPY_UI[copyLanguage()];
+        const ui = COPY_UI;
         const button = document.createElement("button");
         button.type = "button";
         button.className = "btn-secondary copy-tariff";
@@ -1002,7 +1020,7 @@
     }
 
     async function copyTariff(rate, button) {
-        const ui = COPY_UI[copyLanguage()];
+        const ui = COPY_UI;
         const text = tariffCopyText(rate);
         let copied = false;
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
@@ -1023,7 +1041,7 @@
         button.classList.add("copied");
         clearTimeout(button._copyTimer);
         button._copyTimer = setTimeout(() => {
-            button.textContent = COPY_UI[copyLanguage()].button;
+            button.textContent = COPY_UI.button;
             button.classList.remove("copied");
         }, 2500);
     }
@@ -1036,7 +1054,7 @@
     }
 
     function showCopyDialog(text, trigger) {
-        const ui = COPY_UI[copyLanguage()];
+        const ui = COPY_UI;
         let overlay = document.getElementById("copy-overlay");
         if (!overlay) {
             overlay = document.createElement("div");
@@ -1104,10 +1122,10 @@
         const section = document.getElementById("missing-notice");
         const list = document.getElementById("missing-list");
         list.innerHTML = missingData.slice(0, 10).map(m =>
-            `<li>${escapeHtml(m.description || "")} ${m.utility_name ? "(" + escapeHtml(m.utility_name) + ")" : ""}</li>`
+            `<li>${sourceHtml(m.description || "")} ${m.utility_name ? "(" + escapeHtml(m.utility_name) + ")" : ""}</li>`
         ).join("");
         if (missingData.length > 10) {
-            list.innerHTML += `<li><em>...and ${missingData.length - 10} more</em></li>`;
+            list.innerHTML += `<li><em>${escapeHtml(tp("...and {n} more", "...and {n} more", missingData.length - 10))}</em></li>`;
         }
         section.classList.remove("hidden");
     }
@@ -1119,37 +1137,33 @@
     const ROLLING_MARKET_PREFIX = "observed_rolling_";
     const ONTARIO_PRICE_START = "2025-05-01";
     const MARKET_FIELD_LABELS = {
-        combined: "Combined: HOEP (legacy) + Class B GA (actual)",
-        avg_energy_price: "HOEP (legacy)",
-        avg_ga_class_b: "Class B GA (actual)",
+        combined: t("Combined: HOEP (legacy) + Class B GA (actual)"),
+        avg_energy_price: t("HOEP (legacy)"),
+        avg_ga_class_b: t("Class B GA (actual)"),
     };
     // Display option text per file type: rolling energy mixes legacy HOEP and Ontario Price hours.
     const MARKET_DISPLAY_OPTIONS = {
-        legacy: { avg_energy_price: "HOEP (legacy)", avg_ga_class_b: "Class B GA (actual)", combined: "Combined" },
+        legacy: { avg_energy_price: t("HOEP (legacy)"), avg_ga_class_b: t("Class B GA (actual)"), combined: t("Combined") },
         rolling: {
-            avg_energy_price: "Energy (legacy HOEP, then Ontario Price)",
-            avg_ga_class_b: "Class B GA (actual)",
-            combined: "Combined (energy + Class B GA)",
+            avg_energy_price: t("Energy (legacy HOEP, then Ontario Price)"),
+            avg_ga_class_b: t("Class B GA (actual)"),
+            combined: t("Combined (energy + Class B GA)"),
         },
     };
     const MARKET_NOTE_SCOPE = {
-        legacy: "This view shows legacy HOEP history only, not the Ontario Price.",
-        rolling: "This view uses the legacy HOEP up to April 2025 and the Ontario Price from May 2025, "
-            + "each plus the actual Class B GA.",
+        legacy: t("This view shows legacy HOEP history only, not the Ontario Price."),
+        rolling: t("This view uses the legacy HOEP up to April 2025 and the Ontario Price from May 2025, "
+            + "each plus the actual Class B GA."),
     };
-    const ERA_NAMES = { hoep: "Legacy HOEP", oemp: "Ontario Price" };
+    const ERA_NAMES = { hoep: t("Legacy HOEP"), oemp: t("Ontario Price") };
     // Short table labels for the monthly source codes; metadata.source_codes holds the full descriptions.
     const MARKET_SOURCE_LABELS = {
-        hoep_hourly: "Hourly legacy HOEP",
-        hoep_monthly_report: "Legacy HOEP monthly report",
-        oemp_monthly_table: "Ontario Price monthly table",
-        ga_workbook: "GA workbook",
-        ga_monthly_report: "GA monthly report",
+        hoep_hourly: t("Hourly legacy HOEP"),
+        hoep_monthly_report: t("Legacy HOEP monthly report"),
+        oemp_monthly_table: t("Ontario Price monthly table"),
+        ga_workbook: t("GA workbook"),
+        ga_monthly_report: t("GA monthly report"),
     };
-    const FULL_MONTH_NAMES = [
-        "January", "February", "March", "April", "May", "June",
-        "July", "August", "September", "October", "November", "December",
-    ];
     const MONTH_KEY = /^(\d{4})-(0[1-9]|1[0-2])$/;
     const ISO_DAY = /^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
     let marketRenderedFor = null;
@@ -1193,6 +1207,27 @@
 
     function marketTexts(...items) {
         return items.filter(item => typeof item === "string" && item);
+    }
+
+    // A text a market file supplies for display (a method, a time basis, a reason): its French sibling "<key>_fr"
+    // when the file has one, otherwise the English text, marked lang="en" on French pages.
+    function marketData(record, key) {
+        const d = dataText(record, key);
+        if (!d.text) return "";
+        const span = marketEl("span", null, d.text);
+        if (d.source) markSource(span);
+        return span;
+    }
+
+    // English source text (a file's own wording, joined) marked lang="en" on French pages.
+    function sourceSpan(text) {
+        const value = String(text == null ? "" : text);
+        return value ? markSource(marketEl("span", null, value)) : "";
+    }
+
+    // Our own numbers in the page language: "12.34" / "12,34".
+    function fixed(value, digits) {
+        return numberFormat({ minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
     }
 
     function methodologyGrid(rows) {
@@ -1334,18 +1369,18 @@
         const doc = marketDoc(), meta = doc.metadata, months = doc.monthly;
         const mean = months.reduce((sum, row) => sum + row.energy_arithmetic, 0) / months.length;
         document.getElementById("market-intro").textContent =
-            "Observed Alberta wholesale pool energy for the latest 60 complete months. "
-            + "No customer load weighting, retail fees, losses, delivery or taxes. Not a tariff, a bill or a forecast.";
+            t("Observed Alberta wholesale pool energy for the latest 60 complete months. "
+            + "No customer load weighting, retail fees, losses, delivery or taxes. Not a tariff, a bill or a forecast.");
         document.getElementById("market-window").textContent =
-            `Window: ${rollingWindowLabel()} (60 complete months), as of ${formatMarketDay(meta.as_of)}; `
-            + `generated ${formatGeneratedAt(meta.generated_at)}.`;
+            t("Window: {window} (60 complete months), as of {date}; generated {generated}.",
+                { window: rollingWindowLabel(), date: formatMarketDay(meta.as_of), generated: formatGeneratedAt(meta.generated_at) });
         document.getElementById("market-headline-body").replaceChildren(
             marketEl("p", "market-headline-figure",
                 marketEl("span", "market-headline-value", centsText(mean)),
                 marketEl("span", "market-headline-unit", "\u00a2/kWh")),
             marketEl("p", "market-headline-desc",
-                "Equal-weight mean of 60 monthly arithmetic pool prices. Every month counts once; "
-                + "each month's energy price includes every observed hour, including clock changes."));
+                t("Equal-weight mean of 60 monthly arithmetic pool prices. Every month counts once; "
+                + "each month's energy price includes every observed hour, including clock changes.")));
         renderRollingChart();
         const body = document.createElement("tbody");
         [...months].reverse().forEach(row => {
@@ -1354,24 +1389,29 @@
             body.append(marketEl("tr", null, heading,
                 marketEl("td", "market-num", centsText(row.energy_arithmetic)),
                 marketEl("td", "market-num", formatCount(row.observed_hours)),
-                marketEl("td", null, marketSourceLink(row.source_url, "AESO monthly summary"))));
+                marketEl("td", null, marketSourceLink(row.source_url, t("AESO monthly summary")))));
         });
+        const poolEnergy = t("Pool energy"), observedHours = t("Observed hours");
         document.getElementById("market-table-container").replaceChildren(
             marketEl("table", "market-monthly-table",
-                marketEl("caption", null, "Alberta pool energy in cents/kWh, newest first (60 months)."),
-                marketEl("thead", null, headerRow(["Month", "Pool energy", "Observed hours", "Source"],
-                    ["Pool energy", "Observed hours"])), body));
-        document.getElementById("market-heatmap-basis").textContent =
-            `Observed hours only: ${formatCount(meta.coverage.observed_hours)} hours; none invented. ${meta.time_basis}`;
+                marketEl("caption", null, t("Alberta pool energy in cents/kWh, newest first (60 months).")),
+                marketEl("thead", null, headerRow([t("Month"), poolEnergy, observedHours, t("Source")],
+                    [poolEnergy, observedHours])), body));
+        document.getElementById("market-heatmap-basis").replaceChildren(
+            t("Observed hours only: {hours} hours; none invented.", { hours: formatCount(meta.coverage.observed_hours) }),
+            " ", marketData(meta, "time_basis"));
+        const incomplete = (meta.incomplete_months || []).map(m => `${m.month}: ${m.reason}`).join(" ");
         document.getElementById("methodology-container").replaceChildren(
             methodologyGrid([
-                ["Market", "Alberta Electric System Operator (AESO) wholesale pool energy"],
-                ["Method", meta.method], ["Time basis", meta.time_basis], ["Day types", meta.day_type_rule || ""],
-                ["Cross-checks", `${meta.cross_check.months_checked} monthly means match official AESO summaries `
-                    + `within $0.01/MWh; largest difference $${meta.cross_check.max_abs_difference_per_mwh}/MWh.`],
-                ["Historical corrections", meta.revisions || ""],
-                ["Publication permission", meta.permission || ""],
-                ["Not complete yet", (meta.incomplete_months || []).map(m => `${m.month}: ${m.reason}`).join(" ") || "None."],
+                [t("Market"), t("Alberta Electric System Operator (AESO) wholesale pool energy")],
+                [t("Method"), marketData(meta, "method")], [t("Time basis"), marketData(meta, "time_basis")],
+                [t("Day types"), marketData(meta, "day_type_rule")],
+                [t("Cross-checks"), t("{months} monthly means match official AESO summaries within $0.01/MWh; "
+                    + "largest difference ${difference}/MWh.", { months: meta.cross_check.months_checked,
+                    difference: numberFormat({ maximumFractionDigits: 10 }).format(meta.cross_check.max_abs_difference_per_mwh) })],
+                [t("Historical corrections"), marketData(meta, "revisions")],
+                [t("Publication permission"), marketData(meta, "permission")],
+                [t("Not complete yet"), incomplete ? sourceSpan(incomplete) : t("None.")],
             ]),
             sourcesTitle(), marketSourcesList(meta.sources));
     }
@@ -1388,10 +1428,10 @@
             document.getElementById("market-window").textContent = "";
             const alberta = document.getElementById("market-region").value === "alberta";
             notice.textContent = alberta
-                ? "Observed Alberta pool-price history is not available. This view requires 60 complete months "
-                    + "of official AESO observations and independently checked monthly averages."
-                : "Observed Ontario market price and Global Adjustment averages are not available. "
-                    + "This view only shows values built from official IESO observations.";
+                ? t("Observed Alberta pool-price history is not available. This view requires 60 complete months "
+                    + "of official AESO observations and independently checked monthly averages.")
+                : t("Observed Ontario market price and Global Adjustment averages are not available. "
+                    + "This view only shows values built from official IESO observations.");
             return;
         }
         if (schema === "alberta") {
@@ -1430,30 +1470,30 @@
         document.getElementById("market-note-ontario").classList.toggle("hidden", alberta);
         document.getElementById("market-note-alberta").classList.toggle("hidden", !alberta);
         document.getElementById("market-headline-title").textContent = alberta
-            ? "Average Wholesale Pool Energy" : "Average Full Cost (Energy + Class B GA)";
+            ? t("Average Wholesale Pool Energy") : t("Average Full Cost (Energy + Class B GA)");
         document.getElementById("market-monthly-title").textContent = alberta
-            ? "Monthly Pool Energy" : "Monthly Energy, Class B GA and Total";
+            ? t("Monthly Pool Energy") : t("Monthly Energy, Class B GA and Total");
         document.getElementById("market-monthly-description").textContent = alberta
-            ? "Arithmetic monthly pool prices in cents/kWh. The Monthly Summary table lists the same values."
-            : "Monthly averages in cents/kWh. The dark vertical line marks May 2025, the first Ontario Price month; "
-                + "earlier months use the legacy HOEP, which retired on April 30, 2025.";
+            ? t("Arithmetic monthly pool prices in cents/kWh. The Monthly Summary table lists the same values.")
+            : t("Monthly averages in cents/kWh. The dark vertical line marks May 2025, the first Ontario Price month; "
+                + "earlier months use the legacy HOEP, which retired on April 30, 2025.");
         document.getElementById("market-monthly-canvas").setAttribute("aria-label", alberta
-            ? "Monthly Alberta pool prices in cents per kWh. The Monthly Summary table lists the same values."
-            : "Monthly Ontario energy, Class B GA and total in cents per kWh. The Monthly Summary table lists the same values.");
+            ? t("Monthly Alberta pool prices in cents per kWh. The Monthly Summary table lists the same values.")
+            : t("Monthly Ontario energy, Class B GA and total in cents per kWh. The Monthly Summary table lists the same values."));
         document.getElementById("market-heatmap-description").textContent = alberta
-            ? "Rows = calendar months; columns = AESO hour-ending labels (HE1-24). Hover a cell for its value and "
+            ? t("Rows = calendar months; columns = AESO hour-ending labels (HE1-24). Hover a cell for its value and "
                 + "observed hours, or open the values table below the heatmap. "
-                + "Repeated autumn HE02 observations share one bin; the skipped spring hour is never invented."
-            : "Rows = calendar months; columns = hour beginning (EST). Hover a cell for its value and observed hours, "
-                + "or open the values table below the heatmap.";
+                + "Repeated autumn HE02 observations share one bin; the skipped spring hour is never invented.")
+            : t("Rows = calendar months; columns = hour beginning (EST). Hover a cell for its value and observed hours, "
+                + "or open the values table below the heatmap.");
         if (!schema) document.getElementById("market-intro").textContent = alberta
-            ? "Observed Alberta wholesale pool energy: not a tariff, a bill or a forecast."
-            : "Observed Ontario energy plus Class B Global Adjustment: not a tariff, a bill or a forecast.";
+            ? t("Observed Alberta wholesale pool energy: not a tariff, a bill or a forecast.")
+            : t("Observed Ontario energy plus Class B Global Adjustment: not a tariff, a bill or a forecast.");
         const labels = MARKET_DISPLAY_OPTIONS[schema] || MARKET_DISPLAY_OPTIONS.legacy;
         document.querySelectorAll("#market-display option").forEach(option => {
             option.hidden = alberta && option.value !== "avg_energy_price";
             option.disabled = option.hidden;
-            if (alberta) option.textContent = "Pool energy";
+            if (alberta) option.textContent = t("Pool energy");
             else if (labels[option.value]) option.textContent = labels[option.value];
         });
         if (alberta) document.getElementById("market-display").value = "avg_energy_price";
@@ -1462,18 +1502,16 @@
 
     // Each bin averages one calendar month over every observed year.
     function marketMonths() {
-        return MONTH_NAMES.map((_, i) => ({ month: i + 1 }));
+        return Array.from({ length: 12 }, (_, i) => ({ month: i + 1 }));
     }
 
     function monthLabel(entry) {
-        return MONTH_NAMES[entry.month - 1];
+        return monthName(entry.month);
     }
 
-    // Parse "YYYY-MM-DD" by hand so the browser time zone cannot shift the day.
+    // "YYYY-MM-DD" is read by hand (formatDay) so the browser time zone cannot shift the day.
     function formatIsoDate(iso) {
-        const parts = String(iso || "").split("-").map(Number);
-        if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return iso || "";
-        return `${MONTH_NAMES[parts[1] - 1]} ${parts[2]}, ${parts[0]}`;
+        return formatDay(iso) || iso || "";
     }
 
     function formatGeneratedAt(iso) {
@@ -1489,20 +1527,21 @@
     }
 
     function formatCount(value) {
-        return Number.isFinite(value) ? value.toLocaleString("en-CA") : "\u2014";
+        return Number.isFinite(value) ? numberFormat().format(value) : "\u2014";
     }
 
     function renderMarketWindow() {
         const meta = marketPricingON.metadata;
         const coverage = meta.coverage || {};
         document.getElementById("market-intro").textContent =
-            `Observed historical averages of the legacy Hourly Ontario Energy Price (HOEP, ${marketWindowLabel()}; `
+            t("Observed historical averages of the legacy Hourly Ontario Energy Price (HOEP, {years}; "
             + "retired April 30, 2025) and the Class B Global Adjustment (actual monthly rates) by month, "
-            + "weekday/weekend and hour. For comparison only: not a tariff, a bill or a forecast.";
+            + "weekday/weekend and hour. For comparison only: not a tariff, a bill or a forecast.", { years: marketWindowLabel() });
         document.getElementById("market-window").textContent =
-            `Observed ${formatIsoDate(meta.window_start)} \u2013 ${formatIsoDate(meta.window_end)}: `
-            + `${formatCount(coverage.days)} days, ${formatCount(coverage.hours)} hours `
-            + `(generated ${formatGeneratedAt(meta.generated_at)}).`;
+            t("Observed {start} \u2013 {end}: {days} days, {hours} hours (generated {generated}).", {
+                start: formatIsoDate(meta.window_start), end: formatIsoDate(meta.window_end), days: formatCount(coverage.days),
+                hours: formatCount(coverage.hours), generated: formatGeneratedAt(meta.generated_at),
+            });
     }
 
     function hourLabel(hour) {
@@ -1533,7 +1572,7 @@
         // Value range for color normalization; bins without observed hours stay grey (rolling files only).
         const values = bins.filter(b => b.hours_count > 0).map(b => b[field]).filter(Number.isFinite);
         if (values.length === 0) {
-            container.replaceChildren(marketEl("p", null, "No data available for this selection."));
+            container.replaceChildren(marketEl("p", null, t("No data available for this selection.")));
             return;
         }
         const minVal = Math.min(...values);
@@ -1551,38 +1590,41 @@
             for (let h = 0; h < 24; h++) {
                 const bin = bins.find(b => b.month === entry.month && b.hour === h);
                 const val = bin && bin.hours_count > 0 ? bin[field] : NaN;
-                const where = alberta ? `${monthLabel(entry)} HE${h + 1} (AESO labels)`
-                    : `${monthLabel(entry)} ${hourLabel(h)} EST`;
+                const where = alberta ? t("{month} HE{hour} (AESO labels)", { month: monthLabel(entry), hour: h + 1 })
+                    : t("{month} {hour} EST", { month: monthLabel(entry), hour: hourLabel(h) });
                 const cell = marketEl("div", "heatmap-cell");
                 if (!Number.isFinite(val)) {
                     cell.style.background = "#e5e7eb";
-                    cell.title = `${where} \u2014 no observations`;
+                    cell.title = t("{where} \u2014 no observations", { where });
                 } else {
                     const pct = maxVal > minVal ? (val - minVal) / (maxVal - minVal) : 0.5;
-                    const cents = (val * 100).toFixed(2);
+                    const cents = fixed(val * 100, 2);
                     cell.style.background = heatmapColor(pct);
                     cell.title = alberta
-                        ? `${where} \u2014 ${cents} \u00a2/kWh, average of ${formatCount(bin.hours_count)} observed hours`
+                        ? t("{where} \u2014 {cents} \u00a2/kWh, average of {hours} observed hours",
+                            { where, cents, hours: formatCount(bin.hours_count) })
                         : rolling
-                        ? `${where} \u2014 ${cents} \u00a2/kWh, average of ${formatCount(bin.hours_count)} observed hours: `
-                            + `${formatCount(bin.hours_hoep)} legacy HOEP, ${formatCount(bin.hours_oemp)} Ontario Price`
-                        : `${where} \u2014 ${cents} \u00a2/kWh (${bin.hours_count} hours, ${period})`;
+                        ? t("{where} \u2014 {cents} \u00a2/kWh, average of {hours} observed hours: "
+                            + "{hoep} legacy HOEP, {oemp} Ontario Price", { where, cents, hours: formatCount(bin.hours_count),
+                            hoep: formatCount(bin.hours_hoep), oemp: formatCount(bin.hours_oemp) })
+                        : t("{where} \u2014 {cents} \u00a2/kWh ({hours} hours, {period})",
+                            { where, cents, hours: bin.hours_count, period });
                 }
                 grid.append(cell);
             }
         });
 
         const legend = marketEl("div", "heatmap-legend",
-            marketEl("span", null, `${(minVal * 100).toFixed(2)}\u00a2`),
+            marketEl("span", null, `${fixed(minVal * 100, 2)}\u00a2`),
             marketEl("div", "heatmap-legend-bar"),
-            marketEl("span", null, `${(maxVal * 100).toFixed(2)}\u00a2`),
+            marketEl("span", null, `${fixed(maxVal * 100, 2)}\u00a2`),
             marketEl("span", "legend-unit", "/kWh"));
         // The coloured cells show their values only on hover, so the grid is one labelled image and the same values
         // follow as a table: the text alternative for keyboard, touch and screen reader users (WCAG 1.1.1, 1.3.1).
         const what = `${selectedText("market-display")}, ${selectedText("market-day-type").toLowerCase()}`;
         grid.setAttribute("role", "img");
-        grid.setAttribute("aria-label", `Heatmap of the average price (${what}) by month and hour. `
-            + "The values table below lists every cell.");
+        grid.setAttribute("aria-label", t("Heatmap of the average price ({what}) by month and hour. "
+            + "The values table below lists every cell.", { what }));
         const previous = container.querySelector(".heatmap-values");
         container.replaceChildren(grid, legend, heatmapValuesTable(bins, field, alberta, what, previous && previous.open));
     }
@@ -1596,9 +1638,10 @@
     // Rows are the heatmap's months, columns its hours; a bin without observed hours is a dash, never zero.
     function heatmapValuesTable(bins, field, alberta, what, open) {
         const table = marketEl("table", "heatmap-table");
-        table.append(marketEl("caption", null, `Average price (${what}) in \u00a2/kWh by month and `
-            + (alberta ? "hour ending (HE, AESO labels)" : "hour beginning (EST)") + ". A dash means no observed hours."));
-        const headRow = marketEl("tr", null, marketEl("th", null, "Month"));
+        table.append(marketEl("caption", null, alberta
+            ? t("Average price ({what}) in \u00a2/kWh by month and hour ending (HE, AESO labels). A dash means no observed hours.", { what })
+            : t("Average price ({what}) in \u00a2/kWh by month and hour beginning (EST). A dash means no observed hours.", { what })));
+        const headRow = marketEl("tr", null, marketEl("th", null, t("Month")));
         for (let h = 0; h < 24; h++) headRow.append(marketEl("th", null, alberta ? `HE${h + 1}` : String(h)));
         headRow.querySelectorAll("th").forEach(th => th.setAttribute("scope", "col"));
         const body = marketEl("tbody");
@@ -1609,13 +1652,13 @@
             for (let h = 0; h < 24; h++) {
                 const bin = bins.find(b => b.month === entry.month && b.hour === h);
                 const val = bin && bin.hours_count > 0 ? bin[field] : NaN;
-                row.append(marketEl("td", null, Number.isFinite(val) ? (val * 100).toFixed(2) : "\u2013"));
+                row.append(marketEl("td", null, Number.isFinite(val) ? fixed(val * 100, 2) : "\u2013"));
             }
             body.append(row);
         });
         table.append(marketEl("thead", null, headRow), body);
         const details = marketEl("details", "heatmap-values",
-            marketEl("summary", null, "Show the heatmap values as a table"),
+            marketEl("summary", null, t("Show the heatmap values as a table")),
             marketEl("div", "heatmap-table-wrap", table));
         details.open = Boolean(open);
         return details;
@@ -1625,15 +1668,15 @@
         // Blue (low) -> Yellow (mid) -> Red (high)
         let r, g, b;
         if (pct < 0.5) {
-            const t = pct * 2;
-            r = Math.round(30 + t * 225);
-            g = Math.round(100 + t * 155);
-            b = Math.round(200 - t * 160);
+            const f = pct * 2;
+            r = Math.round(30 + f * 225);
+            g = Math.round(100 + f * 155);
+            b = Math.round(200 - f * 160);
         } else {
-            const t = (pct - 0.5) * 2;
+            const f = (pct - 0.5) * 2;
             r = Math.round(255);
-            g = Math.round(255 - t * 200);
-            b = Math.round(40 - t * 40);
+            g = Math.round(255 - f * 200);
+            b = Math.round(40 - f * 40);
         }
         return `rgb(${r},${g},${b})`;
     }
@@ -1665,7 +1708,7 @@
     function renderMarketChart() {
         resetMarketChart();
         const canvas = marketChartCanvas("market-chart-canvas",
-            "Chart.js failed to load. Heatmap and table are still available above.");
+            t("Chart.js failed to load. Heatmap and table are still available above."));
         if (!canvas) return;
 
         const { dayType, field } = getMarketControls();
@@ -1697,22 +1740,27 @@
                 datasets: datasets,
             },
             options: {
+                locale,
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
                     title: {
                         display: true,
-                        text: `${MARKET_FIELD_LABELS[field] || field}, ${dayType}s \u2014 observed legacy-market averages, ${marketWindowLabel()}`,
+                        text: dayType === "weekend"
+                            ? t("{field}, weekends \u2014 observed legacy-market averages, {years}",
+                                { field: MARKET_FIELD_LABELS[field] || field, years: marketWindowLabel() })
+                            : t("{field}, weekdays \u2014 observed legacy-market averages, {years}",
+                                { field: MARKET_FIELD_LABELS[field] || field, years: marketWindowLabel() }),
                     },
                     legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
                     tooltip: {
                         callbacks: {
-                            label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} \u00a2/kWh`,
+                            label: (ctx) => `${ctx.dataset.label}: ${fixed(ctx.parsed.y, 2)} \u00a2/kWh`,
                         },
                     },
                 },
                 scales: {
-                    x: { title: { display: true, text: "Hour beginning (EST)" } },
+                    x: { title: { display: true, text: t("Hour beginning (EST)") } },
                     y: { title: { display: true, text: "\u00a2/kWh" }, beginAtZero: false },
                 },
             },
@@ -1727,11 +1775,11 @@
         const bins = getFilteredSurface(dayType);
 
         if (bins.length === 0) {
-            container.replaceChildren(marketEl("p", null, "No data available."));
+            container.replaceChildren(marketEl("p", null, t("No data available.")));
             return;
         }
 
-        const cents = value => `${(value * 100).toFixed(2)}\u00a2`;
+        const cents = value => `${fixed(value * 100, 2)}\u00a2`;
         const body = document.createElement("tbody");
 
         marketMonths().forEach(entry => {
@@ -1755,73 +1803,98 @@
                 marketEl("td", null, `${hourLabel(lowBin.hour)} (${cents(lowBin.combined)})`)));
         });
 
-        const header = headerRow(["Month", "HOEP (legacy)", "Class B GA (actual)", "Combined", "Highest Hour", "Lowest Hour"]);
+        const header = headerRow([t("Month"), t("HOEP (legacy)"), t("Class B GA (actual)"), t("Combined"), t("Highest Hour"),
+            t("Lowest Hour")]);
         container.replaceChildren(
-            marketEl("p", "section-desc", `Observed ${dayType} averages, ${marketWindowLabel()}, in \u00a2/kWh, `
-                + "weighted by observed hours. Hours are hour beginning, EST."),
+            marketEl("p", "section-desc", dayType === "weekend"
+                ? t("Observed weekend averages, {years}, in \u00a2/kWh, weighted by observed hours. Hours are hour "
+                    + "beginning, EST.", { years: marketWindowLabel() })
+                : t("Observed weekday averages, {years}, in \u00a2/kWh, weighted by observed hours. Hours are hour "
+                    + "beginning, EST.", { years: marketWindowLabel() })),
             marketEl("table", null, marketEl("thead", null, header), body));
     }
 
     // ── Methodology ───────────────────────────────────────────
+
+    // Text and nodes side by side, without line breaks (marketLines puts each on its own line).
+    function inline(...parts) {
+        const fragment = document.createDocumentFragment();
+        parts.forEach(part => {
+            if (part !== null && part !== undefined && part !== "") fragment.append(part instanceof Node ? part : String(part));
+        });
+        return fragment;
+    }
+
+    // "weekday 18–23" / "weekend 6–10": the observed hours in each heatmap bin of that day type.
+    function binRangeText(kind, range) {
+        return kind === "weekend" ? t("weekend {min}\u2013{max}", range) : t("weekday {min}\u2013{max}", range);
+    }
 
     function renderMarketMethodology() {
         const container = document.getElementById("methodology-container");
         const meta = marketPricingON.metadata;
 
         if (!meta) {
-            container.replaceChildren(marketEl("p", null, "Methodology information not available."));
+            container.replaceChildren(marketEl("p", null, t("Methodology information not available.")));
             return;
         }
 
         const checks = meta.cross_check || {};
         const coverage = meta.coverage || {};
         const perBin = coverage.hours_per_bin || {};
-        const binRange = kind => perBin[kind] ? `${kind} ${perBin[kind].min}\u2013${perBin[kind].max}` : "";
+        const binRange = kind => perBin[kind] ? binRangeText(kind, perBin[kind]) : "";
         const checkLines = [];
         const arithmetic = checks.hoep_monthly_arithmetic;
         if (arithmetic) {
-            checkLines.push(`Monthly legacy HOEP averages match the IESO published arithmetic averages for ${arithmetic.months_checked} months within ${arithmetic.tolerance} $/MWh (largest difference ${arithmetic.max_abs_difference} $/MWh).`);
+            checkLines.push(t("Monthly legacy HOEP averages match the IESO published arithmetic averages for {months} months "
+                + "within {tolerance} $/MWh (largest difference {difference} $/MWh).", { months: arithmetic.months_checked,
+                tolerance: arithmetic.tolerance, difference: arithmetic.max_abs_difference }));
         }
         if (checks.hoep_unit) {
-            checkLines.push(`Unit check: the published weighted legacy HOEP averages match the IESO \u00a2/kWh table for ${checks.hoep_unit.months_checked} months within ${checks.hoep_unit.tolerance} \u00a2/kWh.`);
+            checkLines.push(t("Unit check: the published weighted legacy HOEP averages match the IESO \u00a2/kWh table for "
+                + "{months} months within {tolerance} \u00a2/kWh.", { months: checks.hoep_unit.months_checked,
+                tolerance: checks.hoep_unit.tolerance }));
         }
         if (checks.ga_class_b_units) {
-            checkLines.push(`Class B GA rates in $/MWh match the IESO \u00a2/kWh workbook for ${checks.ga_class_b_units.months_checked} months within ${checks.ga_class_b_units.tolerance} $/MWh.`);
+            checkLines.push(t("Class B GA rates in $/MWh match the IESO \u00a2/kWh workbook for {months} months within "
+                + "{tolerance} $/MWh.", { months: checks.ga_class_b_units.months_checked,
+                tolerance: checks.ga_class_b_units.tolerance }));
         }
-        const gaPrograms = (meta.ga_adjustments || []).map(a => a.description || "").filter(Boolean);
+        const gaPrograms = (meta.ga_adjustments || []).map(a => a.description || "").filter(Boolean).map(sourceSpan);
         const retirement = (meta.hoep_retirement || {}).statement || "";
 
         container.replaceChildren(...[
             methodologyGrid([
-                ["Market Operator", meta.market_operator || ""],
-                ["Province", PROVINCE_NAMES[meta.province] || meta.province || ""],
-                ["Market", `Legacy IESO market (before May 1, 2025). ${retirement}`],
-                ["Observation Window", `${formatIsoDate(meta.window_start)} \u2013 ${formatIsoDate(meta.window_end)}`],
-                ["Coverage", `${formatCount(coverage.days)} days, ${formatCount(coverage.hours)} hours; hours per bin: `
-                    + [binRange("weekday"), binRange("weekend")].filter(Boolean).join(", ")],
-                ["Generated", formatGeneratedAt(meta.generated_at)],
-                ["Derivation Method", (meta.derivation_method || "").replace(/_/g, " ")],
-                ["Energy Price", meta.price_basis || ""],
-                ["Global Adjustment", marketLines([meta.ga_basis || "", ...gaPrograms])],
-                ["Hours", meta.hour_convention || ""],
-                ["Day Types", meta.day_type_rule || ""],
-                ["Binning", "Month (1\u201312) \u00d7 Day Type (weekday/weekend) \u00d7 Hour (0\u201323) = 576 bins, "
-                    + `each averaging every observed hour of ${marketWindowLabel()} and showing its number of observed hours`],
-                checkLines.length ? ["Cross-checks", marketLines(checkLines)] : null,
+                [t("Market Operator"), marketData(meta, "market_operator")],
+                [t("Province"), PROVINCE_NAMES[meta.province] || meta.province || ""],
+                [t("Market"), inline(t("Legacy IESO market (before May 1, 2025)."), " ", sourceSpan(retirement))],
+                [t("Observation Window"), `${formatIsoDate(meta.window_start)} \u2013 ${formatIsoDate(meta.window_end)}`],
+                [t("Coverage"), t("{days} days, {hours} hours; hours per bin: {bins}", { days: formatCount(coverage.days),
+                    hours: formatCount(coverage.hours), bins: [binRange("weekday"), binRange("weekend")].filter(Boolean).join(", ") })],
+                [t("Generated"), formatGeneratedAt(meta.generated_at)],
+                [t("Derivation Method"), sourceSpan((meta.derivation_method || "").replace(/_/g, " "))],
+                [t("Energy Price"), marketData(meta, "price_basis")],
+                [t("Global Adjustment"), marketLines([marketData(meta, "ga_basis"), ...gaPrograms])],
+                [t("Hours"), marketData(meta, "hour_convention")],
+                [t("Day Types"), marketData(meta, "day_type_rule")],
+                [t("Binning"), t("Month (1\u201312) \u00d7 Day Type (weekday/weekend) \u00d7 Hour (0\u201323) = 576 bins, "
+                    + "each averaging every observed hour of {years} and showing its number of observed hours",
+                    { years: marketWindowLabel() })],
+                checkLines.length ? [t("Cross-checks"), marketLines(checkLines)] : null,
             ]),
             sourcesTitle(),
             marketSourcesList(meta.sources),
             marketNotes(meta.notes),
             marketEl("p", "methodology-summary",
-                `Observed legacy-market averages, ${marketWindowLabel()}, binned by month, weekday/weekend and hour of day. `
+                t("Observed legacy-market averages, {years}, binned by month, weekday/weekend and hour of day. "
                 + "Combined = legacy Hourly Ontario Energy Price (HOEP, retired April 30, 2025) + Class B Global Adjustment actual rate. "
                 + "For comparison only: not a tariff, a bill or a forecast. Since May 1, 2025, market-billed customers pay the "
-                + "Ontario Electricity Market Price (the Ontario Price) plus Global Adjustment."),
+                + "Ontario Electricity Market Price (the Ontario Price) plus Global Adjustment.", { years: marketWindowLabel() })),
         ].filter(Boolean));
     }
 
     function sourcesTitle() {
-        const title = marketEl("h4", null, "Data Sources");
+        const title = marketEl("h4", null, t("Data Sources"));
         title.style.marginTop = "1rem";
         return title;
     }
@@ -1830,9 +1903,11 @@
         const list = marketEl("ul", "methodology-sources");
         (Array.isArray(sources) ? sources : []).forEach(source => {
             if (!source || typeof source !== "object") return;
-            const item = marketEl("li", null, marketSourceLink(source.url, source.name));
+            const link = marketSourceLink(source.url, source.name);
+            if (link.nodeType === 1) markSource(link);
+            const item = marketEl("li", null, link.nodeType === 1 ? link : sourceSpan(link.textContent));
             if (typeof source.type === "string" && source.type) {
-                item.append(" ", marketEl("small", null, `(${source.type.replace(/_/g, " ")})`));
+                item.append(" ", markSource(marketEl("small", null, `(${source.type.replace(/_/g, " ")})`)));
             }
             list.append(item);
         });
@@ -1841,7 +1916,7 @@
 
     function marketNotes(notes) {
         const text = Array.isArray(notes) ? marketTexts(...notes).join(" ") : (typeof notes === "string" ? notes : "");
-        return text ? marketEl("p", "methodology-notes", text) : null;
+        return text ? markSource(marketEl("p", "methodology-notes", text)) : null;
     }
 
     // ── Rolling 60-month window (schema 2) ────────────────────
@@ -1849,12 +1924,11 @@
     function formatMonthKey(key, short) {
         const match = MONTH_KEY.exec(String(key || ""));
         if (!match) return String(key || "");
-        return `${(short ? MONTH_NAMES : FULL_MONTH_NAMES)[Number(match[2]) - 1]} ${match[1]}`;
+        return formatMonth(match[1], Number(match[2]), short ? "short" : "long");
     }
 
     function formatMarketDay(iso) {
-        const match = ISO_DAY.exec(String(iso || ""));
-        return match ? `${FULL_MONTH_NAMES[Number(match[2]) - 1]} ${Number(match[3])}, ${match[1]}` : String(iso || "");
+        return ISO_DAY.test(String(iso || "")) ? formatDay(iso, "long") : String(iso || "");
     }
 
     function formatMarketDate(value) {
@@ -1868,8 +1942,8 @@
 
     // Cents per kWh with two decimals; a rounded "-0.00" shows as "0.00".
     function centsText(value) {
-        const text = (value * 100).toFixed(2);
-        return text === "-0.00" ? "0.00" : text;
+        const rounded = Number((value * 100).toFixed(2));
+        return fixed(Object.is(rounded, -0) ? 0 : rounded, 2);
     }
 
     function rollingWindowLabel(short) {
@@ -1911,8 +1985,18 @@
     }
 
     function describeMonthNotes(notes) {
-        return notes.map(note => formatMonthKey(note.month)
-            + (note.reason ? ` \u2014 ${note.reason.replace(/[.\s]+$/, "")}` : ""));
+        return notes.map(note => inline(formatMonthKey(note.month),
+            note.reason ? " \u2014 " : "", note.reason ? sourceSpan(note.reason.replace(/[.\s]+$/, "")) : ""));
+    }
+
+    // Nodes (or texts) joined by a separator, e.g. month notes joined by "; ".
+    function joinNodes(items, separator) {
+        const fragment = document.createDocumentFragment();
+        items.forEach((item, index) => {
+            if (index) fragment.append(separator);
+            fragment.append(item);
+        });
+        return fragment;
     }
 
     // Window months whose hourly legacy HOEP could not be validated (monthly values only).
@@ -1930,7 +2014,7 @@
 
     function rollingAsOf() {
         const asOf = marketPricingON.metadata.as_of;
-        return ISO_DAY.test(String(asOf)) ? `, as of ${formatMarketDay(asOf)}` : "";
+        return ISO_DAY.test(String(asOf)) ? t(", as of {date}", { date: formatMarketDay(asOf) }) : "";
     }
 
     function rollingHoursText() {
@@ -1940,14 +2024,16 @@
             oemp += bin.hours_oemp;
         });
         const total = hoep + oemp;
-        const share = hours => `${(100 * hours / total).toFixed(1)}%`;
-        let text = `Of the ${formatCount(total)} observed hours in the heatmap, ${formatCount(hoep)} (${share(hoep)}) are legacy HOEP hours `
-            + `and ${formatCount(oemp)} (${share(oemp)}) are Ontario Price hours.`;
+        const percent = numberFormat({ style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        let text = t("Of the {total} observed hours in the heatmap, {hoep} ({hoepShare}) are legacy HOEP hours "
+            + "and {oemp} ({oempShare}) are Ontario Price hours.", { total: formatCount(total), hoep: formatCount(hoep),
+            hoepShare: percent.format(hoep / total), oemp: formatCount(oemp), oempShare: percent.format(oemp / total) });
         // Only when the file's hour counts agree with its bins.
         const { calendar_hours: calendar, unobserved_hours: missing } = marketPricingON.metadata.coverage || {};
         if (Number.isInteger(missing) && missing > 0 && calendar === total + missing) {
-            text += ` The other ${formatCount(missing)} of the window's ${formatCount(calendar)} hours `
-                + `(${(100 * missing / calendar).toFixed(1)}%) have no observed hourly price and are left out.`;
+            text += " " + t("The other {missing} of the window's {calendar} hours ({share}) "
+                + "have no observed hourly price and are left out.", { missing: formatCount(missing), calendar: formatCount(calendar),
+                share: percent.format(missing / calendar) });
         }
         return text;
     }
@@ -1956,16 +2042,17 @@
         const meta = marketPricingON.metadata;
         const pending = pendingMonths();
         document.getElementById("market-intro").textContent =
-            "Observed Ontario wholesale electricity prices plus the Class B Global Adjustment (GA) for the latest "
-            + `${meta.window.months} complete months: `
+            t("Observed Ontario wholesale electricity prices plus the Class B Global Adjustment (GA) for the latest "
+            + "{months} complete months: "
             + "the legacy Hourly Ontario Energy Price (HOEP, retired April 30, 2025) up to April 2025, "
             + "then the Ontario Price (Ontario Electricity Market Price) from May 1, 2025. "
             + "Full cost = energy + Class B GA, the market energy cost per kWh of a market-billed Class B customer "
-            + "before delivery, regulatory charges, losses and taxes. For comparison only: not a tariff, a bill or a forecast.";
-        document.getElementById("market-window").textContent =
-            `Window: ${rollingWindowLabel()} (${meta.window.months} complete months)${rollingAsOf()}; `
-            + `generated ${formatGeneratedAt(meta.generated_at)}.`
-            + (pending.length ? ` Not complete yet: ${pending.join("; ")}.` : "");
+            + "before delivery, regulatory charges, losses and taxes. For comparison only: not a tariff, a bill or a forecast.",
+            { months: meta.window.months });
+        document.getElementById("market-window").replaceChildren(
+            t("Window: {window} ({months} complete months){asOf}; generated {generated}.", { window: rollingWindowLabel(),
+                months: meta.window.months, asOf: rollingAsOf(), generated: formatGeneratedAt(meta.generated_at) }),
+            ...(pending.length ? [" ", t("Not complete yet:"), " ", joinNodes(pending, "; "), "."] : []));
     }
 
     function renderRollingHeadline() {
@@ -1974,27 +2061,27 @@
         const eras = ["hoep", "oemp"].map(era => {
             const list = months.filter(m => m.era === era);
             if (list.length === 0) return null;
-            return `${ERA_NAMES[era]} months (${formatMonthKey(list[0].month, true)} \u2013 `
-                + `${formatMonthKey(list[list.length - 1].month, true)}, ${list.length}): `
-                + `${centsText(mean(list, "total_arithmetic"))} \u00a2/kWh`;
+            return t("{era} months ({first} \u2013 {last}, {count}): {cents} \u00a2/kWh", { era: ERA_NAMES[era],
+                first: formatMonthKey(list[0].month, true), last: formatMonthKey(list[list.length - 1].month, true),
+                count: list.length, cents: centsText(mean(list, "total_arithmetic")) });
         }).filter(Boolean);
         document.getElementById("market-headline-body").replaceChildren(
             marketEl("p", "market-headline-figure",
                 marketEl("span", "market-headline-value", centsText(mean(months, "total_arithmetic"))),
                 marketEl("span", "market-headline-unit", "\u00a2/kWh")),
             marketEl("p", "market-headline-parts",
-                `= energy ${centsText(mean(months, "energy_arithmetic"))} \u00a2/kWh `
-                + `+ Class B GA ${centsText(mean(months, "ga_class_b"))} \u00a2/kWh`),
+                t("= energy {energy} \u00a2/kWh + Class B GA {ga} \u00a2/kWh", {
+                    energy: centsText(mean(months, "energy_arithmetic")), ga: centsText(mean(months, "ga_class_b")) })),
             marketEl("p", "market-headline-desc",
-                `Simple average of the ${months.length} monthly full costs, ${rollingWindowLabel()}: every month counts once `
-                + "and each month's energy is the average of all its hours (a flat load). "
-                + `By era: ${eras.join("; ")}.`));
+                t("Simple average of the {count} monthly full costs, {window}: every month counts once "
+                + "and each month's energy is the average of all its hours (a flat load). By era: {eras}.",
+                { count: months.length, window: rollingWindowLabel(), eras: eras.join("; ") })));
     }
 
     function renderRollingChart() {
         resetMarketChart();
         const canvas = marketChartCanvas("market-monthly-canvas",
-            "Chart.js failed to load. The Monthly Summary table below has the same values.");
+            t("Chart.js failed to load. The Monthly Summary table below has the same values."));
         if (!canvas) return;
 
         const months = sortedMonthly();
@@ -2014,33 +2101,35 @@
             type: "line",
             data: {
                 labels: months.map(m => formatMonthKey(m.month, true)),
-                datasets: alberta ? [series("Alberta pool energy", "energy_arithmetic", "#1f77b4", 2.5)] : [
-                    series("Energy (legacy HOEP, then Ontario Price)", "energy_arithmetic", "#1f77b4", 1.5),
-                    series("Class B GA (actual)", "ga_class_b", "#2ca02c", 1.5),
-                    series("Total (energy + Class B GA)", "total_arithmetic", "#d62728", 2.5),
+                datasets: alberta ? [series(t("Alberta pool energy"), "energy_arithmetic", "#1f77b4", 2.5)] : [
+                    series(t("Energy (legacy HOEP, then Ontario Price)"), "energy_arithmetic", "#1f77b4", 1.5),
+                    series(t("Class B GA (actual)"), "ga_class_b", "#2ca02c", 1.5),
+                    series(t("Total (energy + Class B GA)"), "total_arithmetic", "#d62728", 2.5),
                 ],
             },
             options: {
+                locale,
                 responsive: true,
                 maintainAspectRatio: false,
                 interaction: { mode: "index", intersect: false },
                 plugins: {
-                    title: { display: true, text: `Monthly averages, ${rollingWindowLabel(true)}` },
+                    title: { display: true, text: t("Monthly averages, {window}", { window: rollingWindowLabel(true) }) },
                     legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
                     tooltip: {
                         callbacks: {
                             title: items => {
                                 const month = items.length ? months[items[0].dataIndex] : null;
-                                return month ? `${formatMonthKey(month.month)}`
-                                    + (alberta ? " (AESO pool)" : ` (${ERA_NAMES[month.era]} era)`) : "";
+                                if (!month) return "";
+                                return alberta ? t("{month} (AESO pool)", { month: formatMonthKey(month.month) })
+                                    : t("{month} ({era} era)", { month: formatMonthKey(month.month), era: ERA_NAMES[month.era] });
                             },
-                            label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} \u00a2/kWh`,
+                            label: ctx => `${ctx.dataset.label}: ${fixed(ctx.parsed.y, 2)} \u00a2/kWh`,
                         },
                     },
                 },
                 scales: {
                     x: {
-                        title: { display: true, text: "Month (years at January)" },
+                        title: { display: true, text: t("Month (years at January)") },
                         ticks: {
                             autoSkip: false,
                             maxRotation: 0,
@@ -2085,12 +2174,13 @@
                 marketEl("td", "market-num", marketEl("strong", null, centsText(m.total_arithmetic))),
                 sources(m)));
         });
-        const header = headerRow(["Month", "Era", "Energy", "Class B GA", "Total", "Sources"],
-            ["Energy", "Class B GA", "Total"]);
+        const energy = t("Energy"), ga = t("Class B GA"), total = t("Total");
+        const header = headerRow([t("Month"), t("Era"), energy, ga, total, t("Sources")], [energy, ga, total]);
         document.getElementById("market-table-container").replaceChildren(marketEl("table", "market-monthly-table",
-            marketEl("caption", null, `Monthly averages in \u00a2/kWh, newest first (${body.rows.length} months). `
+            marketEl("caption", null, t("Monthly averages in \u00a2/kWh, newest first ({count} months). "
                 + "Energy is the average of every hour of the month: the legacy HOEP up to April 2025, then the Ontario Price. "
-                + "Total = energy + Class B GA. Sources: energy source; Class B GA source (described under Methodology & Sources)."),
+                + "Total = energy + Class B GA. Sources: energy source; Class B GA source (described under Methodology & Sources).",
+                { count: body.rows.length })),
             marketEl("thead", null, header),
             body));
     }
@@ -2098,47 +2188,59 @@
     function renderHeatmapBasis() {
         const meta = marketPricingON.metadata;
         const gap = meta.gap;
-        const parts = ["Observed hours only: each cell averages the hourly prices actually observed in the window, legacy HOEP "
-            + `hours (the HOEP retired on April 30, 2025) and archived Ontario Price hours from ${formatMarketDay(dayAfter(gap.to))}.`];
+        const parts = [t("Observed hours only: each cell averages the hourly prices actually observed in the window, legacy HOEP "
+            + "hours (the HOEP retired on April 30, 2025) and archived Ontario Price hours from {date}.",
+            { date: formatMarketDay(dayAfter(gap.to)) })];
         if (meta.window.start_month <= gap.to.slice(0, 7)) {
-            parts.push(`The IESO no longer publishes the hourly Ontario Price for ${formatMarketDay(gap.from)} \u2013 `
-                + `${formatMarketDay(gap.to)}, so those hours are left out of the heatmap and never filled in; `
-                + "the monthly chart and table still cover every month.");
+            parts.push(t("The IESO no longer publishes the hourly Ontario Price for {from} \u2013 {to}, so those hours are "
+                + "left out of the heatmap and never filled in; the monthly chart and table still cover every month.",
+                { from: formatMarketDay(gap.from), to: formatMarketDay(gap.to) }));
         }
         const unobserved = unobservedHoepMonths().map(note => formatMonthKey(note.month));
         if (unobserved.length) {
-            parts.push(`The hourly legacy HOEP of ${unobserved.join(", ")} is not used either, because it has no validated `
-                + "hourly values; the monthly chart and table still include it.");
+            parts.push(t("The hourly legacy HOEP of {months} is not used either, because it has no validated "
+                + "hourly values; the monthly chart and table still include it.", { months: unobserved.join(", ") }));
         }
         parts.push(rollingHoursText());
         document.getElementById("market-heatmap-basis").textContent = parts.join(" ");
     }
 
+    // Each cross-check of the file: its name and wording as stored (source text), then our own counts.
     function describeMarketChecks(checks) {
         if (!checks || typeof checks !== "object") return [];
         return Object.entries(checks).map(([key, check]) => {
             const label = key.replace(/_/g, " ");
-            if (typeof check === "string") return `${label}: ${check}`;
+            if (typeof check === "string") return inline(sourceSpan(`${label}: ${check}`));
             if (!check || typeof check !== "object") return null;
             const unit = typeof check.unit === "string" ? ` ${check.unit}` : "";
-            const parts = marketTexts(check.description, check.basis);
+            const parts = marketTexts(check.description, check.basis).map(sourceSpan);
             if (Number.isFinite(check.months_checked)) {
-                parts.push(`${check.months_checked} ${check.months_checked === 1 ? "month" : "months"} checked`);
+                parts.push(tp("{n} month checked", "{n} months checked", check.months_checked));
             }
-            if (Number.isFinite(check.tolerance)) parts.push(`tolerance ${check.tolerance}${unit}`);
-            if (Number.isFinite(check.max_abs_difference)) parts.push(`largest difference ${check.max_abs_difference}${unit}`);
-            return parts.length ? `${label}: ${parts.join("; ")}` : null;
+            if (Number.isFinite(check.tolerance)) parts.push(t("tolerance {value}", { value: `${check.tolerance}${unit}` }));
+            if (Number.isFinite(check.max_abs_difference)) {
+                parts.push(t("largest difference {value}", { value: `${check.max_abs_difference}${unit}` }));
+            }
+            return parts.length ? inline(sourceSpan(label), ": ", joinNodes(parts, "; ")) : null;
         }).filter(Boolean);
     }
 
+    // The file's revision records, field by field as stored.
     function describeRevisions(revisions) {
         if (!Array.isArray(revisions)) return null;
-        if (revisions.length === 0) return "None recorded.";
+        if (revisions.length === 0) return t("None recorded.");
         return marketLines(revisions.map(revision => {
-            if (!revision || typeof revision !== "object") return String(revision);
-            return Object.entries(revision).filter(([, value]) => value !== null && typeof value !== "object")
-                .map(([key, value]) => `${key.replace(/_/g, " ")}: ${value}`).join("; ");
+            if (!revision || typeof revision !== "object") return sourceSpan(String(revision));
+            return sourceSpan(Object.entries(revision).filter(([, value]) => value !== null && typeof value !== "object")
+                .map(([key, value]) => `${key.replace(/_/g, " ")}: ${value}`).join("; "));
         }));
+    }
+
+    // An era's name: the file's own (a French one when it has one), else ours.
+    function eraName(era) {
+        const name = dataText(era, "name");
+        if (name.text && !name.source) return name.text;
+        return ERA_NAMES[era.id] || (name.text ? sourceSpan(name.text) : String(era.id || ""));
     }
 
     function renderRollingMethodology() {
@@ -2147,22 +2249,27 @@
         const gap = meta.gap;
         const retirement = meta.hoep_retirement && typeof meta.hoep_retirement === "object" ? meta.hoep_retirement : {};
         const eras = (Array.isArray(meta.eras) ? meta.eras : []).filter(era => era && typeof era === "object")
-            .map(era => `${era.name || ERA_NAMES[era.id] || era.id || ""}: ${formatMarketDate(era.from)} \u2013 `
-                + (era.to ? formatMarketDate(era.to) : "present"));
+            .map(era => inline(eraName(era), `: ${formatMarketDate(era.from)} \u2013 `,
+                era.to ? formatMarketDate(era.to) : t("present")));
         const checks = describeMarketChecks(meta.cross_check);
         const revisions = describeRevisions(meta.revisions);
         const coverage = meta.coverage && typeof meta.coverage === "object" ? meta.coverage : {};
-        const range = item => item && Number.isFinite(item.min) && Number.isFinite(item.max) ? `${item.min}\u2013${item.max}` : "";
+        const ranged = item => item && Number.isFinite(item.min) && Number.isFinite(item.max);
         const perBin = coverage.hours_per_bin && typeof coverage.hours_per_bin === "object" ? coverage.hours_per_bin : {};
-        const binText = ["weekday", "weekend"].filter(kind => range(perBin[kind])).map(kind => `${kind} ${range(perBin[kind])}`);
-        const oempPerBin = range(coverage.hours_oemp_per_bin);
+        const binText = ["weekday", "weekend"].filter(kind => ranged(perBin[kind])).map(kind => binRangeText(kind, perBin[kind]));
+        const oempRange = ranged(coverage.hours_oemp_per_bin)
+            ? `${coverage.hours_oemp_per_bin.min}\u2013${coverage.hours_oemp_per_bin.max}` : "";
         const coverageText = marketTexts(
             Number.isFinite(coverage.days) && Number.isFinite(coverage.calendar_hours)
-                ? `${formatCount(coverage.days)} days, ${formatCount(coverage.calendar_hours)} hours.` : "",
-            binText.length ? `Observed hours per heatmap bin: ${binText.join(", ")}`
-                + (oempPerBin ? `; Ontario Price hours per bin: ${oempPerBin}.` : ".") : "").join(" ");
+                ? t("{days} days, {hours} hours.", { days: formatCount(coverage.days), hours: formatCount(coverage.calendar_hours) })
+                : "",
+            !binText.length ? "" : oempRange
+                ? t("Observed hours per heatmap bin: {bins}; Ontario Price hours per bin: {range}.",
+                    { bins: binText.join(", "), range: oempRange })
+                : t("Observed hours per heatmap bin: {bins}.", { bins: binText.join(", ") })).join(" ");
         const gaNotes = (Array.isArray(meta.ga_adjustments) ? meta.ga_adjustments : [])
-            .map(item => item && typeof item === "object" ? item.description : null);
+            .map(item => item && typeof item === "object" && typeof item.description === "string" ? item.description : "")
+            .filter(Boolean).map(sourceSpan);
         const sourceLines = [];
         ["energy_source", "ga_source"].forEach(field => {
             const byCode = new Map();
@@ -2174,52 +2281,57 @@
             });
             byCode.forEach((months, code) => {
                 const description = sourceDescription(code);
-                sourceLines.push(`${sourceLabel(code)} (${months.length} ${months.length === 1 ? "month" : "months"}: `
-                    + `${monthRuns(months)})` + (description ? `: ${description}` : ""));
+                sourceLines.push(inline(tp("{label} ({n} month: {months})", "{label} ({n} months: {months})", months.length,
+                    { label: sourceLabel(code), months: monthRuns(months) }),
+                    description ? ": " : "", description ? sourceSpan(description) : ""));
             });
         });
-        const unobserved = describeMonthNotes(unobservedHoepMonths()).map(text => `Hourly legacy HOEP not used: ${text}.`);
-        const pending = pendingMonths().map(text => `Not complete yet: ${text}.`);
-        const market = marketLines(["Legacy Hourly Ontario Energy Price (HOEP) up to April 30, 2025, when it retired; "
+        const unobserved = describeMonthNotes(unobservedHoepMonths())
+            .map(note => inline(t("Hourly legacy HOEP not used:"), " ", note, "."));
+        const pending = pendingMonths().map(note => inline(t("Not complete yet:"), " ", note, "."));
+        const market = marketLines([t("Legacy Hourly Ontario Energy Price (HOEP) up to April 30, 2025, when it retired; "
             + "since May 1, 2025 the Ontario Price (Ontario Electricity Market Price = Day-Ahead Ontario Zonal Price "
-            + "+ Load Forecast Deviation Adjustment).", ...marketTexts(...eras, retirement.statement)]);
+            + "+ Load Forecast Deviation Adjustment)."), ...eras, ...[marketData(retirement, "statement")].filter(Boolean)]);
         if (/^https?:\/\//i.test(String(retirement.source_url || ""))) {
-            market.append(" ", marketSourceLink(retirement.source_url, "IESO notice"));
+            market.append(" ", marketSourceLink(retirement.source_url, t("IESO notice")));
         }
 
         document.getElementById("methodology-container").replaceChildren(...[
             methodologyGrid([
-                ["Market Operator", meta.market_operator || ""],
-                ["Province", PROVINCE_NAMES[meta.province] || meta.province || ""],
-                ["Market", market],
-                ["Window", marketLines([`${rollingWindowLabel()} (${win.months} months)${rollingAsOf()}`,
-                    ...marketTexts(win.complete_rule), ...pending])],
-                coverageText ? ["Coverage", coverageText] : null,
-                ["Generated", formatGeneratedAt(meta.generated_at)],
-                ["Derivation Method", String(meta.derivation_method).replace(/_/g, " ")],
-                ["Energy Price", meta.price_basis || ""],
-                ["Global Adjustment", marketLines([...marketTexts(meta.ga_basis, ...gaNotes),
-                    "Class B customers pay the actual monthly Class B rate per kWh, which is used here. Class A customers "
-                    + "pay the Global Adjustment by their peak demand factor instead; that is not modelled."])],
-                sourceLines.length ? ["Monthly Sources", marketLines(sourceLines)] : null,
-                ["Heatmap", marketLines([...marketTexts(meta.heatmap_basis), ...unobserved, rollingHoursText()])],
-                ["Gap", `${formatMarketDay(gap.from)} \u2013 ${formatMarketDay(gap.to)}: the hourly Ontario Price is no longer `
-                    + "published, so these hours are never filled in; monthly values exist for every month."
-                    + (typeof gap.reason === "string" && gap.reason ? ` ${gap.reason}` : "")],
-                ["Hours", meta.hour_convention || ""],
-                ["Day Types", meta.day_type_rule || ""],
-                checks.length ? ["Cross-checks", marketLines(checks)] : null,
-                revisions ? ["Revisions", revisions] : null,
+                [t("Market Operator"), marketData(meta, "market_operator")],
+                [t("Province"), PROVINCE_NAMES[meta.province] || meta.province || ""],
+                [t("Market"), market],
+                [t("Window"), marketLines([t("{window} ({months} months){asOf}",
+                    { window: rollingWindowLabel(), months: win.months, asOf: rollingAsOf() }),
+                    ...[marketData(win, "complete_rule")].filter(Boolean), ...pending])],
+                coverageText ? [t("Coverage"), coverageText] : null,
+                [t("Generated"), formatGeneratedAt(meta.generated_at)],
+                [t("Derivation Method"), sourceSpan(String(meta.derivation_method).replace(/_/g, " "))],
+                [t("Energy Price"), marketData(meta, "price_basis")],
+                [t("Global Adjustment"), marketLines([...[marketData(meta, "ga_basis")].filter(Boolean), ...gaNotes,
+                    t("Class B customers pay the actual monthly Class B rate per kWh, which is used here. Class A customers "
+                    + "pay the Global Adjustment by their peak demand factor instead; that is not modelled.")])],
+                sourceLines.length ? [t("Monthly Sources"), marketLines(sourceLines)] : null,
+                [t("Heatmap"), marketLines([...[marketData(meta, "heatmap_basis")].filter(Boolean), ...unobserved,
+                    rollingHoursText()])],
+                [t("Gap"), inline(t("{from} \u2013 {to}: the hourly Ontario Price is no longer published, so these hours are "
+                    + "never filled in; monthly values exist for every month.",
+                    { from: formatMarketDay(gap.from), to: formatMarketDay(gap.to) }),
+                    typeof gap.reason === "string" && gap.reason ? " " : "", marketData(gap, "reason"))],
+                [t("Hours"), marketData(meta, "hour_convention")],
+                [t("Day Types"), marketData(meta, "day_type_rule")],
+                checks.length ? [t("Cross-checks"), marketLines(checks)] : null,
+                revisions ? [t("Revisions"), revisions] : null,
             ]),
             sourcesTitle(),
             marketSourcesList(meta.sources),
             marketNotes(meta.notes),
             marketEl("p", "methodology-summary",
-                `Rolling window of the latest ${win.months} complete months (${rollingWindowLabel()}). `
+                t("Rolling window of the latest {months} complete months ({window}). "
                 + "Full cost = energy + Class B Global Adjustment: the legacy Hourly Ontario Energy Price (HOEP, retired "
                 + "April 30, 2025) up to April 2025, then the Ontario Price from May 1, 2025, plus the actual Class B rate "
                 + "of the same month. Class A customers pay the Global Adjustment by their peak demand factor instead. "
-                + "For comparison only: not a tariff, a bill or a forecast."),
+                + "For comparison only: not a tariff, a bill or a forecast.", { months: win.months, window: rollingWindowLabel() })),
         ].filter(Boolean));
     }
 
@@ -2241,7 +2353,7 @@
     // exact = true keeps the published precision (detail view), with at least two decimals for dollar amounts.
     function formatCharge(comp, exact) {
         if (comp.charge_value == null) {
-            if (comp.market_reference) return "Variable";
+            if (comp.market_reference) return t("Variable");
             return "\u2014";
         }
         const val = Number(comp.charge_value);
@@ -2259,43 +2371,56 @@
         return unit.startsWith("%") ? `${number}${unit}` : `${number} ${unit}`;
     }
 
-    function formatDetails(comp) {
+    // A charge as published inside an HTML string: the stored value with its unit is source text; a market-linked
+    // charge without a value says "Variable" in the page language.
+    function chargeHtml(comp, exact) {
+        const text = formatCharge(comp, exact);
+        return comp.charge_value == null ? escapeHtml(text) : sourceHtml(text);
+    }
+
+    // The qualifiers of a charge for the details and Compare: our labels in the page language, stored wording (periods,
+    // hours, seasons, market references) as source text.
+    function formatDetailsHtml(comp) {
         const parts = [];
-        if (comp.tier_number) parts.push(`Tier ${comp.tier_number}`);
-        if (comp.tier_threshold) parts.push(`threshold: ${comp.tier_threshold} ${comp.tier_unit || ""}`);
-        if (comp.tou_period) parts.push(comp.tou_period);
-        if (comp.tou_hours) parts.push(comp.tou_hours);
-        if (comp.season) parts.push(comp.season);
-        if (comp.demand_threshold_kw) parts.push(`>${comp.demand_threshold_kw} kW`);
-        if (comp.market_reference) parts.push(comp.market_reference);
+        if (comp.tier_number) parts.push(escapeHtml(t("Tier {n}", { n: comp.tier_number })));
+        if (comp.tier_threshold) {
+            parts.push(fillHtml(t("threshold: {value}"), { value: sourceHtml(`${comp.tier_threshold} ${comp.tier_unit || ""}`) }));
+        }
+        if (comp.tou_period) parts.push(sourceHtml(comp.tou_period));
+        if (comp.tou_hours) parts.push(sourceHtml(comp.tou_hours));
+        if (comp.season) parts.push(sourceHtml(comp.season));
+        if (comp.demand_threshold_kw) parts.push(escapeHtml(`>${comp.demand_threshold_kw} kW`));
+        if (comp.market_reference) parts.push(sourceHtml(comp.market_reference));
         const period = componentPeriod(comp);
-        if (period) parts.push(period);
+        if (period) parts.push(escapeHtml(period));
         return parts.join(" | ");
     }
 
     // Owner decision 34 (2026-11-23): a component with an end date shows its period, and an "Ended" tag once that
     // date has passed by the visitor's own date (the end date is the last day the price applies). Nothing is hidden:
     // an ended price stays visible until a newer one is stored.
-    function monthAbbr(month) {
-        return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][month - 1];
-    }
-
     function isoParts(value) {
         const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value || ""));
         return match ? { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) } : null;
     }
 
-    function shortDate(parts, withYear) {
-        return `${monthAbbr(parts.month)} ${parts.day}${withYear ? `, ${parts.year}` : ""}`;
+    function partsIso(parts) {
+        return `${parts.year}-${String(parts.month).padStart(2, "0")}-${String(parts.day).padStart(2, "0")}`;
     }
 
-    function componentPeriod(comp) {
+    function shortDate(parts, withYear) {
+        return formatDay(partsIso(parts), "short", withYear);
+    }
+
+    // "Nov 1-30, 2026", "Nov 1 - Dec 15, 2026" or "until Dec 31, 2026"; bare leaves out "until".
+    function componentPeriod(comp, bare) {
         const end = isoParts(comp.end_date);
         if (!end) return "";
         const start = isoParts(comp.effective_date);
-        if (!start) return `until ${shortDate(end, true)}`;
+        if (!start) return bare ? shortDate(end, true) : t("until {date}", { date: shortDate(end, true) });
         if (start.year === end.year && start.month === end.month) {
-            return `${monthAbbr(start.month)} ${start.day}-${end.day}, ${end.year}`;
+            return t("{month} {start}-{end}, {year}", { month: monthName(start.month), start: dayNumber(start.day),
+                end: end.day, year: end.year });
         }
         return `${shortDate(start, start.year !== end.year)} - ${shortDate(end, true)}`;
     }
@@ -2311,8 +2436,8 @@
 
     function endedBadge(comp) {
         if (!componentEnded(comp)) return "";
-        return ` <span class="ended-badge" title="This price applied until ${escapeHtml(componentPeriod(comp).replace(/^until /, ""))}; `
-            + `a newer price has not been stored yet">Ended</span>`;
+        return ` <span class="ended-badge" title="${escapeHtml(t("This price applied until {date}; a newer price has not been "
+            + "stored yet", { date: componentPeriod(comp, true) }))}">${escapeHtml(t("Ended"))}</span>`;
     }
 
     function truncateUrl(url) {
@@ -2385,6 +2510,73 @@
         const licence = https(config.licenceUrl);
         const licenceLink = document.getElementById("licence-link");
         if (licenceLink && licence) licenceLink.href = licence;
+        applyBranding(config, https);
+    }
+
+    // Branding and contact slots (brief section 11, 2026-12-09): empty until the deployment settings supply an
+    // approved organization name, link, logo or contact address. Government wordmarks need permission, so nothing is
+    // shown in their place. Texts come as { en, fr }; a text missing in the page language shows the other one,
+    // marked with its language.
+    function applyBranding(config, https) {
+        const pick = value => {
+            if (!value || typeof value !== "object") return { text: "", lang: null };
+            const own = typeof value[lang] === "string" ? value[lang].trim() : "";
+            if (own) return { text: own, lang: null };
+            const other = lang === "fr" ? "en" : "fr";
+            const fallback = typeof value[other] === "string" ? value[other].trim() : "";
+            return { text: fallback, lang: fallback ? other : null };
+        };
+        const labelled = (node, value) => {
+            node.textContent = value.text;
+            if (value.lang) node.lang = value.lang;
+            return node;
+        };
+        // A logo is an https address or an image path inside the site, never a script or another scheme.
+        const image = src => (typeof src === "string" && (https(src)
+            || /^(?!.*\.\.)[A-Za-z0-9][\w./-]*\.(?:svg|png|webp|jpe?g)$/i.test(src)) ? src : null);
+
+        const organization = config.organization && typeof config.organization === "object" ? config.organization : null;
+        const brand = document.getElementById("site-brand");
+        if (brand && organization) {
+            const name = pick(organization.name);
+            const logo = organization.logo && typeof organization.logo === "object" ? organization.logo : {};
+            const alt = pick(logo.alt);
+            const src = image(logo.src);
+            const parts = [];
+            // A logo needs its own text alternative, unless the organization's name is written beside it.
+            if (src && (alt.text || name.text)) {
+                const img = document.createElement("img");
+                img.className = "site-brand-logo";
+                img.src = src;
+                img.alt = alt.text;
+                if (alt.lang) img.lang = alt.lang;
+                parts.push(img);
+            }
+            if (name.text) parts.push(labelled(Object.assign(document.createElement("span"), { className: "site-brand-name" }), name));
+            const url = https(organization.url);
+            if (parts.length) {
+                if (url) {
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.append(...parts);
+                    brand.replaceChildren(link);
+                } else {
+                    brand.replaceChildren(...parts);
+                }
+                brand.hidden = false;
+            }
+        }
+
+        const contact = config.contact && typeof config.contact === "object" ? config.contact : null;
+        const contactLink = document.getElementById("contact-link");
+        const address = contact && typeof contact.url === "string"
+            && /^(?:https:\/\/|mailto:)[^\s"<>]+$/i.test(contact.url) ? contact.url : null;
+        if (contactLink && address) {
+            const label = pick(contact.label);
+            labelled(contactLink, label.text ? label : { text: t("Contact us"), lang: null });
+            contactLink.href = address;
+            contactLink.hidden = false;
+        }
     }
 
     // ── Initialize ────────────────────────────────────────────

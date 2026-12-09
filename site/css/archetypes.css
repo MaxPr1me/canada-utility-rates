@@ -214,10 +214,20 @@
         text-align: left;
     }
 
+    /* A table caption inside the block-displayed table would shrink to its longest word (five lines in French). */
+    .arch-table caption {
+        display: block;
+    }
+
     .arch-table td[data-label]:not(.arch-name)::before {
         content: attr(data-label) ": ";
         font-weight: 600;
         color: var(--color-text-secondary);
+    }
+
+    /* French puts a non-breaking space before the colon (Translation Bureau). */
+    html[lang="fr"] .arch-table td[data-label]:not(.arch-name)::before {
+        content: attr(data-label) "\00a0: ";
     }
 
     /* Child selectors only: the charge-group table nested in a value cell keeps its two columns. */
@@ -240,4 +250,10 @@
     #view-archetypes .market-controls {
         align-items: stretch;
     }
+}
+
+/* French choices are longer ("Chauffage électrique et au gaz naturel"): each filter takes its select's width before
+   sharing the rest, so no chosen value is cut off. */
+html[lang="fr"] #view-archetypes .market-controls .filter-group {
+    flex: 1 1 auto;
 }

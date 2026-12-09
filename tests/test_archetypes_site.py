@@ -142,3 +142,276 @@ def test_phone_width_shows_stacked_cards_without_overflow(open_site, payload, ar
     expect(page.locator("#arch-detail")).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     assert errors == []
+
+
+# ── French interface (?lang=fr; brief section 11, 2026-12-09) ────────────────────────────────────────────────────────
+# The same offline page reloaded with ?lang=fr: interface text, numbers and dates in French; source evidence (utility
+# names, rate class codes, tax names, class and supply reasons, notes, file names) as stored and marked lang="en". These
+# cover the states that the French walks of tests/test_site_i18n.py do not reach.
+
+import json  # noqa: E402
+import re  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+PSEUDO = "window.CUC_I18N_PSEUDO = true;"
+LITERAL = r'"(?:[^"\\\n]|\\.)*"'
+T_CALL = re.compile(rf"(?<![\w$.])t\(\s*({LITERAL}(?:\s*\+\s*{LITERAL})*)\s*[,)]")
+FRENCH_MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juill.", "août", "sept.", "oct.", "nov.", "déc."]
+FRENCH_LONG_MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+                      "novembre", "décembre"]
+# The text outside the pseudo markers of the view's text nodes, option labels, chart titles, accessible names and
+# phone-card labels, except source text marked lang="en". As in tests/test_site_i18n.py, the marker depth carries from
+# one text node to the next: a translated sentence can hold source text in its own element, or a translated label.
+# Text inside a closed <details> or a hidden part has no client rects and is left out.
+VIEW_TEXT = r"""() => {
+  const root = document.getElementById('view-archetypes');
+  const english = el => Boolean(el.closest('[lang="en"]'));
+  let depth = 0;
+  const unmarked = text => {
+    let rest = '';
+    for (const ch of text) {
+      if (ch === '\u27e6') { depth += 1; rest += ' '; }
+      else if (ch === '\u27e7') { depth = Math.max(0, depth - 1); rest += ' '; }
+      else rest += depth > 0 ? ' ' : ch;
+    }
+    return rest;
+  };
+  const out = [];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const el = node.parentElement;
+    if (!el || el.closest('option')) continue;
+    const rest = unmarked(node.textContent);
+    if (!english(el) && !el.closest('title') && el.getClientRects().length) out.push(rest);
+  }
+  for (const el of root.querySelectorAll('option, svg title')) {
+    depth = 0;
+    if (!english(el)) out.push(unmarked(el.textContent));
+  }
+  for (const el of root.querySelectorAll('[aria-label], [data-label]')) {
+    for (const name of ['aria-label', 'data-label']) {
+      depth = 0;
+      out.push(unmarked(el.getAttribute(name) || ''));
+    }
+  }
+  return out;
+}"""
+
+
+def _open_french(open_site, payload, arch, width=1280, pseudo=False):  # noqa: F811
+    """The tab in French: the page of _open's fixture reloaded with ?lang=fr (its offline routes stay)."""
+    page, _, errors = open_site(payload, markets={ARCH: arch}, width=width)
+    if pseudo:
+        page.add_init_script(PSEUDO)
+    page.goto("http://utility.test/?lang=fr")
+    expect(page.locator(".compare-add")).to_have_count(2)
+    assert page.evaluate("document.documentElement.lang") == "fr"
+    page.locator('[data-view="archetypes"]').click()
+    expect(page.locator("#arch-content table")).to_be_visible()
+    return page, errors
+
+
+def _text(locator):
+    """A locator's text with every space, the French non-breaking ones included, as one plain space."""
+    return " ".join(locator.text_content().split())
+
+
+def _french_number(value, places=0, unit=""):
+    """A published value as the French page shows it: decimal comma, spaces between thousands, unit after."""
+    rounded = Decimal(str(value)).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+    return f"{rounded:,}".replace(",", " ").replace(".", ",") + (f" {unit}" if unit else "")
+
+
+def _strings(value):
+    """Every string of a served document (3 characters or more), as tests/test_site_i18n.py counts served data."""
+    if isinstance(value, dict):
+        return [text for item in value.values() for text in _strings(item)]
+    if isinstance(value, list):
+        return [text for item in value for text in _strings(item)]
+    return [value] if isinstance(value, str) and len(value) >= 3 else []
+
+
+def _missing_here(page):
+    """This view's keys (the literal t() calls of js/archetypes.js) that the page found no French entry for. The
+    other views' keys are checked by tests/test_site_i18n.py."""
+    source = (Path(__file__).resolve().parents[1] / "site" / "js" / "archetypes.js").read_text(encoding="utf-8")
+    keys = {"".join(json.loads(part) for part in re.findall(LITERAL, call)) for call in T_CALL.findall(source)}
+    return sorted(set(page.evaluate("window.CUC_I18N.missing()")) & keys)
+
+
+def test_french_table_filters_sorting_and_tax_switch(open_site, payload, arch):  # noqa: F811
+    page, errors = _open_french(open_site, payload, arch)
+    caption = page.locator("#arch-content caption")
+    assert _text(caption) == "Bâtiments simulés : 5, taxes et remises comprises"
+    year, month, day = (int(part) for part in arch["as_of"].split("-"))
+    assert _text(page.locator("#arch-asof")) == (
+        f"Tarifs et historique du marché en date du {'1er' if day == 1 else day} {FRENCH_LONG_MONTHS[month - 1]} "
+        f"{year}; bâtiments simulés évalués : 4 sur 5. Méthode AC-1.")
+    assert page.locator("#arch-content thead th").all_text_contents() == [
+        "Bâtiment simulé", "Chauffage", "Coût annuel", "Par m²", "Électricité (¢/kWh)", "Catégories tarifaires",
+        "Détails"]
+    # French building types in French alphabetical order.
+    assert page.locator("#arch-type option").all_text_contents() == [
+        "Tous les types de bâtiments", "Bureau de taille moyenne", "Entrepôt", "Hôpital",
+        "Immeuble d'appartements de faible hauteur"]
+    assert page.locator("#arch-city option").all_text_contents() == ["Toronto et Calgary", "Calgary", "Toronto"]
+    run = next(item for item in arch["runs"] if item["id"] == "office-gas")
+    office = page.locator('tr[data-run="office-gas"]')
+    for text in ("Bureau de taille moyenne · Toronto", "Chauffage au gaz naturel",
+                 _french_number(run["total"]["with_tax"], unit="$"),
+                 _french_number(run["electricity"]["effective"]["cents_per_kwh_with_tax"], 1, "¢")):
+        assert text in _text(office), text
+    # Rate class codes are source evidence: as stored, marked English.
+    assert office.locator('td[data-label="Catégories tarifaires"] [lang="en"]').all_text_contents() == [
+        "GS 50-999 kW", "EGD-6"]
+    assert " ".join(office.locator(".arch-open").get_attribute("aria-label").split()) == (
+        "Détails pour Bureau de taille moyenne, Toronto, chauffage au gaz naturel")
+    expect(page.locator('tr[data-run="office-electric"]')).to_contain_text("Énergie estimée")
+    expect(page.locator('tr[data-run="apartment"]')).to_contain_text("Bâtiment à compteur collectif")
+    expect(page.locator('tr[data-run="hospital"]')).to_contain_text("Non calculable")
+
+    rows = page.locator("#arch-content tbody tr")
+    priced = sorted((item for item in arch["runs"] if item["total"]["status"] == "ok"),
+                    key=lambda item: item["total"]["with_tax"])
+    page.locator('button[data-sort="total"]').click()
+    assert rows.evaluate_all("rows => rows.map(r => r.dataset.run)") == [item["id"] for item in priced] + ["hospital"]
+    expect(page.locator('th[aria-sort="ascending"]')).to_have_text("Coût annuel")
+    page.select_option("#arch-type", "MediumOffice")
+    expect(rows).to_have_count(2)
+    assert _text(caption) == "Bâtiments simulés : 2, taxes et remises comprises"
+    page.select_option("#arch-type", "")
+    page.select_option("#arch-tax", "without_tax")
+    assert _text(caption) == "Bâtiments simulés : 5, avant taxes et remises"
+    assert _french_number(run["total"]["without_tax"], unit="$") in _text(office)
+    assert _missing_here(page) == []
+    assert errors == []
+
+
+def test_french_detail_translates_labels_and_keeps_source_text(open_site, payload, arch):  # noqa: F811
+    page, errors = _open_french(open_site, payload, arch)
+    detail = page.locator("#arch-detail")
+    page.locator('tr[data-run="office-gas"] .arch-open').click()
+    expect(detail).to_be_visible()
+    assert _text(detail.locator("h3")) == "Bureau de taille moyenne, Toronto : chauffage au gaz naturel"
+    gas = next(item for item in arch["runs"] if item["id"] == "office-gas")["gas"]["effective"]
+    text = _text(detail)
+    for french in ("Charge simulée", "Surface de plancher", "Intensité énergétique", "Qualité de la simulation",
+                   "Pourquoi cette catégorie", "Grille tarifaire réglementée, prix selon l'heure de consommation. Eligible:",
+                   "Approvisionnement en gaz par défaut. Gas Supply Commodity Charge:",
+                   "Coût par groupe de frais (sur une année)", "Frais fixes (service, administration)",
+                   "HST (13,0 %)", "Ontario Electricity Rebate (OER) (15,7 %, remise)", "1.0295 sur l'énergie",
+                   f"{_french_number(gas['dollars_per_gj_with_tax'], 2, '$/GJ')} taxes comprises; "
+                   f"{_french_number(gas['dollars_per_gj_without_tax'], 2, '$/GJ')} avant taxes "
+                   f"({_french_number(gas['cents_per_m3_with_tax'], 1, '¢/m³')} taxes comprises)",
+                   "Chauffage électrique ou au gaz naturel (même bâtiment, même ville)",
+                   "Électricité et gaz aux 15 minutes (timestep.csv)"):
+        assert french in text, french
+    assert {"Catégorie tarifaire", "Approvisionnement", "Facteur de pertes", "Sources des tarifs",
+            "Identifiant de la simulation"} <= set(detail.locator(".arch-kv > tr > th").all_text_contents())
+    # Source evidence and pipeline text without a French version stay as stored, marked English (WCAG 3.1.2).
+    english = detail.locator('[lang="en"]').all_text_contents()
+    assert {"Toronto Hydro-Electric System Ltd. GS 50-999 kW", "HST", "timestep.csv", "EGD-6 (Enbridge Gas)"} <= set(english)
+    assert any("monthly average peak demand is equal to or greater than 50 kW" in item for item in english)
+    assert " ".join(detail.locator("svg.arch-chart").get_attribute("aria-label").split()) == (
+        "Coût mensuel, taxes et remises comprises : électricité et gaz naturel empilés")
+    assert detail.locator("text.arch-axis").all_text_contents() == FRENCH_MONTHS
+    assert " ".join(detail.locator("rect.arch-bar-gas title").first.text_content().split()).startswith("janv. : gaz ")
+    detail.locator("details summary").click()
+    assert detail.locator(".arch-months th").all_text_contents() == ["Mois", "Électricité", "Gaz naturel", "Total"]
+    assert detail.locator(".arch-months tbody td").first.text_content() == "janv."
+
+    page.locator('tr[data-run="office-electric"] .arch-open').click()
+    text = _text(detail)
+    for french in ("Prix du marché plus ajustement global de catégorie B (estimé). Not eligible",
+                   "¢/kWh selon le profil de charge propre à ce bâtiment",
+                   "Non appliquée : Ontario Electricity Rebate (OER)", "aucun"):
+        assert french in text, french
+    page.locator('tr[data-run="apartment"] .arch-open').click()
+    assert "17 logements. Priced as one bulk-metered building account" in _text(detail)
+    page.locator('tr[data-run="warehouse"] .arch-open').click()
+    text = _text(detail)
+    for french in ("Entrepôt, Calgary : chauffage au gaz naturel", "Tarif de dernier recours. ", "ENMAX Power D300",
+                   "Approvisionnement en gaz par défaut. Default Supply Gas Charge"):
+        assert french in text, french
+    page.locator('tr[data-run="hospital"] .arch-open').click()
+    text = _text(detail)
+    for french in ("Non calculable : le coût de l'une de ses sources d'énergie ne peut pas être établi (motifs ci-dessous).",
+                   "Aucun graphique mensuel : l'électricité de ce bâtiment n'est pas calculable."):
+        assert french in text, french
+    assert {"État", "Pourquoi"} <= set(detail.locator(".arch-kv > tr > th").all_text_contents())
+    assert "fits 0 of the classes" in detail.locator('li[lang="en"]').first.text_content()
+    notes = page.locator("#arch-notes")
+    assert notes.locator("h3").text_content() == "Comment le coût des bâtiments simulés est établi"
+    assert notes.locator("h4").text_content() == "Non pris en compte"
+    assert notes.locator("li").count() == notes.locator('li[lang="en"]').count() > 0  # no "_fr" lists yet
+    assert _missing_here(page) == []
+    assert errors == []
+
+
+def test_french_pseudo_language_leaves_no_text_outside_t(open_site, payload, arch):  # noqa: F811
+    """The test-only pseudo language wraps every t() text in ⟦ ⟧: whatever is left must be served data, numbers,
+    French month abbreviations (monthName) or source text marked lang="en"."""
+    page, errors = _open_french(open_site, payload, arch, pseudo=True)
+    data = sorted(set(_strings(arch)), key=len, reverse=True)
+    problems = []
+
+    def check(state):
+        for rest in page.evaluate(VIEW_TEXT):
+            for value in data:
+                rest = rest.replace(value, " ")
+            words = [word for word in re.findall(r"[^\W\d_]{2,}", rest)
+                     if word not in FRENCH_MONTHS and f"{word}." not in FRENCH_MONTHS]
+            if words:
+                problems.append(f"{state}: {' '.join(rest.split())[:100]!r} {words}")
+
+    check("table")
+    page.locator('button[data-sort="per_m2"]').click()
+    page.select_option("#arch-fuel", "NaturalGas")
+    page.select_option("#arch-tax", "without_tax")
+    check("sorted by $/m², gas heating, before tax")
+    page.select_option("#arch-fuel", "")
+    for run in ("office-gas", "office-electric", "apartment", "warehouse", "hospital"):
+        page.locator(f'tr[data-run="{run}"] .arch-open').click()
+        page.locator("#arch-detail details summary").click()
+        check(f"detail {run}")
+    assert not problems, "\n".join(problems)
+    assert errors == []
+
+
+def test_french_phone_cards_and_unavailable_notice(open_site, payload, arch):  # noqa: F811
+    page, errors = _open_french(open_site, payload, arch, width=390)
+    row = page.locator('tr[data-run="office-gas"]')
+    assert row.evaluate("r => getComputedStyle(r).display") == "block"
+    assert row.locator("td").evaluate_all("cells => cells.map(c => c.dataset.label)") == [
+        "Bâtiment simulé", "Chauffage", "Coût annuel", "Par m²", "Électricité (¢/kWh)", "Catégories tarifaires",
+        "Détails"]
+    row.locator(".arch-open").click()
+    expect(page.locator("#arch-detail")).to_be_visible()
+    for width in (390, 320):
+        page.set_viewport_size({"width": width, "height": 900})
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), width
+    assert errors == []
+
+    page, _, errors = open_site(payload, markets={ARCH: arch})
+    calls = []
+
+    def flaky(route):
+        calls.append(route.request.url)
+        if len(calls) == 1:
+            route.fulfill(status=503, body="Unavailable")
+        else:
+            route.fulfill(json=arch)
+    page.route(f"**/{ARCH}", flaky)
+    page.goto("http://utility.test/?lang=fr")
+    expect(page.locator(".compare-add")).to_have_count(2)
+    tab = page.locator('[data-view="archetypes"]')
+    tab.click()
+    notice = page.locator("#arch-notice")
+    expect(notice).to_be_visible()
+    assert _text(notice) == ("Les coûts des archétypes de bâtiments ne sont pas disponibles : le fichier est absent ou "
+                             "n'a pas pu être lu. Les autres vues ne sont pas touchées; ouvrez de nouveau cet onglet "
+                             "pour réessayer.")
+    tab.click()
+    expect(page.locator("#arch-content table")).to_be_visible()
+    expect(notice).to_be_hidden()
+    assert len(calls) == 2 and _missing_here(page) == [] and errors == []

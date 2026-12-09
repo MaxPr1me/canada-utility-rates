@@ -1,5 +1,5 @@
 ---
-description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History) and the site/data/ JSON it reads. Covers the seven views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare never totalling, the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, offline browser tests, and accessibility (WCAG 2.2 AA automated checks, colour tokens, focus, dialog and filter-list keyboard behaviour, the heatmap values table)."
+description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History), js/i18n.js and js/i18n/ (English/French interface) and the site/data/ JSON it reads. Covers the seven views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare never totalling, the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, the deployment settings and branding/contact slots, the bilingual interface (t()/tp() keys, French dictionaries, source text marked lang=en, dataText for pipeline texts, French glossary, completeness and pseudo-language tests), offline browser tests, and accessibility (WCAG 2.2 AA automated checks in both languages, colour tokens, focus, dialog and filter-list keyboard behaviour, the heatmap values table)."
 applyTo: "site/**"
 ---
 # Static website
@@ -23,6 +23,13 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
   applied by `applySiteConfig()`. The tracked copy names no repository (`null`); Deploy Site rewrites it
   in the build job for the repository it publishes. Without an `https` address the repository link stays
   hidden and the licence name stays plain text: never hard-code an owner's address in `site/`.
+- **Branding and contact slots (brief section 11, 2026-12-09):** `#site-brand` (header) and `#contact-link`
+  (footer) stay empty and hidden until the settings carry `organization` (`name` and `logo.alt` as `{ en, fr }`,
+  an https `url`, a `logo.src` that is https or an image path inside the site) or `contact` (an https or `mailto:`
+  `url`, an optional `{ en, fr }` label; "Contact us" otherwise). Deploy Site fills them from the optional
+  `CUC_*` repository variables (ci-data-history rules). A text missing in the page language shows the other one,
+  marked with its `lang`; a logo needs its own alternative text unless the organization's name is written beside
+  it. Never add government wordmarks or a contact address without the owner's approval of the asset.
 
 ## Provenance display
 
@@ -68,12 +75,12 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
   reference says "No value stored"; a zero stays zero. Nothing is totalled. The footer gives the page
   address and the copy date, labelled "the copy date, not a verification date"; an ended tariff is
   labelled ended, never current.
-- Labels and feedback follow `document.documentElement.lang` (English, or French for `fr`, with
-  French spacing before colons); identifiers, values, units, source text and dates stay as stored.
 - "Copied" (button text, `#copy-status` live region) appears only after `navigator.clipboard.writeText`
   resolves. If the API is missing (insecure contexts) or refuses, a dialog (`#copy-overlay`,
   `role="dialog"`, focus kept inside, Escape or Close returns focus to the control) shows the text
   selected for manual copying with a failure message. Copy never includes anything a visitor typed.
+- The copied labels follow the page language (English, or French on `?lang=fr` pages, with French spacing before
+  colons); identifiers, values, units, source text and dates stay as stored.
 
 ## Compare
 
@@ -107,7 +114,8 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
   excluded-market-charge notes.
 - Both model views label tax-inclusive totals as "with tax and rebates". The shared
   `rebateExplanation()` uses applied rebate lines and published medians to explain a lower total
-  beside the prices; never infer a rebate from a lower number alone or recalculate tax in the browser.
+  beside the prices (`rebateNote(level)` returns the same note as an element whose stored rebate names are marked
+  `lang="en"` on French pages); never infer a rebate from a lower number alone or recalculate tax in the browser.
 - Gas models show levels in each utility's native unit (`quantity` + `unit`: m³ or GJ, never
   converted). Every level with a `role` gets a Reference or Sensitivity tag (residential electricity
   too since 7D-2: 1,000 kWh is the reference level, decision 29); "Typical" remains only for an older
@@ -276,6 +284,61 @@ Owner decisions 44-57 (2026-11-23) and 80-84 (2026-11-24).
 - Every chart has a data table (it scrolls sideways on phones) and a CSV download (cells that could
   start a spreadsheet formula are escaped). The address (`#rate-history/...`) remembers the chart.
   Build with `createElement`/`createElementNS` and `textContent` only, and link only http(s) URLs.
+
+## Bilingual interface (English/French; brief section 11, 2026-12-09)
+
+- **Language:** `?lang=fr` shows French, anything else English (no stored preference). `site/js/i18n.js`
+  (`window.CUC_I18N`) sets `<html lang>` and loads first, then the dictionaries `site/js/i18n/fr-*.js`, then
+  `site/js/i18n-apply.js` (translates the static page), then the view scripts. Identifiers, hash routes
+  (`#rate-history/...`), data files, download columns and file names are the same in both languages.
+- **Language link:** `#lang-toggle` names the other language in that language (GCWeb pattern) and keeps the view and
+  chart. It stays `hidden` until every view is translated and the owner confirms its placement (navigation changes
+  need owner approval).
+- **Interface text:** the English text is its own key. Scripts call `t("Text with {name}", { name })` and
+  `tp("{n} month", "{n} months", count)` with double-quoted literal keys only (literals joined with `+` are fine), so
+  the tests can find every key; a label table wraps its values with `t()` where it is defined (the language is fixed
+  for the page). Translate whole sentences with placeholders, never by joining translated fragments. index.html marks
+  static text with `data-i18n` (its text is the key), `data-i18n-html` (maintainer-written markup only; the French
+  keeps its elements and ids) and `data-i18n-attr="aria-label placeholder"`.
+- **French entries:** one dictionary per area: `fr-shell.js` (index.html), `fr-rate-browser.js` (`app.js`),
+  `fr-rate-history.js`, `fr-models.js`, `fr-archetypes.js`, `fr-across-canada.js` (Across-Canada and spark gap).
+  Each is strict JSON inside `addFrench({...})`: the exact English key, the same placeholders. Type ordinary spaces:
+  `i18n.js` makes them non-breaking before `: ; ! ? » % $`, after `«`, inside numbers and after a number. The
+  translations are agent-drafted Canadian French (Translation Bureau style, "vous"), approved with automated
+  completeness checks and no separate review gate (brief section 11). A missing entry shows English and fails the
+  tests.
+- **Numbers and dates:** `numberFormat(options)` (a cached `Intl.NumberFormat` for `en-CA` or `fr-CA`: "1 234,56 $")
+  and `monthName`, `formatMonth`, `formatDay` ("Jan 5, 2026" / "5 janv. 2026", "1er janvier 2026"); no `"en-CA"`
+  literals or English month lists in the view scripts.
+- **Source evidence stays as published** in both languages: utility, tariff and charge names, stored values with
+  their units (`formatCharge`), eligibility and quoted wording, notes and ISO dates. On a French page it is marked
+  `lang="en"` (`markSource(element)`, or `sourceAttr` inside an escaped HTML string) so screen readers pronounce it in
+  English (WCAG 3.1.2). The project's own computed numbers and labels follow the page language.
+- **Pipeline texts:** a text that a pipeline file writes for the interface (a model's method, an exclusion reason, an
+  archetype's class reason) is read with `dataText(record, "key")`: the sibling `key_fr` when the pipeline wrote one,
+  otherwise the English text, marked as source. A list of texts (`method`, `reasons`, `not_applied`) has its French
+  in a `key_fr` list of the same length and order; a missing or empty item falls back to its English text. Stored
+  codes the views name themselves (building types, charge groups, sectors) are translated in the view's dictionary,
+  and a pipeline `label_fr` takes precedence. A model's `label_fr` keeps the English label's shape ("province fuel -
+  segment - structure"): the Rate History drop-downs split it at " - ".
+- **Downloads (Rate History CSV):** column names, file names, numbers (machine format, a dot for decimals), ISO dates,
+  stored codes and addresses are the same in both languages; descriptive text cells (chart and line names, status
+  words, notes) follow the page language.
+- **Glossary** (keep the terms consistent): utility = distributeur; tariff, rate = tarif; customer class = catégorie
+  de clients; rate structure = structure tarifaire (Uniforme, Par paliers, Selon l'heure, Avec frais de puissance);
+  charge = frais; component = composante; rider = avenant tarifaire; demand = puissance; time-of-use periods =
+  période de pointe, médiane, creuse; Regulated Price Plan = grille tarifaire réglementée (GTR); Rate of Last Resort
+  = tarif de dernier recours; Global Adjustment = ajustement global (AG), Class B = catégorie B; IESO = SIERE (AESO,
+  HOEP and the Ontario Price keep their names); representative model = modèle représentatif; usage level = niveau de
+  consommation; with tax and rebates = taxes et remises comprises, before tax and rebates = avant taxes et remises;
+  estimated = estimé; live = en direct; ended = terminé; spark gap = rapport de prix (« spark gap »); heat pump =
+  thermopompe; furnace = générateur d'air chaud; heating oil = mazout; simulated building = bâtiment simulé; NECB =
+  CNÉB; NRCan = RNCan.
+- **Tests:** `tests/test_site_i18n.py` checks the dictionaries (strict JSON, no conflicting entries, matching
+  placeholders and markup), that every key has a French entry and every entry is used, a French walk of every view
+  with no missing entry or page error, and a pseudo-language walk (every `t()` text wrapped in markers) of the
+  translated views (`PSEUDO_CHECKED_STATES`) that finds visible interface text bypassing `t()`.
+  `tests/test_site_accessibility.py` runs its WCAG checks in both languages.
 
 ## Tests
 

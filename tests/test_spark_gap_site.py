@@ -120,3 +120,81 @@ def test_phone_width_keeps_table_and_chart_usable(open_site, payload, spark):  #
     expect(page.locator(".spark-chart-row")).to_have_count(13)
     expect(page.locator('#spark-content tr[data-region="ON"]')).to_be_visible()
     assert errors == []
+
+
+# ── French pages (bilingual interface, brief section 11, 2026-12-09) ──
+# The file's own texts (results in words, notes, reasons, method and source wording) stay in English, marked
+# lang="en", until the pipeline writes their "<key>_fr" versions; regions, fuels and customers are named from their codes.
+
+def _open_spark_french(open_site, payload, spark, pseudo=False):  # noqa: F811
+    from tests.test_across_canada import french_page
+
+    page, _, errors = french_page(open_site, payload, pseudo=pseudo, markets={SPARK: spark})
+    page.locator('[data-view="across-canada"]').click()
+    expect(page.locator("#across-content table")).to_be_visible()
+    page.locator('[data-across-tab="spark"]').click()
+    expect(page.locator("#spark-content table")).to_be_visible()
+    return page, errors
+
+
+def test_french_spark_gap_customers_cost_bases_and_source_text(open_site, payload, spark):  # noqa: F811
+    page, errors = _open_spark_french(open_site, payload, spark)
+    expect(page.locator("#spark-chart-title")).to_have_text(
+        "Rapport de prix au prix moyen, taxes et remises comprises : Maison")
+    expect(page.locator("#spark-asof")).to_contain_text("mazout : octobre 2026")
+    expect(page.locator("#spark-content thead th")).to_have_text([
+        "Région et énergie", "Électricité", "Combustible de chauffage", "Rapport de prix",
+        "COP d'équilibre de la thermopompe", "COP réaliste de la thermopompe",
+        "Résultat (coût d'exploitation seulement)", "Notes"])
+    ns = page.locator('#spark-content tr[data-region="NS"]')
+    expect(ns.locator("th")).to_have_text("Nouvelle-ÉcosseMazout")
+    expect(ns).to_contain_text("Prix du mazout : octobre 2026.")
+    expect(ns.locator('.spark-verdict [lang="en"]').first).to_have_text(
+        "A heat pump costs less to run than a new oil furnace.")
+    ns.locator("summary").click()
+    expect(ns).to_contain_text("(Statistique Canada, prix payé;")
+    expect(page.locator('#spark-content tr[data-region="YT"]')).to_contain_text(
+        "Après les subventions automatiques, avant taxes : rapport de prix de")
+    expect(page.locator('.spark-chart-row[data-region="YT"]')).to_contain_text("Yukon (avant subventions)")
+    expect(page.locator('.spark-chart-row[data-region="NU"]')).to_contain_text("Non disponible")
+    page.select_option("#spark-customer", "commercial_medium")
+    expect(page.locator("#spark-content tbody tr")).to_have_count(8)
+    expect(page.locator("#spark-content thead")).not_to_contain_text("COP réaliste de la thermopompe")
+    expect(page.locator("#spark-explain")).to_contain_text("une chaudière à eau chaude (90 %)")
+    expect(page.locator("#spark-notes")).to_contain_text("crédits de taxe sur les intrants")
+    page.select_option("#spark-tax", "without_tax")
+    expect(page.locator("#spark-chart-title")).to_have_text(
+        "Rapport de prix au prix moyen, avant taxes et remises : Bâtiment de taille moyenne")
+    assert page.evaluate("window.CUC_I18N.missing()") == []
+    assert errors == []
+
+
+def test_pseudo_language_covers_every_spark_gap_customer_and_basis(open_site, payload, spark):  # noqa: F811
+    import json
+
+    from tests.test_across_canada import open_details, untranslated
+
+    page, errors = _open_spark_french(open_site, payload, spark, pseudo=True)
+    problems = {}
+    for customer in ("residential", "commercial_small", "commercial_medium"):
+        for basis in ("with_tax", "without_tax"):
+            page.select_option("#spark-customer", customer)
+            page.select_option("#spark-tax", basis)
+            open_details(page, "#across-spark")
+            found = untranslated(page, payload, spark)
+            if found:
+                problems[f"{customer}, {basis}"] = found
+    assert not problems, json.dumps(problems, indent=1, ensure_ascii=False)
+    assert errors == []
+
+
+def test_french_spark_gap_failure_notice(open_site, payload, spark):  # noqa: F811
+    from tests.test_across_canada import french_page
+
+    page, _, errors = french_page(open_site, payload, markets={SPARK: spark})
+    page.route(f"**/{SPARK}", lambda route: route.fulfill(status=503, body="Unavailable"))
+    page.locator('[data-view="across-canada"]').click()
+    page.locator('[data-across-tab="spark"]').click()
+    expect(page.locator("#spark-status")).to_contain_text("La comparaison du rapport de prix n'est pas disponible")
+    assert page.evaluate("window.CUC_I18N.missing()") == []
+    assert errors == []

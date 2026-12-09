@@ -302,7 +302,7 @@ def test_s2_estimated_energy_is_labelled_in_the_badge_caption_row_and_cost_basis
     assert 'case "market_energy_estimated"' in functions["stateText"]
     assert "with estimated market energy" in functions["stateText"]
     assert 'market_energy_estimated: "rm-badge rm-badge-caution"' in source
-    assert 'delivery_and_estimated_market_energy: "Delivery charges plus estimated market energy (not live)"' in source
+    assert 'delivery_and_estimated_market_energy: t("Delivery charges plus estimated market energy (not live)")' in source
     assert "Includes estimated market energy, not live" in functions["renderTable"]
     row = functions["levelRow"]
     assert "level.market_energy_estimate" in row and '"Estimated energy"' in row

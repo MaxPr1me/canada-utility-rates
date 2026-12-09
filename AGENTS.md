@@ -223,6 +223,8 @@ Power) are labelled.
 | File | What it does |
 |---|---|
 | `site/index.html` | The page and its views: **Rate Browser**, **Rate History**, **Market Pricing**, **Representative Models**, **Building Archetypes**, **Across-Canada** and **Compare** (two tariffs side by side, never a bill total). |
+| `site/js/i18n.js`, `site/js/i18n/` | The French version of the website (since December 9, 2026): adding `?lang=fr` to the address shows the interface in French. `i18n.js` picks the language and writes numbers and dates the French way ("1 234,56 $", "5 janv. 2026"); each `fr-*.js` file holds the French text of one part of the site, one entry per English sentence. Tariff and charge names, prices as stored and other official wording stay as published, marked as English for screen readers. A test fails when an English text has no French entry. |
+| `site/js/site-config.js` | Deployment settings that Deploy Site writes for the repository it publishes: the footer's repository and licence links and, once approved, the organization's name, link and logo at the top of the page and a contact link in the footer. The saved copy names none of them, so these places stay empty. |
 | `site/js/app.js` | The main logic: loads the data, shows the newest version of each tariff when it is live (estimates are never shown), and runs the filters, rate cards, detail windows and the Market Pricing page (Ontario or Alberta). A price with an end date shows its period, and an "Ended" tag once that date has passed. A tariff's detail window has a "History" button that opens it in Rate History, and each card and detail window has a "Copy" button that copies the whole tariff as plain text (English or French labels by page language; a manual-copy box if the browser refuses). |
 | `site/js/rate-history.js` | The Rate History page: the recent price changes, then bar charts of each stored price period (as wide as the period lasts), of the regulated and default prices, of quarterly market averages and of quarterly model costs, each with a table, a CSV download and a shareable link. It charts only live prices collected since September 29, 2026 (the market history goes back further), never estimates, never adds charges together and never extends a price that has ended. |
 | `site/js/models.js` | The Representative Models page: typical monthly costs without and with tax, the method, the contributing utilities and the example customer's assumptions; for the territories, the cost after automatic subsidies (before tax) and an "Interim rates" label; and, for the larger Ontario and Alberta businesses, an "Estimated energy" tag in the table and an always-visible note on their estimated market energy: the price used, its assumptions, the same-use-every-hour comparison (the historical market benchmark) and the simulated buildings behind it. |
@@ -241,7 +243,7 @@ international web accessibility standard. Every view can be used with a keyboard
 appears at the first Tab, the rate cards open with Enter, and Escape closes lists and windows. Screen readers
 hear the names and states of the controls. Colours have enough contrast, and nothing is shown by colour alone.
 The pages also fit a 320-pixel-wide phone screen. `tests/test_site_accessibility.py` checks these points on
-every view at each test run. A person has not yet reviewed the site with a screen reader or at high zoom, so never
+every view at each test run, in English and in French. A person has not yet reviewed the site with a screen reader or at high zoom, so never
 describe it as certified or fully compliant. The rules for changing the site are in the
 [website rules](.github/instructions/website.instructions.md#accessibility-wcag-22-level-aa-workstream-of-2026-12-09).
 
@@ -262,7 +264,7 @@ The comparison policy is in the
 | `.github/workflows/ontario-price-archive.yml` | **Ontario Price Archive** (06:00 UTC on the 1st and 15th): saves the original IESO reports, then the checked Ontario Price archive, the market history, the combined totals, the models, the spark gap and the archetype costs. |
 | `.github/workflows/market-benchmarks.yml` | **Market Benchmarks**: publishes the Alberta market history and refreshes the models, the spark gap and the archetype costs, without touching the database. |
 | `.github/workflows/model-monitoring.yml`, `scripts/model_monitoring_issue.js` | A shared follow-up check called by the existing data workflows and Source Health. It reports input/refresh problems and manages its own issue; it has no daily schedule and does not block valid publication. |
-| `.github/workflows/deploy.yml` | **Deploy Site**: publishes the website on push, by hand, and by itself after each successful Monthly Scrape, Ontario Price Archive or Market Benchmarks run. It first writes the footer's links for the repository it publishes into `site/js/site-config.js` (the saved copy names none). |
+| `.github/workflows/deploy.yml` | **Deploy Site**: publishes the website on push, by hand, and by itself after each successful Monthly Scrape, Ontario Price Archive or Market Benchmarks run. It first writes `site/js/site-config.js` (see above): the footer's links for the repository it publishes and, when the owner has set the optional repository variables `CUC_ORGANIZATION_NAME_EN` and `_FR`, `CUC_ORGANIZATION_URL`, `CUC_LOGO_URL`, `CUC_LOGO_ALT_EN` and `_FR`, `CUC_CONTACT_URL` and `CUC_CONTACT_LABEL_EN` and `_FR`, the organization and contact shown on the site. Until they are set nothing appears there. |
 | `.github/workflows/data-exports.yml`, `pipeline/export_packages.py` | **Data Exports** (owner decision, December 8, 2026): after each successful Monthly Scrape, Ontario Price Archive or Market Benchmarks run (or by hand), builds download packages for people and AI tools from the published site files (current and past live tariffs in JSONL and CSV, same-date corrections and a separate, labelled representative-model package) and publishes them as a GitHub release named `data-exports-<date>-<code>`. It never touches the database, never includes estimates, and publishes nothing when the data is unchanged or its files come from different runs. `python -m pipeline.export_packages --dry-run` builds one on your computer and keeps nothing. |
 | `scripts/check_db_history.py` | The Monthly Scrape's safety check: the database is not damaged, and nothing old was lost or changed. |
 | `scripts/coverage_gate.py`, `data/sources/coverage_ledger.json` | The coverage gate (see the glossary) and the audit ledger it reads: audit dates, exclusions, deferred and monitored items, manual-update decisions, and the "not updated in a year" exemptions and review notes for each utility. The ledger records decisions; it never changes a rate. |
@@ -343,7 +345,8 @@ This creates the JSON files that the website reads, including the representative
 shown on the Representative Models page.
 
 **6. Open the website:**
-Run `python -m http.server --directory site 8000`, then open http://localhost:8000.
+Run `python -m http.server --directory site 8000`, then open http://localhost:8000 (or
+http://localhost:8000/?lang=fr for the French version).
 The browser needs HTTP access to fetch the JSON files; double-clicking the HTML
 is not a reliable way to load them.
 
