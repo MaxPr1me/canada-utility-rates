@@ -27,7 +27,7 @@
             <button class="nav-tab" data-view="models" data-i18n>Representative Models</button>
             <button class="nav-tab" data-view="archetypes"><span data-i18n>Building Archetypes</span> <span class="arch-tab-badge" data-i18n>Simulated</span></button>
             <button class="nav-tab" data-view="across-canada" data-i18n>Across-Canada</button>
-            <button class="nav-tab" data-view="compare"><span data-i18n>Compare</span> <span id="compare-count">0/2</span></button>
+            <button class="nav-tab" data-view="compare"><span data-i18n>Compare</span> <span id="compare-count">0/4</span></button>
         </nav>
     </header>
 
@@ -427,9 +427,10 @@
                 <p data-i18n>Compare published components without combining unlike charges into a misleading total.</p>
             </section>
             <div id="comparison-empty" class="comparison-empty" data-i18n>
-                Choose “Compare” on two current tariff cards. You can replace either selection at any time.
+                Choose “Compare” on up to four current tariff cards; choosing it again removes that tariff. Their published charges appear side by side, grouped by type, never added up.
             </div>
-            <section id="comparison-container" aria-live="polite"></section>
+            <p id="comparison-status" class="comparison-status" role="status"></p>
+            <section id="comparison-container"></section>
         </div>
 
         <!-- Rate detail modal (shared, outside both views) -->

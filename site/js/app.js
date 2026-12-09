@@ -499,7 +499,13 @@
                 </div>
             `;
 
-            card.querySelector(".compare-add").addEventListener("click", (event) => {
+            // A toggle: its pressed state shows whether this tariff is in Compare; the name says which tariff it is.
+            const compareButton = card.querySelector(".compare-add");
+            compareButton.dataset.identity = tariffIdentity(rate);
+            compareButton.setAttribute("aria-label", t("Compare {tariff} ({utility})", tariffNames(rate)));
+            compareButton.setAttribute("aria-pressed",
+                String(comparison.some(item => tariffIdentity(item) === compareButton.dataset.identity)));
+            compareButton.addEventListener("click", (event) => {
                 event.stopPropagation();
                 addToComparison(rate);
             });
@@ -509,72 +515,186 @@
         });
     }
 
+    // ── Compare ───────────────────────────────────────────────
+
     function tariffIdentity(rate) {
         return [rate.utility_name, rate.tariff_code || rate.name || rate.tariff_name, rate.effective_date].join("|");
     }
 
-    function addToComparison(rate) {
-        if (!isLiveRate(rate)) return;
-        const existing = comparison.findIndex(item => tariffIdentity(item) === tariffIdentity(rate));
-        if (existing >= 0) comparison.splice(existing, 1);
-        else {
-            if (comparison.length === 2) comparison.shift();
-            comparison.push(rate);
-        }
-        document.getElementById("compare-count").textContent = `${comparison.length}/2`;
-        renderComparison();
-        switchView("compare");
+    // Expanded tariff comparison (owner's completion brief of 2026-12-08, section 9): up to four live tariffs side by
+    // side. It stays a comparison of published charges: nothing is added up, converted between units (m³ and GJ,
+    // per day and per month) or turned into a bill, and a charge type a tariff does not list is named as absent,
+    // never shown as a zero. Four columns still fit a desktop screen; phones scroll the table sideways.
+    const COMPARE_LIMIT = 4;
+    // The order of the charge-type rows; a stored type not listed here follows in alphabetical order.
+    const COMPARE_TYPE_ORDER = ["fixed", "energy", "commodity", "demand", "delivery", "distribution", "transmission",
+        "regulatory", "carbon", "rider", "adjustment", "rebate", "other"];
+
+    function tariffNames(rate) {
+        return { tariff: rate.name || rate.tariff_name || t("Unnamed Tariff"), utility: rate.utility_name || "" };
     }
 
-    function renderComparison() {
+    // The Compare tab's count and every card's toggle state follow the selection.
+    function syncComparisonState() {
+        document.getElementById("compare-count").textContent = `${comparison.length}/${COMPARE_LIMIT}`;
+        const chosen = new Set(comparison.map(tariffIdentity));
+        document.querySelectorAll(".compare-add").forEach(button =>
+            button.setAttribute("aria-pressed", String(chosen.has(button.dataset.identity))));
+    }
+
+    // Choosing Compare on a card adds its tariff, or removes it when it is already there. A fifth tariff replaces the
+    // oldest, and the status line says which one went. Focus moves to the view's heading, not a hidden card.
+    function addToComparison(rate) {
+        if (!isLiveRate(rate)) return;
+        const names = tariffNames(rate);
+        const existing = comparison.findIndex(item => tariffIdentity(item) === tariffIdentity(rate));
+        let status;
+        if (existing >= 0) {
+            comparison.splice(existing, 1);
+            status = t("{tariff} ({utility}) removed from Compare.", names);
+        } else {
+            const replaced = comparison.length === COMPARE_LIMIT ? tariffNames(comparison.shift()) : null;
+            comparison.push(rate);
+            status = replaced
+                ? t("Compare holds up to {max} tariffs: {old} ({oldUtility}) was replaced by {tariff} ({utility}).",
+                    { max: COMPARE_LIMIT, old: replaced.tariff, oldUtility: replaced.utility, ...names })
+                : t("{tariff} ({utility}) added to Compare ({n} of {max}).",
+                    { ...names, n: comparison.length, max: COMPARE_LIMIT });
+        }
+        syncComparisonState();
+        renderComparison(status);
+        switchView("compare");
+        focusViewHeading("compare");
+    }
+
+    // A stored demand or usage limit with our labels; the stored unit is source text.
+    function limitsHtml(min, max, unit) {
+        const has = value => value !== null && value !== undefined && value !== "";
+        const unitHtml = unit ? ` ${sourceHtml(unit)}` : "";
+        return [has(min) ? `${escapeHtml(t("minimum"))} ${escapeHtml(String(min))}${unitHtml}` : "",
+            has(max) ? `${escapeHtml(t("maximum"))} ${escapeHtml(String(max))}${unitHtml}` : ""].filter(Boolean).join(", ");
+    }
+
+    // One published charge: its name and value as stored, its qualifiers, and why a value is missing. A market-linked
+    // charge says "Variable"; any other charge without a value says so with its notes (for example a negotiated
+    // price); a published zero stays a zero.
+    function compareChargeHtml(c) {
+        const valueless = (c.charge_value === null || c.charge_value === undefined) && !c.market_reference;
+        const details = formatDetailsHtml(c);
+        const notes = valueless ? cleanNotes(c.notes) : "";
+        return `<li><span class="compare-charge-name">${c.component_name ? sourceHtml(c.component_name)
+            : escapeHtml(t("Unnamed charge"))}</span> <span class="compare-charge-value">${valueless
+            ? escapeHtml(t("No value stored")) : chargeHtml(c, true)}</span>${c.market_reference
+            ? ` <span class="market-ref-badge">${escapeHtml(t("Market-indexed"))}</span>` : ""}${endedBadge(c)}${details
+            ? `<small class="compare-charge-details">${details}</small>` : ""}${notes
+            ? `<small class="compare-charge-details">${sourceHtml(notes)}</small>` : ""}</li>`;
+    }
+
+    function renderComparison(status) {
         const container = document.getElementById("comparison-container");
-        const empty = document.getElementById("comparison-empty");
-        empty.classList.toggle("hidden", comparison.length > 0);
+        if (status !== undefined) document.getElementById("comparison-status").textContent = status;
+        document.getElementById("comparison-empty").classList.toggle("hidden", comparison.length > 0);
         if (!comparison.length) { container.innerHTML = ""; return; }
+        // [label, field, optional]: an optional row appears only when at least one compared tariff stores a value.
         const metadata = [
             [t("Utility"), "utility_name"], [t("Province"), "province"], [t("Fuel"), "utility_type"],
-            [t("Tariff"), "name"], [t("Tariff code"), "tariff_code"], [t("Customer class"), "customer_class"],
-            [t("Subclass"), "sub_class"], [t("Eligibility"), "eligibility"], [t("Effective date"), "effective_date"],
+            [t("Tariff"), "name"], [t("Tariff code"), "tariff_code", true], [t("Customer class"), "customer_class"],
+            [t("Subclass"), "sub_class", true], [t("Eligibility"), "eligibility", true],
+            [t("Stored demand limits"), "demand_limits", true], [t("Stored usage limits"), "usage_limits", true],
+            [t("Effective date"), "effective_date"], [t("End date"), "end_date", true],
             [t("Structure"), "rate_structure"], [t("Confidence"), "confidence"], [t("Source"), "source_url"],
+            [t("Notes"), "notes", true],
         ];
-        // Stored codes show their display names; stored wording (names, eligibility) is source text.
+        const fieldValue = (rate, key) => {
+            if (key === "demand_limits") return limitsHtml(rate.demand_min_kw, rate.demand_max_kw, "kW");
+            if (key === "usage_limits") return limitsHtml(rate.usage_min, rate.usage_max, rate.usage_unit);
+            if (key === "notes") return cleanNotes(rate.notes);
+            return rate[key] || "";
+        };
+        // Stored codes show their display names; stored wording (names, eligibility, notes) is source text. Notes can
+        // run to pages, so they open on request.
         const fieldHtml = (rate, key) => {
-            const value = rate[key];
-            if (!value) return "—";
+            const value = fieldValue(rate, key);
+            if (!value) return ["demand_limits", "usage_limits", "end_date"].includes(key) ? escapeHtml(t("None stored")) : "—";
+            if (key === "demand_limits" || key === "usage_limits") return value;
             if (key === "source_url") {
                 return `<a href="${escapeHtml(value)}" target="_blank" rel="noopener">${escapeHtml(t("Official source"))}</a>`;
+            }
+            if (key === "end_date") return `${escapeHtml(String(value).slice(0, 10))}${endedBadge(rate)}`;
+            if (key === "notes") {
+                return `<details class="compare-notes"><summary>${escapeHtml(t("Show notes"))}</summary><p>${sourceHtml(value)}</p></details>`;
             }
             const labels = { province: PROVINCE_NAMES, utility_type: FUEL_LABELS, customer_class: CLASS_LABELS,
                 rate_structure: STRUCTURE_LABELS, confidence: CONFIDENCE_NAMES }[key];
             if (labels) return escapeHtml(codeName(labels, value));
             return ["name", "sub_class", "eligibility"].includes(key) ? sourceHtml(value) : escapeHtml(value);
         };
-        const unitSets = comparison.map(rate => [...new Set((rate.components || []).map(c => c.charge_unit).filter(Boolean))].sort().join("|"));
-        const incompatible = comparison.length === 2 && (
-            comparison[0].utility_type !== comparison[1].utility_type ||
-            comparison[0].rate_structure !== comparison[1].rate_structure || unitSets[0] !== unitSets[1]
-        );
-        const componentKeys = [...new Set(comparison.flatMap(rate => (rate.components || []).map(c =>
-            [c.component_type, c.component_name, c.charge_unit || "variable"].join("|"))))];
+        const metadataRows = metadata
+            .filter(([, key, optional]) => !optional || comparison.some(rate => fieldValue(rate, key)))
+            .map(([label, key]) => `<tr><th scope="row">${escapeHtml(label)}</th>${comparison.map(rate =>
+                `<td>${fieldHtml(rate, key)}</td>`).join("")}</tr>`).join("");
+
+        // The boundaries of a tariff comparison, then what differs between these tariffs.
+        const notes = [
+            t("Each charge is shown as its tariff publishes it, in its own unit: nothing is converted, added up or "
+                + "turned into a bill."),
+            t("Prices are before sales taxes and bill rebates such as the Ontario Electricity Rebate; territorial "
+                + "subsidies are not applied."),
+            t("A tariff may cover delivery only or energy only (in Alberta, for example, the wires company and the "
+                + "energy seller publish separate tariffs), so a charge missing from one column may be billed under "
+                + "another tariff."),
+        ];
+        const differs = key => new Set(comparison.map(rate => rate[key] || "")).size > 1;
+        const cautions = [
+            differs("utility_type") ? t("These tariffs are for different fuels: electricity and natural gas charges "
+                + "are not comparable.") : "",
+            differs("customer_class") ? t("These tariffs serve different customer classes: check the eligibility and "
+                + "size limits of each.") : "",
+            differs("rate_structure") ? t("These tariffs have different rate structures: a price per unit can mean "
+                + "different things under each.") : "",
+            differs("province") ? t("These tariffs are in different provinces or territories, whose sales taxes and "
+                + "rebates differ.") : "",
+        ].filter(Boolean);
+
+        // One row per charge type. A row whose tariffs use different units says so: the values stay as published.
+        const typeOf = c => c.component_type || "other";
+        const rank = type => (COMPARE_TYPE_ORDER.includes(type) ? COMPARE_TYPE_ORDER.indexOf(type) : COMPARE_TYPE_ORDER.length);
+        const types = [...new Set(comparison.flatMap(rate => (rate.components || []).map(typeOf)))]
+            .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+        const chargeRows = types.map(type => {
+            const lists = comparison.map(rate => (rate.components || []).filter(c => typeOf(c) === type));
+            const unitSets = lists.filter(list => list.length)
+                .map(list => [...new Set(list.map(c => c.charge_unit || ""))].sort().join("|"));
+            const unitsDiffer = new Set(unitSets).size > 1;
+            return `<tr><th scope="row"><span class="compare-type">${escapeHtml(codeName(COMPONENT_TYPE_LABELS, type))}</span>`
+                + `${unitsDiffer ? ` <span class="compare-units-differ">${escapeHtml(t("Units differ: not converted"))}</span>` : ""}</th>`
+                + lists.map(list => `<td>${list.length ? `<ul class="compare-charges">${list.map(compareChargeHtml).join("")}</ul>`
+                    : `<span class="compare-none">${escapeHtml(t("None in this tariff"))}</span>`}</td>`).join("")
+                + "</tr>";
+        }).join("");
+
+        const headings = comparison.map(rate => `<th scope="col"><span class="compare-col-tariff">${rate.name
+            ? sourceHtml(rate.name) : escapeHtml(tariffNames(rate).tariff)}</span> <span class="compare-col-utility">${
+            escapeHtml(rate.utility_name || "")}</span></th>`).join("");
         container.innerHTML = `
-            ${incompatible ? `<p class="comparison-warning" role="status">${escapeHtml(t("These tariffs use different fuels, units, or structures. Components are shown separately and are not totalled."))}</p>` : ''}
-            <div class="comparison-actions">${comparison.map((rate, index) => `<button class="btn-secondary compare-remove" data-index="${index}">${escapeHtml(t("Remove {utility}", { utility: rate.utility_name }))}</button>`).join("")}</div>
+            <ul class="comparison-notes">${notes.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</ul>
+            ${cautions.length ? `<ul class="comparison-warning">${cautions.map(text => `<li>${escapeHtml(text)}</li>`).join("")}</ul>` : ""}
+            <div class="comparison-actions">${comparison.map((rate, index) => `<button type="button" class="btn-secondary compare-remove" data-index="${index}">${escapeHtml(t("Remove {tariff} ({utility})", tariffNames(rate)))}</button>`).join("")}</div>
             <div class="comparison-scroll"><table class="comparison-table">
-            <thead><tr><th>${escapeHtml(t("Field / component"))}</th>${comparison.map(rate => `<th>${escapeHtml(rate.utility_name)}</th>`).join("")}</tr></thead><tbody>
-            ${metadata.map(([label, key]) => `<tr><th scope="row">${escapeHtml(label)}</th>${comparison.map(rate => `<td>${fieldHtml(rate, key)}</td>`).join("")}</tr>`).join("")}
-            <tr class="comparison-section"><th colspan="${comparison.length + 1}">${escapeHtml(t("Published components (no calculated total)"))}</th></tr>
-            ${componentKeys.map(key => {
-                const [type, name, unit] = key.split("|");
-                const unitText = unit === "variable" ? t("variable") : unit;
-                return `<tr><th scope="row"><span class="component-type">${escapeHtml(codeName(COMPONENT_TYPE_LABELS, type))}</span>${sourceHtml(name)} <small>${unit === "variable" ? escapeHtml(unitText) : sourceHtml(unitText)}</small></th>${comparison.map(rate => {
-                    const c = (rate.components || []).find(item => [item.component_type, item.component_name, item.charge_unit || "variable"].join("|") === key);
-                    return `<td>${c ? `${chargeHtml(c)}${c.market_reference ? ` <span class="market-ref-badge">${escapeHtml(t("Market-indexed"))}</span>` : ''}${endedBadge(c)}<br><small>${formatDetailsHtml(c)}</small>` : "—"}</td>`;
-                }).join("")}</tr>`;
-            }).join("")}</tbody></table></div>`;
+            <caption class="sr-only">${escapeHtml(t("Published charges of the selected tariffs, side by side"))}</caption>
+            <thead><tr><th scope="col">${escapeHtml(t("Field / charge type"))}</th>${headings}</tr></thead><tbody>
+            ${metadataRows}
+            <tr class="comparison-section"><th colspan="${comparison.length + 1}">${escapeHtml(t("Published charges, grouped by type (no total is calculated)"))}</th></tr>
+            ${chargeRows}</tbody></table></div>`;
         container.querySelectorAll(".compare-remove").forEach(button => button.addEventListener("click", () => {
-            comparison.splice(Number(button.dataset.index), 1);
-            document.getElementById("compare-count").textContent = `${comparison.length}/2`;
-            renderComparison();
+            const index = Number(button.dataset.index);
+            const [removed] = comparison.splice(index, 1);
+            syncComparisonState();
+            renderComparison(t("{tariff} ({utility}) removed from Compare.", tariffNames(removed)));
+            // Focus stays in the list of Remove buttons, or returns to the heading once Compare is empty.
+            const remaining = container.querySelectorAll(".compare-remove");
+            if (remaining.length) remaining[Math.min(index, remaining.length - 1)].focus();
+            else focusViewHeading("compare");
         }));
     }
 

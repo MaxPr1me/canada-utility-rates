@@ -17,7 +17,7 @@ development resource monitor).
 | January 1 readiness | Alberta default-rate scrapers select the term covering the run date; Yukon stays live after its relief ends March 31, 2027; a next Ontario tariff edition can be configured before its date and previewed with `python -m scrapers.utilities.ontario_ldc --utility NAME --as-of DATE` (all December 8). December 9: Canadian Niagara Power (EB-2026-0029, Schedule A pages only) and Rideau St. Lawrence (EB-2026-0069, its rate year moves from May 1 to January 1) are configured for January 1; a demand class a new edition no longer prints is ended the day before (CNPI's GS 50-4,999 kW) | Add the other 20 January rate orders as the OEB issues them (none final on December 9; last year most came on December 11, and CNPI's, Alectra's and Hydro One's final orders on December 22-23); the January runs (calendar below) |
 | Live-only rate views and Copy | Done and published December 8 | None |
 | Download packages (JSONL and CSV) | Published: the Data Exports workflow released the first package, `data-exports-2026-12-09-05a6fb2bf04d`, after the December 9 Ontario Price Archive run | The site link waits for the navigation decision |
-| Broader comparisons | Not built | Owner decisions: navigation placement, gas unit conversions, time-of-use, tier and demand charts |
+| Broader comparisons | Expanded tariff Compare built December 9: up to four tariffs side by side, charges grouped by type at their published precision, absent charge types and differing units labelled (nothing converted or totalled), tax, rebate, subsidy and delivery-only boundaries explained, in English and French. Broader representative-model panels: not built | Owner decisions 3 (where the model panels go) and 4 (gas unit conversions; time-of-use, tier and demand charts) |
 | Large users (5,000 kW and above) | Research done: scenario and method proposal (decisions D1-D10). The models stay delivery-only with market energy pending | Owner approval of scenarios and method, then implementation as a new method version |
 | Cost calculator | Not built; an input-format proposal for interval files is ready (17 decisions) | Owner approval of the input formats, the scenario-year rules and the navigation placement |
 | French/English interface and accessibility | Accessibility: every view passes automated WCAG 2.2 AA checks at 1280 and 320 px, in English and in French (`tests/test_site_accessibility.py`, December 9). French interface built December 9: `?lang=fr` translates every view (agent-drafted Canadian French in `site/js/i18n/`), with French numbers and dates, official source text kept as published and marked English, a completeness test and a pseudo-language scan of every view (`tests/test_site_i18n.py`); the texts the pipeline writes (model methods, reasons and notes, spark gap, archetype and market explanations, Rate History lists) carry French `<key>_fr` versions, published as each file is next rebuilt; branding and contact slots stay empty until configured; French quick start in `docs/fr/` | Next: the language link (ready, hidden) once the owner confirms its placement (decision 10); French handover documentation with the approved handover. Manual accessibility review (screen reader, zoom, text spacing) |
@@ -31,7 +31,8 @@ development resource monitor).
 2. Énergir supply cross-check (owner rule of November 20): keep withholding a month's supply price
    (and with it the Québec gas models and the Rate History line) until Énergir's price-history
    workbooks list it, or accept the supply page and the tariff when they agree.
-3. Navigation: where the site links the downloads, the calculator and the comparison panels.
+3. Navigation: where the site links the downloads, the calculator and the broader model comparison panels
+   (the expanded tariff Compare stays in its own view).
 4. Comparisons: gas unit conversions (m³ and GJ), and time-of-use, tier and demand charts.
 5. Large users (D1-D10): which tariffs count as building service, reference and sensitivity demand,
    energy per kW, the Ontario Global Adjustment basis, the market-energy method, voltage, ratchets,
@@ -1227,9 +1228,10 @@ live records also need crosswalk rules: after export,
     (done for residential electricity; it never uses estimated or illustrative values) are done. The cost
     comparison of simulated building archetypes (owner decisions of November 24 and 26) is done too,
     built November 26 ahead of the coverage claim (below). The live-only rate views with Copy
-    buttons and the download packages followed on December 8 (owner decisions of December 8); the
-    comparison panels, the cost calculator (no hosted API), the French/English interface and the
-    Canmet handover are in [Where things stand](#where-things-stand).
+    buttons and the download packages followed on December 8 (owner decisions of December 8), and the
+    expanded tariff Compare on December 9; the broader model comparison panels, the cost calculator (no
+    hosted API), the French/English interface and the Canmet handover are in
+    [Where things stand](#where-things-stand).
 
     **Spark gap comparison: done November 26 (method SG-1, owner decisions 118 and 124-165).** The
     Across-Canada tab has two sub-tabs: "Residential electricity" (unchanged) and "Spark gap". For

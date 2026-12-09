@@ -1,5 +1,5 @@
 ---
-description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History), js/i18n.js and js/i18n/ (English/French interface) and the site/data/ JSON it reads. Covers the seven views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare never totalling, the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, the deployment settings and branding/contact slots, the bilingual interface (t()/tp() keys, French dictionaries, source text marked lang=en, dataText for pipeline texts, French glossary, completeness and pseudo-language tests), offline browser tests, and accessibility (WCAG 2.2 AA automated checks in both languages, colour tokens, focus, dialog and filter-list keyboard behaviour, the heatmap values table)."
+description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History), js/i18n.js and js/i18n/ (English/French interface) and the site/data/ JSON it reads. Covers the seven views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare (up to four tariffs grouped by charge type, never totalled or converted), the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, the deployment settings and branding/contact slots, the bilingual interface (t()/tp() keys, French dictionaries, source text marked lang=en, dataText for pipeline texts, French glossary, completeness and pseudo-language tests), offline browser tests, and accessibility (WCAG 2.2 AA automated checks in both languages, colour tokens, focus, dialog and filter-list keyboard behaviour, the heatmap values table)."
 applyTo: "site/**"
 ---
 # Static website
@@ -15,7 +15,7 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
 - Seven views: **Rate Browser** (filters, cards, details), **Rate History** (how stored prices changed),
   **Market Pricing**, **Representative Models**, **Building Archetypes** (simulated building costs),
   **Across-Canada** (residential comparison and, in its second sub-tab, the spark gap) and **Compare**
-  (two tariffs). Across-Canada and Compare stay separate.
+  (up to four tariffs). Across-Canada and Compare stay separate.
 - Test over HTTP (`python -m http.server --directory site 8000`); opening the HTML file directly does
   not reliably load the JSON.
 - **Deployment settings (fork portability, 2026-12-08):** the footer's "View on GitHub" and licence
@@ -84,10 +84,29 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
 
 ## Compare
 
-- The no-build comparison state is an in-memory two-item array in `site/js/app.js`. It aligns exact
-  type/name/unit keys and never totals them or calculates a bill.
-- Manual check: serve the site, add two cards, open Compare, remove or replace either one, and check
-  the sideways-scrolling table on a phone-sized screen.
+Expanded individual-tariff comparison (owner's completion brief of 2026-12-08, section 9; built 2026-12-09). It
+stays a comparison of published charges: never a total, a bill, a ranking or a conversion between units.
+
+- The no-build state is an in-memory array of up to `COMPARE_LIMIT` (four) live tariffs in `site/js/app.js`.
+  Choosing Compare on a card adds the tariff or, when already chosen, removes it; a fifth replaces the oldest. The
+  status line (`#comparison-status`, `role="status"`) names what was added, replaced or removed; the table itself is
+  not a live region. Card buttons carry `aria-pressed` (a check mark shows it, not colour alone) and the name
+  "Compare {tariff} ({utility})". Focus moves to the view's heading after a card button, and stays among the Remove
+  buttons after a removal (the heading once Compare is empty). `#view-compare .hidden` hides the empty-state hint.
+- Columns are headed by tariff and utility. Optional fields (code, subclass, eligibility, stored demand and usage
+  limits, end date, notes) get a row only when a compared tariff stores them; long notes open on request.
+- Charges are grouped by stored `component_type`, one row per type in `COMPARE_TYPE_ORDER` (unknown types follow
+  alphabetically). Each cell lists that tariff's charges as published: name (source text), the value at published
+  precision (`formatCharge(c, true)`), qualifiers, "Market-indexed" and "Ended" tags, and "No value stored" plus the
+  charge's notes when it has no value and no market reference. A published zero stays a zero. A type the tariff
+  does not list says "None in this tariff". A row whose tariffs use different units is tagged "Units differ: not
+  converted"; nothing is converted (gas m³/GJ conversions wait for owner decision 4).
+- Three boundary notes always show (as published, no conversion or total; before sales taxes, bill rebates and
+  territorial subsidies; a tariff may cover delivery only or energy only), plus a caution for each difference in
+  fuel, customer class, rate structure or province.
+- Tests: `tests/test_rate_browser_site.py` (four tariffs by type, replacement, focus, card state, French, 320 px).
+  Manual check: serve the site, add four cards, open Compare, remove or replace one, and check the sideways-scrolling
+  table on a phone-sized screen.
 
 ## Market Pricing
 

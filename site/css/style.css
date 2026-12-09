@@ -1157,13 +1157,35 @@ footer a:hover {
 .copy-message { margin-bottom: .75rem; font-size: .9rem; }
 .copy-modal textarea { display: block; width: 100%; min-height: 14rem; margin-bottom: .75rem; padding: .5rem; font: .8rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border: 1px solid var(--color-border); border-radius: var(--radius); resize: vertical; }
 .comparison-empty { padding: 2rem; text-align: center; background: #fff; border-radius: 8px; }
+#view-compare .hidden { display: none; }
 .comparison-warning { padding: 1rem; border-left: 4px solid #b45309; background: #fffbeb; color: #78350f; }
+ul.comparison-warning { padding-left: 2.25rem; margin: 0 0 1rem; }
+.comparison-warning li + li, .comparison-notes li + li { margin-top: .25rem; }
+.comparison-notes { margin: 1rem 0; padding-left: 1.25rem; font-size: .9rem; color: var(--color-text-secondary); }
+.comparison-status { margin: .75rem 0 0; font-size: .9rem; color: var(--color-text-secondary); }
+.comparison-status:empty { display: none; }
 .comparison-actions { display: flex; gap: .75rem; margin: 1rem 0; flex-wrap: wrap; }
+/* Tariff names can be long: a Remove button wraps instead of widening a phone screen (WCAG 1.4.10). */
+.comparison-actions .compare-remove { white-space: normal; text-align: left; align-self: auto; }
 .comparison-scroll { overflow-x: auto; }
 .comparison-table { width: 100%; min-width: 620px; border-collapse: collapse; background: #fff; }
 .comparison-table th, .comparison-table td { text-align: left; vertical-align: top; padding: .75rem; border: 1px solid #dbe3ea; }
+.comparison-table td, .comparison-table thead th { min-width: 11rem; }
 .comparison-table thead th, .comparison-section th { background: #edf4f7; }
-.component-type { display: block; text-transform: uppercase; font-size: .7rem; color: #52606d; }
+.compare-col-tariff { display: block; }
+.compare-col-utility { display: block; font-weight: normal; font-size: .85rem; color: #52606d; }
+.compare-type { display: block; text-transform: capitalize; }
+.compare-units-differ { display: block; margin-top: .25rem; font-size: .75rem; font-weight: normal; color: #78350f; }
+.compare-charges { list-style: none; margin: 0; padding: 0; }
+.compare-charges li + li { margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed #dbe3ea; }
+.compare-charge-name { display: block; font-weight: 600; }
+.compare-charge-details { display: block; color: #52606d; }
+.compare-none { color: #52606d; font-style: italic; }
+.compare-notes summary { cursor: pointer; color: var(--color-primary); }
+.compare-notes p { margin-top: .5rem; font-size: .85rem; }
+/* A card already in Compare: the pressed state is announced (aria-pressed) and shown by a check mark, not colour alone. */
+.compare-add[aria-pressed="true"] { border-color: var(--color-primary); background: #e7f1ff; color: #0a3d8f; }
+.compare-add[aria-pressed="true"]::before { content: "\2713\00a0"; }
 @media (max-width: 640px) {
   .comparison-table { font-size: .86rem; }
   .comparison-table th, .comparison-table td { padding: .55rem; }

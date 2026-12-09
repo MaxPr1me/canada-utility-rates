@@ -110,7 +110,7 @@ window.CUC_I18N.addFrench({
 "Cost basis": "Base de coût",
 "Side-by-Side Tariff Comparison": "Comparaison de tarifs côte à côte",
 "Compare published components without combining unlike charges into a misleading total.": "Comparez les composantes publiées sans additionner des frais différents en un total trompeur.",
-"Choose “Compare” on two current tariff cards. You can replace either selection at any time.": "Choisissez « Comparer » sur deux fiches de tarifs en vigueur. Vous pouvez remplacer l'une ou l'autre sélection à tout moment.",
+"Choose “Compare” on up to four current tariff cards; choosing it again removes that tariff. Their published charges appear side by side, grouped by type, never added up.": "Choisissez « Comparer » sur un maximum de quatre fiches de tarifs en vigueur; un second choix retire ce tarif. Leurs frais publiés sont présentés côte à côte, regroupés par type, sans jamais être additionnés.",
 "Close details": "Fermer les détails",
 "Data sourced from official utility and regulator websites.": "Données tirées des sites Web officiels des distributeurs et des organismes de réglementation.",
 "View on GitHub": "Voir sur GitHub",

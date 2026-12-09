@@ -8,6 +8,7 @@ replaced by a stub (the test origin is not a secure context, so browsers offer n
 from __future__ import annotations
 
 import mimetypes
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -152,13 +153,13 @@ def browser():
         browser.close()
 
 
-def _route(request):
+def _route(request, rates=None):
     url = urlparse(request.request.url)
     path = url.path.lstrip("/")
     if url.hostname != "utility.test":
         request.fulfill(content_type="application/javascript", body="")
     elif path == "data/rates.json":
-        request.fulfill(json=RATES)
+        request.fulfill(json=RATES if rates is None else rates)
     elif path == "data/summary.json":
         request.fulfill(json=SUMMARY)
     elif path.startswith("data/"):
@@ -175,11 +176,11 @@ def _route(request):
 def open_site(browser):
     contexts = []
 
-    def open_page(width=1280, clipboard=None, site_config=None, query=""):
+    def open_page(width=1280, clipboard=None, site_config=None, query="", rates=None, cards=2):
         context = browser.new_context(viewport={"width": width, "height": 900}, timezone_id="America/Toronto")
         contexts.append(context)
         context.clock.set_fixed_time(NOW)
-        context.route("**/*", _route)
+        context.route("**/*", lambda request: _route(request, rates))
         if site_config is not None:  # what Deploy Site writes for the repository it publishes
             context.route("**/js/site-config.js",
                           lambda request: request.fulfill(content_type="application/javascript", body=site_config))
@@ -190,7 +191,7 @@ def open_site(browser):
         page.on("console", lambda message: errors.append(message.text) if message.type == "error" else None)
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto("http://utility.test/" + query)
-        expect(page.locator(".rate-card")).to_have_count(2)
+        expect(page.locator(".rate-card")).to_have_count(cards)
         return page, errors
 
     yield open_page
@@ -229,7 +230,8 @@ def test_estimates_never_appear_in_cards_filters_counts_or_compare(open_site):
 
     card(page, "Small General Service").locator(".compare-add").click()
     expect(page.locator("#view-compare")).to_be_visible()
-    expect(page.locator(".comparison-table thead th")).to_have_text(["Field / component", "Alpha Hydro"])
+    expect(page.locator(".comparison-table thead th")).to_have_text(["Field / charge type",
+                                                                     "Small General Service Alpha Hydro"])
     assert not errors
 
 
@@ -393,4 +395,178 @@ def test_branding_and_contact_slots_stay_empty_until_configured(open_site):
     expect(page.locator("#site-brand")).to_have_text("Agency")
     expect(page.locator("#site-brand a, #site-brand img")).to_have_count(0)
     expect(page.locator("#contact-link")).to_be_hidden()
+    assert not errors
+
+
+# Expanded Compare (owner's completion brief of 2026-12-08, section 9): up to four live tariffs, charges grouped by
+# type, absent types named, differing units flagged and never converted, boundaries explained, and nothing totalled.
+GAMMA_AB = record(11, "Gamma Wires", "Price Schedule D11", "AB", "electricity", "2026-10-01", [
+    component("fixed", "Distribution Customer Charge", 1.4125, "$/day"),
+    component("distribution", "Distribution Energy Charge", 0.0903, "$/kWh"),
+    component("transmission", "Transmission Energy Charge", 0.0479, "$/kWh"),
+    component("rider", "Rider G - Temporary Adjustment", -0.00212, "$/kWh"),
+], customer_class="residential", notes="Provenance: live_parsed. Delivery charges only: energy is bought separately.")
+DELTA_QC = record(12, "Delta Hydro", "Rate D", "QC", "electricity", "2026-04-01", [
+    component("fixed", "System Access Charge", 0.46, "$/day"),
+    component("energy", "First 40 kWh per day", 0.0738, "$/kWh", tier_number=1, tier_threshold=40, tier_unit="kWh/day"),
+    component("energy", "Remaining Energy", 0.1102, "$/kWh", tier_number=2),
+], customer_class="residential", rate_structure="tiered")
+EPSILON_ON = record(13, "Epsilon Hydro", "Residential Time-of-Use", "ON", "electricity", "2026-05-01", [
+    component("fixed", "Service Charge", 41.12, "$/month"),
+], customer_class="residential", rate_structure="tou")
+COMPARE_RATES = [ALPHA, BETA, GAMMA_AB, DELTA_QC, EPSILON_ON]
+
+
+def exact_card(page, name):
+    return page.locator(".rate-card").filter(
+        has=page.locator(".card-title", has_text=re.compile(f"^{re.escape(name)}$")))
+
+
+def compare(page, name):
+    page.locator('[data-view="rates"]').click()
+    exact_card(page, name).locator(".compare-add").click()
+
+
+def charge_row(page, ctype):
+    return page.locator(".comparison-table tbody tr").filter(
+        has=page.locator(".compare-type", has_text=re.compile(f"^{ctype}$")))
+
+
+def field_row(page, label):
+    return page.locator(".comparison-table tbody tr").filter(
+        has=page.locator("th[scope=row]", has_text=re.compile(f"^{re.escape(label)}$")))
+
+
+def test_compare_groups_up_to_four_tariffs_by_charge_type_without_totals(open_site):
+    page, errors = open_site(rates=COMPARE_RATES, cards=5)
+    for name in ("Small General Service", "Residential Service", "Price Schedule D11", "Rate D"):
+        compare(page, name)
+    expect(page.locator("#compare-count")).to_have_text("4/4")
+    expect(page.locator("#comparison-empty")).to_be_hidden()
+    expect(page.locator("#comparison-status")).to_have_text("Rate D (Delta Hydro) added to Compare (4 of 4).")
+    expect(page.locator("#view-compare h2")).to_be_focused()
+    expect(page.locator(".comparison-table thead th")).to_have_text([
+        "Field / charge type", "Small General Service Alpha Hydro", "Residential Service Beta Gas",
+        "Price Schedule D11 Gamma Wires", "Rate D Delta Hydro"])
+
+    # The boundaries of a component comparison, then what differs between these four tariffs.
+    expect(page.locator(".comparison-notes li")).to_have_count(3)
+    expect(page.locator(".comparison-notes")).to_contain_text("nothing is converted, added up or turned into a bill")
+    expect(page.locator(".comparison-notes")).to_contain_text("before sales taxes and bill rebates")
+    expect(page.locator(".comparison-notes")).to_contain_text("delivery only or energy only")
+    expect(page.locator(".comparison-warning li")).to_have_text([
+        "These tariffs are for different fuels: electricity and natural gas charges are not comparable.",
+        "These tariffs serve different customer classes: check the eligibility and size limits of each.",
+        "These tariffs have different rate structures: a price per unit can mean different things under each.",
+        "These tariffs are in different provinces or territories, whose sales taxes and rebates differ."])
+
+    # Optional rows appear when a tariff stores the field; an empty usage-limit row is left out.
+    expect(field_row(page, "Stored usage limits")).to_have_count(0)
+    expect(field_row(page, "Stored demand limits").locator("td")).to_have_text(
+        ["maximum 50 kW", "None stored", "None stored", "None stored"])
+    expect(field_row(page, "End date").locator("td")).to_have_text(
+        ["None stored", "2026-11-30 Ended", "None stored", "None stored"])
+    notes = field_row(page, "Notes").locator("td")
+    expect(notes.nth(1)).to_have_text("\u2014")
+    notes.nth(2).locator("summary").click()
+    expect(notes.nth(2).locator("p")).to_have_text("Delivery charges only: energy is bought separately.")
+
+    # One row per charge type in a fixed order; each tariff's charges keep their own names, values and units.
+    expect(page.locator(".compare-type")).to_have_text(
+        ["fixed", "energy", "commodity", "demand", "distribution", "transmission", "rider", "adjustment", "rebate"])
+    fixed = charge_row(page, "fixed")
+    expect(fixed.locator(".compare-units-differ")).to_have_text("Units differ: not converted")
+    expect(fixed.locator(".compare-charge-value")).to_have_text(
+        ["$30.50/month", "$14.00/month", "$1.4125/day", "$0.46/day"])
+    expect(charge_row(page, "energy").locator(".compare-units-differ")).to_have_count(0)
+    expect(charge_row(page, "transmission").locator(".compare-units-differ")).to_have_count(1)
+    commodity = charge_row(page, "commodity").locator("td")
+    expect(commodity.locator(".compare-none")).to_have_count(3)
+    expect(commodity.nth(1).locator(".compare-charge-value")).to_have_text("$0.1523/m\u00b3")
+    expect(commodity.nth(1)).to_contain_text("Nov 1, 2026 - Jan 31, 2027")
+    energy = charge_row(page, "energy").locator("td")
+    expect(energy.nth(0).locator(".compare-charge-name")).to_have_text(
+        ["On-Peak Energy", "Tier 1 Energy", "Market Energy", "November Supply"])
+    market = energy.nth(0).locator("li").nth(2)
+    expect(market.locator(".compare-charge-value")).to_have_text("Variable")
+    expect(market.locator(".market-ref-badge")).to_have_text("Market-indexed")
+    expect(energy.nth(0).locator("li").nth(3).locator(".ended-badge")).to_have_text("Ended")
+    expect(energy.nth(3).locator(".compare-charge-value")).to_have_text(["$0.0738/kWh", "$0.1102/kWh"])
+    expect(energy.nth(1)).to_have_text("None in this tariff")
+    # A published zero stays a zero; a charge without a value says so with its notes, never as zero.
+    expect(charge_row(page, "transmission").locator("td").nth(0).locator(".compare-charge-value")).to_have_text(
+        "$0.00/kW")
+    negotiated = charge_row(page, "adjustment").locator("td").nth(0)
+    expect(negotiated.locator(".compare-charge-value")).to_have_text("No value stored")
+    expect(negotiated).to_contain_text("Conditional: negotiated per contract.")
+    expect(page.locator(".comparison-section")).to_have_text(
+        "Published charges, grouped by type (no total is calculated)")
+    assert "total" not in page.locator(".comparison-table tbody").inner_text().lower().replace(
+        "no total is calculated", "")
+    assert not errors
+
+
+def test_compare_replaces_the_oldest_tariff_and_keeps_focus_and_card_state(open_site):
+    page, errors = open_site(rates=COMPARE_RATES, cards=5)
+    button = exact_card(page, "Small General Service").locator(".compare-add")
+    expect(button).to_have_attribute("aria-label", "Compare Small General Service (Alpha Hydro)")
+    expect(button).to_have_attribute("aria-pressed", "false")
+    for name in ("Small General Service", "Residential Service", "Price Schedule D11", "Rate D"):
+        compare(page, name)
+
+    # A Remove button leaves focus in the list of Remove buttons and drops what no longer differs.
+    removes = page.locator(".compare-remove")
+    expect(removes).to_have_text(["Remove Small General Service (Alpha Hydro)", "Remove Residential Service (Beta Gas)",
+                                  "Remove Price Schedule D11 (Gamma Wires)", "Remove Rate D (Delta Hydro)"])
+    removes.nth(1).click()
+    expect(page.locator("#comparison-status")).to_have_text("Residential Service (Beta Gas) removed from Compare.")
+    expect(page.locator("#compare-count")).to_have_text("3/4")
+    expect(removes.nth(1)).to_be_focused()
+    expect(removes.nth(1)).to_have_text("Remove Price Schedule D11 (Gamma Wires)")
+    expect(page.locator(".comparison-warning")).not_to_contain_text("different fuels")
+    expect(charge_row(page, "commodity")).to_have_count(0)
+
+    # A fifth tariff replaces the oldest one, and the status line says which.
+    compare(page, "Residential Time-of-Use")
+    compare(page, "Residential Service")
+    expect(page.locator("#compare-count")).to_have_text("4/4")
+    expect(page.locator("#comparison-status")).to_have_text(
+        "Compare holds up to 4 tariffs: Small General Service (Alpha Hydro) was replaced by Residential Service "
+        "(Beta Gas).")
+    expect(page.locator(".comparison-table thead th")).to_have_text([
+        "Field / charge type", "Price Schedule D11 Gamma Wires", "Rate D Delta Hydro",
+        "Residential Time-of-Use Epsilon Hydro", "Residential Service Beta Gas"])
+    page.locator('[data-view="rates"]').click()
+    expect(button).to_have_attribute("aria-pressed", "false")
+    expect(exact_card(page, "Residential Service").locator(".compare-add")).to_have_attribute("aria-pressed", "true")
+
+    # Choosing Compare again on a chosen card removes it; emptying Compare returns focus to the heading.
+    exact_card(page, "Residential Service").locator(".compare-add").click()
+    expect(page.locator("#comparison-status")).to_have_text("Residential Service (Beta Gas) removed from Compare.")
+    expect(page.locator("#compare-count")).to_have_text("3/4")
+    for _ in range(3):
+        page.locator(".compare-remove").first.click()
+    expect(page.locator("#comparison-empty")).to_be_visible()
+    expect(page.locator("#view-compare h2")).to_be_focused()
+    expect(page.locator("#compare-count")).to_have_text("0/4")
+    assert not errors
+
+
+@pytest.mark.parametrize("width", [1280, 320])
+def test_compare_reads_in_french_and_fits_a_phone(open_site, width):
+    page, errors = open_site(rates=COMPARE_RATES, cards=5, width=width, query="?lang=fr")
+    for name in ("Small General Service", "Price Schedule D11", "Rate D", "Residential Time-of-Use"):
+        compare(page, name)
+    expect(page.locator("#comparison-status")).to_have_text(
+        "Residential Time-of-Use (Epsilon Hydro) ajout\u00e9 \u00e0 la comparaison (4 sur 4).")
+    expect(page.locator(".comparison-table thead th").first).to_have_text("Champ / type de frais")
+    expect(charge_row(page, "fixe").locator(".compare-units-differ")).to_have_text(
+        "Unit\u00e9s diff\u00e9rentes : non converties")
+    expect(charge_row(page, "remise").locator(".compare-none")).to_have_text(["Aucun dans ce tarif"] * 3)
+    # Stored names and values stay as published, marked as English.
+    expect(page.locator(".compare-col-tariff").first.locator("[lang=en]")).to_have_text("Small General Service")
+    expect(page.locator(".comparison-actions .compare-remove").first).to_have_text(
+        "Retirer Small General Service (Alpha Hydro)")
+    assert page.evaluate("window.CUC_I18N.missing()") == []
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     assert not errors
