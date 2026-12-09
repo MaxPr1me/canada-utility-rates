@@ -88,15 +88,17 @@ def round_value(value: Decimal) -> Decimal:
     return rounded.copy_abs() if rounded.is_zero() else rounded
 
 
-def build_document(rows: Mapping[str, Row], *, province: str, source: str, weighting: str,
+def build_document(rows: Mapping[str, Row], *, province: str, source: str, weighting: str, weighting_fr: str,
                    measures: Mapping[str, Callable[[Row], Decimal]], hours: Callable[[str, Row], int],
                    details: Callable[[list[Row]], dict]) -> dict:
     """The quarterly document of one province's permanent monthly history.
 
     rows maps every complete month ('YYYY-MM') to the province's own record; measures maps each published measure, in
     order, to the record's monthly value in $/kWh; hours gives a month's weight in that market's hour convention;
-    details gives the province's own keys for a quarter from its three records, in month order. A history without
-    one complete quarter is refused rather than published empty.
+    details gives the province's own keys for a quarter from its three records, in month order. weighting is the
+    sentence the Rate History tab shows under the chart and weighting_fr its French version, read on French pages
+    (bilingual interface, brief section 11, 2026-12-09). A history without one complete quarter is refused rather than
+    published empty.
     """
     quarters = []
     for quarter in complete_quarters(rows):
@@ -124,6 +126,7 @@ def build_document(rows: Mapping[str, Row], *, province: str, source: str, weigh
         "measures": list(measures),
         "source": source,
         "weighting": weighting,
+        "weighting_fr": weighting_fr,
         "rule": RULE,
         "first_quarter": quarters[0]["quarter"],
         "last_quarter": quarters[-1]["quarter"],

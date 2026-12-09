@@ -2614,14 +2614,23 @@
         return first < 0 || last <= first ? {} : { segment: text.slice(first + 3, last), structure: text.slice(last + 3) };
     }
 
+    // A part of the model's label (segment or structure): from its French version when representative_models.json has
+    // one, split before dataText adds the French spacing (and, in tests, the pseudo-language markers), else as published.
+    function labelPiece(entry, field) {
+        const english = labelParts(entry.label)[field];
+        const frenchLabel = entry.model && typeof entry.model.label_fr === "string" ? entry.model.label_fr : "";
+        const shown = dataText({ text: english || "", text_fr: labelParts(frenchLabel)[field] }, "text");
+        return shown.text ? shown : null;
+    }
+
     // Segment and structure options read the model's label ("Ontario electricity - residential - time-of-use (TOU)"), a
     // pipeline text: its French version when representative_models.json has one, else shown as published.
     function modelOptionLabel(entry, field) {
         const value = modelValue(entry, field);
         if (field === "province") return provinceName(value);
         if (field === "fuel") return fuelLabel(value);
-        const fromLabel = labelParts(textOf(entry.labelText))[field];
-        if (fromLabel) return src(humanize(fromLabel.replace(/>=/g, "\u2265").replace(/<=/g, "\u2264")), isSource(entry.labelText));
+        const fromLabel = labelPiece(entry, field);
+        if (fromLabel) return src(humanize(fromLabel.text.replace(/>=/g, "\u2265").replace(/<=/g, "\u2264")), fromLabel.source);
         if (field === "segment") {
             return SEGMENT_LABELS[entry.key.size_band || entry.key.sector] || src(humanize(entry.key.size_band || entry.key.sector));
         }

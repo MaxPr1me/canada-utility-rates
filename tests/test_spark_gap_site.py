@@ -123,8 +123,9 @@ def test_phone_width_keeps_table_and_chart_usable(open_site, payload, spark):  #
 
 
 # ── French pages (bilingual interface, brief section 11, 2026-12-09) ──
-# The file's own texts (results in words, notes, reasons, method and source wording) stay in English, marked
-# lang="en", until the pipeline writes their "<key>_fr" versions; regions, fuels and customers are named from their codes.
+# The file's own texts (results in words, notes, reasons, method notes) are shown from their "<key>_fr" versions written
+# by pipeline/spark_gap.py; utility names, source titles and quoted source wording stay as published, marked lang="en";
+# regions, fuels and customers are named from their codes.
 
 def _open_spark_french(open_site, payload, spark, pseudo=False):  # noqa: F811
     from tests.test_across_canada import french_page
@@ -149,10 +150,19 @@ def test_french_spark_gap_customers_cost_bases_and_source_text(open_site, payloa
     ns = page.locator('#spark-content tr[data-region="NS"]')
     expect(ns.locator("th")).to_have_text("Nouvelle-ÉcosseMazout")
     expect(ns).to_contain_text("Prix du mazout : octobre 2026.")
-    expect(ns.locator('.spark-verdict [lang="en"]').first).to_have_text(
-        "A heat pump costs less to run than a new oil furnace.")
+    verdict = ns.locator(".spark-verdict")
+    expect(verdict).to_contain_text(
+        "Une thermopompe coûte moins cher à faire fonctionner qu'un générateur d'air chaud au mazout neuf.")
+    expect(verdict.locator('[lang="en"]')).to_have_count(0)
     ns.locator("summary").click()
     expect(ns).to_contain_text("(Statistique Canada, prix payé;")
+    nunavut = page.locator('#spark-content tr[data-region="NU"]')
+    expect(nunavut).to_contain_text("Aucun prix officiel du mazout n'a été trouvé pour une collectivité du Nunavut")
+    expect(nunavut.locator('[lang="en"]')).to_have_count(0)
+    rule = page.locator("#spark-notes li").first
+    expect(rule).to_contain_text("le combustible de chauffage le plus répandu autre que l'électricité")
+    expect(rule.locator('[lang="en"]')).to_have_count(0)
+    expect(page.locator("#spark-notes")).to_contain_text("minimum d'un générateur d'air chaud au mazout neuf")
     expect(page.locator('#spark-content tr[data-region="YT"]')).to_contain_text(
         "Après les subventions automatiques, avant taxes : rapport de prix de")
     expect(page.locator('.spark-chart-row[data-region="YT"]')).to_contain_text("Yukon (avant subventions)")
@@ -162,6 +172,7 @@ def test_french_spark_gap_customers_cost_bases_and_source_text(open_site, payloa
     expect(page.locator("#spark-content thead")).not_to_contain_text("COP réaliste de la thermopompe")
     expect(page.locator("#spark-explain")).to_contain_text("une chaudière à eau chaude (90 %)")
     expect(page.locator("#spark-notes")).to_contain_text("crédits de taxe sur les intrants")
+    expect(page.locator("#spark-notes")).to_contain_text("Le rendement thermique est mesuré en régime permanent")
     page.select_option("#spark-tax", "without_tax")
     expect(page.locator("#spark-chart-title")).to_have_text(
         "Rapport de prix au prix moyen, avant taxes et remises : Bâtiment de taille moyenne")

@@ -409,7 +409,7 @@
      },
      {
       "name": "RST (reduced rate, gas-heated dwelling)",
-      "name_fr": "TVD (taux r?duit, logement chauff? au gaz)",
+      "name_fr": "TVD (taux réduit, logement chauffé au gaz)",
       "kind": "sales_tax",
       "rate": 0.014,
       "base": "pre_tax_subtotal",
@@ -507,7 +507,7 @@
      },
      {
       "name": "GNB 10% Rebate (NB electricity rebate)",
-      "name_fr": "Remise de 10 % du GNB (remise sur l'?lectricit? du Nouveau-Brunswick)",
+      "name_fr": "Remise de 10 % du GNB (remise sur l'électricité du Nouveau-Brunswick)",
       "kind": "rebate",
       "rate": 0.1,
       "base": "energy_charge_subtotal",
@@ -786,7 +786,7 @@
      },
      {
       "name": "NS Your Energy Rebate (YERP)",
-      "name_fr": "Remise ? Your Energy Rebate ? de la Nouvelle-?cosse (YERP)",
+      "name_fr": "Remise « Your Energy Rebate » de la Nouvelle-Écosse (YERP)",
       "kind": "rebate",
       "rate": 0.09,
       "base": "pre_tax_subtotal",
@@ -858,7 +858,7 @@
      },
      {
       "name": "NS Your Energy Rebate (YERP)",
-      "name_fr": "Remise ? Your Energy Rebate ? de la Nouvelle-?cosse (YERP)",
+      "name_fr": "Remise « Your Energy Rebate » de la Nouvelle-Écosse (YERP)",
       "kind": "rebate",
       "rate": 0.09,
       "base": "pre_tax_subtotal",
@@ -930,7 +930,7 @@
      },
      {
       "name": "NS Your Energy Rebate (YERP)",
-      "name_fr": "Remise ? Your Energy Rebate ? de la Nouvelle-?cosse (YERP)",
+      "name_fr": "Remise « Your Energy Rebate » de la Nouvelle-Écosse (YERP)",
       "kind": "rebate",
       "rate": 0.09,
       "base": "pre_tax_subtotal",
@@ -1211,7 +1211,7 @@
      },
      {
       "name": "Ontario Electricity Rebate (OER)",
-      "name_fr": "Remise de l'Ontario pour l'?lectricit? (ROE)",
+      "name_fr": "Remise de l'Ontario pour l'électricité (ROE)",
       "kind": "rebate",
       "rate": 0.235,
       "base": "pre_tax_subtotal",
@@ -1232,7 +1232,7 @@
      },
      {
       "name": "Ontario Electricity Rebate (OER)",
-      "name_fr": "Remise de l'Ontario pour l'?lectricit? (ROE)",
+      "name_fr": "Remise de l'Ontario pour l'électricité (ROE)",
       "kind": "rebate",
       "rate": 0.157,
       "base": "pre_tax_subtotal",
@@ -1279,7 +1279,7 @@
      },
      {
       "name": "Ontario Electricity Rebate (OER)",
-      "name_fr": "Remise de l'Ontario pour l'?lectricit? (ROE)",
+      "name_fr": "Remise de l'Ontario pour l'électricité (ROE)",
       "kind": "rebate",
       "rate": 0.235,
       "base": "pre_tax_subtotal",
@@ -1303,7 +1303,7 @@
      },
      {
       "name": "Ontario Electricity Rebate (OER)",
-      "name_fr": "Remise de l'Ontario pour l'?lectricit? (ROE)",
+      "name_fr": "Remise de l'Ontario pour l'électricité (ROE)",
       "kind": "rebate",
       "rate": 0.157,
       "base": "pre_tax_subtotal",

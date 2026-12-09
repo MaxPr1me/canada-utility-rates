@@ -9,7 +9,8 @@ monthly Class B rate, so energy + GA is what a market-billed Class B customer pa
 * data/market/ontario_market_monthly.csv: permanent monthly history since 2020-01, never trimmed; a month that changes
   is accepted (and reported) only if it ended within 6 months of the as-of date;
 * site/data/market_pricing_ontario.json (schema 2): the latest 60 consecutive complete months and 576 heatmap bins
-  built from observed hours only (legacy HOEP hours plus archived Ontario Price hours, never modelled hours);
+  built from observed hours only (legacy HOEP hours plus archived Ontario Price hours, never modelled hours); every
+  explanatory text the page shows has its French version beside it ("<key>_fr", bilingual interface, 2026-12-09);
 * site/data/market_quarterly_ontario.json: every complete calendar quarter of the monthly history for the Rate History
   tab, each value the mean of its three months weighted by their EST calendar hours (owner decision 50, 2026-11-23).
 
@@ -37,6 +38,8 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
+
+from pipeline import french as french_text
 
 
 def _load(name: str):
@@ -111,6 +114,25 @@ SOURCE_CODES = {
     GA_WORKBOOK: "IESO Data Directory Global Adjustment workbook, Class B 'Actual Rate ($/MWh)'.",
     GA_REPORT: "IESO Global Adjustment monthly report (PUB_GlobalAdjustment_YYYYMM), Class B ActualRate ($/MWh).",
 }
+# French versions of the texts this builder writes for the Market Pricing page (bilingual interface, brief section 11,
+# 2026-12-09): the page shows the sibling "<key>_fr" on French pages (site/js/i18n.js dataText). They follow the site's
+# French (SIERE for the IESO, ancien HOEP, prix de l'Ontario, ajustement global de catégorie B); IESO report, file and
+# field names stay as published, and the IESO's own HOEP retirement sentence (hoep_retirement.statement) has no French
+# version: it is quoted source evidence.
+SOURCE_CODES_FR = {
+    HOEP_HOURLY: "Arithmétique : moyenne de toutes les valeurs horaires de l'ancien HOEP (data/market/hoep_hourly.csv, "
+                 "importées des rapports annuels du HOEP horaire de la SIERE), vérifiée au moyen du rapport « HOEP "
+                 "Monthly Averages » de la SIERE; pondérée : moyenne pondérée selon la demande de ce rapport.",
+    HOEP_REPORT: "Moyennes arithmétique et pondérée selon la demande tirées du rapport « HOEP Monthly Averages » de la "
+                 "SIERE (ancien marché; aucune valeur horaire archivée pour le mois).",
+    OEMP_TABLE: "Tableau mensuel « Ontario Market Prices » de la SIERE : moyennes arithmétique (onglet AA) et pondérée "
+                "(onglet WA) du prix de l'Ontario (OEMP).",
+    GA_WORKBOOK: "Classeur de l'ajustement global du répertoire de données (Data Directory) de la SIERE, taux « Actual "
+                 "Rate ($/MWh) » de catégorie B.",
+    GA_REPORT: "Rapport mensuel de l'ajustement global de la SIERE (PUB_GlobalAdjustment_YYYYMM), taux ActualRate "
+               "($/MWh) de catégorie B.",
+}
+MARKET_OPERATOR_FR = "SIERE"
 PRICE_NAME = "Ontario market energy price: legacy HOEP to April 2025, then the Ontario Price (OEMP)"
 PRICE_BASIS = (
     "Energy is the legacy Hourly Ontario Energy Price (HOEP) until it retired on April 30, 2025, and the Ontario "
@@ -121,6 +143,17 @@ PRICE_BASIS = (
     "monthly Ontario Price table (arithmetic and weighted averages), checked against the project's hourly archive "
     "when the archive covers the whole month."
 )
+PRICE_BASIS_FR = (
+    "L'énergie correspond à l'ancien prix horaire de l'énergie en Ontario (HOEP) jusqu'à son abolition le 30 avril "
+    "2025, puis, à partir du 1er mai 2025, au prix du marché de l'électricité de l'Ontario (OEMP, le prix de "
+    "l'Ontario = prix zonal de l'Ontario du jour précédent + ajustement pour écart de prévision de la charge), publiés "
+    "par la SIERE en $/MWh et présentés ici en $/kWh. "
+    "Valeurs mensuelles : les mois de l'ancien HOEP utilisent la moyenne arithmétique de toutes les valeurs horaires "
+    "du HOEP (vérifiée au moyen du rapport « HOEP Monthly Averages » de la SIERE) et la moyenne pondérée selon la "
+    "demande de ce rapport; les mois du prix de l'Ontario utilisent le tableau mensuel du prix de l'Ontario de la "
+    "SIERE (moyennes arithmétique et pondérée), vérifié par rapport à l'archive horaire du projet lorsque l'archive "
+    "couvre le mois entier."
+)
 GA_BASIS = (
     "Global Adjustment Class B actual monthly rate: \"Actual Rate ($/MWh)\" in the IESO Data Directory Global "
     "Adjustment workbook (cross-checked against the IESO cents-per-kWh workbook) or, for months the workbook does not "
@@ -128,15 +161,41 @@ GA_BASIS = (
     "0.005 $/MWh. The rate applies to every hour of its month, so energy + GA is what a market-billed Class B customer "
     "paid per kWh for energy. Class A customers pay Global Adjustment by their peak demand factor instead."
 )
+GA_BASIS_FR = (
+    "Taux mensuel réel de l'ajustement global de catégorie B : « Actual Rate ($/MWh) » dans le classeur de "
+    "l'ajustement global du répertoire de données (Data Directory) de la SIERE (contre-vérifié avec le classeur en "
+    "cents par kWh de la SIERE) ou, pour les mois que le classeur ne présente pas encore, ActualRate dans le rapport "
+    "mensuel de l'ajustement global de la SIERE; lorsque les deux présentent un mois, ils doivent concorder à "
+    "0,005 $/MWh près. Le taux s'applique à chaque heure de son mois; l'énergie + l'AG correspond donc à ce qu'un "
+    "client de catégorie B facturé au prix du marché a payé par kWh pour l'énergie. Les clients de catégorie A paient "
+    "plutôt l'ajustement global selon leur facteur de demande de pointe."
+)
 HOUR_CONVENTION = (
     "hour = IESO hour ending minus 1 (hour beginning). The legacy HOEP reports and the Ontario Price reports both use "
     "hours ending 1-24 in Eastern Standard Time all year (IESO market time, no daylight-saving shift; every day has 24 "
     "hours), so hour 0 covers 00:00-01:00 EST; while daylight time is in effect, hour 0 is 01:00-02:00 on local clocks."
 )
+HOUR_CONVENTION_FR = (
+    "heure = heure de fin de la SIERE moins 1 (heure de début). Les rapports de l'ancien HOEP et ceux du prix de "
+    "l'Ontario utilisent tous des heures de fin de 1 à 24 en heure normale de l'Est (HNE) toute l'année (heure du "
+    "marché de la SIERE, sans passage à l'heure avancée; chaque jour compte 24 heures) : l'heure 0 va donc de 0 h à "
+    "1 h HNE. Pendant la période de l'heure avancée, l'heure 0 va de 1 h à 2 h, heure locale."
+)
+# French of generate_market_pricing.DAY_TYPE_RULE, which this builder writes as day_type_rule.
+DAY_TYPE_RULE_FR = (
+    "jour de semaine = du lundi au vendredi, fin de semaine = samedi et dimanche, selon la date de livraison de la "
+    "SIERE. Les jours fériés ne sont pas distingués : un jour férié compte comme le jour de la semaine où il tombe."
+)
 UNOBSERVED_HOEP_REASON = (
     "No validated hourly legacy HOEP values: the IESO yearly hourly HOEP report for the final, partial year does not "
     "reproduce the HOEP Monthly Averages report for this month (or no hourly report exists), so the month's hours are "
     "left out of the heatmap and its monthly values come from the HOEP Monthly Averages report."
+)
+UNOBSERVED_HOEP_REASON_FR = (
+    "Aucune valeur horaire validée de l'ancien HOEP : le rapport annuel du HOEP horaire de la SIERE pour la dernière "
+    "année, partielle, ne reproduit pas le rapport « HOEP Monthly Averages » pour ce mois (ou aucun rapport horaire "
+    "n'existe); les heures du mois sont donc exclues de la carte de chaleur, et ses valeurs mensuelles proviennent du "
+    "rapport des moyennes mensuelles de l'ancien HOEP."
 )
 COMPLETE_RULE = (
     "A month is complete when it has ended, its energy value is validated (legacy HOEP months: the hourly mean matches "
@@ -144,12 +203,29 @@ COMPLETE_RULE = (
     "and within 0.01 $/MWh of the hourly archive when the archive covers the whole month) and its Class B Global "
     "Adjustment actual rate is published. The window is the latest 60 consecutive complete months."
 )
+COMPLETE_RULE_FR = (
+    "Un mois est complet lorsqu'il est terminé, que sa valeur d'énergie est validée (mois de l'ancien HOEP : la "
+    "moyenne horaire concorde avec le rapport « HOEP Monthly Averages » de la SIERE à 0,01 $/MWh près; mois du prix "
+    "de l'Ontario : présent dans le tableau mensuel de la SIERE et à 0,01 $/MWh près de l'archive horaire lorsque "
+    "l'archive couvre le mois entier) et que son taux réel de l'ajustement global de catégorie B est publié. La "
+    "période correspond aux 60 derniers mois complets consécutifs."
+)
 QUARTERLY_SOURCE = "data/market/ontario_market_monthly.csv"
 QUARTERLY_WEIGHTING = (
     "Each month is weighted by its calendar hours in Eastern Standard Time (days x 24), the IESO's hour-ending "
     "convention with no daylight-saving shift, not by its observed hours (months taken from the IESO monthly tables "
     "have none)."
 )
+QUARTERLY_WEIGHTING_FR = (
+    "Chaque mois est pondéré par ses heures civiles en heure normale de l'Est (nombre de jours x 24), selon la "
+    "convention d'heure de fin de la SIERE sans passage à l'heure avancée, et non par ses heures observées (les mois "
+    "tirés des tableaux mensuels de la SIERE n'en ont aucune)."
+)
+ERA_NAMES_FR = {"hoep": "Ancien prix horaire de l'énergie en Ontario (HOEP)",
+                "oemp": "Prix du marché de l'électricité de l'Ontario (prix de l'Ontario, OEMP)"}
+# French of generate_market_pricing.check_ga_units()'s basis (the ga_class_b_units cross-check).
+GA_UNITS_BASIS_FR = ("taux « Actual Rate ($/MWh) » de catégorie B comparé à 10 fois le taux « Actual » du classeur en "
+                     "cents par kWh de la SIERE")
 SOURCES = [
     {"name": "Project archive of the legacy hourly HOEP (data/market/hoep_hourly.csv), imported from the IESO Yearly "
              "Hourly HOEP OR Predispatch Reports", "url": gmp.HOEP_DIR, "type": "hourly_price"},
@@ -191,7 +267,8 @@ class Build:
     window: list[str]
     hoep: dict | None
     revisions: list[dict] = field(default_factory=list)
-    incomplete: dict[str, str] = field(default_factory=dict)
+    # Months not complete yet: (English, French) reason.
+    incomplete: dict[str, tuple[str, str]] = field(default_factory=dict)
     quarterly: dict = field(default_factory=dict)
 
 
@@ -256,6 +333,28 @@ def _revisable(key: str, as_of: date) -> bool:
 
 def _limits(values: list[int]) -> dict:
     return {"min": min(values), "max": max(values)} if values else {"min": 0, "max": 0}
+
+
+def _with_french(entry: dict, key: str, text: str) -> dict:
+    """A copy of entry with "<key>_fr" (the French version shown on French pages) placed right after its key."""
+    copied = {}
+    for name, value in entry.items():
+        copied[name] = value
+        if name == key:
+            copied[f"{key}_fr"] = text
+    return copied
+
+
+def _month_fr(key: str) -> str:
+    """'2025-04' -> 'avril 2025'."""
+    year, month = _ym(key)
+    return f"{french_text.MONTHS[month - 1]} {year}"
+
+
+def _rates_fr(values: Iterable[float]) -> str:
+    """'84,51 $/MWh, 115,00 $/MWh et 115,00 $/MWh': each rate with its unit, so a decimal comma never reads as a
+    list."""
+    return french_text.and_list(f"{french_text.number(value, ',.2f')} $/MWh" for value in values)
 
 
 # -- legacy hourly HOEP ----------------------------------------------------------------------------
@@ -395,6 +494,12 @@ def hoep_energy(rows: dict, first_month: str, averages: dict | None, stored: dic
                   "report's ArithmeticAve" if averages is not None else
                   "arithmetic mean of every hourly legacy HOEP value in the month vs the monthly history, which was "
                   "checked against the IESO HOEP Monthly Averages report when the legacy hours were imported"),
+        "basis_fr": ("moyenne arithmétique de toutes les valeurs horaires de l'ancien HOEP du mois comparée à la "
+                     "valeur ArithmeticAve du rapport « HOEP Monthly Averages » de la SIERE"
+                     if averages is not None else
+                     "moyenne arithmétique de toutes les valeurs horaires de l'ancien HOEP du mois comparée à "
+                     "l'historique mensuel, vérifié au moyen du rapport « HOEP Monthly Averages » de la SIERE lors "
+                     "de l'importation des heures de l'ancien HOEP"),
         "unit": "$/MWh",
         "tolerance": float(HOEP_TOLERANCE),
         "months_checked": sum(entry["hours_used"] for entry in entries),
@@ -407,7 +512,9 @@ def hoep_energy(rows: dict, first_month: str, averages: dict | None, stored: dic
 # -- Ontario Price ---------------------------------------------------------------------------------
 
 def oemp_energy(table: dict, archive: dict):
-    """{month: (arithmetic, weighted, source)} from the IESO monthly table, its checks, failures and gaps."""
+    """{month: (arithmetic, weighted, source)} from the IESO monthly table, its checks, failures and gaps.
+
+    The gaps map a month to its (English, French) reason, like assemble()'s."""
     arithmetic, weighted = table["arithmetic"], table["weighted"]
     failures, incomplete, energies = [], {}, {}
     early = sorted(key for key in set(arithmetic) | set(weighted) if key < FIRST_OEMP_MONTH)
@@ -424,7 +531,8 @@ def oemp_energy(table: dict, archive: dict):
     entries, worst = [], Decimal(0)
     for key in sorted(set(arithmetic) | set(weighted)):
         if key not in arithmetic or key not in weighted:
-            incomplete[key] = "listed in only one of the IESO arithmetic and weighted tables"
+            incomplete[key] = ("listed in only one of the IESO arithmetic and weighted tables",
+                               "présent dans un seul des tableaux arithmétique et pondéré de la SIERE")
             continue
         status = arc.month_status(key, archive, arithmetic[key])
         if status.results["oemp"] in ("pass", "fail"):
@@ -442,6 +550,9 @@ def oemp_energy(table: dict, archive: dict):
             "source_url": gmp.ONTARIO_PRICE_URL,
             "basis": "arithmetic mean of the archived hourly Ontario Price vs the IESO monthly table (tab AA), for "
                      "months whose every hour has a published Ontario Price in the archive",
+            "basis_fr": "moyenne arithmétique du prix horaire de l'Ontario archivé comparée au tableau mensuel de la "
+                        "SIERE (onglet AA), pour les mois dont chaque heure a un prix de l'Ontario publié dans "
+                        "l'archive",
             "unit": "$/MWh",
             "tolerance": float(OEMP_TOLERANCE),
             "months_checked": len(entries),
@@ -451,6 +562,8 @@ def oemp_energy(table: dict, archive: dict):
         "ontario_price_table_sum": {
             "source_url": gmp.ONTARIO_PRICE_URL,
             "basis": "DA-OZP + LFDA vs the Ontario Price (OEMP) in every row of both IESO monthly tables",
+            "basis_fr": "DA-OZP + LFDA comparé au prix de l'Ontario (OEMP) dans chaque ligne des deux tableaux "
+                        "mensuels de la SIERE",
             "unit": "$/MWh",
             "tolerance": float(TABLE_SUM_TOLERANCE),
             "months_checked": len(arithmetic) + len(weighted),
@@ -503,7 +616,8 @@ def load_ga(source, first_month: str):
     workbook_floats = gmp.parse_ga_mwh(sheets)
     kwh = gmp.parse_ga_kwh(gmp.read_workbook(source.get(gmp.GA_KWH_URL, immutable=False), "GA cents/kWh workbook"))
     listed_months = sorted(key for key in workbook_floats if key >= first_month)
-    units = gmp.check_ga_units([_ym(key) for key in listed_months], workbook_floats, kwh)
+    units = _with_french(gmp.check_ga_units([_ym(key) for key in listed_months], workbook_floats, kwh), "basis",
+                         GA_UNITS_BASIS_FR)
     workbook = {key: _cents(workbook_floats[key], f"GA $/MWh workbook {key}") for key in listed_months}
     reports = load_ga_reports(source)
     rates, failures, overlap, worst = {}, [], [], Decimal(0)
@@ -529,6 +643,9 @@ def load_ga(source, first_month: str):
             "source_url": GA_DIR,
             "basis": "Class B actual rate in the IESO Data Directory workbook vs ActualRate in the IESO Global "
                      "Adjustment monthly report, for months listed in both",
+            "basis_fr": "taux réel de catégorie B du classeur du répertoire de données (Data Directory) de la SIERE "
+                        "comparé à ActualRate dans le rapport mensuel de l'ajustement global de la SIERE, pour les "
+                        "mois présents dans les deux",
             "unit": "$/MWh",
             "tolerance": float(GA_OVERLAP_TOLERANCE),
             "months_checked": len(overlap),
@@ -538,6 +655,36 @@ def load_ga(source, first_month: str):
         },
     }
     return rates, sheets, workbook_floats, estimates, checks, failures
+
+
+def ga_adjustments_fr(adjustments: list[dict], sheets: dict) -> list[dict]:
+    """generate_market_pricing.ga_adjustments() notes with their description in French ("description_fr").
+
+    Each French text is built from the note's own published values (and the deferral cap stated in the same
+    workbook), never from the English sentence. A note type without a French text keeps its English description only,
+    which the page then shows as English."""
+    described = []
+    for note in adjustments:
+        kind = note.get("type")
+        if kind == "deferral_cap":
+            cap = gmp.parse_ga_deferral(sheets)[0]
+            text = (f"Report provincial de l'ajustement global, d'avril à juin 2020 : le taux de catégorie B n'a pas "
+                    f"dépassé {french_text.number(cap, 'g')} $/MWh. Les taux réels publiés utilisés ici "
+                    f"({_rates_fr(note['published_actual_per_mwh'].values())}) sont les taux plafonnés; les taux réels "
+                    f"non ajustés de la SIERE étaient de {_rates_fr(note['unadjusted_actual_per_mwh'].values())}.")
+        elif kind == "deferral_recovery_not_included":
+            recovery = list(note["recovery_actual_per_mwh"].values())
+            year = gmp.GA_RECOVERY_YEAR
+            text = (f"En {year}, le montant reporté de 2020 a été recouvré auprès des clients de catégorie B non "
+                    "visés par la grille tarifaire réglementée (GTR) au moyen de taux mensuels de recouvrement "
+                    f"distincts de catégorie B (réels : de {french_text.number(min(recovery), ',.2f')} à "
+                    f"{french_text.number(max(recovery), ',.2f')} $/MWh). Les taux réels de {year} publiés par la "
+                    "SIERE, utilisés ici, ne les comprennent pas.")
+        else:
+            described.append(note)
+            continue
+        described.append(_with_french(note, "description", text))
+    return described
 
 
 # -- monthly history -------------------------------------------------------------------------------
@@ -579,7 +726,9 @@ def serialize_monthly(months: list[Month]) -> bytes:
 
 def assemble(first_month: str, last_ended: str, energies: dict, rates: dict, stored: dict[str, Month],
              observed: dict[str, int], as_of: date, estimates: dict[str, str | None]):
-    """Every complete month (recomputed where the sources allow, else as stored), revisions, failures and gaps."""
+    """Every complete month (recomputed where the sources allow, else as stored), revisions, failures and gaps.
+
+    The gaps map each month that is not complete yet to its (English, French) reason."""
     rows, revisions, failures, incomplete = {}, [], [], {}
     for key in _span(first_month, last_ended):
         previous = stored.get(key)
@@ -589,13 +738,16 @@ def assemble(first_month: str, last_ended: str, energies: dict, rates: dict, sto
         if not energy or not rate:
             reasons = []
             if not energy:
-                reasons.append("energy not validated" + (" (not in the IESO monthly table)" if key >= FIRST_OEMP_MONTH
-                                                         else ""))
+                table = key >= FIRST_OEMP_MONTH
+                reasons.append(("energy not validated" + (" (not in the IESO monthly table)" if table else ""),
+                                "énergie non validée" + (" (absente du tableau mensuel de la SIERE)" if table else "")))
             if not rate:
+                # The estimate's name is the IESO report's own field (SecondEstimateRate), the same in both languages.
                 estimate = estimates.get(key)
-                reasons.append("no Class B GA actual rate published"
-                               + (f" (latest: {estimate})" if estimate else ""))
-            incomplete[key] = "; ".join(reasons)
+                reasons.append(("no Class B GA actual rate published" + (f" (latest: {estimate})" if estimate else ""),
+                                "aucun taux réel de l'AG de catégorie B publié"
+                                + (f" (dernier taux publié : {estimate})" if estimate else "")))
+            incomplete[key] = ("; ".join(english for english, _ in reasons), "; ".join(french for _, french in reasons))
             continue
         month = Month(key, _era(key), energy[0], energy[1], rate[0], energy[2], rate[1], observed.get(key, 0))
         if previous is not None:
@@ -640,6 +792,7 @@ def quarterly_document(months: Iterable[Month]) -> dict:
     try:
         document = mq.build_document(
             rows, province="ON", source=QUARTERLY_SOURCE, weighting=QUARTERLY_WEIGHTING,
+            weighting_fr=QUARTERLY_WEIGHTING_FR,
             measures={"energy": lambda month: month.energy_arithmetic / THOUSAND,
                       "ga_class_b": lambda month: month.ga_class_b / THOUSAND,
                       "total": lambda month: month.total_arithmetic / THOUSAND},
@@ -708,6 +861,8 @@ def _gap(archive: dict, window: list[str]) -> dict:
         raise MarketDataError(f"the Ontario Price archive starts on {CHANGE_DATE}; the gap description needs review")
     end = arc._days(CHANGE_DATE, first)[-2] if first else _month_end(window[-1])
     start_text = first.isoformat() if first else "no date yet"
+    start_fr = (f"commence le {french_text.day(first.isoformat())}" if first
+                else "n'a pas encore de date de début")
     return {
         "from": CHANGE_DATE.isoformat(),
         "to": end.isoformat(),
@@ -716,6 +871,13 @@ def _gap(archive: dict, window: list[str]) -> dict:
             f"project's hourly Ontario Price archive starts on {start_text}, so the hourly Ontario Price before then "
             "cannot be recovered. Monthly values for those months come from the IESO monthly table; the heatmap uses "
             "only observed hours and is never filled with modelled hours."
+        ),
+        "reason_fr": (
+            "La SIERE ne garde en ligne ses rapports quotidiens du prix zonal de l'Ontario du jour précédent "
+            f"qu'environ 90 jours, et l'archive horaire du prix de l'Ontario du projet {start_fr}; le prix horaire de "
+            "l'Ontario antérieur ne peut donc pas être récupéré. Les valeurs mensuelles de ces mois proviennent du "
+            "tableau mensuel de la SIERE; la carte de chaleur n'utilise que des heures observées et n'est jamais "
+            "comblée par des heures modélisées."
         ),
     }
 
@@ -735,6 +897,29 @@ def _notes(gap: dict) -> str:
     )
 
 
+def _notes_fr(gap: dict) -> str:
+    """The notes in French. The English notes repeat the IESO's retirement sentence word for word; the French states the
+    same fact in its own words, and the quoted sentence stays in English in hoep_retirement.statement."""
+    retired = french_text.day(HOEP_LAST_DAY.isoformat())
+    return (
+        "Historique observé du marché, à titre de comparaison seulement : il ne s'agit ni d'un tarif, ni d'une "
+        "facture, ni d'une prévision. "
+        f"L'ancien prix horaire de l'énergie en Ontario (HOEP) a été aboli le {retired} et remplacé par le prix de "
+        "l'Ontario. "
+        "L'énergie correspond à l'ancien HOEP jusqu'en avril 2025, puis au prix de l'Ontario (OEMP = DA-OZP + LFDA) à "
+        "partir de mai 2025; l'ajustement global est le taux mensuel réel de catégorie B, de sorte que l'énergie + "
+        "l'AG correspond à ce qu'un client de catégorie B facturé au prix du marché a payé par kWh pour l'énergie. "
+        "Les clients de catégorie A paient l'ajustement global selon leur facteur de demande de pointe, et non le taux "
+        "de catégorie B présenté ici. "
+        "Les frais de livraison, les frais réglementaires, les pertes et les frais des contrats de détail ne sont pas "
+        "compris. "
+        f"Le prix horaire de l'Ontario du {french_text.day(gap['from'])} au {french_text.day(gap['to'])} n'est pas "
+        "disponible (la SIERE garde ses rapports quotidiens environ 90 jours et l'archive du projet commence après "
+        "cette période); ces heures sont donc exclues de la carte de chaleur et ne sont jamais modélisées. Les valeurs "
+        "mensuelles de ces mois proviennent du tableau mensuel de la SIERE."
+    )
+
+
 def _heatmap_basis(gap: dict, unobserved: list[str]) -> str:
     legacy = (f" The legacy HOEP hours of {', '.join(unobserved)} are left out too, because they could not be validated "
               "against the IESO HOEP Monthly Averages report.") if unobserved else ""
@@ -745,6 +930,21 @@ def _heatmap_basis(gap: dict, unobserved: list[str]) -> str:
         "is not yet published or was published blank." + legacy + " Global Adjustment is each hour's monthly Class B "
         "actual rate, so a bin's Global Adjustment is hour-weighted. hours_hoep and hours_oemp count the hours of each "
         "era in a bin."
+    )
+
+
+def _heatmap_basis_fr(gap: dict, unobserved: list[str]) -> str:
+    legacy = (" Les heures de l'ancien HOEP sont aussi exclues pour "
+              f"{french_text.and_list(_month_fr(key) for key in unobserved)}, car elles n'ont pas pu être validées au "
+              "moyen du rapport « HOEP Monthly Averages » de la SIERE.") if unobserved else ""
+    return (
+        "Chaque case fait la moyenne des prix horaires de l'énergie observés qui y tombent pendant les mois de la "
+        "période : les heures de l'ancien HOEP (jusqu'à son abolition le 30 avril 2025) et les heures archivées du "
+        "prix de l'Ontario. Les heures sans prix observé sont exclues, jamais modélisées : le prix de l'Ontario du "
+        f"{french_text.day(gap['from'])} au {french_text.day(gap['to'])} et les heures dont l'ajustement pour écart de "
+        "prévision de la charge (LFDA) n'est pas encore publié ou a été publié vide." + legacy + " L'ajustement "
+        "global de chaque heure est le taux réel mensuel de catégorie B; l'ajustement global d'une case est donc "
+        "pondéré selon les heures. hours_hoep et hours_oemp comptent les heures de chaque époque dans une case."
     )
 
 
@@ -858,32 +1058,37 @@ def build(source, *, hoep_content: bytes | None, monthly_content: bytes | None, 
     described = describe_months(window, rows)
     gap = _gap(archive, window)
     unobserved = [key for key in window if rows[key].energy_source == HOEP_REPORT]
-    adjustments = gmp.ga_adjustments([_ym(key) for key in window],
-                                     {key: workbook_floats.get(key, float(rows[key].ga_class_b)) for key in window},
-                                     sheets)
+    adjustments = ga_adjustments_fr(gmp.ga_adjustments([_ym(key) for key in window],
+                                                       {key: workbook_floats.get(key, float(rows[key].ga_class_b))
+                                                        for key in window}, sheets), sheets)
     generated = (generated_at or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
     eras = []
     if window[0] <= LAST_HOEP_MONTH:
-        eras.append({"id": "hoep", "name": "Hourly Ontario Energy Price (HOEP, legacy)", "from": window[0],
-                     "to": min(LAST_HOEP_MONTH, window[-1])})
+        eras.append({"id": "hoep", "name": "Hourly Ontario Energy Price (HOEP, legacy)",
+                     "name_fr": ERA_NAMES_FR["hoep"], "from": window[0], "to": min(LAST_HOEP_MONTH, window[-1])})
     if window[-1] >= FIRST_OEMP_MONTH:
         eras.append({"id": "oemp", "name": "Ontario Electricity Market Price (Ontario Price, OEMP)",
-                     "from": max(FIRST_OEMP_MONTH, window[0]), "to": window[-1]})
+                     "name_fr": ERA_NAMES_FR["oemp"], "from": max(FIRST_OEMP_MONTH, window[0]), "to": window[-1]})
     method = DERIVATION_METHOD if window_months == WINDOW_MONTHS else f"observed_rolling_{window_months}m_hoep_oemp_ga"
+    # Each text the Market Pricing page shows has its French version beside it ("<key>_fr"); the IESO's retirement
+    # statement, report names and source titles stay as published.
     document = {
         "metadata": {
             "schema_version": SCHEMA_VERSION,
             "province": "ON",
             "market_operator": "IESO",
+            "market_operator_fr": MARKET_OPERATOR_FR,
             "unit": "$/kWh (CAD)",
             "price_name": PRICE_NAME,
             "price_basis": PRICE_BASIS,
+            "price_basis_fr": PRICE_BASIS_FR,
             "ga_basis": GA_BASIS,
+            "ga_basis_fr": GA_BASIS_FR,
             "derivation_method": method,
             "window_start": date.fromisoformat(window[0] + "-01").isoformat(),
             "window_end": _month_end(window[-1]).isoformat(),
             "window": {"start_month": window[0], "end_month": window[-1], "months": len(window),
-                       "complete_rule": COMPLETE_RULE},
+                       "complete_rule": COMPLETE_RULE, "complete_rule_fr": COMPLETE_RULE_FR},
             "years": sorted({int(key[:4]) for key in window}),
             "generated_at": generated.isoformat().replace("+00:00", "Z"),
             "as_of": as_of.isoformat(),
@@ -891,20 +1096,27 @@ def build(source, *, hoep_content: bytes | None, monthly_content: bytes | None, 
             "eras": eras,
             "gap": gap,
             "heatmap_basis": _heatmap_basis(gap, unobserved),
+            "heatmap_basis_fr": _heatmap_basis_fr(gap, unobserved),
             "hoep_retirement": {"retired_on": HOEP_LAST_DAY.isoformat(), "statement": gmp.HOEP_RETIREMENT_STATEMENT,
                                 "source_url": gmp.HOEP_PAGE_URL},
             "coverage": coverage(described, surface),
             "months": described,
-            "unobserved_hoep_months": [{"month": key, "reason": UNOBSERVED_HOEP_REASON} for key in unobserved],
-            "incomplete_months": [{"month": key, "reason": reason} for key, reason in sorted(incomplete.items())],
+            "unobserved_hoep_months": [{"month": key, "reason": UNOBSERVED_HOEP_REASON,
+                                        "reason_fr": UNOBSERVED_HOEP_REASON_FR} for key in unobserved],
+            "incomplete_months": [{"month": key, "reason": reason, "reason_fr": reason_fr}
+                                  for key, (reason, reason_fr) in sorted(incomplete.items())],
             "revisions": revisions,
             "ga_adjustments": adjustments,
             "source_codes": SOURCE_CODES,
+            "source_codes_fr": SOURCE_CODES_FR,
             "sources": SOURCES,
             "hour_convention": HOUR_CONVENTION,
+            "hour_convention_fr": HOUR_CONVENTION_FR,
             "day_type_rule": gmp.DAY_TYPE_RULE,
+            "day_type_rule_fr": DAY_TYPE_RULE_FR,
             "cross_check": {"hoep_monthly_arithmetic": hoep_check, **oemp_checks, **ga_checks},
             "notes": _notes(gap),
+            "notes_fr": _notes_fr(gap),
         },
         "monthly": [monthly_record(rows[key]) for key in window],
         "hourly_surface": surface,
@@ -979,7 +1191,7 @@ def summary_lines(result: Build, downloads: int) -> list[str]:
         f"{name} {checks[name]['months_checked']} months {checks[name]['max_abs_difference']}" for name in checks))
     lines += [f"Revision accepted: {r['month']} {r['field']} {r['previous_per_mwh']} -> {r['new_per_mwh']}"
               for r in result.revisions] or ["Revisions: none"]
-    lines += [f"Incomplete: {key} ({reason})" for key, reason in sorted(result.incomplete.items())]
+    lines += [f"Incomplete: {key} ({reason})" for key, (reason, _french) in sorted(result.incomplete.items())]
     lines.append(f"Downloads: {downloads}")
     return lines
 

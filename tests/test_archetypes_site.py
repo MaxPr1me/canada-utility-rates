@@ -145,9 +145,10 @@ def test_phone_width_shows_stacked_cards_without_overflow(open_site, payload, ar
 
 
 # ── French interface (?lang=fr; brief section 11, 2026-12-09) ────────────────────────────────────────────────────────
-# The same offline page reloaded with ?lang=fr: interface text, numbers and dates in French; source evidence (utility
-# names, rate class codes, tax names, class and supply reasons, notes, file names) as stored and marked lang="en". These
-# cover the states that the French walks of tests/test_site_i18n.py do not reach.
+# The same offline page reloaded with ?lang=fr: interface text, numbers and dates in French; the pipeline's own texts
+# (class and supply reasons, reasons, notes, method, tax names) from their "<key>_fr" versions, quoting tariff wording as
+# published; source evidence (utility names, rate class codes, file names) as stored and marked lang="en". These cover
+# the states that the French walks of tests/test_site_i18n.py do not reach.
 
 import json  # noqa: E402
 import re  # noqa: E402
@@ -293,13 +294,21 @@ def test_french_detail_translates_labels_and_keeps_source_text(open_site, payloa
     page.locator('tr[data-run="office-gas"] .arch-open').click()
     expect(detail).to_be_visible()
     assert _text(detail.locator("h3")) == "Bureau de taille moyenne, Toronto : chauffage au gaz naturel"
-    gas = next(item for item in arch["runs"] if item["id"] == "office-gas")["gas"]["effective"]
+    office = next(item for item in arch["runs"] if item["id"] == "office-gas")
+    gas = office["gas"]["effective"]
+    # The official French tax names (data/models/taxes.json name_fr), as the pipeline passes them on.
+    taxes = {line["name"]: line.get("name_fr") or line["name"] for line in office["electricity"]["annual"]["tax_lines"]}
     text = _text(detail)
     for french in ("Charge simulée", "Surface de plancher", "Intensité énergétique", "Qualité de la simulation",
-                   "Pourquoi cette catégorie", "Grille tarifaire réglementée, prix selon l'heure de consommation. Eligible:",
-                   "Approvisionnement en gaz par défaut. Gas Supply Commodity Charge:",
+                   "Pourquoi cette catégorie",
+                   "Grille tarifaire réglementée, prix selon l'heure de consommation. Admissible : 219 000 kWh par année "
+                   "(250 000 ou moins).",
+                   "Approvisionnement en gaz par défaut. Gas Supply Commodity Charge : le prix de fourniture des clients",
+                   "Pointe mensuelle moyenne de 90,0 kW : « a non-residential account whose monthly average peak "
+                   "demand is equal to or greater than 50 kW but less than 1,000 kW ».",
                    "Coût par groupe de frais (sur une année)", "Frais fixes (service, administration)",
-                   "HST (13,0 %)", "Ontario Electricity Rebate (OER) (15,7 %, remise)", "1.0295 sur l'énergie",
+                   f"{taxes['HST']} (13,0 %)", f"{taxes['Ontario Electricity Rebate (OER)']} (15,7 %, remise)",
+                   "1.0295 sur l'énergie",
                    f"{_french_number(gas['dollars_per_gj_with_tax'], 2, '$/GJ')} taxes comprises; "
                    f"{_french_number(gas['dollars_per_gj_without_tax'], 2, '$/GJ')} avant taxes "
                    f"({_french_number(gas['cents_per_m3_with_tax'], 1, '¢/m³')} taxes comprises)",
@@ -308,10 +317,11 @@ def test_french_detail_translates_labels_and_keeps_source_text(open_site, payloa
         assert french in text, french
     assert {"Catégorie tarifaire", "Approvisionnement", "Facteur de pertes", "Sources des tarifs",
             "Identifiant de la simulation"} <= set(detail.locator(".arch-kv > tr > th").all_text_contents())
-    # Source evidence and pipeline text without a French version stay as stored, marked English (WCAG 3.1.2).
+    # Source evidence stays as stored, marked English (WCAG 3.1.2); the pipeline's texts are French, quoting the
+    # tariff wording inside the French sentence.
     english = detail.locator('[lang="en"]').all_text_contents()
-    assert {"Toronto Hydro-Electric System Ltd. GS 50-999 kW", "HST", "timestep.csv", "EGD-6 (Enbridge Gas)"} <= set(english)
-    assert any("monthly average peak demand is equal to or greater than 50 kW" in item for item in english)
+    assert {"Toronto Hydro-Electric System Ltd. GS 50-999 kW", "timestep.csv", "EGD-6 (Enbridge Gas)"} <= set(english)
+    assert not any("monthly average peak demand" in item or "Eligible" in item for item in english)
     assert " ".join(detail.locator("svg.arch-chart").get_attribute("aria-label").split()) == (
         "Coût mensuel, taxes et remises comprises : électricité et gaz naturel empilés")
     assert detail.locator("text.arch-axis").all_text_contents() == FRENCH_MONTHS
@@ -322,28 +332,33 @@ def test_french_detail_translates_labels_and_keeps_source_text(open_site, payloa
 
     page.locator('tr[data-run="office-electric"] .arch-open').click()
     text = _text(detail)
-    for french in ("Prix du marché plus ajustement global de catégorie B (estimé). Not eligible",
+    skipped = next(item for item in arch["runs"] if item["id"] == "office-electric")["electricity"]["tax_not_applied"]
+    for french in ("Prix du marché plus ajustement global de catégorie B (estimé). Non admissible à la grille "
+                   "tarifaire réglementée : une pointe mensuelle moyenne de 120,0 kW",
                    "¢/kWh selon le profil de charge propre à ce bâtiment",
-                   "Non appliquée : Ontario Electricity Rebate (OER)", "aucun"):
+                   f"Non appliquée : {skipped[0].get('name_fr') or skipped[0]['name']}", "aucun"):
         assert french in text, french
     page.locator('tr[data-run="apartment"] .arch-open').click()
-    assert "17 logements. Priced as one bulk-metered building account" in _text(detail)
+    assert "17 logements. Évalué comme un seul compte d'immeuble à compteur collectif" in _text(detail)
     page.locator('tr[data-run="warehouse"] .arch-open').click()
     text = _text(detail)
     for french in ("Entrepôt, Calgary : chauffage au gaz naturel", "Tarif de dernier recours. ", "ENMAX Power D300",
-                   "Approvisionnement en gaz par défaut. Default Supply Gas Charge"):
+                   "Approvisionnement en gaz par défaut. Default Supply Gas Charge",
+                   "Consommation de 5 000 kWh ou plus pendant 12 des 12 mois : « equal to or greater than"):
         assert french in text, french
     page.locator('tr[data-run="hospital"] .arch-open').click()
     text = _text(detail)
     for french in ("Non calculable : le coût de l'une de ses sources d'énergie ne peut pas être établi (motifs ci-dessous).",
-                   "Aucun graphique mensuel : l'électricité de ce bâtiment n'est pas calculable."):
+                   "Aucun graphique mensuel : l'électricité de ce bâtiment n'est pas calculable.",
+                   "ne correspond à aucune des catégories GS-TOU-S, GS 50-999 kW, GS 1,000-4,999 kW"):
         assert french in text, french
     assert {"État", "Pourquoi"} <= set(detail.locator(".arch-kv > tr > th").all_text_contents())
-    assert "fits 0 of the classes" in detail.locator('li[lang="en"]').first.text_content()
+    assert detail.locator('li[lang="en"]').count() == 0
     notes = page.locator("#arch-notes")
     assert notes.locator("h3").text_content() == "Comment le coût des bâtiments simulés est établi"
     assert notes.locator("h4").text_content() == "Non pris en compte"
-    assert notes.locator("li").count() == notes.locator('li[lang="en"]').count() > 0  # no "_fr" lists yet
+    assert notes.locator("li").count() > 0 and notes.locator('[lang="en"]').count() == 0
+    assert "Bâtiments archétypes simulés conformes au CNÉB 2020" in _text(notes)
     assert _missing_here(page) == []
     assert errors == []
 

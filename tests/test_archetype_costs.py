@@ -225,15 +225,18 @@ def test_doubtful_inputs_leave_a_fuel_not_computable_with_its_reason():
     next(c for c in tou["components"] if c["tou_period"] == "on-peak")["tou_hours"] = "Weekdays 4 p.m. - 9 p.m."
     changed = _entry(_build([_run(kwh_per_hour=5.0, peaks=[30.0] * 12, name="tou")], records=records), "tou")
     assert "differ from the reviewed ON_TOU periods" in " ".join(changed["electricity"]["reasons"])
+    assert "diffèrent des périodes ON_TOU examinées" in " ".join(changed["electricity"]["reasons_fr"])
     records = [r for r in _records() if r["tariff_code"] != "GS 50-999 kW"]
     missing = _entry(_build([_run(kwh_per_hour=36.0, peaks=[120.0] * 12, name="gone")], records=records), "gone")
     assert "no live record for class" in " ".join(missing["electricity"]["reasons"])
+    assert missing["electricity"]["reasons_fr"] == ["aucun enregistrement en direct pour la catégorie GS 50-999 kW"]
     records = _records()
     d310 = next(r for r in records if r["tariff_code"] == "D310")
     d310["eligibility"] = d310["eligibility"].replace("twice", "three times")
     reworded = _entry(_build([_run("Calgary", "Hospital", kwh_per_hour=40.0, peaks=[200.0] * 12, name="worded")],
                              records=records), "worded")
     assert "no longer contains the reviewed quote" in " ".join(reworded["electricity"]["reasons"])
+    assert "ne contient plus la citation examinée « registered" in " ".join(reworded["electricity"]["reasons_fr"])
     hospital = _run("Calgary", "Hospital", kwh_per_hour=40.0, peaks=[200.0] * 12, name="ratchet")
     records = _records()
     facilities = next(c for c in next(r for r in records if r["tariff_code"] == "D310")["components"]
@@ -241,6 +244,8 @@ def test_doubtful_inputs_leave_a_fuel_not_computable_with_its_reason():
     facilities["notes"] = facilities["notes"].replace("90% of the highest", "80% of the highest")
     changed_ratchet = _entry(_build([hospital], records=records), "ratchet")
     assert "no longer contains the reviewed demand wording" in " ".join(changed_ratchet["electricity"]["reasons"])
+    assert "ne contient plus la formulation examinée de la puissance" in " ".join(
+        changed_ratchet["electricity"]["reasons_fr"])
     records = _records()
     large = next(r for r in records if r["tariff_code"] == "GS 50-999 kW")
     demand = next(c for c in large["components"]
@@ -249,9 +254,72 @@ def test_doubtful_inputs_leave_a_fuel_not_computable_with_its_reason():
     unreviewed = _entry(_build([_run(kwh_per_hour=36.0, peaks=[120.0] * 12, name="unreviewed")], records=records),
                         "unreviewed")
     assert "mentions a demand ratchet that no reviewed rule covers" in " ".join(unreviewed["electricity"]["reasons"])
+    assert "mentionnent un cliquet de puissance qu'aucune règle examinée ne couvre" in " ".join(
+        unreviewed["electricity"]["reasons_fr"])
     no_market = _entry(_build([_run(kwh_per_hour=36.0, peaks=[120.0] * 12, name="nomarket")],
                               markets={"ON": None, "AB": None}), "nomarket")
     assert "market energy not estimable" in " ".join(no_market["electricity"]["reasons"])
+
+
+def _without_french(value):
+    if isinstance(value, dict):
+        return {key: _without_french(item) for key, item in value.items() if not key.endswith("_fr")}
+    if isinstance(value, list):
+        return [_without_french(item) for item in value]
+    return value
+
+
+def test_french_texts_follow_the_english_and_never_change_fingerprints():
+    """Bilingual interface (brief section 11): each text for the tab has its French "<key>_fr" beside it, built from
+    the same values, with quoted tariff wording as published; French fields never change the input fingerprints."""
+    runs = [_run(kwh_per_hour=36.0, peaks=[120.0] * 12, name="market"),
+            _run("Calgary", "Warehouse", fuel="NaturalGas", kwh_per_hour=10.0, peaks=[100.0] * 12,
+                 gas_gj=[50.0] * 12, name="rolr"),
+            _run(building="LowriseApartment", kwh_per_hour=12.0, peaks=[30.0] * 12, name="lowrise"),
+            _run(building="Hospital", kwh_per_hour=2400.0, peaks=[6000.0] * 12, name="too-big")]
+    result = _build(runs)
+    market = _entry(result, "market")["electricity"]
+    assert market["class"]["reason"] == ('Average monthly peak 120.0 kW: "a non-residential account whose monthly '
+                                         'average peak demand is equal to or greater than 50 kW but less than 1,000 '
+                                         'kW".')
+    assert market["class"]["reason_fr"] == ("Pointe mensuelle moyenne de 120,0 kW : « a non-residential account whose "
+                                            "monthly average peak demand is equal to or greater than 50 kW but less "
+                                            "than 1,000 kW ».")
+    assert market["supply"]["reason_fr"] == (
+        "Non admissible à la grille tarifaire réglementée : une pointe mensuelle moyenne de 120,0 kW (plus de 50 kW) et "
+        "315 360 kWh par année (plus de 250 000), et pas un ensemble d'habitation.")
+    rolr = _entry(result, "rolr")
+    assert rolr["electricity"]["supply"]["reason_fr"] == (
+        "87 600 kWh par année, sous la limite de 250 000 kWh du tarif de dernier recours : tarif de dernier recours "
+        "d'ENMAX Energy pour les sites D300.")
+    assert rolr["gas"]["class"]["reason_fr"] == (
+        "600,0 GJ par année : « Available to all customers using 1,200 GJ per year or less. »")
+    assert rolr["gas"]["supply"]["reason_fr"].endswith(
+        " : le prix de fourniture des clients sans contrat avec un agent de commercialisation ou un détaillant de gaz.")
+    lowrise = _entry(result, "lowrise")
+    assert lowrise["apartment"]["note_fr"] == CONFIG["apartments"]["note_fr"]
+    assert lowrise["electricity"]["class"]["reason_fr"].endswith(
+        "d'où la plus basse de ces catégories (décision 167 du responsable du projet).")
+    too_big = _entry(result, "too-big")["electricity"]
+    assert too_big["reasons"] == [
+        "average monthly peak 6,000.0 kW fits 0 of the classes GS-TOU-S, GS 50-999 kW, GS 1,000-4,999 kW"]
+    assert too_big["reasons_fr"] == ["la pointe mensuelle moyenne de 6 000,0 kW ne correspond à aucune des catégories "
+                                     "GS-TOU-S, GS 50-999 kW, GS 1,000-4,999 kW"]
+    names = {line["name"]: line.get("name_fr") for fuel in rm.load_taxes()["jurisdictions"]["ON"].values()
+             for lines in fuel.values() for line in lines}
+    assert [(line["name"], line.get("name_fr")) for line in market["annual"]["tax_lines"]] == [("HST", names["HST"])]
+    skipped = market["tax_not_applied"]
+    assert [item.get("name_fr") for item in skipped] == [names["Ontario Electricity Rebate (OER)"]]
+    assert all(item.get("reason_fr") and item["reason_fr"] != item["reason"] for item in skipped)
+    assert (result["caveat_fr"], result["not_applied_fr"]) == (CONFIG["caveat_fr"], CONFIG["not_applied_fr"])
+    assert result["method"][0] == CONFIG["basis"] and result["method_fr"][0] == CONFIG["basis_fr"]
+    assert len(result["method_fr"]) == len(result["method"]) and all(result["method_fr"])
+    archetypes = ap.ArchetypeSet(root="memory", runs=tuple(runs[:1]), problems=(), workbook_rows=1)
+    english = ac.build_archetype_costs(_records(), rm.load_crosswalk(), rm.load_usage_levels(),
+                                       _without_french(rm.load_taxes()), _without_french(CONFIG), SPARK, as_of=AS_OF,
+                                       market_documents=MARKETS, archetypes=archetypes)
+    assert english["inputs"]["fingerprints"] == _build(runs[:1])["inputs"]["fingerprints"]
+    assert "caveat_fr" in english and english["caveat_fr"] is None  # without French the page shows the English
 
 
 def test_monitoring_reports_a_missing_stale_or_old_archetype_file(tmp_path):

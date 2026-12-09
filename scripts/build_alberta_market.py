@@ -4,7 +4,8 @@ The hourly ETS report is checked against each official Pool Monthly Summary.
 Only complete, fully observed months enter the rolling 60-month view. Historical
 corrections require review: no unverified AESO revision deadline is assumed.
 Every complete calendar quarter of the monthly history is also written for the
-Rate History tab (owner decision 50, 2026-11-23; --quarterly-output).
+Rate History tab (owner decision 50, 2026-11-23; --quarterly-output). Each text
+the website shows has its French version beside it ("<key>_fr", 2026-12-09).
 """
 from __future__ import annotations
 
@@ -68,15 +69,32 @@ TIME_BASIS = (
     "Spring omits HE02; autumn repeats HE02 as HE02*. Both autumn observations "
     "enter the HE02 bin. Bins store hour=HE-1 only as an index, not an hour-beginning timestamp."
 )
+# French versions of the texts the Market Pricing page shows ("<key>_fr", read on French pages by site/js/i18n.js
+# dataText; bilingual interface, brief section 11, 2026-12-09). AESO report names and labels stay as published.
+TIME_BASIS_FR = (
+    "Étiquettes d'heure de fin publiées par l'AESO pour l'Alberta (1-24), et non l'UTC ni l'heure normale de l'Est de "
+    "l'Ontario. Au printemps, HE02 est omise; à l'automne, HE02 est répétée sous la forme HE02*. Les deux observations "
+    "d'automne entrent dans la case HE02. Les cases conservent hour=HE-1 seulement comme indice, et non comme heure de "
+    "début."
+)
 REVISION_POLICY = (
     "All archived months are re-downloaded and cross-checked on each run. "
     "An already archived hourly price or monthly value that changes stops publication "
     "for review; no AESO correction deadline is assumed. History is never shortened."
 )
+REVISION_POLICY_FR = (
+    "Tous les mois archivés sont téléchargés de nouveau et contre-vérifiés à chaque exécution. "
+    "Un prix horaire ou une valeur mensuelle déjà archivés qui changent arrêtent la publication "
+    "pour examen; aucun délai de correction de l'AESO n'est présumé. L'historique n'est jamais raccourci."
+)
 QUARTERLY_SOURCE = "data/market/alberta_market_monthly.csv"
 QUARTERLY_WEIGHTING = (
     "Each month is weighted by its observed AESO pool-price hours, counted in Alberta local time with the "
     "daylight-saving change (one hour fewer in March, one more in November than days x 24)."
+)
+QUARTERLY_WEIGHTING_FR = (
+    "Chaque mois est pondéré par ses heures observées du prix du pool de l'AESO, comptées en heure locale de l'Alberta "
+    "avec le changement d'heure (une heure de moins en mars et une de plus en novembre que le nombre de jours x 24)."
 )
 
 
@@ -225,7 +243,9 @@ def build(source: Source, as_of: date, previous: dict[tuple[date, str], float]) 
             latest = load_summary(source, end)
             break
         except SourceMissing:
-            incomplete.append({"month": end, "reason": "Official Pool Monthly Summary not published (HTTP 404)."})
+            incomplete.append({"month": end, "reason": "Official Pool Monthly Summary not published (HTTP 404).",
+                               "reason_fr": "Sommaire mensuel officiel du pool (Pool Monthly Summary) non publié "
+                                            "(HTTP 404)."})
             end = shift_month(end, -1)
     if latest is None:
         raise MarketDataError("no published monthly summary in the latest four complete months")
@@ -299,18 +319,33 @@ def build(source: Source, as_of: date, previous: dict[tuple[date, str], float]) 
         "unit": "$/kWh (CAD)", "as_of": as_of.isoformat(), "generated_at": datetime.now(timezone.utc).isoformat(),
         "window": {"start_month": start, "end_month": end, "months": WINDOW_MONTHS},
         "time_basis": TIME_BASIS,
+        "time_basis_fr": TIME_BASIS_FR,
         "method": "Arithmetic mean of every observed pool-price hour within each month; every month counts equally "
                   "in the headline and model benchmark. Pool energy only: no retail fees, losses, delivery, taxes "
                   "or Ontario Global Adjustment. Not a customer-weighted price, bill or forecast.",
+        "method_fr": "Moyenne arithmétique de toutes les heures observées du prix du pool de chaque mois; chaque mois "
+                     "compte également dans le chiffre principal et dans le point de repère du marché des modèles. "
+                     "Énergie du pool seulement : ni frais de détail, ni pertes, ni livraison, ni taxes, ni ajustement "
+                     "global de l'Ontario. Il ne s'agit ni d'un prix pondéré selon les clients, ni d'une facture, ni "
+                     "d'une prévision.",
         "day_type_rule": "Saturday/Sunday are weekends; statutory holidays retain their calendar weekday.",
+        "day_type_rule_fr": "Le samedi et le dimanche sont des jours de fin de semaine; un jour férié compte comme le "
+                            "jour de la semaine où il tombe.",
         "coverage": {"observed_hours": observed, "calendar_hours": observed, "unobserved_hours": 0},
         "cross_check": {"months_checked": len(monthly), "tolerance_per_mwh": TOLERANCE,
                         "max_abs_difference_per_mwh": round(max(differences), 8)},
-        "revisions": REVISION_POLICY, "incomplete_months": incomplete,
+        "revisions": REVISION_POLICY, "revisions_fr": REVISION_POLICY_FR, "incomplete_months": incomplete,
         "permission": "Owner-confirmed AESO permission covers public raw hourly archives and derived charts/benchmarks; "
                       "the project has not independently inspected the grant.",
+        "permission_fr": "L'autorisation de l'AESO confirmée par le responsable du projet couvre les archives horaires "
+                         "brutes publiques ainsi que les graphiques et points de repère dérivés; le projet n'a pas "
+                         "examiné lui-même cette autorisation.",
         "source_codes": {"aeso_hourly": "AESO ETS Historical Pool Price CSV ($/MWh), exact requested dates.",
                          "aeso_monthly": "AESO Pool Monthly Summary arithmetic average ($/MWh)."},
+        "source_codes_fr": {"aeso_hourly": "Fichier CSV « Historical Pool Price » de l'ETS de l'AESO ($/MWh), aux "
+                                           "dates exactes demandées.",
+                            "aeso_monthly": "Moyenne arithmétique du sommaire mensuel du pool (Pool Monthly Summary) "
+                                            "de l'AESO ($/MWh)."},
         "sources": [{"name": "AESO historical pool-price report metadata", "url": METADATA_URL},
                     *[{"name": f"AESO hourly pool price {a} to {b}",
                        "url": report_csv_url(a, b + timedelta(days=1))} for a, b in periods],
@@ -355,6 +390,7 @@ def quarterly_document(monthly: list[dict]) -> dict:
         rows[month] = (energy, hours, url)
     try:
         return mq.build_document(rows, province="AB", source=QUARTERLY_SOURCE, weighting=QUARTERLY_WEIGHTING,
+                                 weighting_fr=QUARTERLY_WEIGHTING_FR,
                                  measures={"energy": lambda record: record[0]}, hours=lambda _month, record: record[1],
                                  details=lambda records: {"source_urls": [record[2] for record in records]})
     except mq.QuarterlyError as exc:

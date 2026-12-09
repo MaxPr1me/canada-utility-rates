@@ -21,8 +21,8 @@ from tests.test_alberta_market import built  # noqa: F401 (the Alberta builder f
 bom, bam = rolling.bom, alberta.bam
 mq = bom.mq
 MILLIONTH = Decimal("0.000001")
-DOCUMENT_KEYS = ["version", "kind", "province", "derivation_method", "unit", "measures", "source", "weighting", "rule",
-                 "first_quarter", "last_quarter", "quarters"]
+DOCUMENT_KEYS = ["version", "kind", "province", "derivation_method", "unit", "measures", "source", "weighting",
+                 "weighting_fr", "rule", "first_quarter", "last_quarter", "quarters"]
 ONTARIO_HEADER = ("month,era,energy_arithmetic,energy_weighted,ga_class_b,total_arithmetic,energy_source,ga_source,"
                   "observed_hours\n")
 # Rows of data/market/ontario_market_monthly.csv: the IESO monthly-table months carry no observed hours (0) and the
@@ -96,6 +96,9 @@ def test_ontario_weighs_est_calendar_hours_even_without_observed_hours_and_conve
                                                                                ["energy", "ga_class_b", "total"])
     assert document["source"] == "data/market/ontario_market_monthly.csv"
     assert "Eastern Standard Time" in document["weighting"] and "owner decision 50" in document["rule"]
+    # The Rate History tab shows the weighting sentence in French on French pages (bilingual interface, 2026-12-09).
+    assert document["weighting_fr"] == bom.QUARTERLY_WEIGHTING_FR
+    assert "heure normale de l'Est" in document["weighting_fr"]
     q2 = _quarter(document, "2025Q2")
     assert list(q2) == ["quarter", "start", "end", "months", "hours", "energy", "ga_class_b", "total", "eras",
                         "energy_sources", "ga_sources"]
@@ -121,6 +124,8 @@ def test_alberta_weighs_local_hours_with_the_daylight_saving_hour_and_has_no_glo
     assert list(document) == DOCUMENT_KEYS
     assert (document["province"], document["measures"]) == ("AB", ["energy"])
     assert document["source"] == "data/market/alberta_market_monthly.csv" and "local time" in document["weighting"]
+    assert document["weighting_fr"] == bam.QUARTERLY_WEIGHTING_FR
+    assert "heure locale de l'Alberta" in document["weighting_fr"]
     (q4,) = document["quarters"]
     assert list(q4) == ["quarter", "start", "end", "months", "hours", "energy", "source_urls"]
     assert q4["hours"] == 2209
@@ -129,6 +134,7 @@ def test_alberta_weighs_local_hours_with_the_daylight_saving_hour_and_has_no_glo
     rendered = mq.render(document, indent=None, ensure_ascii=True).decode("utf-8")
     for ontario_only in ("ga_class_b", "Global Adjustment", "Eastern Standard Time"):
         assert ontario_only not in rendered
+    assert "ajustement global" not in document["weighting_fr"] and "normale de l'Est" not in document["weighting_fr"]
     spring = bam.quarterly_document([_alberta_row("2024-01", 0.05, 744), _alberta_row("2024-02", 0.05, 696),
                                      _alberta_row("2024-03", 0.05, 743)])
     assert spring["quarters"][0]["hours"] == 2183

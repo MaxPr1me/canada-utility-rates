@@ -304,15 +304,16 @@ def _bin(document, month, day_type, hour):
     return next(b for b in document["hourly_surface"] if (b["month"], b["day_type"], b["hour"]) == (month, day_type, hour))
 
 
-def _strings(value):
+def _texts(value, french=False):
+    """(text, is French) for every string; a text is French when one of its keys ends in "_fr"."""
     if isinstance(value, str):
-        yield value
+        yield value, french
     elif isinstance(value, dict):
-        for item in value.values():
-            yield from _strings(item)
+        for key, item in value.items():
+            yield from _texts(item, french or key.endswith("_fr"))
     elif isinstance(value, list):
         for item in value:
-            yield from _strings(item)
+            yield from _texts(item, french)
 
 
 def _edit_csv(content, month, **values):
@@ -337,11 +338,12 @@ def test_window_is_the_latest_consecutive_complete_months_and_an_incomplete_mont
     metadata = result.document["metadata"]
     assert result.window == [f"2024-{m:02d}" for m in range(9, 13)] + [f"2025-{m:02d}" for m in range(1, 9)]
     assert metadata["window"] == {"start_month": "2024-09", "end_month": "2025-08", "months": SIZE,
-                                  "complete_rule": bom.COMPLETE_RULE}
+                                  "complete_rule": bom.COMPLETE_RULE, "complete_rule_fr": bom.COMPLETE_RULE_FR}
     assert (metadata["window_start"], metadata["window_end"], metadata["years"]) == ("2024-09-01", "2025-08-31",
                                                                                      [2024, 2025])
-    assert metadata["incomplete_months"] == [{"month": "2025-09",
-                                              "reason": "no Class B GA actual rate published (latest: FirstEstimateRate)"}]
+    assert metadata["incomplete_months"] == [{
+        "month": "2025-09", "reason": "no Class B GA actual rate published (latest: FirstEstimateRate)",
+        "reason_fr": "aucun taux réel de l'AG de catégorie B publié (dernier taux publié : FirstEstimateRate)"}]
     assert [month.month for month in result.months] == [f"2024-{m:02d}" for m in range(1, 13)] + [
         f"2025-{m:02d}" for m in range(1, 9)]
     later = _build(_world(**_ga_reports(sep_actual="61.85")))
@@ -438,6 +440,8 @@ def test_unobserved_final_year_month_keeps_the_report_values_and_no_hours():
     metadata = result.document["metadata"]
     assert [entry["month"] for entry in metadata["unobserved_hoep_months"]] == ["2025-04"]
     assert "legacy HOEP hours of 2025-04 are left out" in metadata["heatmap_basis"]
+    assert metadata["unobserved_hoep_months"][0]["reason_fr"] == bom.UNOBSERVED_HOEP_REASON_FR
+    assert "Les heures de l'ancien HOEP sont aussi exclues pour avril 2025, car" in metadata["heatmap_basis_fr"]
     assert max(day for day, _ in result.hoep) == date(2025, 3, 31)
     assert _bin(result.document, 4, "weekday", 0)["hours_hoep"] == 22  # April 2024 only
 
@@ -538,22 +542,96 @@ def test_metadata_keeps_the_legacy_keys_and_describes_the_rolling_history():
     assert (metadata["province"], metadata["market_operator"], metadata["unit"]) == ("ON", "IESO", "$/kWh (CAD)")
     assert metadata["generated_at"] == "2025-10-16T12:00:00Z" and metadata["revisions"] == []
     assert metadata["hoep_retirement"]["retired_on"] == "2025-04-30"
-    assert set(metadata["gap"]) == {"from", "to", "reason"} and "90 days" in metadata["gap"]["reason"]
+    assert set(metadata["gap"]) == {"from", "to", "reason", "reason_fr"} and "90 days" in metadata["gap"]["reason"]
     assert "observed hourly" in metadata["heatmap_basis"] and "never modelled" in metadata["heatmap_basis"]
     assert all(set(source) == {"name", "url", "type"} for source in metadata["sources"])
     for phrase in ("not a tariff, a bill or a forecast", "Class A", "peak demand factor", "Delivery, regulatory, loss",
                    "never modelled"):
         assert phrase in metadata["notes"]
-    texts = list(_strings(metadata))
-    for text in texts:
+    texts = list(_texts(metadata))
+    for text, french in texts:
         if text.startswith("http"):
             continue
         for sentence in re.split(r"(?<=[.;])\s+", text):
+            # Every HOEP mention says it is the legacy (French: ancien) or retired (aboli) price.
             if "HOEP" in sentence or "Hourly Ontario Energy Price" in sentence:
-                assert "retire" in sentence.lower() or "legacy" in sentence.lower(), sentence
-    joined = " ".join(texts).lower()
+                words = ("ancien", "abol") if french else ("retire", "legacy")
+                assert any(word in sentence.lower() for word in words), sentence
+    joined = " ".join(text for text, _ in texts).lower()
     for phrase in ("current hoep", "hoep is ", "trailing 12", "representative"):
         assert phrase not in joined
+
+
+def test_each_page_text_has_its_french_version_and_quoted_evidence_stays_english():
+    # Bilingual interface (brief section 11, 2026-12-09): the Market Pricing page shows "<key>_fr" on French pages
+    # (site/js/i18n.js dataText), item for item in the month lists and key for key in the source codes.
+    metadata = _base().document["metadata"]
+    displayed = [(metadata, key) for key in ("market_operator", "price_basis", "ga_basis", "heatmap_basis",
+                                             "hour_convention", "day_type_rule", "notes")]
+    displayed += [(metadata["window"], "complete_rule"), (metadata["gap"], "reason")]
+    displayed += [(era, "name") for era in metadata["eras"]]
+    displayed += [(entry, "reason") for entry in metadata["incomplete_months"] + metadata["unobserved_hoep_months"]]
+    displayed += [(check, "basis") for check in metadata["cross_check"].values()]
+    assert len(displayed) == 7 + 2 + 2 + 1 + 5
+    for record, key in displayed:
+        french = record[f"{key}_fr"]
+        assert isinstance(french, str) and french.strip() and french != record[key], key
+        # Ordinary spaces: the page makes the French ones non-breaking (site/js/i18n.js).
+        assert "\u00a0" not in french and "  " not in french, (key, french)
+        assert list(record).index(f"{key}_fr") == list(record).index(key) + 1, key
+    assert metadata["market_operator_fr"] == "SIERE"
+    assert list(metadata["source_codes_fr"]) == list(metadata["source_codes"])
+    assert all(text.strip() for text in metadata["source_codes_fr"].values())
+    # Dates and numbers written the French way (pipeline/french.py): the archive starts on 2025-05-02 in this world.
+    assert "du 1er mai 2025 au 1er mai 2025" in metadata["heatmap_basis_fr"]
+    assert "du 1er mai 2025 au 1er mai 2025" in metadata["notes_fr"]
+    assert "commence le 2 mai 2025" in metadata["gap"]["reason_fr"]
+    assert "aboli le 30 avril 2025" in metadata["notes_fr"]
+    assert "à 0,005 $/MWh près" in metadata["ga_basis_fr"]
+    assert "à 0,01 $/MWh près" in metadata["window"]["complete_rule_fr"]
+    for text, french in _texts(metadata):
+        if french:
+            assert not re.search(r"\d\.\d", text), text
+    # The IESO's retirement sentence and the source titles are quoted source evidence: no French version.
+    assert set(metadata["hoep_retirement"]) == {"retired_on", "statement", "source_url"}
+    assert not [key for source in metadata["sources"] for key in source if key.endswith("_fr")]
+
+
+def _ga_sheets():
+    """The Global Adjustment workbook's 2020 deferral and 2021 recovery sheets, in the shape the IESO publishes them."""
+    return {
+        gmp.GA_DEFERRAL_SHEET: [["Under the emergency order the Class B rate will not exceed $115/MWh."],
+                                [2020, "April", "May", "June"], [gmp.GA_UNADJUSTED_LABEL, 150.57, 147.18, 128.4]],
+        gmp.GA_RECOVERY_SHEET: [[2021, *gmp.MONTH_NAMES],
+                                [gmp.GA_RECOVERY_LABEL, 5.01, 7.09, 5.88, 6.55, 6.21, 5.84, 5.58, 5.08, 6.69, 5.96,
+                                 5.95, 5.47]],
+    }
+
+
+def _ga_notes():
+    """The builder's Global Adjustment notes (English and French) for a window holding 2020-04..06 and 2021-01."""
+    sheets = _ga_sheets()
+    rates = {"2020-04": 115.0, "2020-05": 115.0, "2020-06": 104.6, "2021-01": 70.0}
+    notes = gmp.ga_adjustments([(2020, 4), (2020, 5), (2020, 6), (2021, 1)], rates, sheets)
+    return notes, bom.ga_adjustments_fr(notes, sheets)
+
+
+def test_ga_adjustment_notes_are_written_in_french_from_their_own_values():
+    notes, described = _ga_notes()
+    assert [{key: value for key, value in note.items() if key != "description_fr"} for note in described] == notes
+    deferral, recovery = described
+    assert list(deferral)[list(deferral).index("description") + 1] == "description_fr"
+    assert deferral["description_fr"] == (
+        "Report provincial de l'ajustement global, d'avril à juin 2020 : le taux de catégorie B n'a pas dépassé "
+        "115 $/MWh. Les taux réels publiés utilisés ici (115,00 $/MWh, 115,00 $/MWh et 104,60 $/MWh) sont les taux "
+        "plafonnés; les taux réels non ajustés de la SIERE étaient de 150,57 $/MWh, 147,18 $/MWh et 128,40 $/MWh.")
+    assert recovery["description_fr"] == (
+        "En 2021, le montant reporté de 2020 a été recouvré auprès des clients de catégorie B non visés par la grille "
+        "tarifaire réglementée (GTR) au moyen de taux mensuels de recouvrement distincts de catégorie B (réels : de "
+        "5,01 à 7,09 $/MWh). Les taux réels de 2021 publiés par la SIERE, utilisés ici, ne les comprennent pas.")
+    # A note the builder has no French for keeps its English only; the page then shows it as English.
+    other = {"type": "something_new", "months": ["2020-04"], "description": "A later note."}
+    assert bom.ga_adjustments_fr([other], _ga_sheets()) == [other]
 
 
 # -- command line ------------------------------------------------------------------------------------

@@ -34,6 +34,18 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   successful unchanged generation from failure retaining an old file; monitoring defects cannot
   break the primary export. The CLI requires `--build --output` when requesting a receipt.
 - There is no synthetic sensitivity tool.
+- **French texts (bilingual interface, brief section 11, 2026-12-09):** every text the model, spark gap and archetype
+  exports write for the website has a `<key>_fr` sibling built from the same template as the English (sentence
+  pairs; `pipeline/french.py` for numbers, money and dates): `method_fr`, `label_fr` (the same "province fuel - segment
+  - structure" shape: Rate History and models.js split it), `warnings_fr`, the exclusion, estimate, tax-line, subsidy,
+  spark gap and archetype reasons and notes (lists item for item). A translation never changes the English output, a
+  fingerprint or `METHOD_VERSION`. Source evidence stays English inside the French: utility, tariff, charge and
+  program names, codes, quoted wording, stored time-of-use period and season labels, level and input ids. Reviewed
+  inputs carry their French beside the English (`*_fr` in crosswalk, usage_levels, percentage_riders, subsidies,
+  taxes, spark_gap and archetypes JSON); a new display text there needs one. Scraper notes quoted in a reason stay
+  English unless `RECORD_NOTES_FR` has the exact sentence; `market_reason_fr()` translates the known reason templates
+  of `scrapers/utils/market_pricing.py` (an unknown or reworded one shows in English). `tests/test_models_french.py`,
+  `tests/test_spark_gap.py` and `tests/test_archetype_costs.py` check that English is unchanged and French complete.
 
 ## Change monitoring (Phase 8, owner decision 2026-11-17)
 

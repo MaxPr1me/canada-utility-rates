@@ -234,6 +234,23 @@ def test_french_walk_has_no_missing_translation_or_page_error(open_site):  # noq
     assert not errors
 
 
+@pytest.mark.parametrize("width", [1280, 320])
+def test_language_link_is_ready_to_show_at_the_top_right(open_site, width):  # noqa: F811
+    """Hidden until the owner confirms its placement; once shown it sits above the title, 24 px or taller, and is the
+    first stop after the skip link."""
+    for lang, text in (("en", "Fran\u00e7ais"), ("fr", "English")):
+        page, errors = open_site(width=width, lang=lang)
+        page.evaluate("document.getElementById('lang-toggle').hidden = false")
+        link, title = page.locator("#lang-toggle").bounding_box(), page.locator("header h1").bounding_box()
+        assert link["height"] >= 24 and link["y"] + link["height"] <= title["y"]
+        assert link["x"] + link["width"] <= width
+        page.keyboard.press("Tab")
+        page.keyboard.press("Tab")
+        expect(page.locator("#lang-toggle")).to_be_focused()
+        expect(page.locator("#lang-toggle")).to_have_text(text)
+        assert not errors
+
+
 class _ProjectPath:
     """A route seen without the GitHub Pages project path, so the offline router serves the site under it."""
 

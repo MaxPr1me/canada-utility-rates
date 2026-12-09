@@ -185,6 +185,93 @@ def test_verdicts_and_the_marginal_note(inputs):
     verdict = row["views"]["with_tax"]["verdict"]
     assert verdict["code"] == "heat_pump_cheaper"  # break-even 3.2 x 0.95 = 3.04 < Vancouver's standard 3.1
     assert verdict["marginal_code"] == "furnace_cheaper" and verdict["marginal_note"].startswith("At the marginal")
+    assert (verdict["text"], verdict["marginal_note"]) == (
+        "A heat pump costs less to run than a new gas furnace.",
+        "At the marginal prices (the next unit of heat) the result would be: A new gas furnace costs less to run than "
+        "either heat pump.")
+    assert (verdict["text_fr"], verdict["marginal_note_fr"]) == (
+        "Une thermopompe coûte moins cher à faire fonctionner qu'un générateur d'air chaud au gaz neuf.",
+        "Aux prix marginaux (la prochaine unité de chaleur), le résultat serait : un générateur d'air chaud au gaz neuf "
+        "coûte moins cher à faire fonctionner que l'une ou l'autre des thermopompes.")
+
+
+def _french_pairs(value, path=""):
+    """(path, English, French) of every "<key>_fr" in a document; lists pair item by item."""
+    found = []
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key.endswith("_fr"):
+                english = value.get(key[:-3])
+                if isinstance(item, list):
+                    assert isinstance(english, list) and len(item) == len(english), f"{path}.{key}"
+                    found.extend((f"{path}.{key}[{i}]", e, f) for i, (e, f) in enumerate(zip(english, item)))
+                else:
+                    found.append((f"{path}.{key}", english, item))
+            else:
+                found.extend(_french_pairs(item, f"{path}.{key}"))
+    elif isinstance(value, list):
+        for index, item in enumerate(value):
+            found.extend(_french_pairs(item, f"{path}[{index}]"))
+    return found
+
+
+def test_french_texts_sit_beside_the_english_item_for_item(result, inputs):
+    """Bilingual interface (brief section 11): each text for the page has its French "<key>_fr" beside it, built from
+    the same values; the English stays as it was."""
+    pairs = _french_pairs(result["customers"])
+    assert pairs and all(isinstance(french, str) or french is None for _, _, french in pairs)
+    rows = [row for customer in result["customers"] for row in customer["rows"]]
+    for row in rows:
+        assert len(row["reasons_fr"]) == len(row["reasons"])
+        for prices in (row["electricity"], row["fuel_prices"]):
+            assert len(prices["reasons_fr"]) == len(prices["reasons"])
+        for parts in row["views"].values():
+            assert len(parts["missing_fr"]) == len(parts["missing"])
+            if parts.get("verdict"):
+                assert parts["verdict"]["text_fr"]
+    bc = _row(result, "residential", "BC")
+    assert "Natural gas: no utility is computable at this point" in bc["reasons"]
+    assert "Gaz naturel : le coût d'aucun distributeur n'est calculable à ce point de comparaison" in bc["reasons_fr"]
+    nunavut = _row(result, "residential", "NU")
+    assert nunavut["reasons"][-1].startswith("Heating oil: No official heating-oil price for a Nunavut community")
+    assert nunavut["reasons_fr"][-1] == "Mazout : " + inputs["config"]["heating_oil"]["not_available"]["NU_fr"]
+    ns = _row(result, "residential", "NS")
+    assert (ns["region_name_fr"], ns["fuel_label_fr"]) == ("Nouvelle-Écosse", "Mazout")
+    assert ns["views"]["with_tax"]["verdict"]["text_fr"] == (
+        "Une thermopompe coûte moins cher à faire fonctionner qu'un générateur d'air chaud au mazout neuf.")
+    taxes = {line["name"]: line["name_fr"] for line in inputs["taxes"]["jurisdictions"]["NS"]["heating_oil"]["residential"]}
+    lines = ns["fuel_prices"]["tax_lines"]
+    assert lines and [line.get("name_fr") for line in lines] == [taxes[line["name"]] for line in lines]
+    medium = next(c for c in result["customers"] if c["id"] == "commercial_medium")
+    left_out = [row["fuel_prices"] for row in medium["rows"] if row["fuel_prices"].get("marginal_left_out")]
+    assert left_out and all(len(p["marginal_left_out_fr"]) == len(p["marginal_left_out"]) and all(
+        text.endswith(("non calculable au point marginal", "la prochaine unité fait passer le client à un autre tarif"))
+        for text in p["marginal_left_out_fr"]) for p in left_out)
+    assert [c["label_fr"] for c in result["customers"]] == ["Maison", "Petit bâtiment", "Bâtiment de taille moyenne"]
+    oil = result["assumptions"]["heating_oil"]
+    assert oil["not_available"]["NU_fr"] and oil["price_basis_fr"] and oil["energy_label_fr"]
+
+
+def test_missing_prices_and_oil_problems_are_named_in_both_languages(inputs):
+    def prices(value):
+        return {"available": True, "average": {"without_tax": value, "with_tax": value, "after_subsidy": None},
+                "marginal": {"without_tax": value, "with_tax": value, "after_subsidy": None}}
+    after = sg.compare("YT", "residential", "heating_oil", prices(30.0), prices(20.0), inputs["config"])["views"][
+        "after_subsidy"]
+    assert after["missing"] == [
+        f"electricity {part} price after automatic territorial subsidies, before tax (territories)"
+        for part in ("average", "marginal")]
+    assert after["missing_fr"] == [
+        f"prix {part} de l'électricité après les subventions territoriales automatiques, avant taxes (territoires)"
+        for part in ("moyen", "marginal")]
+    unreadable = sg.oil_region("NS", inputs["config"], None, "heating-oil price file unavailable (OSError)",
+                               inputs["taxes"], date(2026, 11, 26),
+                               document_problem_fr="fichier des prix du mazout non disponible (OSError)")
+    assert (unreadable["reasons"], unreadable["reasons_fr"]) == (
+        ["heating-oil price file unavailable (OSError)"], ["fichier des prix du mazout non disponible (OSError)"])
+    empty = sg.oil_region("NS", inputs["config"], _oil({"NB": {"2026-10": 268.7}}), None, inputs["taxes"],
+                          date(2026, 11, 26))
+    assert empty["reasons_fr"] == ["le fichier des prix du mazout n'a aucun mois utilisable pour la région NS"]
 
 
 def test_reviewed_inputs_are_valid_and_reviews_expire(inputs):

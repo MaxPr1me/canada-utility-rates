@@ -13,6 +13,7 @@
   "points": {
     "residential": {
       "label": "Home",
+      "label_fr": "Maison",
       "electricity": {"level": "high", "kwh": 2000, "kw": null},
       "average_energy_gj": 7.2,
       "gas_marginal": {"m3": 400, "GJ": 16},
@@ -25,6 +26,7 @@
     },
     "commercial_small": {
       "label": "Small building",
+      "label_fr": "Petit bâtiment",
       "electricity": {"level": "s2", "kwh": 10000, "kw": 40},
       "average_energy_gj": 36,
       "gas_marginal": {"m3": 2000, "GJ": 60},
@@ -35,6 +37,7 @@
     },
     "commercial_medium": {
       "label": "Mid-size building",
+      "label_fr": "Bâtiment de taille moyenne",
       "electricity": {"level": "m1", "kwh": 25000, "kw": 100},
       "average_energy_gj": 90,
       "gas_marginal": {"m3": 5000, "GJ": 200},
@@ -47,6 +50,7 @@
   "comparison_fuels": {
     "decided": "owner decisions 125 (2026-11-25), 146 and 147 (2026-11-26)",
     "rule": "Homes: each region's most common heating fuel other than electricity among the fuels with an official price (natural gas and heating oil); wood and propane have no official price series and are left out with their shares named (decision 147). Businesses: natural gas, in the eight provinces with a gas model (decision 125).",
+    "rule_fr": "Maisons : dans chaque région, le combustible de chauffage le plus répandu autre que l'électricité parmi ceux dont le prix est officiel (gaz naturel et mazout); le bois et le propane n'ont aucune série de prix officielle et sont exclus, leurs parts étant indiquées (décision 147). Entreprises : le gaz naturel, dans les huit provinces qui ont un modèle du gaz (décision 125).",
     "residential": {"BC": "gas", "AB": "gas", "SK": "gas", "MB": "gas", "ON": "gas", "QC": "gas", "NB": "heating_oil", "NS": "heating_oil", "PE": "heating_oil", "NL": "heating_oil", "YT": "heating_oil", "NT": "heating_oil", "NU": "heating_oil"},
     "commercial_small": {"BC": "gas", "AB": "gas", "SK": "gas", "MB": "gas", "ON": "gas", "QC": "gas", "NB": "gas", "NS": "gas"},
     "commercial_medium": {"BC": "gas", "AB": "gas", "SK": "gas", "MB": "gas", "ON": "gas", "QC": "gas", "NB": "gas", "NS": "gas"},
@@ -69,7 +73,8 @@
         {"title": "NRCan, Comprehensive Energy Use Database, Residential Sector - Territories, Table 14: Total Households by Building Type and Energy Source (2023)", "url": "https://oee.nrcan.gc.ca/corporate/statistics/neud/dpa/showTable.cfm?type=CP&sector=res&juris=tr&year=2023&rn=14&page=0"}
       ]
     },
-    "left_out": "Wood heats 1% to 8% of homes in the provinces and 6% in the territories; propane 4% in Ontario and PEI; coal and propane together 11.5% in the territories. Neither has an official price series, so neither is compared (decision 147)."
+    "left_out": "Wood heats 1% to 8% of homes in the provinces and 6% in the territories; propane 4% in Ontario and PEI; coal and propane together 11.5% in the territories. Neither has an official price series, so neither is compared (decision 147).",
+    "left_out_fr": "Le bois chauffe de 1 % à 8 % des logements dans les provinces et 6 % dans les territoires; le propane, 4 % en Ontario et à l'Île-du-Prince-Édouard; le charbon et le propane ensemble, 11,5 % dans les territoires. Aucun de ces combustibles n'a de série de prix officielle; aucun n'est donc comparé (décision 147)."
   },
   "gas_heating_values": {
     "decided": "owner decision 153 (2026-11-26)",
@@ -77,10 +82,12 @@
     "fallback": {
       "mj_per_m3": 37.3,
       "label": "CER approximate energy content",
+      "label_fr": "contenu énergétique approximatif de la REC",
       "quote": "1.0 Cubic metres (m\u00b3) | 0.0373 Gigajoules (GJ) (Based on 1000 Btu/cf)",
       "source": {"title": "Canada Energy Regulator, Energy conversion tables, Approximate Energy Content: Natural Gas", "url": "https://apps.cer-rec.gc.ca/Conversion/conversion-tables.aspx?GoCTemplateCulture=en-CA"},
       "checked": "2026-11-26",
-      "applies_to_note": "Used for Centra Gas Manitoba and EPCOR Aylmer: no published value was found (research 2026-11-26)."
+      "applies_to_note": "Used for Centra Gas Manitoba and EPCOR Aylmer: no published value was found (research 2026-11-26).",
+      "applies_to_note_fr": "Utilisé pour Centra Gas Manitoba et EPCOR Aylmer : aucune valeur publiée n'a été trouvée (recherche du 26 novembre 2026)."
     },
     "entries": [
       {
@@ -88,6 +95,7 @@
         "utility": "Energir",
         "mj_per_m3": 37.89,
         "kind": "billing heating value (higher heating value)",
+        "kind_fr": "pouvoir calorifique de facturation (pouvoir calorifique supérieur)",
         "quote": "Aux fins de facturation, le volume sera ajust\u00e9 \u00e0 un pouvoir calorifique sup\u00e9rieur de 37,89 MJ/m\u00b3.",
         "source": {"title": "\u00c9nergir, Conditions de service et Tarif au 1er octobre 2025, article 6.1.1 (Volume de gaz naturel factur\u00e9)", "url": "https://energir.com/files/energir_common/import/Fichiers/Affaires/Tarif/CST-FR-1oct2025.pdf"},
         "also": "Confirmed in \u00c9nergir's answer of 2026-03-02 in R\u00e9gie file R-4320-2025 (exhibit B-0047): 'La valeur de conversion de 37,89 MJ/m3 correspond au pouvoir calorifique sup\u00e9rieur volumique de r\u00e9f\u00e9rence du gaz naturel'.",
@@ -98,6 +106,7 @@
         "utility": "Enbridge Gas",
         "mj_per_m3": 39.08,
         "kind": "rate conversion heat value",
+        "kind_fr": "pouvoir calorifique de conversion des tarifs",
         "quote": "The proposed July 1, 2026 prices reflect the heat value conversion factor of 39.08 GJ/10\u00b3m\u00b3.",
         "source": {"title": "Enbridge Gas Inc., EB-2026-0156, July 1, 2026 QRAM, Application and Evidence", "url": "https://www.enbridgegas.com/-/media/Extranet-Pages/Regulatory-Filings/RateCases/Rate-Cases-and-QRAM/2026-Rates-Application/EB-2026-0156---July-1-2026-QRAM/Application-and-Evidence.pdf"},
         "also": "The same filing converts its PGVA reference price '$178.347/10\u00b3m\u00b3 ($4.564/GJ based upon an assumed heat value of 39.08 MJ/m3)'. Used for every Enbridge rate zone.",
@@ -109,6 +118,7 @@
         "match": {"tariff_code_regex": "SB-.*"},
         "mj_per_m3": 39.02,
         "kind": "supply conversion heat value",
+        "kind_fr": "pouvoir calorifique de conversion de la fourniture",
         "quote": "The heat value to convert GJ to m3 is 39.02 GJ/10\u00b3 m3 for gas delivered from Enbridge starting April 2025.",
         "source": {"title": "EPCOR Natural Gas Limited Partnership, EB-2025-0317, January 2026 QRAM application (OEB record 925548)", "url": "https://rds.oeb.ca/CMWebDrawer/Record/925548/File/document"},
         "reviewed": "2026-11-26"
@@ -118,6 +128,7 @@
         "utility": "SaskEnergy",
         "mj_per_m3": 39.5,
         "kind": "forecast heating value",
+        "kind_fr": "pouvoir calorifique prévu",
         "quote": "The Commodity Rate in dollars per cubic metre ($/m3) may be converted to a rate in dollars per gigajoule ($/GJ) by dividing it by SaskEnergy's forecast heating value of 0.03950 GJ/m3.",
         "source": {"title": "SaskEnergy, Residential Rates", "url": "https://www.saskenergy.com/manage-account/rates/residential-rates"},
         "reviewed": "2026-11-26"
@@ -128,14 +139,18 @@
     "decided": "owner decisions 148-152, 162, 164 and 165 (2026-11-26)",
     "price_file": "data/fuel/heating_oil_prices.json",
     "price_basis": "Statistics Canada Table 18-10-0001-01, monthly average retail price of household heating fuel (cents per litre), the latest published month (decision 150), treated as the price paid including sales tax (decision 165): the table is a Consumer Price Index product, and the CPI publishes special aggregates 'excluding the effect of indirect taxes', so its regular prices include them. The before-tax price removes the reviewed heating-oil tax lines of data/models/taxes.json.",
+    "price_basis_fr": "Statistique Canada, tableau 18-10-0001-01, prix de détail moyen mensuel du mazout domestique (cents le litre), le dernier mois publié (décision 150), considéré comme le prix payé taxe de vente comprise (décision 165) : le tableau est un produit de l'Indice des prix à la consommation, et l'IPC publie des agrégats spéciaux « excluding the effect of indirect taxes »; ses prix habituels comprennent donc ces taxes. Le prix avant taxes retire les lignes de taxes sur le mazout examinées dans data/models/taxes.json.",
     "price_basis_source": {"title": "Statistics Canada, Consumer Price Index (record 2301), detailed information", "url": "https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&SDDS=2301", "quote": "all-items excluding the effect of indirect taxes", "checked": "2026-11-26"},
     "series": {"NB": "NB", "NS": "NS", "PE": "PE", "NL": "NL", "YT": "YT", "NT": "NT"},
     "not_available": {
-      "NU": "No official heating-oil price for a Nunavut community was found (Statistics Canada publishes no Nunavut city; a search of gov.nu.ca on 2026-11-26 found no price page), so Nunavut is not compared (decision 148)."
+      "NU": "No official heating-oil price for a Nunavut community was found (Statistics Canada publishes no Nunavut city; a search of gov.nu.ca on 2026-11-26 found no price page), so Nunavut is not compared (decision 148).",
+      "NU_fr": "Aucun prix officiel du mazout n'a été trouvé pour une collectivité du Nunavut (Statistique Canada ne publie aucune ville du Nunavut; une recherche sur gov.nu.ca le 26 novembre 2026 n'a trouvé aucune page de prix); le Nunavut n'est donc pas comparé (décision 148)."
     },
     "energy_mj_per_litre": 38.8,
     "energy_label": "Statistics Canada energy accounts",
+    "energy_label_fr": "comptes de l'énergie de Statistique Canada",
     "energy_derivation": "Canada, residential light fuel oil: Table 25-10-0029-01 (terajoules) / Table 25-10-0030-01 (megalitres) = 38.80 MJ/L for each of 2022 (42,834 TJ / 1,104.0 ML), 2023, 2024 and 2025 (37,211 TJ / 959.0 ML). The tables do not state whether this is a higher or lower heating value (decision 164). The CER's approximate energy content of heating oil, 36.72 GJ/m3, is not used.",
+    "energy_derivation_fr": "Canada, mazout léger, secteur résidentiel : tableau 25-10-0029-01 (térajoules) / tableau 25-10-0030-01 (mégalitres) = 38,80 MJ/L pour chacune des années 2022 (42 834 TJ / 1 104,0 ML), 2023, 2024 et 2025 (37 211 TJ / 959,0 ML). Les tableaux n'indiquent pas s'il s'agit du pouvoir calorifique supérieur ou inférieur (décision 164). Le contenu énergétique approximatif du mazout selon la REC, 36,72 GJ/m³, n'est pas utilisé.",
     "energy_sources": [
       {"title": "Statistics Canada, Table 25-10-0029-01, Supply and demand of primary and secondary energy in terajoules, annual", "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510002901"},
       {"title": "Statistics Canada, Table 25-10-0030-01, Supply and demand of primary and secondary energy in natural units", "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510003001"}
@@ -149,6 +164,7 @@
       "gas": {
         "value": 0.95, "measure": "AFUE",
         "label": "new gas furnace minimum (95% AFUE)",
+        "label_fr": "minimum d'un générateur d'air chaud au gaz neuf (AFUE de 95 %)",
         "quote": "Gas furnaces, other than gas furnaces for relocatable buildings or replacement non-condensing gas furnaces, that have an input rate of \u2264 65.92 kW (225,000 Btu/h), use single-phase electric current and do not have an integrated cooling component ... Annual fuel utilization efficiency \u2265 95% ... On or after July 3, 2019",
         "source": {"title": "Energy Efficiency Regulations, 2016 (SOR/2016-311), section 259, table item 2.1", "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2016-311/FullText.html"},
         "reviewed": "2026-11-26"
@@ -156,6 +172,7 @@
       "heating_oil": {
         "value": 0.83, "measure": "AFUE",
         "label": "new oil furnace minimum (83% AFUE)",
+        "label_fr": "minimum d'un générateur d'air chaud au mazout neuf (AFUE de 83 %)",
         "quote": "CSA P.2, for annual fuel utilization efficiency ... Annual fuel utilization efficiency \u2265 83% ... On or after July 3, 2019",
         "source": {"title": "Energy Efficiency Regulations, 2016 (SOR/2016-311), section 263, table item 3", "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2016-311/FullText.html"},
         "reviewed": "2026-11-26"
@@ -166,6 +183,7 @@
         {
           "id": "commercial_furnace", "value": 0.8, "measure": "thermal efficiency",
           "label": "commercial gas furnace minimum (80% thermal efficiency)",
+          "label_fr": "minimum d'un générateur d'air chaud commercial au gaz (rendement thermique de 80 %)",
           "quote": "Gas furnaces that have an input rate of > 65.92 kW (225,000 Btu/h) but \u2264 117.23 kW (400,000 Btu/h) CSA 2.3 Thermal efficiency \u2265 80% On or after February 3, 1995",
           "source": {"title": "Energy Efficiency Regulations, 2016 (SOR/2016-311), section 259, table item 7", "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2016-311/FullText.html"},
           "reviewed": "2026-11-26"
@@ -173,12 +191,14 @@
         {
           "id": "commercial_boiler", "value": 0.9, "measure": "thermal efficiency",
           "label": "commercial hot-water gas boiler minimum (90% thermal efficiency)",
+          "label_fr": "minimum d'une chaudière commerciale à eau chaude au gaz (rendement thermique de 90 %)",
           "quote": "Commercial gas boilers that have an input rate of \u2265 87.92 kW (300,000 Btu/h) but \u2264 732.68 kW (2,500,000 Btu/h) and are intended for hot water systems: Thermal efficiency \u2265 90% (manufactured on or after January 1, 2025, subsection 317(3))",
           "source": {"title": "Energy Efficiency Regulations, 2016 (SOR/2016-311), subsection 317(3) and Table 2, item 1", "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2016-311/FullText.html"},
           "reviewed": "2026-11-26"
         }
       ],
-      "note": "Thermal efficiency is a steady-state test, not a seasonal rating like a home furnace's AFUE. Nothing in the data says which equipment a model building has, so businesses show the break-even COP for both (decision 163). The regulations' gas furnace definition covers gas-fired central forced air furnaces and does not name rooftop units."
+      "note": "Thermal efficiency is a steady-state test, not a seasonal rating like a home furnace's AFUE. Nothing in the data says which equipment a model building has, so businesses show the break-even COP for both (decision 163). The regulations' gas furnace definition covers gas-fired central forced air furnaces and does not name rooftop units.",
+      "note_fr": "Le rendement thermique est mesuré en régime permanent; ce n'est pas une cote saisonnière comme l'AFUE d'un générateur d'air chaud résidentiel. Rien dans les données n'indique l'équipement d'un bâtiment modèle; les entreprises présentent donc le COP d'équilibre pour les deux (décision 163). La définition de générateur d'air chaud au gaz du règlement vise les générateurs d'air chaud centraux à air pulsé alimentés au gaz et ne mentionne pas les appareils de toiture."
     }
   },
   "realistic_cop": {
@@ -190,6 +210,7 @@
       "checked": "2026-11-26"
     },
     "measure": "Total seasonal system efficiency (COP), back-up heat included: all-electric with a standard heat pump, and all-electric with a cold-climate heat pump.",
+    "measure_fr": "Efficacité saisonnière totale du système (COP), chauffage d'appoint compris : tout électrique avec une thermopompe standard, et tout électrique avec une thermopompe pour climat froid.",
     "cities": {
       "Vancouver": {"standard": 3.1, "cold_climate": 3.3},
       "Edmonton": {"standard": 1.9, "cold_climate": 2.3},
@@ -199,7 +220,8 @@
     },
     "provinces": {"BC": "Vancouver", "AB": "Edmonton", "SK": "Edmonton", "MB": "Edmonton", "ON": "Toronto", "QC": "Montr\u00e9al", "NB": "Halifax", "NS": "Halifax", "PE": "Halifax", "NL": "Halifax"},
     "applies_to": ["residential"],
-    "note": "Approximate: each province is matched to the nearest of the five modelled cities. Winnipeg and Regina are colder than Edmonton and St. John's colder than Halifax, and the 2035 climate is milder than today's, so the values may flatter those provinces. The territories have no modelled city and show the break-even only; businesses have no published seasonal COP (decision 158)."
+    "note": "Approximate: each province is matched to the nearest of the five modelled cities. Winnipeg and Regina are colder than Edmonton and St. John's colder than Halifax, and the 2035 climate is milder than today's, so the values may flatter those provinces. The territories have no modelled city and show the break-even only; businesses have no published seasonal COP (decision 158).",
+    "note_fr": "Approximatif : chaque province est associée à la plus proche des cinq villes modélisées. Winnipeg et Regina sont plus froides qu'Edmonton, St. John's est plus froide que Halifax, et le climat de 2035 est plus doux que celui d'aujourd'hui; les valeurs peuvent donc avantager ces provinces. Les territoires n'ont aucune ville modélisée et ne présentent que le COP d'équilibre; aucun COP saisonnier n'est publié pour les entreprises (décision 158)."
   },
   "utility_choices": {
     "decided": "owner decisions 131 (2026-11-25), 159 and 160 (2026-11-26)",

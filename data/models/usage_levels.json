@@ -930,6 +930,7 @@
         "max_inclusive": false,
         "unit": "m3",
         "otherwise": "at 75,000 m³ a year or more Energir prices load balancing with a load-factor formula that the model cannot compute, so the record is not computable there",
+        "otherwise_fr": "à 75 000 m³ par année ou plus, Énergir établit le prix de l'équilibrage selon une formule fondée sur le facteur d'utilisation que le modèle ne peut pas calculer; l'enregistrement n'y est donc pas calculable",
         "quote": "Price for Customers whose Annual Volume is Less than 75,000 m³: For each m³ of volume withdrawn, the unit price is 7.273¢/m³."
       },
       "reason": "Customers on Energir's supply use its load balancing service; below 75,000 m³ a year it is a price per m³ (owner decision 8, 2026-11-20: annual volume = 12 x the level). A level at 75,000 m³ a year or more is not computable.",
@@ -965,8 +966,10 @@
       "sectors": ["residential"],
       "levels": ["low", "typical", "high"],
       "reference": "single-phase service of 200 A",
+      "reference_fr": "service monophasé de 200 A",
       "match": {"name_regex": "^(?i:.*\\((?:not exceeding 200 amp(?:ere)?s?(?: service)?|single[- ]phase)\\))$"},
       "decided": "user 2026-10-30",
+      "decided_fr": "utilisateur, 30 octobre 2026",
       "note": "Selects the variant whose range covers a 200 A single-phase home. Live variants on 2026-10-30: Newfoundland Power 1.1 and NL Hydro 1.1 'Basic Customer Charge (Not Exceeding 200 Amp Service)' (not '(Exceeding 200 Amp Service)')."
     },
     {
@@ -975,8 +978,10 @@
       "sectors": ["commercial_small"],
       "levels": ["s1"],
       "reference": "single-phase service at the 14 kW level (s1: 2,000 kWh at 14 kW)",
+      "reference_fr": "service monophasé au niveau de 14 kW (s1 : 2 000 kWh à 14 kW)",
       "match": {"name_regex": "^(?i:.*\\(single[- ]phase\\))$"},
       "decided": "user 2026-10-30 (single phase at s1); 14 kW owner 2026-11-20",
+      "decided_fr": "utilisateur, 30 octobre 2026 (monophasé à s1); 14 kW : responsable du projet, 20 novembre 2026",
       "note": "Replaces small-business-single-phase-10kw (s1 was 2,000 kWh at 10 kW). Live variants on 2026-10-30: 'Basic Customer Charge (Single Phase)' (Newfoundland Power 2.1; NL Hydro 2.1, 2.1L, 2.2L) and Manitoba Hydro General Service Small 'Basic Charge (single phase)'; '(Unmetered)' and '(Three Phase)' are not selected."
     },
     {
@@ -985,8 +990,10 @@
       "sectors": ["commercial_small"],
       "levels": ["s2"],
       "reference": "three-phase service at the 40 kW level (s2: 10,000 kWh at 40 kW)",
+      "reference_fr": "service triphasé au niveau de 40 kW (s2 : 10 000 kWh à 40 kW)",
       "match": {"name_regex": "^(?i:.*\\(three[- ]phase\\))$"},
       "decided": "user 2026-10-30 (three phase at s2); 40 kW owner 2026-11-20",
+      "decided_fr": "utilisateur, 30 octobre 2026 (triphasé à s2); 40 kW : responsable du projet, 20 novembre 2026",
       "note": "Replaces small-business-three-phase-25kw (s2 was 8,000 kWh at 25 kW). Live variants on 2026-10-30: 'Basic Customer Charge (Three Phase)' / '(Three phase)' (NL Hydro 2.1, 2.1L, 2.2L; Newfoundland Power 2.1) and Manitoba Hydro General Service Small 'Basic Charge (three phase)'."
     },
     {
@@ -997,8 +1004,10 @@
       "sectors": ["commercial_small", "commercial_medium"],
       "peak_month": {"max": 60, "max_inclusive": true},
       "reference": "Mid-General Service customer charge for a maximum monthly consumption up to 60 GJ (peak month = 1.85 x the level)",
+      "reference_fr": "frais de client du Mid-General Service pour une consommation mensuelle maximale d'au plus 60 GJ (mois de pointe = 1,85 x le niveau)",
       "match": {"tariff_code": "MGS", "name_regex": "^Monthly Distribution Customer Charge$"},
       "decided": "owner 2026-11-20 (decision 17)",
+      "decided_fr": "responsable du projet, 20 novembre 2026 (décision 17)",
       "note": "Stored wording: 'Alternative: applies when maximum monthly consumption is up to 60 GJ'."
     },
     {
@@ -1009,8 +1018,10 @@
       "sectors": ["commercial_small", "commercial_medium"],
       "peak_month": {"min": 60, "min_inclusive": false},
       "reference": "Mid-General Service customer charge for a maximum monthly consumption above 60 GJ (peak month = 1.85 x the level)",
+      "reference_fr": "frais de client du Mid-General Service pour une consommation mensuelle maximale supérieure à 60 GJ (mois de pointe = 1,85 x le niveau)",
       "match": {"tariff_code": "MGS", "name_regex": "^Monthly Distribution Customer Charge \\(higher consumption\\)$"},
       "decided": "owner 2026-11-20 (decision 17)",
+      "decided_fr": "responsable du projet, 20 novembre 2026 (décision 17)",
       "note": "Stored wording: 'Alternative: applies when maximum monthly consumption is greater than 60 GJ'."
     },
     {
@@ -1021,8 +1032,10 @@
       "sectors": ["commercial_small", "commercial_medium"],
       "peak_month": {"max": 650, "max_inclusive": true},
       "reference": "Large General Service customer charge for a maximum monthly consumption up to 650 GJ (peak month = 1.85 x the level)",
+      "reference_fr": "frais de client du Large General Service pour une consommation mensuelle maximale d'au plus 650 GJ (mois de pointe = 1,85 x le niveau)",
       "match": {"tariff_code": "LGS", "name_regex": "^Monthly Distribution Customer Charge$"},
       "decided": "owner 2026-11-20 (decision 17)",
+      "decided_fr": "responsable du projet, 20 novembre 2026 (décision 17)",
       "note": "Stored wording: 'Alternative: applies when maximum monthly consumption is up to 650 GJ'."
     },
     {
@@ -1033,8 +1046,10 @@
       "sectors": ["commercial_small", "commercial_medium"],
       "peak_month": {"min": 650, "min_inclusive": false},
       "reference": "Large General Service customer charge for a maximum monthly consumption above 650 GJ (peak month = 1.85 x the level)",
+      "reference_fr": "frais de client du Large General Service pour une consommation mensuelle maximale supérieure à 650 GJ (mois de pointe = 1,85 x le niveau)",
       "match": {"tariff_code": "LGS", "name_regex": "^Monthly Distribution Customer Charge \\(higher consumption\\)$"},
       "decided": "owner 2026-11-20 (decision 17)",
+      "decided_fr": "responsable du projet, 20 novembre 2026 (décision 17)",
       "note": "Stored wording: 'Alternative: applies when maximum monthly consumption is greater than 650 GJ'."
     },
     {
@@ -1045,8 +1060,10 @@
       "sectors": ["residential", "commercial_small", "commercial_medium"],
       "select": "annual_volume_band",
       "reference": "one metering device; the basic-fee band whose annual volume contains 12 x the level",
+      "reference_fr": "un seul compteur; la tranche de redevance de base dont le volume annuel contient 12 x le niveau",
       "match": {"name_regex": "^Basic Fee \\u2014 Band [1-7]$"},
       "decided": "owner 2026-11-20 (decision 8)",
+      "decided_fr": "responsable du projet, 20 novembre 2026 (décision 8)",
       "note": "Conditions of Service and Tariff, section 14.2.2.1: 'The basic fees per metering device depend on annual volume withdrawn' (seven bands from 0-10,950 m³ a year). The tariff does not say which band owns a shared boundary, so a level exactly on one is not computable; no approved level is."
     }
   ],
@@ -1059,6 +1076,7 @@
       "sectors": ["commercial_small", "commercial_medium"],
       "factor": 1.85,
       "decided": "owner 2026-11-20 (decision 17)",
+      "decided_fr": "responsable du projet, 20 novembre 2026 (décision 17)",
       "basis": "Liberty Gas NB places a customer in Mid-General Service (under 250 GJ) or Large General Service (250 GJ and over) by its 'Monthly Demand Peak' over the last 12 months, and its customer charges change at 60 GJ (MGS) and 650 GJ (LGS) of maximum monthly consumption. The peak month of an average-month level is taken as January: New Brunswick's commercial and institutional customers used 1.85 times their average month in January 2025. Liberty's own 2024 class data give about 2.0 (MGS) and 1.7 (LGS).",
       "sources": [
         {"title": "Statistics Canada Table 25-10-0059-01, Canadian monthly natural gas distribution, Canada and provinces", "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510005901", "date": "2026-02-23 (data to December 2025)", "figure": "New Brunswick deliveries to commercial and institutional consumers, 2025: 3,599 m³ per customer in January against 1,941 m³ per customer in an average month (computed; ratio 1.85)"},

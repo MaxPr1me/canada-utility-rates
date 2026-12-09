@@ -15,6 +15,13 @@ and never mixed into the representative models, Across-Canada, Compare, Rate His
 Failure behaviour: invalid reviewed inputs or unreadable simulations raise ``ValueError`` (the export keeps the previous
 file and model monitoring reports it); a fuel whose class, charges or market energy cannot be settled is "not
 computable" with its reasons, and such a run has no total.
+
+Every text written for the tab has its French version in a sibling "<key>_fr" (a list in a "<key>_fr" list of the same
+length and order; bilingual interface, brief section 11, 2026-12-09): reasons are built as (English, French) pairs from
+the same values, and the reviewed texts of archetypes.json carry their own. Utility, class and charge names, tariff
+codes and quoted tariff wording stay as published inside the French sentences. A French text this module cannot build (a
+representative-model or market text without its French version) is left empty, so the page shows the English, marked
+as English. French fields never change the input fingerprints.
 """
 from __future__ import annotations
 
@@ -32,6 +39,7 @@ from pathlib import Path
 from typing import Any, Iterable, Optional, Union
 
 from pipeline import archetype_profiles as ap
+from pipeline import french
 from pipeline import representative_models as rm
 from pipeline.repository import repository_or_none, server_url
 from scrapers.utils.market_pricing import load_shape_price
@@ -82,6 +90,31 @@ def _norm(text: Any) -> str:
 
 def _number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+_REVIEW = ("data/models/archetypes.json needs a new review", "data/models/archetypes.json doit être réexaminé")
+
+
+def _with_french(english: Iterable[str], translated: Any) -> list[tuple[str, str]]:
+    """(English, French) pairs of a list of texts and its French list; the French is empty when the lists differ in
+    length (the page then shows the English)."""
+    english, translated = list(english), list(translated or [])
+    return list(zip(english, translated if len(translated) == len(english) else [""] * len(english)))
+
+
+def _texts(key: str, pairs: Iterable[tuple[str, str]]) -> dict:
+    """{key: the English texts, key_fr: their French versions, item for item} of (English, French) pairs."""
+    pairs = list(pairs)
+    return {key: [english for english, _ in pairs], f"{key}_fr": [text for _, text in pairs]}
+
+
+def _without_french(value: Any) -> Any:
+    """A copy without its "<key>_fr" fields: a translation never changes an input fingerprint (pipeline/french.py)."""
+    if isinstance(value, dict):
+        return {key: _without_french(item) for key, item in value.items() if not key.endswith("_fr")}
+    if isinstance(value, list):
+        return [_without_french(item) for item in value]
+    return value
 
 
 def _walk(value: Any, path: str = "") -> Iterable[tuple[str, dict]]:
@@ -235,17 +268,23 @@ def load_config(path: _PathLike = None) -> dict:
     return config
 
 
-def enbridge_heating_value(config: dict, spark_config: dict) -> tuple[Optional[float], Optional[str]]:
-    """(MJ per m3, problem) of the shared reviewed Enbridge entry; a value other than the one confirmed for the stored
-    edition is a problem, so the two files never disagree silently (decision 101)."""
+def enbridge_heating_value(config: dict, spark_config: dict) -> tuple[Optional[float], Optional[tuple[str, str]]]:
+    """(MJ per m3, problem as (English, French)) of the shared reviewed Enbridge entry; a value other than the one
+    confirmed for the stored edition is a problem, so the two files never disagree silently (decision 101)."""
     heating = config["gas"]["Enbridge Gas"]["heating_value"]
     entries = (((spark_config or {}).get("gas_heating_values") or {}).get("entries") or [])
     entry = next((e for e in entries if isinstance(e, dict) and e.get("id") == heating["spark_gap_entry"]), None)
     if entry is None or not _number(entry.get("mj_per_m3")):
-        return None, f"spark gap heating value entry {heating['spark_gap_entry']!r} not found"
+        return None, (f"spark gap heating value entry {heating['spark_gap_entry']!r} not found",
+                      f"l'entrée de pouvoir calorifique {heating['spark_gap_entry']!r} de data/models/spark_gap.json "
+                      "est introuvable")
     if abs(float(entry["mj_per_m3"]) - float(heating["confirmed"]["mj_per_m3"])) > 1e-9:
+        confirmed = heating["confirmed"]["mj_per_m3"]
         return None, (f"spark gap entry {entry['id']} gives {entry['mj_per_m3']} MJ/m3 but the stored edition's QRAM "
-                      f"confirms {heating['confirmed']['mj_per_m3']}; review both")
+                      f"confirms {confirmed}; review both",
+                      f"l'entrée {entry['id']} de data/models/spark_gap.json donne "
+                      f"{french.number(entry['mj_per_m3'], 'g')} MJ/m³, mais le QRAM de l'édition enregistrée confirme "
+                      f"{french.number(confirmed, 'g')}; examinez les deux")
     return float(entry["mj_per_m3"]), None
 
 
@@ -296,17 +335,39 @@ def _brief(record: dict) -> dict:
 
 
 class _Fail(Exception):
-    """A fuel that cannot be priced: its reasons are published."""
+    """A fuel that cannot be priced: its reasons are published, each as (English, French)."""
 
-    def __init__(self, reasons: Union[str, list[str]]):
-        super().__init__("; ".join([reasons] if isinstance(reasons, str) else reasons))
-        self.reasons = [reasons] if isinstance(reasons, str) else list(reasons)
+    def __init__(self, reasons: Union[tuple[str, str], list[tuple[str, str]]]):
+        pairs = [reasons] if isinstance(reasons, tuple) else list(reasons)
+        super().__init__("; ".join(english for english, _ in pairs))
+        self.reasons = [english for english, _ in pairs]
+        self.reasons_fr = [text for _, text in pairs]
 
 
-def _wording(record: dict, quote: str, what: str) -> None:
+def _rm_french(texts: list[str], translated: Any = None) -> list[tuple[str, str]]:
+    """(English, French) pairs of texts written by representative_models.py: its parallel French list when it gives
+    one, else the French each text carries (rm.french_of), else empty."""
+    if isinstance(translated, list) and len(translated) == len(texts):
+        return list(zip(texts, (text or "" for text in translated)))
+    french_of = getattr(rm, "french_of", None)
+    return [(text, (french_of(text) if french_of else None) or "") for text in texts]
+
+
+def _no_live_class(codes: list[str]) -> tuple[str, str]:
+    return (f"no live record for class {', '.join(codes)}",
+            f"aucun enregistrement en direct pour la catégorie {codes[0]}" if len(codes) == 1 else
+            f"aucun enregistrement en direct pour les catégories {', '.join(codes)}")
+
+
+def _wording(record: dict, quote: str, what: str, what_fr: str = "") -> None:
+    """Fail closed when the record's stored eligibility no longer contains the reviewed quote; ``what_fr`` completes
+    the French ("pour les immeubles d'appartements")."""
     if _norm(quote) not in _norm(record.get("eligibility")):
-        raise _Fail(f"the stored {what} wording of {record.get('utility_name')} {record.get('tariff_code')} no longer "
-                    f"contains the reviewed quote \"{quote}\" (data/models/archetypes.json needs a new review)")
+        utility, code = record.get("utility_name"), record.get("tariff_code")
+        raise _Fail((f"the stored {what} wording of {utility} {code} no longer contains the reviewed quote \"{quote}\" "
+                     f"({_REVIEW[0]})",
+                     f"la formulation enregistrée de la catégorie {utility} {code}{what_fr} ne contient plus la "
+                     f"citation examinée « {quote} » ({_REVIEW[1]})"))
 
 
 def _check_demand_wording(prep: dict, ratchet: Optional[dict], utility: str, record: dict) -> None:
@@ -320,24 +381,29 @@ def _check_demand_wording(prep: dict, ratchet: Optional[dict], utility: str, rec
         notes = _norm(comp.get("notes"))
         if ratchet is None:
             if "ratchet" in notes:
-                raise _Fail(f"{item['component']} of {utility} {code} mentions a demand ratchet that no reviewed rule "
-                            "covers (data/models/archetypes.json needs a new review)")
+                raise _Fail((f"{item['component']} of {utility} {code} mentions a demand ratchet that no reviewed rule "
+                             f"covers ({_REVIEW[0]})",
+                             f"les frais « {item['component']} » ({utility} {code}) mentionnent un cliquet de "
+                             f"puissance qu'aucune règle examinée ne couvre ({_REVIEW[1]})"))
             continue
         metered = re.search(ratchet["metered_component_regex"], item["component"])
         expected = ratchet["stored_metered_wording"] if metered else ratchet["stored_wording"]
         if _norm(expected) not in notes:
-            raise _Fail(f"the stored note of {item['component']} of {utility} {code} no longer contains the reviewed "
-                        f"demand wording \"{expected}\" (data/models/archetypes.json needs a new review)")
+            raise _Fail((f"the stored note of {item['component']} of {utility} {code} no longer contains the reviewed "
+                         f"demand wording \"{expected}\" ({_REVIEW[0]})",
+                         f"la note enregistrée des frais « {item['component']} » ({utility} {code}) ne contient plus "
+                         f"la formulation examinée de la puissance « {expected} » ({_REVIEW[1]})"))
 
 
 def toronto_class(run: ap.ArchetypeRun, rules: dict, records: dict, apartment: bool) -> tuple[dict, dict]:
     """(record, class info) of a Toronto Hydro run: the class whose stored demand range holds its average monthly
     peak; an apartment building of more than 6 units takes a 50 kW and over class (decision 167)."""
     kw = run.average_monthly_peak_kw
+    kw_fr = french.number(kw, ",.1f")
     codes = rules["apartments"]["tariff_codes"] if apartment else rules["tariff_codes"]
     missing = [code for code in codes if code not in records]
     if missing:
-        raise _Fail(f"no live record for class {', '.join(missing)}")
+        raise _Fail(_no_live_class(missing))
     matches = [code for code in codes if rm.record_covers_level(records[code], None, kw)]
     floor = None
     if apartment and not matches:
@@ -345,41 +411,58 @@ def toronto_class(run: ap.ArchetypeRun, rules: dict, records: dict, apartment: b
         if kw < rm._kw(records[lowest].get("demand_min_kw"), 0.0):
             matches, floor = [lowest], lowest
     if len(matches) != 1:
-        raise _Fail(f"average monthly peak {kw:,.1f} kW fits {len(matches)} of the classes {', '.join(codes)}")
+        raise _Fail((f"average monthly peak {kw:,.1f} kW fits {len(matches)} of the classes {', '.join(codes)}",
+                     f"la pointe mensuelle moyenne de {kw_fr} kW correspond à {len(matches)} des catégories "
+                     f"{', '.join(codes)}" if matches else
+                     f"la pointe mensuelle moyenne de {kw_fr} kW ne correspond à aucune des catégories "
+                     f"{', '.join(codes)}"))
     code = matches[0]
     record = records[code]
     _wording(record, rules["quotes"][code], "class")
-    reason = f"Average monthly peak {kw:,.1f} kW: \"{rules['quotes'][code]}\"."
+    quote = rules["quotes"][code]
+    reason = f"Average monthly peak {kw:,.1f} kW: \"{quote}\"."
+    reason_fr = f"Pointe mensuelle moyenne de {kw_fr} kW : « {quote} »."
     if apartment:
-        _wording(record, rules["apartments"]["quote"], "apartment class")
-        reason = (f"Apartment building of more than 6 units: \"{rules['apartments']['quote']}\" Average monthly peak "
+        _wording(record, rules["apartments"]["quote"], "apartment class", " pour les immeubles d'appartements")
+        quote = rules["apartments"]["quote"]
+        reason = (f"Apartment building of more than 6 units: \"{quote}\" Average monthly peak "
                   f"{kw:,.1f} kW" + (f", below 50 kW, so the lowest of those classes (owner decision 167)." if floor
                                     else "."))
-    return record, {"code": code, "reason": reason}
+        reason_fr = (f"Immeuble d'appartements de plus de 6 logements : « {quote} » Pointe mensuelle moyenne de "
+                     f"{kw_fr} kW" + (", sous 50 kW, d'où la plus basse de ces catégories (décision 167 du "
+                                      "responsable du projet)." if floor else "."))
+    return record, {"code": code, "reason": reason, "reason_fr": reason_fr}
 
 
 def enmax_class(run: ap.ArchetypeRun, rules: dict, records: dict, power_factor: float) -> tuple[dict, dict]:
     """(record, class info) of a Calgary run by ENMAX Power's tests over its repeating simulated year (decision 100)."""
     kva = [peak / power_factor for peak in run.monthly_peak_kw]
     for test in rules["tests"]:
+        quote = test["quote"]
         if test["test"] == "kva_months_over":
             count = sum(1 for value in kva if value > test["kva"])
             chosen = count >= test["months"]
             reason = (f"Monthly peak above {test['kva']:g} kVA in {count} of 12 months (highest {max(kva):,.1f} kVA at "
-                      f"power factor {power_factor:g}): \"{test['quote']}\".")
+                      f"power factor {power_factor:g}): \"{quote}\".")
+            reason_fr = (f"Pointe mensuelle supérieure à {french.number(test['kva'], 'g')} kVA pendant {count} des 12 "
+                         f"mois (maximum de {french.number(max(kva), ',.1f')} kVA au facteur de puissance de "
+                         f"{french.number(power_factor, 'g')}) : « {quote} ».")
         elif test["test"] == "kwh_months_at_least":
             count = sum(1 for value in run.monthly_kwh if value >= test["kwh"])
             chosen = count >= test["months"]
-            reason = f"{count} of 12 months use {test['kwh']:,.0f} kWh or more: \"{test['quote']}\"."
+            reason = f"{count} of 12 months use {test['kwh']:,.0f} kWh or more: \"{quote}\"."
+            reason_fr = (f"Consommation de {french.number(test['kwh'], ',.0f')} kWh ou plus pendant {count} des 12 "
+                         f"mois : « {quote} ».")
         else:
-            chosen, reason = True, f"Neither larger class applies: \"{test['quote']}\"."
+            chosen, reason = True, f"Neither larger class applies: \"{quote}\"."
+            reason_fr = f"Aucune des catégories supérieures ne s'applique : « {quote} »."
         if chosen:
             record = records.get(test["tariff_code"])
             if record is None:
-                raise _Fail(f"no live record for class {test['tariff_code']}")
-            _wording(record, test["quote"], "class")
-            return record, {"code": test["tariff_code"], "reason": reason}
-    raise _Fail("no ENMAX Power class test applies")
+                raise _Fail(_no_live_class([test["tariff_code"]]))
+            _wording(record, quote, "class")
+            return record, {"code": test["tariff_code"], "reason": reason, "reason_fr": reason_fr}
+    raise _Fail(("no ENMAX Power class test applies", "aucun critère de catégorie d'ENMAX Power ne s'applique"))
 
 
 class Pricer:
@@ -431,13 +514,16 @@ class Pricer:
         if not timed:
             return None, None
         if utility not in self.clock:
-            raise _Fail(f"time-period charges but no reviewed clock periods for {utility}")
+            raise _Fail((f"time-period charges but no reviewed clock periods for {utility}",
+                         f"frais par période horaire, mais aucune période horaire examinée pour {utility}"))
         key, entry, labels = self.clock[utility]
         for item, comp in timed:
             stored = entry["stored_tou_hours"].get(comp["tou_period"])
             if stored is None or _norm(stored) != _norm(comp.get("tou_hours")):
-                raise _Fail(f"the stored hours of {item['component']} ({comp.get('tou_hours')!r}) differ from the "
-                            f"reviewed {key} periods (data/models/archetypes.json needs a new review)")
+                raise _Fail((f"the stored hours of {item['component']} ({comp.get('tou_hours')!r}) differ from the "
+                             f"reviewed {key} periods ({_REVIEW[0]})",
+                             f"les heures enregistrées des frais « {item['component']} » (« {comp.get('tou_hours')} ») "
+                             f"diffèrent des périodes {key} examinées ({_REVIEW[1]})"))
         return key, labels
 
     def price_fuel(self, run: ap.ArchetypeRun, record: dict, *, province: str, fuel: str, sector: str,
@@ -448,17 +534,20 @@ class Pricer:
         ctx = self._context(province, fuel, record, sector, volume_unit, self._periods(record), drop_reference)
         prep = rm._prepare(record, ctx)
         if prep["blockers"]:
-            raise _Fail(prep["blockers"])
+            raise _Fail(_rm_french(prep["blockers"], prep.get("blockers_fr")))
         reasons = []
         if prep["market_other"]:
-            reasons.append("market-indexed charges other than energy: " + "; ".join(prep["market_other"]))
+            reasons.append(("market-indexed charges other than energy: " + "; ".join(prep["market_other"]),
+                            "frais indexés sur le marché autres que l'énergie : " + "; ".join(prep["market_other"])))
         if prep["energy_status"] == "absent":
-            reasons.append("the record has no energy price")
+            reasons.append(("the record has no energy price", "l'enregistrement n'a aucun prix de l'énergie"))
         if any(item["basis"] == "percent" for item, _ in prep["priced"]):
-            reasons.append("percentage charges are not priced in the archetype costs")
+            reasons.append(("percentage charges are not priced in the archetype costs",
+                            "les frais en pourcentage ne sont pas évalués dans les coûts des archétypes"))
         for item, comp in prep["priced"]:
             if "tier_lower" in item and "day" in str(comp.get("tier_unit") or "").lower():
-                reasons.append(f"daily block threshold not priced month by month: {item['component']}")
+                reasons.append((f"daily block threshold not priced month by month: {item['component']}",
+                                f"seuil de palier quotidien non évalué mois par mois : {item['component']}"))
         if reasons:
             raise _Fail(reasons)
         _, labels = self._check_periods(prep, utility)
@@ -469,7 +558,11 @@ class Pricer:
             estimate = load_shape_price(document or {}, province=market_province or province,
                                         bin_kw=run.market_bin_kw, month_kwh=run.market_month_kwh, as_of=self.as_of)
             if not estimate.get("ok"):
-                raise _Fail(f"market energy not estimable: {estimate.get('reason')}")
+                reason = estimate.get("reason")
+                translate = getattr(rm, "market_reason_fr", None)
+                reason_fr = translate(str(reason)) if translate and reason else ""
+                raise _Fail((f"market energy not estimable: {reason}",
+                             f"énergie du marché impossible à estimer : {reason_fr}" if reason_fr else ""))
             self.market_windows[market_province or province] = estimate.get("window")
         ratchet = next((r for r in self.config["demand"].get("ratchets") or [] if r.get("utility") == utility
                         and record.get("tariff_code", "").split("+")[0] in r["tariff_codes"]), None)
@@ -487,7 +580,8 @@ class Pricer:
                     continue
                 basis = rm.price_basis(comp, days, self.power_factor, volume_unit)
                 if basis is None or basis[0] != item["basis"]:
-                    raise _Fail(f"unit of {item['component']} changed while pricing")
+                    raise _Fail((f"unit of {item['component']} changed while pricing",
+                                 f"l'unité des frais « {item['component']} » a changé pendant l'évaluation"))
                 factor = basis[1]
                 if item["basis"] == "month":
                     quantity = 1.0
@@ -564,6 +658,22 @@ def _round_months(months: list[dict], electric: bool) -> list[dict]:
     return out
 
 
+def _tax_line_out(line: dict, amount: float) -> dict:
+    """A tax or rebate line with its amount; the official French name (taxes.json name_fr, passed on by
+    rm.tax_lines) beside the name."""
+    out = {"name": line["name"], "kind": line["kind"], "rate": line["rate"], "amount": round(amount, 2)}
+    if line.get("name_fr"):
+        out["name_fr"] = line["name_fr"]
+    return out
+
+
+def _tax_not_applied_out(item: dict) -> dict:
+    """A tax or rebate line left out, and why, with the French that rm.tax_lines gives (name_fr, reason_fr)."""
+    out = {"name": item["name"], "reason": item["reason"]}
+    out.update({key: item[key] for key in ("name_fr", "reason_fr") if item.get(key)})
+    return out
+
+
 def _fuel_out(priced: dict, *, unit: str, utility: str, class_info: dict, supply: dict, records: list[dict],
               loss: Optional[float], extra: Optional[dict] = None) -> dict:
     months = priced["months"]
@@ -573,15 +683,14 @@ def _fuel_out(priced: dict, *, unit: str, utility: str, class_info: dict, supply
     for entry in months:
         for key, value in entry["groups"].items():
             groups[key] = groups.get(key, 0.0) + value
-    out = {"status": "ok", "reasons": [], "utility": utility, "class": class_info, "supply": supply,
+    out = {"status": "ok", "reasons": [], "reasons_fr": [], "utility": utility, "class": class_info, "supply": supply,
            "records": [_brief(r) for r in records], "unit": unit, "annual_volume": round(priced["annual_volume"], 3),
            "loss_factor": loss, "months": _round_months(months, unit == "kWh"),
            "annual": {"without_tax": round(without, 2), "with_tax": round(with_tax, 2),
                       "groups": {key: round(value, 2) for key, value in sorted(groups.items())},
-                      "tax_lines": [{"name": line["name"], "kind": line["kind"], "rate": line["rate"],
-                                     "amount": round(amount, 2)} for line, amount in zip(priced["lines"],
+                      "tax_lines": [_tax_line_out(line, amount) for line, amount in zip(priced["lines"],
                                                                                          priced["line_totals"])]},
-           "tax_not_applied": [{"name": s["name"], "reason": s["reason"]} for s in priced["skipped"]],
+           "tax_not_applied": [_tax_not_applied_out(s) for s in priced["skipped"]],
            "charges": priced["charges"], "excluded": priced["excluded"], "_without": without, "_with": with_tax}
     if priced["estimate"] is not None:
         estimate = priced["estimate"]
@@ -591,8 +700,8 @@ def _fuel_out(priced: dict, *, unit: str, utility: str, class_info: dict, supply
     return out
 
 
-def _not_computable(reasons: list[str], **fields: Any) -> dict:
-    return {"status": "not_computable", "reasons": reasons, **fields}
+def _not_computable(fail: _Fail, **fields: Any) -> dict:
+    return {"status": "not_computable", "reasons": fail.reasons, "reasons_fr": fail.reasons_fr, **fields}
 
 
 def price_electricity(pricer: Pricer, run: ap.ArchetypeRun, apartment: bool) -> dict:
@@ -609,42 +718,62 @@ def price_electricity(pricer: Pricer, run: ap.ArchetypeRun, apartment: bool) -> 
         if rules["kind"] == "demand_range":
             record, class_info = toronto_class(run, rules, records, apartment)
             rpp_cfg = config["supply"]["ON"]["rpp"]
+            max_kw, max_kwh = rpp_cfg["max_demand_kw"], rpp_cfg["max_annual_kwh"]
             why = []
-            if kw <= float(rpp_cfg["max_demand_kw"]):
-                why.append(f"an average monthly peak of {kw:,.1f} kW ({rpp_cfg['max_demand_kw']:g} kW or less)")
+            if kw <= float(max_kw):
+                why.append((f"an average monthly peak of {kw:,.1f} kW ({max_kw:g} kW or less)",
+                            f"une pointe mensuelle moyenne de {french.number(kw, ',.1f')} kW "
+                            f"({french.number(max_kw, 'g')} kW ou moins)"))
             if apartment and rpp_cfg.get("residential_complex"):
-                why.append("an apartment building (a residential complex)")
-            if annual <= float(rpp_cfg["max_annual_kwh"]):
-                why.append(f"{annual:,.0f} kWh a year ({rpp_cfg['max_annual_kwh']:,.0f} or less)")
+                why.append(("an apartment building (a residential complex)",
+                            "un immeuble d'appartements (un ensemble d'habitation)"))
+            if annual <= float(max_kwh):
+                why.append((f"{annual:,.0f} kWh a year ({max_kwh:,.0f} or less)",
+                            f"{french.number(annual, ',.0f')} kWh par année "
+                            f"({french.number(max_kwh, ',.0f')} ou moins)"))
             loss = _loss_factor(record, config["loss_factors"]["ON"]["label_regex"])
             if loss is None:
-                raise _Fail(f"no published secondary-metered total loss factor in the {record.get('tariff_code')} record")
+                raise _Fail((f"no published secondary-metered total loss factor in the {record.get('tariff_code')} "
+                             "record",
+                             "aucun facteur de pertes total publié pour la mesure au secondaire dans l'enregistrement "
+                             f"{record.get('tariff_code')}"))
             drop: list[str] = []
             parts = [record]
             if why:
-                supply = {"kind": "rpp_tou", "estimated": False, "reason": "Eligible: " + "; ".join(why) + "."}
+                supply = {"kind": "rpp_tou", "estimated": False,
+                          "reason": "Eligible: " + "; ".join(english for english, _ in why) + ".",
+                          "reason_fr": "Admissible : " + "; ".join(text for _, text in why) + "."}
                 drop = list(rpp_cfg.get("drop_reference_entries") or [])
                 if not any(c.get("component_type") in rm.ENERGY_TYPES and c.get("tou_period")
                            for c in record.get("components") or []):
                     energy = records.get(rpp_cfg["energy_record"])
                     if energy is None:
-                        raise _Fail(f"no live {rpp_cfg['energy_record']} record for the RPP time-of-use prices")
+                        raise _Fail((f"no live {rpp_cfg['energy_record']} record for the RPP time-of-use prices",
+                                     f"aucun enregistrement {rpp_cfg['energy_record']} en direct pour les prix selon "
+                                     "l'heure de consommation de la GTR"))
                     lines = [{**c, "source_url": c.get("source_url") or energy.get("source_url")}
                              for c in energy.get("components") or []
                              if c.get("component_type") in rm.ENERGY_TYPES and c.get("tou_period")]
                     market = [c for c in record.get("components") or [] if c.get("component_type") in rm.ENERGY_TYPES
                               and c.get("charge_value") is None and c.get("market_reference")]
                     if not lines or len(market) != 1:
-                        raise _Fail("the RPP time-of-use energy cannot replace the class's market energy line")
+                        raise _Fail(("the RPP time-of-use energy cannot replace the class's market energy line",
+                                     "l'énergie selon l'heure de consommation de la GTR ne peut pas remplacer la ligne "
+                                     "d'énergie au prix du marché de la catégorie"))
                     record = {**record, "id": f"{record.get('id')}+{energy.get('id')}", "rate_structure": "tou",
                               "components": [c for c in record["components"] if c is not market[0]] + lines}
                     parts = [records[class_info["code"]], energy]
             else:
                 supply = {"kind": "market", "estimated": True,
                           "reason": (f"Not eligible for the Regulated Price Plan: an average monthly peak of {kw:,.1f} kW "
-                                     f"(more than {rpp_cfg['max_demand_kw']:g} kW) and {annual:,.0f} kWh a year (more "
-                                     f"than {rpp_cfg['max_annual_kwh']:,.0f})"
-                                     + ("." if apartment else ", and not a residential complex."))}
+                                     f"(more than {max_kw:g} kW) and {annual:,.0f} kWh a year (more "
+                                     f"than {max_kwh:,.0f})"
+                                     + ("." if apartment else ", and not a residential complex.")),
+                          "reason_fr": (f"Non admissible à la grille tarifaire réglementée : une pointe mensuelle "
+                                        f"moyenne de {french.number(kw, ',.1f')} kW (plus de "
+                                        f"{french.number(max_kw, 'g')} kW) et {french.number(annual, ',.0f')} kWh par "
+                                        f"année (plus de {french.number(max_kwh, ',.0f')})"
+                                        + ("." if apartment else ", et pas un ensemble d'habitation."))}
             tax_sector = "residential" if apartment and config["taxes"].get("apartments_use_residential_lines") \
                 else sector
             priced = pricer.price_fuel(run, record, province=province, fuel="electricity", sector=sector,
@@ -655,17 +784,26 @@ def price_electricity(pricer: Pricer, run: ap.ArchetypeRun, apartment: bool) -> 
         wires, class_info = enmax_class(run, rules, records, pricer.power_factor)
         variants = pricer.pairs.get(id(wires))
         if not variants:
-            raise _Fail(f"{utility} {class_info['code']} has no Rate of Last Resort pairing in crosswalk pairs")
+            raise _Fail((f"{utility} {class_info['code']} has no Rate of Last Resort pairing in crosswalk pairs",
+                         f"{utility} {class_info['code']} n'est jumelé à aucun tarif de dernier recours dans les "
+                         "paires du crosswalk"))
         retail = annual < pricer.pair_threshold
         record = variants[0] if retail else variants[1]
         retail_code = (record.get("pair") or {}).get("retail_record_id")
+        annual_fr, limit_fr = french.number(annual, ",.0f"), french.number(pricer.pair_threshold, ",.0f")
         supply = ({"kind": "rate_of_last_resort", "estimated": False,
                    "reason": f"{annual:,.0f} kWh a year, below the Rate of Last Resort limit of "
                              f"{pricer.pair_threshold:,.0f} kWh: ENMAX Energy's Rate of Last Resort for "
-                             f"{class_info['code']} sites."} if retail else
+                             f"{class_info['code']} sites.",
+                   "reason_fr": f"{annual_fr} kWh par année, sous la limite de {limit_fr} kWh du tarif de dernier "
+                                f"recours : tarif de dernier recours d'ENMAX Energy pour les sites "
+                                f"{class_info['code']}."}
+                  if retail else
                   {"kind": "pool", "estimated": True,
                    "reason": f"{annual:,.0f} kWh a year, at or above the Rate of Last Resort limit of "
-                             f"{pricer.pair_threshold:,.0f} kWh; no retailer charges or margins are included."})
+                             f"{pricer.pair_threshold:,.0f} kWh; no retailer charges or margins are included.",
+                   "reason_fr": f"{annual_fr} kWh par année, à la limite de {limit_fr} kWh du tarif de dernier "
+                             "recours ou au-delà; aucuns frais ni aucune marge de détaillant ne sont compris."})
         priced = pricer.price_fuel(run, record, province=province, fuel="electricity", sector=sector,
                                    tax_sector=sector, volume_unit="kwh", monthly_volume=list(run.monthly_kwh),
                                    utility=utility)
@@ -675,7 +813,7 @@ def price_electricity(pricer: Pricer, run: ap.ArchetypeRun, apartment: bool) -> 
         out["retail_record_id"] = retail_code
         return out
     except _Fail as fail:
-        return _not_computable(fail.reasons, utility=utility, **({"class": class_info} if class_info else {}))
+        return _not_computable(fail, utility=utility, **({"class": class_info} if class_info else {}))
 
 
 def price_gas(pricer: Pricer, run: ap.ArchetypeRun) -> dict:
@@ -685,35 +823,45 @@ def price_gas(pricer: Pricer, run: ap.ArchetypeRun) -> dict:
     utility, unit = gas["utility"], gas["volume_unit"]
     records = pricer.by_utility.get(utility, {})
     annual_gj = run.annual_gas_gj
+    gj_fr = french.number(annual_gj, ",.1f")
     class_info: dict = {}
     try:
         if unit == "m3":
             if pricer.mj_per_m3 is None:
-                raise _Fail(pricer.heating_problem or "no reviewed heating value")
+                raise _Fail(pricer.heating_problem
+                            or ("no reviewed heating value", "aucun pouvoir calorifique examiné"))
             monthly = [gj * 1000 / pricer.mj_per_m3 for gj in run.monthly_gas_gj]
             record = records.get(gas["tariff_code"])
             if record is None:
-                raise _Fail(f"no live {gas['tariff_code']} record")
+                raise _Fail((f"no live {gas['tariff_code']} record",
+                             f"aucun enregistrement {gas['tariff_code']} en direct"))
             rules = config["gas"][utility]
             _wording(record, rules["class_quote"], "class")
             class_info = {"code": gas["tariff_code"],
                           "reason": f"\"{rules['class_quote']}\"; apartment buildings of more than six units are in "
-                                    "the Rate 6 commercial sector (Enbridge, EB-2022-0200)."}
+                                    "the Rate 6 commercial sector (Enbridge, EB-2022-0200).",
+                          "reason_fr": f"« {rules['class_quote']} »; les immeubles d'appartements de plus de six "
+                                       "logements font partie du secteur commercial du Rate 6 (Enbridge, "
+                                       "EB-2022-0200)."}
         else:
             monthly = list(run.monthly_gas_gj)
             fits = []
             for code in gas["tariff_codes"]:
                 candidate = records.get(code)
                 if candidate is None:
-                    raise _Fail(f"no live {code} record")
+                    raise _Fail((f"no live {code} record", f"aucun enregistrement {code} en direct"))
                 problem = rm.volume_bound_problem(candidate, annual_gj / 12, "GJ")
                 if problem is None:
                     fits.append(candidate)
             if len(fits) != 1:
-                raise _Fail(f"{annual_gj:,.1f} GJ a year fits {len(fits)} of {', '.join(gas['tariff_codes'])}")
+                codes = ", ".join(gas["tariff_codes"])
+                raise _Fail((f"{annual_gj:,.1f} GJ a year fits {len(fits)} of {codes}",
+                             f"{gj_fr} GJ par année correspondent à {len(fits)} des catégories {codes}" if fits else
+                             f"{gj_fr} GJ par année ne correspondent à aucune des catégories {codes}"))
             record = fits[0]
             class_info = {"code": record.get("tariff_code"),
-                          "reason": f"{annual_gj:,.1f} GJ a year: \"{record.get('eligibility')}\""}
+                          "reason": f"{annual_gj:,.1f} GJ a year: \"{record.get('eligibility')}\"",
+                          "reason_fr": f"{gj_fr} GJ par année : « {record.get('eligibility')} »"}
         priced = pricer.price_fuel(run, record, province=location["province"], fuel="gas", sector="commercial_medium",
                                    tax_sector="commercial_medium", volume_unit=unit, monthly_volume=monthly,
                                    utility=utility)
@@ -722,11 +870,14 @@ def price_gas(pricer: Pricer, run: ap.ArchetypeRun) -> dict:
                                if c.get("component_type") in rm.ENERGY_TYPES and c.get("component_name")})
         supply = {"kind": "utility", "estimated": False,
                   "reason": (", ".join(supply_lines) + ": " if supply_lines else "")
-                  + "the supply price for customers without a contract with a gas marketer or retailer."}
+                  + "the supply price for customers without a contract with a gas marketer or retailer.",
+                  "reason_fr": (", ".join(supply_lines) + " : " if supply_lines else "")
+                  + "le prix de fourniture des clients sans contrat avec un agent de commercialisation ou un "
+                    "détaillant de gaz."}
         return _fuel_out(priced, unit=unit, utility=utility, class_info=class_info, supply=supply,
                          records=pricer._parts(record), loss=None, extra=extra)
     except _Fail as fail:
-        return _not_computable(fail.reasons, utility=utility, **({"class": class_info} if class_info else {}))
+        return _not_computable(fail, utility=utility, **({"class": class_info} if class_info else {}))
 
 
 def _effective(fuel: dict, run: ap.ArchetypeRun) -> dict:
@@ -782,7 +933,8 @@ def price_run(pricer: Pricer, run: ap.ArchetypeRun) -> dict:
         "quality": {"unmet_occupied_hours": round(run.unmet_occupied_hours, 1),
                     "flagged": run.unmet_occupied_hours > flag},
         "apartment": ({"dwelling_units": apartments[run.building_type]["dwelling_units"],
-                       "note": config["apartments"]["note"]} if apartment else None),
+                       "note": config["apartments"]["note"], "note_fr": config["apartments"].get("note_fr")}
+                      if apartment else None),
         "load": {"annual_kwh": round(run.annual_kwh, 1), "max_peak_kw": round(run.max_peak_kw, 2),
                  "average_monthly_peak_kw": round(run.average_monthly_peak_kw, 2),
                  "annual_gas_gj": round(run.annual_gas_gj, 3), "annual_gas_m3": m3,
@@ -816,27 +968,57 @@ def hourly_fingerprint(archetypes: ap.ArchetypeSet) -> str:
                     for run in sorted(archetypes.runs, key=lambda r: r.datapoint_id)])
 
 
+# The method notes after the reviewed basis, in English and French (the basis and its basis_fr are in archetypes.json).
+_METHOD_NOTES = (
+    ("Class: Toronto Hydro by the average of the 12 monthly highest 15-minute demands against each class's stored "
+     "limits (apartment buildings of more than 6 units on a 50 kW and over class, decision 167); ENMAX Power by its "
+     "own tests over the repeating simulated year (more than 150 kVA in two months: D310; 5,000 kWh in six months: "
+     "D300; otherwise D200). Gas: Enbridge Rate 6 (apartments included, per Enbridge's own rate-class evidence); ATCO "
+     "Gas Low or Mid Use by annual GJ.",
+     "Catégorie : Toronto Hydro selon la moyenne des 12 puissances maximales mensuelles sur 15 minutes, comparée aux "
+     "limites enregistrées de chaque catégorie (immeubles d'appartements de plus de 6 logements dans une catégorie de "
+     "50 kW et plus, décision 167); ENMAX Power selon ses propres critères sur l'année simulée qui se répète (plus de "
+     "150 kVA pendant deux mois : D310; 5 000 kWh pendant six mois : D300; sinon D200). Gaz : Rate 6 d'Enbridge "
+     "(immeubles d'appartements compris, selon la preuve d'Enbridge sur ses propres catégories tarifaires); Low Use ou "
+     "Mid Use d'ATCO Gas selon les GJ annuels."),
+    ("Supply: in Toronto, Regulated Price Plan time-of-use prices where O. Reg. 95/05 makes the account eligible, "
+     "otherwise the market price plus the Class B Global Adjustment; in Calgary, ENMAX Energy's Rate of Last Resort "
+     "below 250,000 kWh a year, otherwise pool energy. Market energy is estimated from each building's own load "
+     "shape and the observed market history of the latest 60 complete months (labelled estimated).",
+     "Approvisionnement : à Toronto, les prix selon l'heure de consommation de la grille tarifaire réglementée lorsque "
+     "le Règl. de l'Ont. 95/05 rend le compte admissible, sinon le prix du marché plus l'ajustement global de "
+     "catégorie B; à Calgary, le tarif de dernier recours d'ENMAX Energy sous 250 000 kWh par année, sinon l'énergie "
+     "du pool. L'énergie du marché est estimée à partir du profil de charge propre à chaque bâtiment et de "
+     "l'historique du marché observé des 60 derniers mois complets (indiquée comme estimée)."),
+    ("Ontario charges on energy, per-kWh transmission and per-kWh regulatory charges use loss-adjusted kWh (the "
+     "record's published secondary-metered total loss factor), as the OEB bill calculator does; the representative "
+     "models do not apply loss factors.",
+     "En Ontario, les frais d'énergie et les frais de transport et de réglementation par kWh s'appliquent aux kWh "
+     "ajustés pour les pertes (le facteur de pertes total publié dans l'enregistrement pour la mesure au secondaire), "
+     "comme le fait le calculateur de factures de la CEO; les modèles représentatifs n'appliquent pas de facteurs de "
+     "pertes."),
+    ("Clock time: time-of-use and on-peak periods read local clock time (an hour later inside daylight saving) with "
+     "each tariff's holidays on the 2006 calendar; bills follow the simulation's standard-time months.",
+     "Heure de l'horloge : les périodes selon l'heure de consommation et de pointe suivent l'heure locale (une heure "
+     "plus tard pendant l'heure avancée) avec les jours fériés de chaque tarif sur le calendrier de 2006; les factures "
+     "suivent les mois de la simulation, en heure normale."),
+    ("Taxes and rebates from data/models/taxes.json; the Ontario Electricity Rebate tests the average monthly peak "
+     "(50 kW or less) or the annual use (250,000 kWh or less), and apartment buildings get it as residential "
+     "complexes (decision 103).",
+     "Taxes et remises tirées de data/models/taxes.json; la Remise de l'Ontario pour l'électricité vérifie la pointe "
+     "mensuelle moyenne (50 kW ou moins) ou la consommation annuelle (250 000 kWh ou moins), et les immeubles "
+     "d'appartements y ont droit à titre d'ensembles d'habitation (décision 103)."),
+)
+
+
+def method_texts(config: dict) -> list[tuple[str, str]]:
+    """The method as (English, French) items: the reviewed basis, then the notes on classes, supply, losses, clock
+    time and taxes."""
+    return [(config["basis"], config.get("basis_fr") or "")] + list(_METHOD_NOTES)
+
+
 def method_text(config: dict) -> list[str]:
-    return [
-        config["basis"],
-        "Class: Toronto Hydro by the average of the 12 monthly highest 15-minute demands against each class's stored "
-        "limits (apartment buildings of more than 6 units on a 50 kW and over class, decision 167); ENMAX Power by its "
-        "own tests over the repeating simulated year (more than 150 kVA in two months: D310; 5,000 kWh in six months: "
-        "D300; otherwise D200). Gas: Enbridge Rate 6 (apartments included, per Enbridge's own rate-class evidence); ATCO "
-        "Gas Low or Mid Use by annual GJ.",
-        "Supply: in Toronto, Regulated Price Plan time-of-use prices where O. Reg. 95/05 makes the account eligible, "
-        "otherwise the market price plus the Class B Global Adjustment; in Calgary, ENMAX Energy's Rate of Last Resort "
-        "below 250,000 kWh a year, otherwise pool energy. Market energy is estimated from each building's own load "
-        "shape and the observed market history of the latest 60 complete months (labelled estimated).",
-        "Ontario charges on energy, per-kWh transmission and per-kWh regulatory charges use loss-adjusted kWh (the "
-        "record's published secondary-metered total loss factor), as the OEB bill calculator does; the representative "
-        "models do not apply loss factors.",
-        "Clock time: time-of-use and on-peak periods read local clock time (an hour later inside daylight saving) with "
-        "each tariff's holidays on the 2006 calendar; bills follow the simulation's standard-time months.",
-        "Taxes and rebates from data/models/taxes.json; the Ontario Electricity Rebate tests the average monthly peak "
-        "(50 kW or less) or the annual use (250,000 kWh or less), and apartment buildings get it as residential "
-        "complexes (decision 103).",
-    ]
+    return [english for english, _ in method_texts(config)]
 
 
 def load_market_documents() -> dict:
@@ -872,14 +1054,16 @@ def build_archetype_costs(rates: Union[list, dict], crosswalk: dict, usage_level
     return {
         "method_version": METHOD, "label": LABEL, "as_of": when.isoformat(),
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
-        "caveat": config["caveat"], "method": method_text(config), "not_applied": config["not_applied"],
+        "caveat": config["caveat"], "caveat_fr": config.get("caveat_fr"), **_texts("method", method_texts(config)),
+        **_texts("not_applied", _with_french(config["not_applied"], config.get("not_applied_fr"))),
         "simulation_problems": list(archetypes.problems),
         "summary": {"runs": len(runs), "computable": computable, "not_computable": len(runs) - computable,
                     "quality_flagged": sum(1 for run in runs if run["quality"]["flagged"])},
         "inputs": {
+            # French display texts ("<key>_fr") of the reviewed inputs and taxes never change their fingerprints.
             "fingerprints": {"archetypes": ap.archetype_fingerprint(archetypes),
-                             "hourly": hourly_fingerprint(archetypes), "config": _digest(config),
-                             "taxes": _digest(taxes),
+                             "hourly": hourly_fingerprint(archetypes), "config": _digest(_without_french(config)),
+                             "taxes": _digest(_without_french(taxes)),
                              "records": _digest(sorted(pricer.records_used.values(), key=lambda r: str(r["id"])))},
             "market_windows": pricer.market_windows,
             "records": sorted(pricer.records_used.values(), key=lambda r: (str(r["utility"]), str(r["tariff_code"]))),

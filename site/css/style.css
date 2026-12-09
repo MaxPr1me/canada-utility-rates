@@ -121,10 +121,11 @@ header h1 {
     font-weight: 600;
 }
 
-/* The other language's link (js/i18n.js); stays hidden until every view is translated. */
+/* The other language's link (js/i18n.js; GCWeb places it at the top right). Above the title's top padding (2rem),
+   so it never overlaps the title on a phone; 26 px tall (WCAG 2.5.8). */
 .lang-toggle {
     position: absolute;
-    top: 0.75rem;
+    top: 0.25rem;
     right: 1.5rem;
     color: var(--color-primary);
     text-decoration: underline;

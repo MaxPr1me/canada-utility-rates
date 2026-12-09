@@ -9,7 +9,9 @@
       "id": "ab-rolr-replaces-rro",
       "date": "2025-01-01",
       "label": "Rate of Last Resort replaces the RRO",
+      "label_fr": "Le tarif de dernier recours remplace l'option tarifaire réglementée (RRO)",
       "detail": "Alberta's default electricity rate became the Rate of Last Resort, fixed for January 1, 2025 to December 31, 2026.",
+      "detail_fr": "Le tarif d'électricité par défaut de l'Alberta est devenu le tarif de dernier recours, fixé du 1er janvier 2025 au 31 décembre 2026.",
       "applies_to": {
         "provinces": [
           "AB"
@@ -25,6 +27,7 @@
       "sources": [
         {
           "label": "Utilities Consumer Advocate (Government of Alberta), The Rate of Last Resort",
+          "label_fr": "Utilities Consumer Advocate (gouvernement de l'Alberta), page sur le tarif de dernier recours",
           "url": "https://ucahelps.alberta.ca/utility-choices/current-rates-and-pricing/rate-of-last-resort/",
           "quote": "The Rate of Last Resort (RoLR) replaced the Regulated Rate Option (RRO) in Alberta for electricity consumers effective January 1, 2025.",
           "verified": "2026-11-24"
@@ -35,7 +38,9 @@
       "id": "on-market-renewal",
       "date": "2025-05-01",
       "label": "IESO market renewal: the Ontario Electricity Market Price replaces the HOEP",
+      "label_fr": "Renouvellement du marché de la SIERE : le prix du marché de l'électricité de l'Ontario remplace le HOEP",
       "detail": "Ontario's hourly wholesale price became the day-ahead Ontario zonal price plus the load forecast deviation adjustment.",
+      "detail_fr": "Le prix de gros horaire de l'Ontario est devenu le prix zonal de l'Ontario du jour précédent, plus l'ajustement pour écart de prévision de la charge.",
       "applies_to": {
         "provinces": [
           "ON"
@@ -50,6 +55,7 @@
       "sources": [
         {
           "label": "Independent Electricity System Operator, Market Renewal",
+          "label_fr": "Société indépendante d'exploitation du réseau d'électricité, page sur le renouvellement du marché",
           "url": "https://www.ieso.ca/en/Market-Renewal",
           "quote": "the transition to the Renewed Market on May 1, 2025",
           "verified": "2026-11-24"
@@ -60,7 +66,9 @@
       "id": "on-rpp-2025-11-01",
       "date": "2025-11-01",
       "label": "OEB Regulated Price Plan prices change",
+      "label_fr": "Changement des prix de la grille tarifaire réglementée de la CEO",
       "detail": "New Time-of-Use, Ultra-Low Overnight and Tiered prices from November 1, 2025.",
+      "detail_fr": "Nouveaux prix selon l'heure, ultra-bas de nuit et par paliers à compter du 1er novembre 2025.",
       "applies_to": {
         "provinces": [
           "ON"
@@ -76,6 +84,7 @@
       "sources": [
         {
           "label": "Ontario Energy Board news release, October 17, 2025",
+          "label_fr": "Communiqué de la Commission de l'énergie de l'Ontario, 17 octobre 2025",
           "url": "https://www.oeb.ca/newsroom/2025/ontario-energy-board-announces-changes-electricity-prices-households-small-businesses",
           "quote": "Electricity prices for households, small business and farms will change as of November 1, 2025.",
           "verified": "2026-11-24"
@@ -86,7 +95,9 @@
       "id": "on-oer-2025-11-01",
       "date": "2025-11-01",
       "label": "Ontario Electricity Rebate changes to 23.5%",
+      "label_fr": "La Remise de l'Ontario pour l'électricité passe à 23,5 %",
       "detail": "The provincial rebate on eligible electricity bills changed to 23.5% from November 1, 2025.",
+      "detail_fr": "La remise provinciale sur les factures d'électricité admissibles est passée à 23,5 % à compter du 1er novembre 2025.",
       "applies_to": {
         "provinces": [
           "ON"
@@ -101,6 +112,7 @@
       "sources": [
         {
           "label": "Ontario Energy Board news release, October 17, 2025",
+          "label_fr": "Communiqué de la Commission de l'énergie de l'Ontario, 17 octobre 2025",
           "url": "https://www.oeb.ca/newsroom/2025/ontario-energy-board-announces-changes-electricity-prices-households-small-businesses",
           "quote": "Also, effective November 1, 2025, the Ontario government's Ontario Electricity Rebate (OER) will change to 23.5%.",
           "verified": "2026-11-24"
@@ -111,7 +123,9 @@
       "id": "on-gas-qram-2026-10-01",
       "date": "2026-10-01",
       "label": "OEB quarterly gas prices (QRAM)",
+      "label_fr": "Prix trimestriels du gaz approuvés par la CEO (QRAM)",
       "detail": "The Ontario Energy Board approved new quarterly gas supply prices for Enbridge Gas (interim) and EPCOR Natural Gas (Aylmer and Southern Bruce) from October 1, 2026.",
+      "detail_fr": "La Commission de l'énergie de l'Ontario a approuvé de nouveaux prix trimestriels de fourniture de gaz pour Enbridge Gas (provisoires) et EPCOR Natural Gas (Aylmer et Southern Bruce) à compter du 1er octobre 2026.",
       "applies_to": {
         "provinces": [
           "ON"
@@ -127,18 +141,21 @@
       "sources": [
         {
           "label": "Ontario Energy Board backgrounder, Enbridge Gas EB-2026-0221 (September 24, 2026)",
+          "label_fr": "Document d'information de la Commission de l'énergie de l'Ontario, Enbridge Gas, EB-2026-0221 (24 septembre 2026)",
           "url": "https://www.oeb.ca/sites/default/files/ENBRIDGE-QRAM%20BG-OCTOBER%202026_FINAL.pdf",
           "quote": "The Ontario Energy Board (OEB) has approved new interim natural gas prices for Enbridge Gas Inc. (Enbridge) to take effect October 1, 2026.",
           "verified": "2026-11-24"
         },
         {
           "label": "Ontario Energy Board notice, EPCOR Aylmer, October 1, 2026 (EB-2026-0225)",
+          "label_fr": "Avis de la Commission de l'énergie de l'Ontario, EPCOR Aylmer, 1er octobre 2026 (EB-2026-0225)",
           "url": "https://www.oeb.ca/sites/default/files/qram-epcor-aylmer-20261001-en.pdf",
           "quote": "The OEB approved the following commodity rates effective Oct 1, 2026.",
           "verified": "2026-11-24"
         },
         {
           "label": "Ontario Energy Board notice, EPCOR Southern Bruce, October 1, 2026 (EB-2026-0226)",
+          "label_fr": "Avis de la Commission de l'énergie de l'Ontario, EPCOR Southern Bruce, 1er octobre 2026 (EB-2026-0226)",
           "url": "https://www.oeb.ca/sites/default/files/qram-epcor-sb-20261001-en.pdf",
           "quote": "EPCOR applied to the OEB to change the prices it will charge customers in Southern Bruce effective October 1, 2026.",
           "verified": "2026-11-24"
@@ -149,7 +166,9 @@
       "id": "on-rpp-2026-11-01",
       "date": "2026-11-01",
       "label": "OEB Regulated Price Plan prices change",
+      "label_fr": "Changement des prix de la grille tarifaire réglementée de la CEO",
       "detail": "New Time-of-Use, Ultra-Low Overnight and Tiered prices from November 1, 2026.",
+      "detail_fr": "Nouveaux prix selon l'heure, ultra-bas de nuit et par paliers à compter du 1er novembre 2026.",
       "applies_to": {
         "provinces": [
           "ON"
@@ -165,12 +184,14 @@
       "sources": [
         {
           "label": "Ontario Energy Board news release, October 16, 2026",
+          "label_fr": "Communiqué de la Commission de l'énergie de l'Ontario, 16 octobre 2026",
           "url": "https://www.oeb.ca/newsroom/2026/ontario-energy-board-announces-changes-electricity-prices-households-small-businesses",
           "quote": "Electricity prices for households, small business and farms will change as of November 1, 2026.",
           "verified": "2026-11-24"
         },
         {
           "label": "Ontario Energy Board, Electricity rates",
+          "label_fr": "Commission de l'énergie de l'Ontario, page des tarifs d'électricité",
           "url": "https://www.oeb.ca/consumer-information-and-protection/electricity-rates",
           "quote": "The TOU, ULO and Tiered prices set by the OEB for November 1, 2026, are shown in the table below.",
           "verified": "2026-11-24"
@@ -181,7 +202,9 @@
       "id": "on-oer-2026-11-01",
       "date": "2026-11-01",
       "label": "Ontario Electricity Rebate changes to 15.7%",
+      "label_fr": "La Remise de l'Ontario pour l'électricité passe à 15,7 %",
       "detail": "O. Reg. 328/26 changed the rebate on eligible electricity bills from 23.5% to 15.7% from November 1, 2026.",
+      "detail_fr": "Le Règl. de l'Ont. 328/26 a fait passer la remise sur les factures d'électricité admissibles de 23,5 % à 15,7 % à compter du 1er novembre 2026.",
       "applies_to": {
         "provinces": [
           "ON"
@@ -196,12 +219,14 @@
       "sources": [
         {
           "label": "Ontario Energy Board news release, October 16, 2026",
+          "label_fr": "Communiqué de la Commission de l'énergie de l'Ontario, 16 octobre 2026",
           "url": "https://www.oeb.ca/newsroom/2026/ontario-energy-board-announces-changes-electricity-prices-households-small-businesses",
           "quote": "Also, effective November 1, 2026, the Ontario government's Ontario Electricity Rebate (OER) will change to 15.7%.",
           "verified": "2026-11-24"
         },
         {
           "label": "Ontario Regulation 328/26 (e-Laws)",
+          "label_fr": "Règlement de l'Ontario 328/26 (Lois-en-ligne)",
           "url": "https://www.ontario.ca/laws/regulation/R26328",
           "quote": "Section 2 of Ontario Regulation 363/16 is amended by striking out \"23.5 per cent\" and substituting \"15.7 per cent\".",
           "verified": "2026-10-30",
@@ -213,7 +238,9 @@
       "id": "mb-centra-2026-11-01",
       "date": "2026-11-01",
       "label": "Manitoba PUB Board Order 150/26 (Centra gas rates)",
+      "label_fr": "Ordonnance 150/26 de la Régie des services publics du Manitoba (tarifs du gaz de Centra)",
       "detail": "New Centra gas commodity and delivery rates for gas consumed on and after November 1, 2026.",
+      "detail_fr": "Nouveaux tarifs de fourniture et de livraison du gaz de Centra pour le gaz consommé à compter du 1er novembre 2026.",
       "applies_to": {
         "provinces": [
           "MB"
@@ -229,6 +256,7 @@
       "sources": [
         {
           "label": "Centra Gas Manitoba, Schedule of Sales and Transportation Services and Rates, Appendix A (PDF page 79)",
+          "label_fr": "Centra Gas Manitoba, barème des services et des tarifs de vente et de transport, annexe A (page 79 du PDF)",
           "url": "https://www.hydro.mb.ca/docs/billing/schedule-of-sales-and-transportation-services-and-rates-v1126.pdf",
           "quote": "Approved by Board Order: 150/26 Supersedes Board Order: 111/26 Effective from: November 1, 2026",
           "verified": "2026-11-24"

@@ -15,6 +15,11 @@ utilities, each counted once (decision 131).
 
 The result (site/data/spark_gap.json) is a labelled comparison aid: running cost only, never a bill, never in model
 medians, the model change log, Rate History, change checks or coverage (decision 143; safeguard 8).
+
+Each text written for the page has its French version in a sibling "<key>_fr" (a list in a "<key>_fr" list of the same
+length and order; bilingual interface, brief section 11, 2026-12-09), built from the same values as the English so both
+say the same thing. Names, ids and quoted source wording stay as published. A French text that rests on a model text
+without its French version is left empty, so the page shows the English, marked as English.
 """
 from __future__ import annotations
 
@@ -32,6 +37,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Optional, Union
 
+from pipeline import french
 from pipeline import representative_models as rm
 
 logger = logging.getLogger(__name__)
@@ -52,6 +58,21 @@ USABLE_STATES = ("modeled", "single_source", "market_energy_estimated")
 CHOICE_KINDS = ("structure", "cheapest", "median")
 FUEL_LABELS = {"gas": "Natural gas", "heating_oil": "Heating oil"}
 FURNACE_WORDS = {"gas": "a new gas furnace", "heating_oil": "a new oil furnace"}
+FUEL_LABELS_FR = {"gas": "Gaz naturel", "heating_oil": "Mazout"}
+FURNACE_WORDS_FR = {"gas": "un générateur d'air chaud au gaz neuf",
+                    "heating_oil": "un générateur d'air chaud au mazout neuf"}
+_VIEW_TEXT_FR = {"without_tax": "avant taxes et remises", "with_tax": "taxes et remises comprises",
+                 "after_subsidy": "après les subventions territoriales automatiques, avant taxes (territoires)"}
+_PART_FR = {"average": "moyen", "marginal": "marginal"}
+_PRICE_OF_FR = {"electricity": "de l'électricité", "gas": "du gaz naturel", "heating_oil": "du mazout"}
+_NOTHING_COMPUTABLE = ("no utility is computable at this point",
+                       "le coût d'aucun distributeur n'est calculable à ce point de comparaison")
+_NEXT_KWH_MISSING = ("not computable at the next kWh", "non calculable au prochain kWh")
+_NEXT_KWH_MOVES = ("the next kWh moves the customer to another tariff",
+                   "le prochain kWh fait passer le client à un autre tarif")
+_MARGINAL_MISSING = ("not computable at the marginal point", "non calculable au point marginal")
+_NEXT_UNIT_MOVES = ("the next unit moves the customer to another tariff",
+                    "la prochaine unité fait passer le client à un autre tarif")
 MJ_PER_KWH = 3.6
 VERDICTS = ("heat_pump_cheaper", "depends_on_heat_pump", "furnace_cheaper")
 _LEVEL_IDS = {"m3": ("sg_average_m3", "sg_marginal_m3", "sg_next_m3"),
@@ -199,18 +220,31 @@ def heating_value(record: dict, config: dict) -> tuple[float, str]:
 # Heating-oil prices (Statistics Canada 18-10-0001-01; scripts/fetch_heating_oil.py)
 # ---------------------------------------------------------------------------------------------------------------------
 
-def oil_price_problems(document: Any) -> list[str]:
+def _oil_price_problem_texts(document: Any) -> list[tuple[str, str]]:
+    """(English, French) problems that make a heating-oil price document unusable; an empty list means valid."""
     if not isinstance(document, dict) or document.get("version") != 1 or document.get("kind") != "heating_oil_prices":
-        return ["the heating-oil price file is not version 1 of kind heating_oil_prices"]
+        return [("the heating-oil price file is not version 1 of kind heating_oil_prices",
+                 "le fichier des prix du mazout n'est pas la version 1 du type heating_oil_prices")]
     series = document.get("series")
     if not isinstance(series, dict) or not series:
-        return ["the heating-oil price file has no series"]
+        return [("the heating-oil price file has no series", "le fichier des prix du mazout n'a aucune série")]
     problems = []
     for region, item in series.items():
         months = (item or {}).get("months") if isinstance(item, dict) else None
         if not isinstance(months, dict) or any(not re.fullmatch(r"\d{4}-\d{2}", month) for month in months):
-            problems.append(f"heating-oil series {region} has invalid months")
+            problems.append((f"heating-oil series {region} has invalid months",
+                             f"la série des prix du mazout {region} a des mois invalides"))
     return problems
+
+
+def oil_price_problems(document: Any) -> list[str]:
+    return [english for english, _ in _oil_price_problem_texts(document)]
+
+
+def _oil_file_problem(exc: Exception) -> tuple[str, str]:
+    """(English, French) reason for a heating-oil price file that could not be read."""
+    return (f"heating-oil price file unavailable ({type(exc).__name__})",
+            f"fichier des prix du mazout non disponible ({type(exc).__name__})")
 
 
 def latest_oil_month(document: dict, region: str) -> Optional[tuple[str, dict]]:
@@ -226,30 +260,51 @@ def months_between(month: str, today: date) -> int:
     return (today.year * 12 + today.month) - (year * 12 + number)
 
 
-def _oil_tax_factor(taxes: dict, region: str, as_of: date) -> tuple[Optional[float], list[dict], Optional[str]]:
+def _oil_tax_factor(taxes: dict, region: str, as_of: date
+                    ) -> tuple[Optional[float], list[dict], Optional[tuple[str, str]]]:
     """1 + sales taxes - rebates of the reviewed heating-oil lines in force (decision 151), or None when the region has
-    no reviewed sales-tax line (before tax then stays not available: fail closed)."""
+    no reviewed sales-tax line (before tax then stays not available: fail closed); the problem is (English, French)."""
     applied, _ = rm.tax_lines(taxes, region, "heating_oil", "residential", None, None, as_of)
     if not any(line["kind"] == "sales_tax" for line in applied):
-        return None, applied, f"no reviewed heating-oil tax line for {region} in data/models/taxes.json"
+        return None, applied, (f"no reviewed heating-oil tax line for {region} in data/models/taxes.json",
+                               f"aucune ligne de taxe sur le mazout examinée pour la région {region} dans "
+                               "data/models/taxes.json")
     factor = 1 + math.fsum(float(line["rate"]) * (1 if line["kind"] == "sales_tax" else -1) for line in applied)
     return factor, applied, None
 
 
+def _tax_line_out(line: dict) -> dict:
+    """A heating-oil tax line as published: its name, with the official French name (name_fr of taxes.json) when
+    rm.tax_lines passes it on."""
+    out = {key: line.get(key) for key in ("name", "kind", "rate", "source_url")}
+    if line.get("name_fr"):
+        out["name_fr"] = line["name_fr"]
+    return out
+
+
+def _not_available(*reasons: tuple[str, str]) -> dict:
+    return {"available": False, "reasons": [english for english, _ in reasons],
+            "reasons_fr": [french_text for _, french_text in reasons]}
+
+
 def oil_region(region: str, config: dict, document: Optional[dict], document_problem: Optional[str], taxes: dict,
-               as_of: date) -> dict:
-    """Heating-oil price of one region in cents per kWh of oil energy, with and before tax."""
+               as_of: date, document_problem_fr: Optional[str] = None) -> dict:
+    """Heating-oil price of one region in cents per kWh of oil energy, with and before tax. ``document_problem_fr`` is
+    the French version of ``document_problem``."""
     oil = config["heating_oil"]
     if region in (oil.get("not_available") or {}):
-        return {"available": False, "reasons": [oil["not_available"][region]]}
+        return _not_available((oil["not_available"][region], oil["not_available"].get(f"{region}_fr") or ""))
     series_id = (oil.get("series") or {}).get(region)
     if series_id is None:
-        return {"available": False, "reasons": [f"no heating-oil price series is configured for {region}"]}
+        return _not_available((f"no heating-oil price series is configured for {region}",
+                               f"aucune série de prix du mazout n'est configurée pour la région {region}"))
     if document is None:
-        return {"available": False, "reasons": [document_problem or "the heating-oil price file is unavailable"]}
+        return _not_available((document_problem, document_problem_fr or "") if document_problem else (
+            "the heating-oil price file is unavailable", "le fichier des prix du mazout n'est pas disponible"))
     latest = latest_oil_month(document, series_id)
     if latest is None:
-        return {"available": False, "reasons": [f"the heating-oil price file has no usable month for {region}"]}
+        return _not_available((f"the heating-oil price file has no usable month for {region}",
+                               f"le fichier des prix du mazout n'a aucun mois utilisable pour la région {region}"))
     month, entry = latest
     kwh_per_litre = float(oil["energy_mj_per_litre"]) / MJ_PER_KWH
     paid = float(entry["value"])
@@ -260,10 +315,10 @@ def oil_region(region: str, config: dict, document: Optional[dict], document_pro
         "available": True, "month": month, "cents_per_litre": paid, "geo": series.get("geo"),
         "vector": series.get("vector"), "status": entry.get("status"), "release_time": entry.get("release_time"),
         "kwh_per_litre": kwh_per_litre, "age_months": months_between(month, as_of),
-        "tax_lines": [{key: line.get(key) for key in ("name", "kind", "rate", "source_url")} for line in lines],
+        "tax_lines": [_tax_line_out(line) for line in lines],
         "tax_factor": factor,
         "average": {"with_tax": with_tax, "without_tax": None if factor is None else with_tax / factor},
-        "reasons": [problem] if problem else [],
+        "reasons": [problem[0]] if problem else [], "reasons_fr": [problem[1]] if problem else [],
     }
     out["marginal"] = dict(out["average"])  # a price per litre has no fixed charge: the next kWh costs the same
     return out
@@ -344,14 +399,38 @@ def _rows(level: Optional[dict]) -> dict[str, dict]:
     return {row["utility"]: row for row in (level or {}).get("utilities") or [] if row.get("utility")}
 
 
-def _model_problem(model: dict, level: Optional[dict]) -> Optional[str]:
-    label = model.get("label") or model.get("id")
+def _model_problem(model: dict, level: Optional[dict]) -> Optional[tuple[str, str]]:
+    """(English, French) reason a model gives no price here; the French is empty without the model's French texts
+    (label_fr and the reason_fr of representative_models.py)."""
+    label, label_fr = model.get("label") or model.get("id"), model.get("label_fr")
     if model.get("state") == "market_energy_pending":
-        reason = (model.get("energy_estimate") or {}).get("reason")
-        return f"{label}: market energy pending" + (f" ({reason})" if reason else "")
+        estimate = model.get("energy_estimate") or {}
+        reason, reason_fr = estimate.get("reason"), estimate.get("reason_fr")
+        english = f"{label}: market energy pending" + (f" ({reason})" if reason else "")
+        return english, (f"{label_fr} : énergie du marché en attente" + (f" ({reason_fr})" if reason else "")
+                         if label_fr and (reason_fr or not reason) else "")
     if level is not None and level.get("withheld"):
-        return f"{label}: withheld ({(level['withheld'] or {}).get('reason') or 'a required utility is missing'})"
+        withheld = level["withheld"] or {}
+        reason_fr = withheld.get("reason_fr") if withheld.get("reason") else "un distributeur requis est absent"
+        return (f"{label}: withheld ({withheld.get('reason') or 'a required utility is missing'})",
+                f"{label_fr} : retenu ({reason_fr})" if label_fr and reason_fr else "")
     return None
+
+
+def _nothing_computable(model: dict) -> tuple[str, str]:
+    label_fr = model.get("label_fr")
+    return (f"{model.get('label')}: {_NOTHING_COMPUTABLE[0]}",
+            f"{label_fr} : {_NOTHING_COMPUTABLE[1]}" if label_fr else "")
+
+
+def _structure_fr(code: Any) -> Optional[str]:
+    """The French words of a rate structure code (representative_models.STRUCTURE_LABELS_FR), or None."""
+    return (getattr(rm, "STRUCTURE_LABELS_FR", None) or {}).get(code)
+
+
+def _structures_fr(codes: Iterable[Any]) -> Optional[list[str]]:
+    words = [_structure_fr(code) for code in codes]
+    return None if not words or any(word is None for word in words) else words
 
 
 def _cents_per_kwh(dollars: Optional[float], kwh: float) -> Optional[float]:
@@ -368,9 +447,10 @@ def _record_note(model: dict) -> dict:
     return {"model": model.get("id"), "label": model.get("label"), "structure": key.get("structure")}
 
 
-def _resolve(candidates: dict[str, list[dict]], choices: list[dict]) -> tuple[list[dict], list[str], list[str]]:
+def _resolve(candidates: dict[str, list[dict]], choices: list[dict]
+             ) -> tuple[list[dict], list[tuple[str, str]], list[tuple[str, str]]]:
     """One entry per utility (decision 131): reviewed choices settle a utility found in several models; any other
-    overlap fails closed. Returns (utilities, problems, notes)."""
+    overlap fails closed. Returns (utilities, problems, notes), each text as (English, French)."""
     chosen, problems, notes = [], [], []
     for utility, entries in sorted(candidates.items()):
         if len(entries) == 1:
@@ -378,15 +458,23 @@ def _resolve(candidates: dict[str, list[dict]], choices: list[dict]) -> tuple[li
             continue
         choice = next((c for c in choices if c.get("utility") == utility and c["select"] in ("cheapest", "median")),
                       None)
-        structures = ", ".join(sorted({str(e["model"]["structure"]) for e in entries}))
+        codes = sorted({str(e["model"]["structure"]) for e in entries})
+        structures, structures_fr = ", ".join(codes), _structures_fr(codes)
         if choice is None:
-            problems.append(f"{utility} is priced more than once ({structures} models or heating values) with no "
-                            "reviewed choice in data/models/spark_gap.json")
+            problems.append((f"{utility} is priced more than once ({structures} models or heating values) with no "
+                             "reviewed choice in data/models/spark_gap.json",
+                             f"{utility} est évalué plus d'une fois (modèles {', '.join(structures_fr)} ou pouvoirs "
+                             "calorifiques) sans choix examiné dans data/models/spark_gap.json"
+                             if structures_fr else ""))
         elif choice["select"] == "cheapest":
             pick = min(entries, key=lambda e: e["sort_cost"])
             chosen.append({**pick, "choice": choice["id"]})
-            notes.append(f"{utility}: {pick['model']['structure']} plan, the cheaper of {structures} at the average "
-                         f"point ({choice['id']})")
+            picked_fr = _structure_fr(pick["model"]["structure"])
+            notes.append((f"{utility}: {pick['model']['structure']} plan, the cheaper of {structures} at the average "
+                          f"point ({choice['id']})",
+                          f"{utility} : tarif {picked_fr}, le moins cher des tarifs "
+                          f"{french.and_list(structures_fr)} au point du prix moyen ({choice['id']})"
+                          if picked_fr and structures_fr else ""))
         else:
             merged = {**entries[0], "choice": choice["id"], "models": [e["model"] for e in entries],
                       "records": sorted({r for e in entries for r in e["records"]}, key=str)}
@@ -395,12 +483,16 @@ def _resolve(candidates: dict[str, list[dict]], choices: list[dict]) -> tuple[li
                 for view in VIEWS:
                     values = [e[part].get(view) for e in entries]
                     merged[part][view] = statistics.median(values) if all(v is not None for v in values) else None
-            merged["marginal_reason"] = next((e["marginal_reason"] for e in entries if e.get("marginal_reason")), None)
+            reason = next((e for e in entries if e.get("marginal_reason")), {})
+            merged["marginal_reason"] = reason.get("marginal_reason")
+            merged["marginal_reason_fr"] = reason.get("marginal_reason_fr")
             merged["estimated_energy"] = any(e.get("estimated_energy") for e in entries)
             merged["interim"] = any(e.get("interim") for e in entries)
             merged["heating_values"] = [hv for e in entries for hv in e.get("heating_values") or []]
             chosen.append(merged)
-            notes.append(f"{utility}: median of its {len(entries)} systems ({structures}; {choice['id']})")
+            notes.append((f"{utility}: median of its {len(entries)} systems ({structures}; {choice['id']})",
+                          f"{utility} : médiane de ses {len(entries)} réseaux ({', '.join(structures_fr)}; "
+                          f"{choice['id']})" if structures_fr else ""))
     return chosen, problems, notes
 
 
@@ -422,7 +514,7 @@ def electricity_region(region: str, customer: str, base: dict, nxt: dict, config
             problems.append(problem)
             continue
         if model.get("state") not in USABLE_STATES or level is None:
-            skipped.append(f"{model.get('label')}: no utility is computable at this point")
+            skipped.append(_nothing_computable(model))
             continue
         following = _rows(_level(next_models.get(model.get("id")), level_id))
         for row in level.get("utilities") or []:
@@ -434,9 +526,9 @@ def electricity_region(region: str, customer: str, base: dict, nxt: dict, config
                      "estimated_energy": bool(row.get("estimated_market_energy")), "interim": bool(row.get("interim"))}
             nrow = following.get(row["utility"])
             if nrow is None:
-                entry["marginal_reason"] = "not computable at the next kWh"
+                entry["marginal_reason"], entry["marginal_reason_fr"] = _NEXT_KWH_MISSING
             elif sorted(map(str, nrow.get("records") or [])) != sorted(map(str, entry["records"])):
-                entry["marginal_reason"] = "the next kWh moves the customer to another tariff"
+                entry["marginal_reason"], entry["marginal_reason_fr"] = _NEXT_KWH_MOVES
             else:
                 after = nrow.get("exact") or {}
                 entry["marginal"] = {view: None if exact.get(view) is None or after.get(view) is None
@@ -446,7 +538,10 @@ def electricity_region(region: str, customer: str, base: dict, nxt: dict, config
     problems.extend(overlap)
     if structure is not None:
         choice_id = next(c["id"] for c in choices if c["select"] == "structure")
-        notes.insert(0, f"{rm.PROVINCE_NAMES.get(region, region)}: {structure} models only ({choice_id})")
+        structure_fr = _structure_fr(structure)
+        notes.insert(0, (f"{rm.PROVINCE_NAMES.get(region, region)}: {structure} models only ({choice_id})",
+                         f"{french.PROVINCES.get(region, region)} : modèles {structure_fr} seulement ({choice_id})"
+                         if structure_fr else ""))
     return _region_prices(utilities, problems, notes, skipped)
 
 
@@ -493,7 +588,7 @@ def gas_region(region: str, customer: str, context: dict, config: dict) -> dict:
             if not selected:
                 continue  # an m3 model's utilities are priced in the run of their own heating value
             if model.get("state") not in USABLE_STATES:
-                skipped.append(f"{model.get('label')}: no utility is computable at this point")
+                skipped.append(_nothing_computable(model))
                 continue
             low, high = _rows(marginal), _rows(following)
             gj_per_unit = 1.0 if unit == "GJ" else mj / 1000
@@ -509,9 +604,9 @@ def gas_region(region: str, customer: str, context: dict, config: dict) -> dict:
                 (low_ids, low_costs), (high_ids, high_costs) = own(low.get(row["utility"])), own(
                     high.get(row["utility"]))
                 if not low_ids or not high_ids:
-                    entry["marginal_reason"] = "not computable at the marginal point"
+                    entry["marginal_reason"], entry["marginal_reason_fr"] = _MARGINAL_MISSING
                 elif low_ids != high_ids:
-                    entry["marginal_reason"] = "the next unit moves the customer to another tariff"
+                    entry["marginal_reason"], entry["marginal_reason_fr"] = _NEXT_UNIT_MOVES
                 else:
                     entry["marginal"] = {view: None if low_costs[view] is None or high_costs[view] is None
                                          else (high_costs[view] - low_costs[view]) / gj_per_unit * 100 / kwh_per_gj
@@ -527,18 +622,28 @@ def _median_or_none(values: Iterable[Optional[float]]) -> Optional[float]:
     return statistics.median(present) if present else None
 
 
-def _region_prices(utilities: list[dict], problems: list[str], notes: list[str], skipped: list[str]) -> dict:
+def _texts(key: str, pairs: Iterable[tuple[str, str]]) -> dict:
+    """{key: the English texts, key_fr: their French versions in the same order} of (English, French) pairs."""
+    pairs = list(pairs)
+    return {key: [english for english, _ in pairs], f"{key}_fr": [french_text for _, french_text in pairs]}
+
+
+def _region_prices(utilities: list[dict], problems: list[tuple[str, str]], notes: list[tuple[str, str]],
+                   skipped: list[tuple[str, str]]) -> dict:
     """Median across utilities, each counted once, for each view (a utility whose marginal is not computable is left
-    out of the marginal median and named, as the models leave out a utility not computable at a level)."""
+    out of the marginal median and named, as the models leave out a utility not computable at a level). Texts come as
+    (English, French) pairs and are written as "<key>" and "<key>_fr" lists."""
     if problems or not utilities:
-        return {"available": False, "utilities": utilities, "notes": notes,
-                "reasons": problems or skipped or ["no utility is computable at this point"]}
+        return {"available": False, "utilities": utilities, **_texts("notes", notes),
+                **_texts("reasons", problems or skipped or [_NOTHING_COMPUTABLE])}
     average = {view: (statistics.median([u["average"][view] for u in utilities])
                       if all(u["average"].get(view) is not None for u in utilities) else None) for view in VIEWS}
     marginal = {view: _median_or_none(u["marginal"].get(view) for u in utilities) for view in VIEWS}
-    left_out = [f"{u['utility']}: {u['marginal_reason']}" for u in utilities if u.get("marginal_reason")]
-    return {"available": True, "utilities": utilities, "notes": notes, "reasons": [],
-            "average": average, "marginal": marginal, "marginal_left_out": left_out,
+    left_out = [(f"{u['utility']}: {u['marginal_reason']}",
+                 f"{u['utility']} : {u['marginal_reason_fr']}" if u.get("marginal_reason_fr") else "")
+                for u in utilities if u.get("marginal_reason")]
+    return {"available": True, "utilities": utilities, **_texts("notes", notes), **_texts("reasons", []),
+            "average": average, "marginal": marginal, **_texts("marginal_left_out", left_out),
             "estimated_energy": any(u.get("estimated_energy") for u in utilities),
             "interim": any(u.get("interim") for u in utilities)}
 
@@ -563,20 +668,32 @@ def verdict(break_even: Optional[float], cop: Optional[dict]) -> Optional[str]:
     return "furnace_cheaper"
 
 
+def verdict_texts(code: Optional[str], fuel: str) -> tuple[Optional[str], Optional[str]]:
+    """The result in words (decision 157) in English and in French, or (None, None) without a result."""
+    furnace, furnace_fr = FURNACE_WORDS[fuel], FURNACE_WORDS_FR[fuel]
+    return {"heat_pump_cheaper": (f"A heat pump costs less to run than {furnace}.",
+                                  f"Une thermopompe coûte moins cher à faire fonctionner qu'{furnace_fr}."),
+            "depends_on_heat_pump": (f"Depends on the heat pump: a cold-climate heat pump costs less to run than "
+                                     f"{furnace}; a standard one does not.",
+                                     f"Cela dépend de la thermopompe : une thermopompe pour climat froid coûte moins "
+                                     f"cher à faire fonctionner qu'{furnace_fr}; une thermopompe standard, non."),
+            "furnace_cheaper": (f"{furnace[0].upper()}{furnace[1:]} costs less to run than either heat pump.",
+                                f"{furnace_fr[0].upper()}{furnace_fr[1:]} coûte moins cher à faire fonctionner que "
+                                "l'une ou l'autre des thermopompes.")}.get(code, (None, None))
+
+
 def verdict_text(code: Optional[str], fuel: str) -> Optional[str]:
-    furnace = FURNACE_WORDS[fuel]
-    return {"heat_pump_cheaper": f"A heat pump costs less to run than {furnace}.",
-            "depends_on_heat_pump": f"Depends on the heat pump: a cold-climate heat pump costs less to run than "
-                                    f"{furnace}; a standard one does not.",
-            "furnace_cheaper": f"{furnace[0].upper()}{furnace[1:]} costs less to run than either heat pump."}.get(code)
+    return verdict_texts(code, fuel)[0]
 
 
 def _efficiencies(config: dict, customer: str, fuel: str) -> list[dict]:
     if customer == "residential":
         item = config["efficiency"]["residential"][fuel]
-        return [{"id": fuel, "value": float(item["value"]), "measure": item.get("measure"), "label": item.get("label")}]
+        return [{"id": fuel, "value": float(item["value"]), "measure": item.get("measure"), "label": item.get("label"),
+                 "label_fr": item.get("label_fr")}]
     return [{"id": item["id"], "value": float(item["value"]), "measure": item.get("measure"),
-             "label": item.get("label")} for item in config["efficiency"]["commercial"]["gas"]]
+             "label": item.get("label"), "label_fr": item.get("label_fr")}
+            for item in config["efficiency"]["commercial"]["gas"]]
 
 
 def _round(value: Optional[float], digits: int) -> Optional[float]:
@@ -589,6 +706,13 @@ def _price(cents: Optional[float], kwh_per_gj: float) -> Optional[dict]:
     return {"cents_per_kwh": round(cents, 4), "dollars_per_gj": round(cents * kwh_per_gj / 100, 4)}
 
 
+def _pairs(record: dict, key: str) -> list[tuple[str, str]]:
+    """The (English, French) texts of a "<key>" list and its "<key>_fr" list (empty French when they do not match)."""
+    english = list(record.get(key) or [])
+    translated = list(record.get(f"{key}_fr") or [])
+    return list(zip(english, translated if len(translated) == len(english) else [""] * len(english)))
+
+
 def compare(region: str, customer: str, fuel: str, electricity: dict, fuel_prices: dict, config: dict) -> dict:
     """One table row: both prices, the spark gap, the break-even COP and, for homes, the realistic COP and result."""
     kwh_per_gj = float(config["kwh_per_gj"])
@@ -596,13 +720,18 @@ def compare(region: str, customer: str, fuel: str, electricity: dict, fuel_price
     city = (config["realistic_cop"].get("provinces") or {}).get(region) if customer in (
         config["realistic_cop"].get("applies_to") or []) else None
     cop = ({"city": city, **config["realistic_cop"]["cities"][city]} if city else None)
-    row = {"region": region, "region_name": rm.PROVINCE_NAMES.get(region, region), "fuel": fuel,
-           "fuel_label": FUEL_LABELS[fuel], "efficiency": efficiencies, "realistic_cop": cop,
-           "reasons": [], "labels": []}
+    reasons = []
     if not electricity["available"]:
-        row["reasons"].extend(f"Electricity: {reason}" for reason in electricity["reasons"])
+        reasons.extend((f"Electricity: {english}", f"Électricité : {french_text}" if french_text else "")
+                       for english, french_text in _pairs(electricity, "reasons"))
     if not fuel_prices["available"]:
-        row["reasons"].extend(f"{FUEL_LABELS[fuel]}: {reason}" for reason in fuel_prices["reasons"])
+        reasons.extend((f"{FUEL_LABELS[fuel]}: {english}",
+                        f"{FUEL_LABELS_FR[fuel]} : {french_text}" if french_text else "")
+                       for english, french_text in _pairs(fuel_prices, "reasons"))
+    row = {"region": region, "region_name": rm.PROVINCE_NAMES.get(region, region),
+           "region_name_fr": french.PROVINCES.get(region, region), "fuel": fuel, "fuel_label": FUEL_LABELS[fuel],
+           "fuel_label_fr": FUEL_LABELS_FR[fuel], "efficiency": efficiencies, "realistic_cop": cop,
+           **_texts("reasons", reasons), "labels": []}
     row["status"] = "ok" if electricity["available"] and fuel_prices["available"] else "not_available"
     if electricity.get("estimated_energy"):
         row["labels"].append("estimated_energy")
@@ -619,7 +748,7 @@ def compare(region: str, customer: str, fuel: str, electricity: dict, fuel_price
         if view == "after_subsidy" and region not in TERRITORIES:
             continue
         fuel_view = "without_tax" if view == "after_subsidy" else view
-        parts: dict[str, Any] = {"missing": []}
+        parts: dict[str, Any] = {"missing": [], "missing_fr": []}
         for part in ("average", "marginal"):
             power, other = electricity[part].get(view), fuel_prices[part].get(fuel_view)
             gap = _ratio(power, other)
@@ -630,18 +759,24 @@ def compare(region: str, customer: str, fuel: str, electricity: dict, fuel_price
                 None if gap is None else {item["id"]: round(gap * item["value"], 2) for item in efficiencies})
             if power is None:
                 parts["missing"].append(f"electricity {part} price {VIEW_TEXT[view].lower()}")
+                parts["missing_fr"].append(f"prix {_PART_FR[part]} {_PRICE_OF_FR['electricity']} {_VIEW_TEXT_FR[view]}")
             if other is None:
                 parts["missing"].append(f"{FUEL_LABELS[fuel].lower()} {part} price {VIEW_TEXT[fuel_view].lower()}")
+                parts["missing_fr"].append(f"prix {_PART_FR[part]} {_PRICE_OF_FR[fuel]} {_VIEW_TEXT_FR[fuel_view]}")
         if cop and parts["spark_gap"]["average"] is not None:
             # Decision 161: the result uses the average price; a note says when the marginal price points elsewhere.
             efficiency = efficiencies[0]["value"]
             code = verdict(parts["spark_gap"]["average"] * efficiency, cop)
             marginal_gap = parts["spark_gap"]["marginal"]
             marginal_code = None if marginal_gap is None else verdict(marginal_gap * efficiency, cop)
-            parts["verdict"] = {"code": code, "text": verdict_text(code, fuel), "marginal_code": marginal_code,
-                                "marginal_note": None if marginal_code in (None, code) else
-                                "At the marginal prices (the next unit of heat) the result would be: "
-                                + verdict_text(marginal_code, fuel)}
+            text, text_fr = verdict_texts(code, fuel)
+            other_text, other_text_fr = verdict_texts(marginal_code, fuel)
+            noted = marginal_code not in (None, code)
+            parts["verdict"] = {"code": code, "text": text, "text_fr": text_fr, "marginal_code": marginal_code,
+                                "marginal_note": "At the marginal prices (the next unit of heat) the result would be: "
+                                + other_text if noted else None,
+                                "marginal_note_fr": "Aux prix marginaux (la prochaine unité de chaleur), le résultat "
+                                f"serait : {other_text_fr[0].lower()}{other_text_fr[1:]}" if noted else None}
         row["views"][view] = parts
     return row
 
@@ -656,7 +791,7 @@ def _brief_utility(entry: dict, kwh_per_gj: float) -> dict:
            "average": {view: _price(value, kwh_per_gj) for view, value in entry["average"].items() if value is not None},
            "marginal": {view: _price(value, kwh_per_gj) for view, value in entry["marginal"].items()
                         if value is not None}}
-    for key in ("choice", "marginal_reason", "heating_values"):
+    for key in ("choice", "marginal_reason", "marginal_reason_fr", "heating_values"):
         if entry.get(key):
             out[key] = entry[key]
     if entry.get("estimated_energy"):
@@ -667,17 +802,17 @@ def _brief_utility(entry: dict, kwh_per_gj: float) -> dict:
 
 
 def _prices_out(prices: dict, kwh_per_gj: float) -> dict:
-    out = {"available": prices["available"], "reasons": prices.get("reasons") or [],
-           "notes": prices.get("notes") or [],
+    out = {"available": prices["available"], **_texts("reasons", _pairs(prices, "reasons")),
+           **_texts("notes", _pairs(prices, "notes")),
            "utilities": [_brief_utility(u, kwh_per_gj) for u in prices.get("utilities") or []]}
     if prices.get("marginal_left_out"):
-        out["marginal_left_out"] = prices["marginal_left_out"]
+        out.update(_texts("marginal_left_out", _pairs(prices, "marginal_left_out")))
     return out
 
 
 def _oil_out(oil: dict) -> dict:
-    keys = ("available", "reasons", "month", "cents_per_litre", "geo", "vector", "status", "release_time",
-            "kwh_per_litre", "age_months", "tax_lines", "tax_factor")
+    keys = ("available", "reasons", "reasons_fr", "month", "cents_per_litre", "geo", "vector", "status",
+            "release_time", "kwh_per_litre", "age_months", "tax_lines", "tax_factor")
     return {key: oil[key] for key in keys if key in oil}
 
 
@@ -712,18 +847,20 @@ def gas_runs(rates: Union[list, dict], crosswalk: dict, usage_levels: dict, taxe
 
 def build_spark_gap(rates: Union[list, dict], crosswalk: dict, usage_levels: dict, taxes: dict, config: dict,
                     oil_prices: Optional[dict], *, oil_problem: Optional[str] = None,
-                    as_of: Union[date, str, None] = None, input_label: str = "site/data/rates.json",
-                    **model_options: Any) -> dict:
+                    oil_problem_fr: Optional[str] = None, as_of: Union[date, str, None] = None,
+                    input_label: str = "site/data/rates.json", **model_options: Any) -> dict:
     """The spark gap document for every region and customer type (method SG-1).
 
     ``model_options`` pass through to representative_models.build_models (for example archetypes, market_documents,
     block_periods, percentage_riders, subsidies); ``oil_prices`` is the heating-oil price document or None (then
-    ``oil_problem`` says why)."""
+    ``oil_problem`` says why, and ``oil_problem_fr`` in French)."""
     problems = config_problems(config)
     if problems:
         raise ValueError("invalid spark gap inputs: " + "; ".join(problems))
     if oil_prices is not None and oil_price_problems(oil_prices):
-        oil_problem = "; ".join(oil_price_problems(oil_prices))
+        found = _oil_price_problem_texts(oil_prices)
+        oil_problem = "; ".join(english for english, _ in found)
+        oil_problem_fr = "; ".join(french_text for _, french_text in found)
         oil_prices = None
     as_of_date = rm._as_of(as_of)
     kwh_per_gj = float(config["kwh_per_gj"])
@@ -749,13 +886,14 @@ def build_spark_gap(rates: Union[list, dict], crosswalk: dict, usage_levels: dic
                 other = gas_region(region, customer, gas_context, config)
                 fuel_out = _prices_out(other, kwh_per_gj)
             else:
-                other = oil_region(region, config, oil_prices, oil_problem, taxes, as_of_date)
+                other = oil_region(region, config, oil_prices, oil_problem, taxes, as_of_date,
+                                   document_problem_fr=oil_problem_fr)
                 fuel_out = _oil_out(other)
             row = compare(region, customer, fuel, power, other, config)
             row["electricity"] = _prices_out(power, kwh_per_gj)
             row["fuel_prices"] = fuel_out
             rows.append(row)
-        customers.append({"id": customer, "label": point.get("label"), "point": {
+        customers.append({"id": customer, "label": point.get("label"), "label_fr": point.get("label_fr"), "point": {
             "electricity_kwh": point["electricity"]["kwh"], "electricity_kw": point["electricity"]["kw"],
             "electricity_level": point["electricity"]["level"], "average_energy_gj": point["average_energy_gj"],
             "gas_marginal": point["gas_marginal"]}, "rows": rows})
@@ -787,15 +925,16 @@ def write_spark_gap(path: Union[str, Path, None] = None, *, rates: Any = None, c
                     usage_levels: Optional[dict] = None, taxes: Optional[dict] = None, config: Optional[dict] = None,
                     oil_path: Union[str, Path, None] = None, **kwargs: Any) -> dict:
     """Build from the repository inputs (any argument overrides) and write the document atomically."""
-    oil_prices, oil_problem = None, None
+    oil_prices, oil_problem, oil_problem_fr = None, None, None
     try:
         oil_prices = load_json(oil_path or OIL_PRICES_PATH)
     except (OSError, ValueError) as exc:
-        oil_problem = f"heating-oil price file unavailable ({type(exc).__name__})"
+        oil_problem, oil_problem_fr = _oil_file_problem(exc)
         logger.warning("Spark gap: %s", oil_problem)
     result = build_spark_gap(rm.load_rates() if rates is None else rates, crosswalk or rm.load_crosswalk(),
                              usage_levels or rm.load_usage_levels(), taxes or rm.load_taxes(),
-                             config or load_config(), oil_prices, oil_problem=oil_problem, **kwargs)
+                             config or load_config(), oil_prices, oil_problem=oil_problem,
+                             oil_problem_fr=oil_problem_fr, **kwargs)
     target = Path(path or OUTPUT_PATH)
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_name(target.name + ".tmp")
@@ -881,13 +1020,14 @@ def main(argv: Optional[list[str]] = None) -> int:
         if args.build:
             result = write_spark_gap(args.output, as_of=args.as_of)
         else:
-            oil_prices, oil_problem = None, None
+            oil_prices, oil_problem, oil_problem_fr = None, None, None
             try:
                 oil_prices = load_json(OIL_PRICES_PATH)
             except (OSError, ValueError) as exc:
-                oil_problem = f"heating-oil price file unavailable ({type(exc).__name__})"
+                oil_problem, oil_problem_fr = _oil_file_problem(exc)
             result = build_spark_gap(rm.load_rates(), rm.load_crosswalk(), rm.load_usage_levels(), rm.load_taxes(),
-                                     load_config(), oil_prices, oil_problem=oil_problem, as_of=args.as_of)
+                                     load_config(), oil_prices, oil_problem=oil_problem, oil_problem_fr=oil_problem_fr,
+                                     as_of=args.as_of)
     except Exception as exc:  # the previous file stays in place (atomic write)
         logger.exception("Spark gap build failed; %s left unchanged", args.output)
         print(f"Spark gap build FAILED: {type(exc).__name__}: {exc}", file=sys.stderr)

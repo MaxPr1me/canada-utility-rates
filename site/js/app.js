@@ -1212,10 +1212,15 @@
     // A text a market file supplies for display (a method, a time basis, a reason): its French sibling "<key>_fr"
     // when the file has one, otherwise the English text, marked lang="en" on French pages.
     function marketData(record, key) {
-        const d = dataText(record, key);
-        if (!d.text) return "";
-        const span = marketEl("span", null, d.text);
-        if (d.source) markSource(span);
+        return dataSpan(dataText(record, key));
+    }
+
+    // A dataText() result as a span: the file's French text, or its English text marked lang="en" on French pages.
+    // English pages get the same plain span as sourceSpan(), so their markup is unchanged.
+    function dataSpan(found) {
+        if (!found || !found.text) return "";
+        const span = marketEl("span", null, found.text);
+        if (found.source) markSource(span);
         return span;
     }
 
@@ -1400,7 +1405,7 @@
         document.getElementById("market-heatmap-basis").replaceChildren(
             t("Observed hours only: {hours} hours; none invented.", { hours: formatCount(meta.coverage.observed_hours) }),
             " ", marketData(meta, "time_basis"));
-        const incomplete = (meta.incomplete_months || []).map(m => `${m.month}: ${m.reason}`).join(" ");
+        const incomplete = albertaPending(meta.incomplete_months);
         document.getElementById("methodology-container").replaceChildren(
             methodologyGrid([
                 [t("Market"), t("Alberta Electric System Operator (AESO) wholesale pool energy")],
@@ -1411,9 +1416,32 @@
                     difference: numberFormat({ maximumFractionDigits: 10 }).format(meta.cross_check.max_abs_difference_per_mwh) })],
                 [t("Historical corrections"), marketData(meta, "revisions")],
                 [t("Publication permission"), marketData(meta, "permission")],
-                [t("Not complete yet"), incomplete ? sourceSpan(incomplete) : t("None.")],
+                [t("Not complete yet"), incomplete || t("None.")],
             ]),
             sourcesTitle(), marketSourcesList(meta.sources));
+    }
+
+    // Alberta's months that are not complete yet, "YYYY-MM: reason" (the month as stored) joined by spaces. When no
+    // reason needs its own language mark (an English page, or every reason in French) they are one text as before;
+    // otherwise each English reason is marked lang="en".
+    function albertaPending(list) {
+        const items = (list || []).map(m => ({ month: m.month, reason: dataText(m, "reason") }));
+        if (!items.length) return "";
+        if (items.every(item => !item.reason.source)) {
+            return marketEl("span", null, items.map(item => t("{label}: {value}",
+                { label: item.month, value: item.reason.text })).join(" "));
+        }
+        return inline(...items.map((item, index) => inline(index ? " " : "",
+            ...templateParts(t("{label}: {value}"), { label: item.month, value: dataSpan(item.reason) }))));
+    }
+
+    // A translated template's pieces in order, with the given strings or nodes for its {names} (a node keeps its own
+    // lang mark); a name without a part stays as written.
+    function templateParts(template, parts) {
+        return template.split(/(\{\w+\})/).map(piece => {
+            const name = /^\{(\w+)\}$/.exec(piece);
+            return name && Object.prototype.hasOwnProperty.call(parts, name[1]) ? parts[name[1]] : piece;
+        });
     }
 
     function renderMarketPricing() {
@@ -1860,7 +1888,8 @@
                 + "{tolerance} $/MWh.", { months: checks.ga_class_b_units.months_checked,
                 tolerance: checks.ga_class_b_units.tolerance }));
         }
-        const gaPrograms = (meta.ga_adjustments || []).map(a => a.description || "").filter(Boolean).map(sourceSpan);
+        const gaPrograms = (meta.ga_adjustments || []).filter(a => a && a.description)
+            .map(a => marketData(a, "description"));
         const retirement = (meta.hoep_retirement || {}).statement || "";
 
         container.replaceChildren(...[
@@ -1884,7 +1913,7 @@
             ]),
             sourcesTitle(),
             marketSourcesList(meta.sources),
-            marketNotes(meta.notes),
+            marketNotes(meta),
             marketEl("p", "methodology-summary",
                 t("Observed legacy-market averages, {years}, binned by month, weekday/weekend and hour of day. "
                 + "Combined = legacy Hourly Ontario Energy Price (HOEP, retired April 30, 2025) + Class B Global Adjustment actual rate. "
@@ -1914,9 +1943,15 @@
         return list;
     }
 
-    function marketNotes(notes) {
-        const text = Array.isArray(notes) ? marketTexts(...notes).join(" ") : (typeof notes === "string" ? notes : "");
-        return text ? markSource(marketEl("p", "methodology-notes", text)) : null;
+    // The file's notes (a text, or a list of texts joined): "notes_fr" on French pages when the file has it, else the
+    // English notes marked lang="en".
+    function marketNotes(meta) {
+        const joinedText = notes => (Array.isArray(notes) ? marketTexts(...notes).join(" ")
+            : (typeof notes === "string" ? notes : ""));
+        const found = dataText({ notes: joinedText(meta.notes), notes_fr: joinedText(meta.notes_fr) }, "notes");
+        if (!found.text) return null;
+        const paragraph = marketEl("p", "methodology-notes", found.text);
+        return found.source ? markSource(paragraph) : paragraph;
     }
 
     // ── Rolling 60-month window (schema 2) ────────────────────
@@ -1956,9 +1991,12 @@
             ? MARKET_SOURCE_LABELS[code] : code.replace(/_/g, " ");
     }
 
+    // A monthly source code's full description from the file, as a dataText() result: the "source_codes_fr" text on
+    // French pages when the file has one, else the English description (source: true on French pages).
     function sourceDescription(code) {
-        const codes = marketPricingON.metadata.source_codes;
-        return codes && typeof codes === "object" && typeof codes[code] === "string" ? codes[code] : "";
+        const pick = codes => (codes && typeof codes === "object" && typeof codes[code] === "string" ? codes[code] : "");
+        return dataText({ text: pick(marketPricingON.metadata.source_codes),
+            text_fr: pick(marketPricingON.metadata.source_codes_fr) }, "text");
     }
 
     function sourceCodes(entry) {
@@ -1977,16 +2015,17 @@
             : `${formatMonthKey(first, true)} \u2013 ${formatMonthKey(last, true)}`).join(", ");
     }
 
-    // Valid {month, reason} entries of a metadata month list.
+    // Valid {month, reason} entries of a metadata month list; reason is a dataText() result ("reason_fr" on French pages).
     function monthNotes(list) {
         return (Array.isArray(list) ? list : [])
             .filter(item => item && typeof item === "object" && MONTH_KEY.test(String(item.month)))
-            .map(item => ({ month: item.month, reason: typeof item.reason === "string" ? item.reason : "" }));
+            .map(item => ({ month: item.month, reason: dataText({ reason: typeof item.reason === "string" ? item.reason : "",
+                reason_fr: item.reason_fr }, "reason") }));
     }
 
     function describeMonthNotes(notes) {
-        return notes.map(note => inline(formatMonthKey(note.month),
-            note.reason ? " \u2014 " : "", note.reason ? sourceSpan(note.reason.replace(/[.\s]+$/, "")) : ""));
+        return notes.map(note => inline(formatMonthKey(note.month), note.reason.text ? " \u2014 " : "",
+            dataSpan({ text: note.reason.text.replace(/[.\s]+$/, ""), source: note.reason.source })));
     }
 
     // Nodes (or texts) joined by a separator, e.g. month notes joined by "; ".
@@ -2155,7 +2194,7 @@
             const cell = marketEl("td", "market-source");
             sourceCodes(entry).forEach((code, i) => {
                 const label = marketEl("span", null, sourceLabel(code));
-                const description = sourceDescription(code);
+                const description = sourceDescription(code).text;
                 if (description) label.title = description;
                 if (i > 0) cell.append("; ");
                 cell.append(label);
@@ -2205,7 +2244,8 @@
         document.getElementById("market-heatmap-basis").textContent = parts.join(" ");
     }
 
-    // Each cross-check of the file: its name and wording as stored (source text), then our own counts.
+    // Each cross-check of the file: its name as stored (source text), its wording ("description" and "basis", in French
+    // when the file gives "<key>_fr"), then our own counts.
     function describeMarketChecks(checks) {
         if (!checks || typeof checks !== "object") return [];
         return Object.entries(checks).map(([key, check]) => {
@@ -2213,15 +2253,20 @@
             if (typeof check === "string") return inline(sourceSpan(`${label}: ${check}`));
             if (!check || typeof check !== "object") return null;
             const unit = typeof check.unit === "string" ? ` ${check.unit}` : "";
-            const parts = marketTexts(check.description, check.basis).map(sourceSpan);
+            // Our own numbers follow the page language ("0,01" in French); English keeps every published decimal.
+            const amount = value => `${numberFormat({ maximumFractionDigits: 20 }).format(value)}${unit}`;
+            const parts = ["description", "basis"].filter(name => typeof check[name] === "string" && check[name])
+                .map(name => marketData(check, name));
             if (Number.isFinite(check.months_checked)) {
                 parts.push(tp("{n} month checked", "{n} months checked", check.months_checked));
             }
-            if (Number.isFinite(check.tolerance)) parts.push(t("tolerance {value}", { value: `${check.tolerance}${unit}` }));
+            if (Number.isFinite(check.tolerance)) parts.push(t("tolerance {value}", { value: amount(check.tolerance) }));
             if (Number.isFinite(check.max_abs_difference)) {
-                parts.push(t("largest difference {value}", { value: `${check.max_abs_difference}${unit}` }));
+                parts.push(t("largest difference {value}", { value: amount(check.max_abs_difference) }));
             }
-            return parts.length ? inline(sourceSpan(label), ": ", joinNodes(parts, "; ")) : null;
+            return parts.length
+                ? inline(...templateParts(t("{label}: {value}"), { label: sourceSpan(label), value: joinNodes(parts, "; ") }))
+                : null;
         }).filter(Boolean);
     }
 
@@ -2249,8 +2294,8 @@
         const gap = meta.gap;
         const retirement = meta.hoep_retirement && typeof meta.hoep_retirement === "object" ? meta.hoep_retirement : {};
         const eras = (Array.isArray(meta.eras) ? meta.eras : []).filter(era => era && typeof era === "object")
-            .map(era => inline(eraName(era), `: ${formatMarketDate(era.from)} \u2013 `,
-                era.to ? formatMarketDate(era.to) : t("present")));
+            .map(era => inline(...templateParts(t("{label}: {value}"), { label: eraName(era),
+                value: `${formatMarketDate(era.from)} \u2013 ${era.to ? formatMarketDate(era.to) : t("present")}` })));
         const checks = describeMarketChecks(meta.cross_check);
         const revisions = describeRevisions(meta.revisions);
         const coverage = meta.coverage && typeof meta.coverage === "object" ? meta.coverage : {};
@@ -2268,8 +2313,8 @@
                     { bins: binText.join(", "), range: oempRange })
                 : t("Observed hours per heatmap bin: {bins}.", { bins: binText.join(", ") })).join(" ");
         const gaNotes = (Array.isArray(meta.ga_adjustments) ? meta.ga_adjustments : [])
-            .map(item => item && typeof item === "object" && typeof item.description === "string" ? item.description : "")
-            .filter(Boolean).map(sourceSpan);
+            .filter(item => item && typeof item === "object" && typeof item.description === "string" && item.description)
+            .map(item => marketData(item, "description"));
         const sourceLines = [];
         ["energy_source", "ga_source"].forEach(field => {
             const byCode = new Map();
@@ -2281,9 +2326,10 @@
             });
             byCode.forEach((months, code) => {
                 const description = sourceDescription(code);
-                sourceLines.push(inline(tp("{label} ({n} month: {months})", "{label} ({n} months: {months})", months.length,
-                    { label: sourceLabel(code), months: monthRuns(months) }),
-                    description ? ": " : "", description ? sourceSpan(description) : ""));
+                const line = tp("{label} ({n} month: {months})", "{label} ({n} months: {months})", months.length,
+                    { label: sourceLabel(code), months: monthRuns(months) });
+                sourceLines.push(description.text
+                    ? inline(...templateParts(t("{label}: {value}"), { label: line, value: dataSpan(description) })) : line);
             });
         });
         const unobserved = describeMonthNotes(unobservedHoepMonths())
@@ -2325,7 +2371,7 @@
             ]),
             sourcesTitle(),
             marketSourcesList(meta.sources),
-            marketNotes(meta.notes),
+            marketNotes(meta),
             marketEl("p", "methodology-summary",
                 t("Rolling window of the latest {months} complete months ({window}). "
                 + "Full cost = energy + Class B Global Adjustment: the legacy Hourly Ontario Energy Price (HOEP, retired "

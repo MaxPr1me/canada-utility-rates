@@ -27,7 +27,7 @@ RECORDS = json.loads((ROOT / "tests" / "fixtures" / "rate_history_records.json")
 
 PROVINCES = {"AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"}
 COMPONENT_KEYS = {"component_type", "tou_period", "name_regex"}
-LINE_KEYS = {"id", "label", "component_type", "name_regex", "tariff_code_regex", "tou_period"}
+LINE_KEYS = {"id", "label", "label_fr", "component_type", "name_regex", "tariff_code_regex", "tou_period"}
 MATCH_KEYS = {"province", "utility_type", "utility_name", "requires", "excludes"}
 FAMILIES = {"tariff", "regulated", "market", "model"}
 
@@ -162,3 +162,57 @@ def test_event_list_is_well_formed_and_sourced():
             # Decision 53: every marker links an official source whose quoted sentence was checked.
             assert source["url"].startswith("https://") and source["label"] and source["quote"]
             assert _iso(source["verified"]) <= reviewed
+
+
+# -- French display texts (bilingual interface, brief section 11, 2026-12-09) ------------------------------------------
+# The Rate History tab shows a list text's "<key>_fr" sibling on French pages (site/js/rate-history.js srcData, through
+# site/js/i18n.js dataText). They are written by hand; ids, match rules, regexes and checked quotes are never
+# translated.
+
+FRENCH_KEYS = {"series": {"group_fr", "label_fr", "note_fr"}, "line": {"label_fr"}, "event": {"label_fr", "detail_fr"},
+               "source": {"label_fr"}}
+
+
+def _french_texts():
+    """(where, English, French) for every display text of both lists."""
+    for row in SERIES["series"]:
+        for key in ("group", "label", "note"):
+            yield f"{row['id']}.{key}", row[key], row.get(f"{key}_fr")
+        for line in row["lines"]:
+            yield f"{row['id']}/{line['id']}.label", line["label"], line.get("label_fr")
+    for event in EVENTS["events"]:
+        for key in ("label", "detail"):
+            yield f"{event['id']}.{key}", event[key], event.get(f"{key}_fr")
+        for number, source in enumerate(event["sources"], 1):
+            yield f"{event['id']} source {number}", source["label"], source.get("label_fr")
+
+
+def test_every_display_text_of_the_lists_has_its_french_version():
+    texts = list(_french_texts())
+    assert len(texts) == 3 * len(SERIES["series"]) + sum(len(row["lines"]) for row in SERIES["series"]) + sum(
+        2 + len(event["sources"]) for event in EVENTS["events"])
+    for where, english, french in texts:
+        assert isinstance(french, str) and french.strip() and french == french.strip(), f"{where}: {english!r}"
+        # Ordinary spaces (the site makes the French ones non-breaking) and the French decimal comma ("23,5 %").
+        assert "\u00a0" not in french and "\u202f" not in french and "  " not in french, where
+        assert not re.search(r"\d\.\d", french), (where, french)
+    french = {where: text for where, _, text in texts}
+    assert french["on-rpp-tou.group"] == "Grille tarifaire réglementée de l'Ontario"
+    assert french["on-oer-2026-11-01.label"] == "La Remise de l'Ontario pour l'électricité passe à 15,7 %"
+    assert french["on-rpp-2026-11-01 source 1"] == ("Communiqué de la Commission de l'énergie de l'Ontario, "
+                                                     "16 octobre 2026")
+
+
+def test_only_display_texts_have_a_french_version():
+    # A checked quote is source evidence and the match rules are identities: neither has a French version.
+    found = {kind: set() for kind in FRENCH_KEYS}
+    for row in SERIES["series"]:
+        found["series"] |= {key for key in row if key.endswith("_fr")}
+        found["line"] |= {key for line in row["lines"] for key in line if key.endswith("_fr")}
+        assert "_fr" not in json.dumps(row["match"])
+    for event in EVENTS["events"]:
+        found["event"] |= {key for key in event if key.endswith("_fr")}
+        found["source"] |= {key for source in event["sources"] for key in source if key.endswith("_fr")}
+        assert "_fr" not in json.dumps(event["applies_to"])
+    assert found == FRENCH_KEYS
+    assert not [key for document in (SERIES, EVENTS) for key in document if key.endswith("_fr")]

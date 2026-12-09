@@ -213,7 +213,8 @@ def test_nl_residential_is_modeled_once_newfoundland_power_prices_its_200_amp_ch
     assert row["cost_without_tax"] == round(res["cost"], 2)
     assert row["fixed_charge_variants"] == [{"record_id": 50, "rule": HOME, "component": NOT_EXCEEDING}]
     assert model["fixed_charge_variants"] == [{
-        "id": HOME, "reference": "single-phase service of 200 A", "decided": "user 2026-10-30",
+        "id": HOME, "reference": "single-phase service of 200 A", "reference_fr": "service monophasé de 200 A",
+        "decided": "user 2026-10-30", "decided_fr": "utilisateur, 30 octobre 2026",
         "levels": ["low", "typical", "high"], "components": [NOT_EXCEEDING], "utilities": ["Newfoundland Power"]}]
     assert ("home-single-phase-200a (single-phase service of 200 A; decided user 2026-10-30) at low, typical, high: "
             + NOT_EXCEEDING + " (Newfoundland Power)") in model["method"]

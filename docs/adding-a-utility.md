@@ -294,6 +294,10 @@ not modelled:
   spark gap point (for example a flat and a tiered plan) makes that row "not available" until a
   reviewed `utility_choices` entry says which price to use; check with
   `python -m pipeline.spark_gap --dry-run` after the export.
+- **French (bilingual website, December 9, 2026):** a display text you add to a reviewed list (a
+  crosswalk reason, a subsidy or percentage rider note, a tax line name, a Rate History series or event
+  label) needs its French beside it in a `<key>_fr` field; utility, tariff and charge names stay as
+  published. The French tests report a missing one.
 
 ## Tips
 

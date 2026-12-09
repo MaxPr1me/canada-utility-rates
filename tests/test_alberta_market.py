@@ -143,6 +143,22 @@ def test_exact_sixty_month_contract_and_no_ga(built):
     assert historical_market_price(doc, province="AB", as_of="2026-11-02")["price_per_kwh"] == 0.05
 
 
+def test_page_texts_have_their_french_version_beside_the_english(built):
+    # Bilingual interface (brief section 11, 2026-12-09): the Market Pricing page shows "<key>_fr" on French pages.
+    meta = built[0]["metadata"]
+    for key in ("time_basis", "method", "day_type_rule", "revisions", "permission"):
+        french = meta[f"{key}_fr"]
+        assert isinstance(french, str) and french.strip() and french != meta[key], key
+        assert "\u00a0" not in french and "  " not in french, key  # the page makes the French spaces non-breaking
+        assert list(meta).index(f"{key}_fr") == list(meta).index(key) + 1, key
+    assert list(meta["source_codes_fr"]) == list(meta["source_codes"])
+    assert [(entry["month"], entry["reason_fr"]) for entry in meta["incomplete_months"]] == [
+        ("2026-10", "Sommaire mensuel officiel du pool (Pool Monthly Summary) non publié (HTTP 404).")]
+    assert "HE02*" in meta["time_basis_fr"] and "Global Adjustment" not in meta["method_fr"]
+    # Source names are AESO report titles and periods: no French version.
+    assert not [key for source in meta["sources"] for key in source if key.endswith("_fr")]
+
+
 def test_archive_round_trip_and_byte_identical_noop(built, tmp_path):
     doc, hours, monthly, _ = built
     output, hourly, month_csv = (tmp_path / name for name in ("market.json", "hourly.csv", "monthly.csv"))

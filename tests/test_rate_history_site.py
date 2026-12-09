@@ -812,15 +812,27 @@ def test_french_tariff_chart_revision_note_and_csv(open_site):
 
 def test_french_regulated_series_events_and_compare(open_site):
     page, errors = open_site(hash_="?lang=fr#rate-history/regulated/on-rpp-tou?range=all")
-    expect(page.locator("#rh-chart-title")).to_have_text("Ontario Regulated Price Plan\u00a0: Time-of-Use")
+    # The reviewed lists' French texts ("<key>_fr", 2026-12-09); a checked quote stays as published, marked English.
+    title = page.locator("#rh-chart-title")
+    expect(title).to_have_text("Grille tarifaire r\u00e9glement\u00e9e de l'Ontario\u00a0: Selon l'heure")
+    expect(title.locator('[lang="en"]')).to_have_count(0)
     expect(page.locator("#rh-chart .rh-subtitle")).to_contain_text("3\u00a0tarifs en direct chez 2\u00a0distributeurs")
-    expect(page.locator("#rh-chart .rh-series-note")).to_have_attribute("lang", "en")
+    note = page.locator("#rh-chart .rh-series-note")
+    expect(note).to_have_text("Prix fix\u00e9s par la Commission de l'\u00e9nergie de l'Ontario et identiques dans les "
+                              "tarifs selon l'heure de tous les distributeurs de l'Ontario.")
+    expect(note).not_to_have_attribute("lang", "en")
+    expect(page.locator("#rh-chart .rh-legend-btn")).to_have_text(["P\u00e9riode creuse", "P\u00e9riode m\u00e9diane",
+                                                                   "P\u00e9riode de pointe"])
     event = page.locator('#rh-chart .rh-events li[data-event="on-rpp-2026-11-01"]')
-    expect(event.locator("strong")).to_have_text("1er\u00a0nov. 2026\u00a0: OEB Regulated Price Plan prices change.")
-    expect(event.locator("strong [lang='en']")).to_have_text("OEB Regulated Price Plan prices change")
+    expect(event.locator("strong")).to_have_text("1er\u00a0nov. 2026\u00a0: Changement des prix de la grille tarifaire "
+                                                 "r\u00e9glement\u00e9e de la CEO.")
+    expect(event.locator("strong [lang='en']")).to_have_count(0)
     expect(event).to_contain_text("Sources\u00a0:")
-    expect(event.locator(f'a[href="{OEB_RELEASE}"]')).to_have_attribute("lang", "en")
+    source = event.locator(f'a[href="{OEB_RELEASE}"]')
+    expect(source).to_have_text("Communiqu\u00e9 de la Commission de l'\u00e9nergie de l'Ontario, 16\u00a0octobre 2026")
+    expect(source).not_to_have_attribute("lang", "en")
     expect(event).to_contain_text("(\u00ab\u00a0Electricity prices")
+    expect(event.locator('[lang="en"]').filter(has_text="Electricity prices for households")).to_have_count(1)
     page.locator("#rh-chart .rh-compare summary").click()
     expect(page.locator("#rh-cmp-province option").first).to_have_text("Choisissez une province")
     page.locator("#rh-cmp-province").select_option("AB")
@@ -951,5 +963,46 @@ def test_french_phone_layout(open_site):
     page.locator('.rh-subtab[data-rh-family="model"]').click()
     expect(page.locator("#rh-model-province")).to_have_value("ON")
     assert no_page_overflow(page)
+    assert_french(page)
+    assert not errors
+
+
+# ── French display texts of the reviewed lists and the quarterly market files (2026-12-09) ─────────────────────────
+# The reviewed lists carry hand-written "<key>_fr" texts; the market builders write "weighting_fr"
+# (scripts/market_quarterly.py). A checked quote stays as published, marked English.
+
+def test_french_lists_name_the_recent_changes_and_the_series_chooser(open_site):
+    page, errors = open_site(hash_="?lang=fr#rate-history")
+    items = page.locator(".rh-recent-item")
+    expect(items.filter(has_text="Grille tarifaire r\u00e9glement\u00e9e de l'Ontario\u00a0: Selon l'heure, "
+                                 "P\u00e9riode creuse")).to_have_count(1)
+    page.locator('.rh-subtab[data-rh-family="regulated"]').click()
+    expect(page.locator("#rh-series optgroup").first).to_have_attribute(
+        "label", "Grille tarifaire r\u00e9glement\u00e9e de l'Ontario")
+    expect(page.locator('#rh-series option[value="ab-rolr-lethbridge"]')).to_have_text("Ville de Lethbridge (Alberta)")
+    assert_french(page)
+    assert not errors
+
+
+def test_french_market_quarters_show_the_weighting_and_the_market_event_in_french(open_site):
+    from tests.test_market_rolling import bom
+
+    files = {**ALL_FILES,
+             "data/market_quarterly_ontario.json": dict(MARKET_ON, weighting_fr=bom.QUARTERLY_WEIGHTING_FR)}
+    page, errors = open_site(files=files, hash_="?lang=fr#rate-history/market/ON")
+    note = page.locator("#rh-chart .rh-note").filter(has_text="Chaque mois est pond\u00e9r\u00e9")
+    expect(note).to_have_text(bom.QUARTERLY_WEIGHTING_FR)
+    expect(note).not_to_have_attribute("lang", "en")
+    event = page.locator('#rh-chart .rh-events li[data-event="on-market-renewal"]')
+    expect(event.locator("strong")).to_have_text(
+        "1er\u00a0mai 2025\u00a0: Renouvellement du march\u00e9 de la SIERE\u00a0: le prix du march\u00e9 de "
+        "l'\u00e9lectricit\u00e9 de l'Ontario remplace le HOEP.")
+    expect(event.locator("a")).to_have_text("Soci\u00e9t\u00e9 ind\u00e9pendante d'exploitation du r\u00e9seau "
+                                            "d'\u00e9lectricit\u00e9, page sur le renouvellement du march\u00e9")
+    expect(event.locator('[lang="en"]')).to_have_text("the transition to the Renewed Market on May 1, 2025")
+    # A quarterly file written before the builders wrote French keeps its English sentence, marked English.
+    page.locator("#rh-market-region").select_option("AB")
+    expect(page.locator("#rh-chart .rh-note").filter(has_text="observed AESO pool-price hours")).to_have_attribute(
+        "lang", "en")
     assert_french(page)
     assert not errors

@@ -542,7 +542,7 @@ def test_french_models_view_translates_gas_territorial_history_and_details(open_
     history = _more_models_and_history(payload)
     page, _, errors = french_page(open_site, payload, history=history)
     page.locator('[data-view="models"]').click()
-    # Without the pipeline's French label ("label_fr") the name is built from the model key's codes.
+    # The pipeline's French label ("label_fr") reads like the name built from the model key's codes without one.
     expect(page.locator("#models-title")).to_have_text("Ontario, électricité - résidentiel - selon l'heure (TOU)")
     expect(page.locator("#models-segment option:checked")).to_have_text("Résidentiel")
     expect(page.locator("#models-last-changed")).to_contain_text("Dernière modification")
@@ -553,7 +553,8 @@ def test_french_models_view_translates_gas_territorial_history_and_details(open_
     expect(page.locator("#models-table-wrap thead th").first).to_have_text("Consommation mensuelle")
     expect(page.locator('#models-table-wrap [data-col="with"]').first).to_have_text(re.compile(r"^\d+,\d\d\s\$$"))
     method = page.locator("#models-notes .methodology-summary")
-    expect(method).to_have_attribute("lang", "en")  # the pipeline's method text until it writes "method_fr"
+    expect(method).not_to_have_attribute("lang", "en")  # the pipeline's French method ("method_fr")
+    expect(method).to_contain_text("Indicateur de comparaison modélisé, et non un tarif facturé à qui que ce soit.")
 
     _select_model(page, "MB", "gas", "commercial|commercial_small")
     expect(page.locator("#models-title")).to_have_text("Manitoba, gaz naturel - commercial, petit bâtiment - uniforme")
@@ -633,7 +634,9 @@ def test_french_across_canada_rows_pseudo_language_and_failure_notices(open_site
     expect(nt).to_contain_text("Modélisé - avant subventions")
     expect(nt).to_contain_text("Après les subventions automatiques")
     expect(page.locator('tr[data-province="NU"]')).to_contain_text("Avant subventions seulement")
-    expect(page.locator('tr[data-province="NU"] .across-subsidy [lang="en"]')).to_have_count(1)
+    # The pipeline's French reason ("reason_fr"): nothing left marked English.
+    expect(page.locator('tr[data-province="NU"] .across-subsidy')).to_contain_text("Qulliq Energy ne publie pas le prix")
+    expect(page.locator('tr[data-province="NU"] .across-subsidy [lang="en"]')).to_have_count(0)
     expect(page.locator("#across-chart")).to_contain_text("(avant subventions)")
     page.select_option("#across-tax", "without_tax")
     expect(page.locator("#across-chart-title")).to_contain_text("avant taxes et remises")

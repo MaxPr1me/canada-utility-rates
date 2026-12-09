@@ -150,6 +150,7 @@ window.CUC_I18N.addFrench({
 "Publication permission": "Autorisation de publication",
 "Not complete yet": "Pas encore complets",
 "None.": "Aucun.",
+"{label}: {value}": "{label} : {value}",
 "Observed Alberta pool-price history is not available. This view requires 60 complete months of official AESO observations and independently checked monthly averages.": "L'historique observé des prix du pool de l'Alberta n'est pas disponible. Cette vue exige 60 mois complets d'observations officielles de l'AESO et des moyennes mensuelles vérifiées de façon indépendante.",
 "Observed Ontario market price and Global Adjustment averages are not available. This view only shows values built from official IESO observations.": "Les moyennes observées du prix du marché de l'Ontario et de l'ajustement global ne sont pas disponibles. Cette vue présente uniquement des valeurs établies à partir d'observations officielles de la SIERE.",
 "Average Wholesale Pool Energy": "Énergie moyenne du marché de gros (pool)",

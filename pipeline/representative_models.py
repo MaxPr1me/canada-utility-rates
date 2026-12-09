@@ -18,6 +18,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Optional, Union
 
+from pipeline import french as fr
+
 logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
 CROSSWALK_PATH = ROOT / "data" / "models" / "crosswalk.json"
@@ -33,6 +35,51 @@ MATCH_FIELDS = ("tariff_code", "tariff_code_regex", "name_regex", "customer_clas
 UNMAPPED = {"rule_id": None, "model": None, "exclude": None, "zone": None}
 
 PathLike = Union[str, Path, None]
+
+
+# French versions of the texts the models write for the website (bilingual interface, brief section 11, 2026-12-09):
+# every displayed English text gets a sibling "<key>_fr" (a list gets a "<key>_fr" list in the same order), built from
+# the same template and values so both always say the same thing; site/js/i18n.js dataText shows it on French pages.
+# Source evidence (utility, tariff, charge and program names, tariff codes, quoted wording, ids, file paths) stays as
+# published inside the French sentences. "<key>_fr" fields never change a model or its fingerprints
+# (pipeline/model_monitoring.py), and the English output is unchanged.
+class _EnFr(str):
+    """An English text (a plain str to every caller and in the JSON) that carries its French version in ``fr``.
+
+    The engine's diagnostics (blockers, reasons, problems) travel through lists and functions that other modules and
+    tests read as English strings (archetype_costs reads _prepare blockers); building each one as _EnFr(english, french)
+    keeps both versions in step without changing those values. french_of() reads the French back. Anything that rebuilds
+    a text (an f-string, a join, .rstrip()) returns a plain str, so the caller rebuilds the French too."""
+
+    def __new__(cls, english: str, french: Optional[str] = None) -> "_EnFr":
+        text = super().__new__(cls, english)
+        text.fr = french
+        return text
+
+
+def french_of(text: Any) -> Optional[str]:
+    """The French version of a text built with _EnFr; None for any other text."""
+    value = getattr(text, "fr", None)
+    return value if isinstance(value, str) and value else None
+
+
+def _french_join(texts: Iterable[Any], separator: str) -> Optional[str]:
+    """The French versions of several texts joined like their English; None unless every one has a French version."""
+    parts = [french_of(text) for text in texts]
+    return separator.join(parts) if parts and all(parts) else None
+
+
+def _fr_month(key: Any) -> str:
+    """A month key "2026-10" as "octobre 2026"; anything else as given."""
+    match = re.fullmatch(r"(\d{4})-(\d{2})", str(key or ""))
+    if not match or not 1 <= int(match.group(2)) <= 12:
+        return str(key)
+    return f"{fr.MONTHS[int(match.group(2)) - 1]} {match.group(1)}"
+
+
+def _fr_count(count: int, singular: str, plural: str) -> str:
+    """"1 enregistrement", "2 enregistrements": French uses the singular for 0 and 1."""
+    return f"{fr.number(count)} {singular if abs(count) < 2 else plural}"
 
 
 def load_crosswalk(path: PathLike = None) -> dict:
@@ -365,6 +412,12 @@ ZONE_POLICY_TEXT = {
     "median_of_zones": "the median of each utility's standard rate-zone records covering the level",
     "default_only": "each utility's default-zone record(s) only (median if several)",
 }
+ZONE_POLICY_TEXT_FR = {
+    "median_of_zones": "la médiane des enregistrements des zones tarifaires standard de chaque distributeur qui couvrent "
+                       "le niveau",
+    "default_only": "seulement le ou les enregistrements de la zone par défaut de chaque distributeur (la médiane s'il y "
+                    "en a plusieurs)",
+}
 DEFAULT_DAYS_PER_MONTH = 365.25 / 12
 DEFAULT_POWER_FACTOR = 0.9
 OUTLIER_PCT = 0.30
@@ -395,10 +448,30 @@ PROVINCE_NAMES = {"AB": "Alberta", "BC": "British Columbia", "MB": "Manitoba", "
 UTILITY_NOUNS = {("ON", "electricity"): ("distributor", "distributors"),
                  ("AB", "electricity"): ("service area", "service areas")}
 DEFAULT_NOUNS = ("utility", "utilities")
+# The French contributor nouns (the site's own words in site/js/i18n/fr-models.js) and whether they are feminine.
+NOUNS_FR = {"utility": ("distributeur", "distributeurs", False), "distributor": ("distributeur", "distributeurs", False),
+            "service area": ("zone de service", "zones de service", True)}
+# "de l'Ontario": the province or territory after "de" in a French sentence (pipeline/french.py PROVINCES has the names).
+PROVINCE_OF_FR = {"AB": "de l'Alberta", "BC": "de la Colombie-Britannique", "MB": "du Manitoba",
+                  "NB": "du Nouveau-Brunswick", "NL": "de Terre-Neuve-et-Labrador", "NS": "de la Nouvelle-Écosse",
+                  "NT": "des Territoires du Nord-Ouest", "NU": "du Nunavut", "ON": "de l'Ontario",
+                  "PE": "de l'Île-du-Prince-Édouard", "QC": "du Québec", "SK": "de la Saskatchewan", "YT": "du Yukon"}
 STRUCTURE_LABELS = {"flat": "flat-rate", "tiered": "tiered", "tou": "time-of-use (TOU)",
                     "tiered_tou": "tiered time-of-day", "ulo": "ultra-low overnight (ULO)",
                     "critical_peak": "critical-peak", "seasonal": "seasonal", "demand": "demand-billed",
                     "demand_tou": "demand time-of-use", "interruptible": "interruptible"}
+# label_fr reads like the French title site/js/models.js builds from the key codes ("{province}, {fuel} - {segment} -
+# {structure}" with the fr-models.js names, first letter lower case), so the page and Rate History name a model alike.
+STRUCTURE_LABELS_FR = {"flat": "uniforme", "tiered": "par paliers", "tou": "selon l'heure (TOU)",
+                       "tiered_tou": "par paliers selon l'heure", "ulo": "prix ultra-bas de nuit (ULO)",
+                       "critical_peak": "pointe critique", "seasonal": "saisonnier", "demand": "avec frais de puissance",
+                       "demand_tou": "puissance selon l'heure", "interruptible": "interruptible"}
+FUEL_LABELS_FR = {"electricity": "électricité", "gas": "gaz naturel"}
+SEGMENT_LABELS_FR = {"residential": "résidentiel", "commercial_small": "commercial de moins de 50 kW",
+                     "commercial_medium": "commercial de 50 à 499 kW", "commercial_large": "commercial de 500 à 4 999 kW",
+                     "commercial_xlarge": "commercial de 5 000 kW et plus"}
+GAS_SEGMENT_LABELS_FR = {"commercial_small": "commercial, petit bâtiment",
+                         "commercial_medium": "commercial, bâtiment de taille moyenne"}
 NOT_APPLIED = {("ON", "electricity"): (
     "distribution loss factors (Ontario bills energy, transmission and regulatory charges on loss-adjusted kWh)",
     "Class A Global Adjustment"),
@@ -410,6 +483,18 @@ NOT_APPLIED = {("ON", "electricity"): (
     "the Alberta Natural Gas Rebate Program (an automatic per-GJ rebate for customers using under 2,500 GJ a year, "
     "paid only when the Alberta gas price exceeds $6.50/GJ; nothing is credited while the price is below that trigger)",
     "municipal franchise fees")}
+NOT_APPLIED_FR = {("ON", "electricity"): (
+    "les facteurs de pertes de distribution (en Ontario, l'énergie, le transport et les frais de réglementation sont "
+    "facturés sur les kWh ajustés pour les pertes)",
+    "l'ajustement global (AG) de catégorie A"),
+    ("AB", "electricity"): (
+    "les frais de franchise municipale et d'accès local",
+    "les contrats d'énergie de détail concurrentiels (seul le tarif de dernier recours est évalué)"),
+    ("AB", "gas"): (
+    "l'Alberta Natural Gas Rebate Program (une remise automatique par GJ pour les clients qui consomment moins de "
+    "2 500 GJ par année, versée seulement lorsque le prix du gaz en Alberta dépasse 6,50 $/GJ; rien n'est crédité tant "
+    "que le prix est sous ce seuil)",
+    "les frais de franchise municipale")}
 EXCLUSION_TEXT = {
     "expired": "expired before the as-of date",
     "not_yet_effective": "not yet in effect at the as-of date",
@@ -426,6 +511,42 @@ EXCLUSION_TEXT = {
     "subsidy": "automatic subsidy: left out of the cost before subsidies, applied only in the after-subsidy cost",
     "unsupported_unit": "unit not supported by the engine",
     "variant_not_selected": "fixed-charge variant for another reference customer",
+}
+# "composante" is feminine: these describe excluded components.
+EXCLUSION_TEXT_FR = {
+    "expired": "expirée avant la date du modèle",
+    "not_yet_effective": "pas encore en vigueur à la date du modèle",
+    "alternative": "alternative conditionnelle à d'autres frais",
+    "optional": "facultative",
+    "conditional": "conditionnelle (ne s'applique qu'à certains clients)",
+    "market_pending": "prix de l'énergie du marché sans valeur enregistrée (estimé seulement là où la base énergétique du "
+                      "modèle l'indique)",
+    "market_indexed_non_energy": "frais non énergétiques indexés sur le marché sans valeur enregistrée (exclus jusqu'à ce "
+                                 "que les prix du marché soient modélisés)",
+    "no_value": "aucune valeur publiée",
+    "percentage_base_not_computable": "ajustement en pourcentage dont la base n'est pas calculable",
+    "percentage_excluded": "pourcentage de la facture entière ou des revenus facturés (révisé : présenté, non appliqué)",
+    "percentage_unreviewed": "avenant tarifaire en pourcentage sans entrée révisée dans data/models/percentage_riders.json",
+    "subsidy": "subvention automatique : exclue du coût avant subventions, appliquée seulement dans le coût après "
+               "subventions",
+    "unsupported_unit": "unité non prise en charge par le moteur de calcul",
+    "variant_not_selected": "variante de frais fixes pour un autre client de référence",
+}
+# The method's count of excluded components by reason ("30 conditionnelles"): singular and plural.
+EXCLUSION_COUNT_FR = {
+    "expired": ("expirée", "expirées"), "not_yet_effective": ("pas encore en vigueur", "pas encore en vigueur"),
+    "alternative": ("alternative", "alternatives"), "optional": ("facultative", "facultatives"),
+    "conditional": ("conditionnelle", "conditionnelles"),
+    "market_pending": ("d'énergie du marché sans valeur enregistrée", "d'énergie du marché sans valeur enregistrée"),
+    "market_indexed_non_energy": ("indexée sur le marché, hors énergie", "indexées sur le marché, hors énergie"),
+    "no_value": ("sans valeur publiée", "sans valeur publiée"),
+    "percentage_base_not_computable": ("en pourcentage dont la base n'est pas calculable",
+                                       "en pourcentage dont la base n'est pas calculable"),
+    "percentage_excluded": ("en pourcentage, présentée mais non appliquée", "en pourcentage, présentées mais non appliquées"),
+    "percentage_unreviewed": ("en pourcentage non révisée", "en pourcentage non révisées"),
+    "subsidy": ("de subvention", "de subvention"),
+    "unsupported_unit": ("dans une unité non prise en charge", "dans une unité non prise en charge"),
+    "variant_not_selected": ("variante non retenue", "variantes non retenues"),
 }
 COMPONENT_RULES = (
     "Included: unconditional components in effect at the as-of date (fixed, energy, distribution, demand, "
@@ -494,6 +615,11 @@ VARIANT_PREFIX = "fixed_charge_variant:"
 BLOCK_PERIOD_MATCH_FIELDS = ("tariff_code", "tariff_code_regex", "name_regex")
 BLOCK_PERIOD_WORDS = {"month": "per month", "two_months": "per two months, halved",
                       "day": "per day, x days per month"}
+BLOCK_PERIOD_WORDS_FR = {"month": "par mois", "two_months": "par deux mois, divisé par deux",
+                         "day": "par jour, x jours par mois"}
+# The tax bases as site/js/i18n/fr-models.js names them.
+TAX_BASE_TEXT_FR = {"pre_tax_subtotal": "sous-total avant taxes", "pre_rebate_subtotal": "sous-total avant remises",
+                    "energy_charge_subtotal": "sous-total des frais d'énergie"}
 ESTIMATE_LABEL = "Estimated market energy"
 _DEFAULT: Any = object()
 
@@ -586,12 +712,19 @@ def _within(value: float, bounds: dict) -> bool:
 
 
 def _bounds_text(bounds: dict, unit: str) -> str:
-    parts = []
+    parts, parts_fr = [], []
+    label = VOLUME_LABELS.get(unit, unit)
     if bounds.get("min") is not None:
-        parts.append(f"{'at least' if bounds.get('min_inclusive', True) else 'more than'} {float(bounds['min']):,.0f}")
+        inclusive = bounds.get("min_inclusive", True)
+        parts.append(f"{'at least' if inclusive else 'more than'} {float(bounds['min']):,.0f}")
+        parts_fr.append(f"{'au moins' if inclusive else 'plus de'} {fr.number(float(bounds['min']), ',.0f')}")
     if bounds.get("max") is not None:
-        parts.append(f"{'at most' if bounds.get('max_inclusive', True) else 'less than'} {float(bounds['max']):,.0f}")
-    return " and ".join(parts) + f" {VOLUME_LABELS.get(unit, unit)}" if parts else "any volume"
+        inclusive = bounds.get("max_inclusive", True)
+        parts.append(f"{'at most' if inclusive else 'less than'} {float(bounds['max']):,.0f}")
+        parts_fr.append(f"{'au plus' if inclusive else 'moins de'} {fr.number(float(bounds['max']), ',.0f')}")
+    if not parts:
+        return _EnFr("any volume", "tout volume")
+    return _EnFr(" and ".join(parts) + f" {label}", " et ".join(parts_fr) + f" {label}")
 
 
 def _variant_rule_kind(rule: dict) -> Optional[str]:
@@ -641,13 +774,17 @@ def price_basis(component: dict, days_per_month: float = DEFAULT_DAYS_PER_MONTH,
     $/kWh charge) is unsupported and fails closed."""
     unit = re.sub(r"\s+", " ", (component.get("charge_unit") or "").strip().lower())
     dpm = f"{days_per_month:g}"
+    dpm_fr = fr.number(days_per_month, "g")
     if unit.startswith("%") or unit.startswith("fraction"):
         return "percent", 1.0, []
-    fixed = {"$/month": (1.0, []), "$/30 days": (days_per_month / 30, [f"$/30 days x {dpm}/30"]),
-             "$/day": (days_per_month, [f"$/day x {dpm}"]), "$/year": (1 / 12, ["$/year / 12"]),
-             "$/two months": (0.5, ["$/two months / 2"]),
+    fixed = {"$/month": (1.0, []),
+             "$/30 days": (days_per_month / 30, [_EnFr(f"$/30 days x {dpm}/30", f"$/30 jours x {dpm_fr}/30")]),
+             "$/day": (days_per_month, [_EnFr(f"$/day x {dpm}", f"$/jour x {dpm_fr}")]),
+             "$/year": (1 / 12, [_EnFr("$/year / 12", "$/an / 12")]),
+             "$/two months": (0.5, [_EnFr("$/two months / 2", "$/deux mois / 2")]),
              # One metering device (owner decision 8, 2026-11-20: Energir D1 basic fee).
-             "$/metering device/day": (days_per_month, [f"$/metering device/day x {dpm} (one metering device)"])}
+             "$/metering device/day": (days_per_month, [_EnFr(f"$/metering device/day x {dpm} (one metering device)",
+                                                               f"$/compteur/jour x {dpm_fr} (un seul compteur)")])}
     if unit in fixed:
         return ("month",) + fixed[unit]
     if volume_unit != "kwh":
@@ -655,20 +792,23 @@ def price_basis(component: dict, days_per_month: float = DEFAULT_DAYS_PER_MONTH,
     if unit == "$/kwh":
         return "kwh", 1.0, []
     if unit == "$/mwh":
-        return "kwh", 0.001, ["$/MWh / 1,000"]
+        return "kwh", 0.001, [_EnFr("$/MWh / 1,000", "$/MWh / 1 000")]
     match = re.fullmatch(r"\$/(kw|kva)(?:[/-](month|day))?", unit)
     if not match:
         return None
     factor, conversions = 1.0, []
     if match.group(2) == "day":
         factor *= days_per_month
-        conversions.append(f"$/{match.group(1)}/day x {dpm}".replace("kva", "kVA").replace("kw", "kW"))
+        name = "kVA" if match.group(1) == "kva" else "kW"
+        conversions.append(_EnFr(f"$/{match.group(1)}/day x {dpm}".replace("kva", "kVA").replace("kw", "kW"),
+                                 f"$/{name}/jour x {dpm_fr}"))
     elif _PER_30_DAYS.search(component.get("notes") or ""):
         factor *= days_per_month / 30
-        conversions.append(f"demand charge published per 30 days x {dpm}/30")
+        conversions.append(_EnFr(f"demand charge published per 30 days x {dpm}/30",
+                                 f"frais de puissance publiés par 30 jours x {dpm_fr}/30"))
     if match.group(1) == "kva":
         factor /= power_factor
-        conversions.append(f"kVA = kW / {power_factor:g}")
+        conversions.append(_EnFr(f"kVA = kW / {power_factor:g}", f"kVA = kW / {fr.number(power_factor, 'g')}"))
     return "kw", factor, conversions
 
 
@@ -705,10 +845,12 @@ def season_months(component: dict, province: Optional[str],
             configured = entry[label].get("months")
             break
     if configured and parsed and sorted(configured) != sorted(parsed):
-        return None, f"season '{label}' ({text}) differs from usage_levels months {configured}"
+        return None, _EnFr(f"season '{label}' ({text}) differs from usage_levels months {configured}",
+                           f"la saison '{label}' ({text}) diffère des mois de usage_levels {configured}")
     months = configured or parsed
     if not months:
-        return None, f"season '{label}' months not resolvable from {text!r}"
+        return None, _EnFr(f"season '{label}' months not resolvable from {text!r}",
+                           f"les mois de la saison '{label}' ne peuvent pas être déduits de {text!r}")
     return sorted({int(m) for m in months}), None
 
 
@@ -882,11 +1024,11 @@ def _read_config(path: PathLike, default: Path) -> tuple[Optional[dict], Optiona
     try:
         data = json.loads(target.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        return None, f"{target.name} not found"
+        return None, _EnFr(f"{target.name} not found", f"{target.name} introuvable")
     except (OSError, ValueError) as exc:
-        return None, f"{target.name} unreadable ({exc})"
+        return None, _EnFr(f"{target.name} unreadable ({exc})", f"{target.name} illisible ({exc})")
     if not isinstance(data, dict):
-        return None, f"{target.name} is not a JSON object"
+        return None, _EnFr(f"{target.name} is not a JSON object", f"{target.name} n'est pas un objet JSON")
     return data, None
 
 
@@ -956,50 +1098,60 @@ def percentage_entries_for(record: dict, component: dict, entries: Iterable[dict
 
 def _program_problem(program: Any) -> Optional[str]:
     if not isinstance(program, dict) or not program.get("id") or not program.get("province") or not program.get("name"):
-        return "id, province and name are required"
+        return _EnFr("id, province and name are required", "id, province et name sont requis")
     treatment = program.get("treatment")
     if treatment not in SUBSIDY_TREATMENTS:
-        return f"treatment must be one of {', '.join(SUBSIDY_TREATMENTS)}"
+        return _EnFr(f"treatment must be one of {', '.join(SUBSIDY_TREATMENTS)}",
+                     f"treatment doit être l'une des valeurs suivantes : {', '.join(SUBSIDY_TREATMENTS)}")
     if not _regex_ok(program.get("component_name_regex")):
-        return "component_name_regex is required"
+        return _EnFr("component_name_regex is required", "component_name_regex est requis")
     if not isinstance(program.get("sectors"), list) or not program["sectors"]:
-        return "sectors are required"
+        return _EnFr("sectors are required", "sectors est requis")
     if treatment == "disclose":
         if not program.get("reason"):
-            return "a disclosed program needs a reason"
+            return _EnFr("a disclosed program needs a reason", "un programme seulement présenté exige un motif (reason)")
     else:
         automatic = program.get("automatic")
         if not program.get("utility"):
-            return "utility is required"
+            return _EnFr("utility is required", "utility est requis")
         if not isinstance(automatic, dict) or not automatic.get("quote") or not automatic.get("source_url"):
             # Owner decision 67 (2026-11-24): a subsidy counts as automatic only where an official source says so.
-            return "an applied subsidy needs the official text saying it is automatic (automatic.quote and source_url)"
+            return _EnFr("an applied subsidy needs the official text saying it is automatic (automatic.quote and "
+                         "source_url)", "une subvention appliquée exige le texte officiel indiquant qu'elle est "
+                                        "automatique (automatic.quote et source_url)")
     if treatment == "first_block_price":
         # Owner decisions 76 and 78 (2026-11-24): the first-block price is all-in for the first-block kWh.
         if not isinstance(program.get("replaces"), dict) or program["replaces"].get("all_energy") is not True:
-            return "replaces must state all_energy true (the first-block price replaces the whole per-kWh price)"
+            return _EnFr("replaces must state all_energy true (the first-block price replaces the whole per-kWh price)",
+                         "replaces doit indiquer all_energy true (le prix de la première tranche remplace le prix "
+                         "entier par kWh)")
         if not isinstance(program.get("seasons"), str) or not program["seasons"]:
-            return "seasons (a usage_levels.json seasons entry) is required"
+            return _EnFr("seasons (a usage_levels.json seasons entry) is required",
+                         "seasons (une entrée seasons de usage_levels.json) est requis")
     if treatment == "reference_rates":
         # Owner decision 78: reference rates replace the zone's whole tariff, charges and riders.
         if not isinstance(program.get("replaces"), dict) or program["replaces"].get("all_charges") is not True:
-            return "replaces must state all_charges true (reference rates replace the whole tariff)"
+            return _EnFr("replaces must state all_charges true (reference rates replace the whole tariff)",
+                         "replaces doit indiquer all_charges true (les tarifs de référence remplacent le tarif entier)")
         required = program.get("required_components")
         if not isinstance(required, list) or not required or not all(_regex_ok(regex) for regex in required):
-            return "required_components (component-name regexes) are required"
+            return _EnFr("required_components (component-name regexes) are required",
+                         "required_components (des expressions régulières de noms de composantes) est requis")
     if treatment == "per_kwh_credit" and not isinstance(program.get("within_first_block"), bool):
-        return "within_first_block (true or false) is required"
+        return _EnFr("within_first_block (true or false) is required", "within_first_block (true ou false) est requis")
     absent = program.get("absent", [])
-    if not isinstance(absent, list) or not all(isinstance(row, dict) and row.get("reason") and _selector_ok(row, "reason")
-                                               for row in absent):
-        return "absent entries need a tariff_code_regex or name_regex and a reason"
+    if not isinstance(absent, list) or not all(isinstance(row, dict) and row.get("reason")
+                                               and _selector_ok(row, "reason", "reason_fr") for row in absent):
+        return _EnFr("absent entries need a tariff_code_regex or name_regex and a reason",
+                     "les entrées absent exigent un tariff_code_regex ou un name_regex et un motif (reason)")
     if "applies_to" in program and not (isinstance(program["applies_to"], dict)
                                         and _selector_ok(program["applies_to"], "text")):
-        return "applies_to needs a tariff_code_regex or name_regex"
+        return _EnFr("applies_to needs a tariff_code_regex or name_regex",
+                     "applies_to exige un tariff_code_regex ou un name_regex")
     if not (program.get("quote") and program.get("source_url") and program.get("decided")):
-        return "quote, source_url and decided are required"
+        return _EnFr("quote, source_url and decided are required", "quote, source_url et decided sont requis")
     if not program.get("reviewed"):
-        return "not reviewed"
+        return _EnFr("not reviewed", "non révisé")
     return None
 
 
@@ -1034,8 +1186,8 @@ def subsidies_config(data: Any) -> dict:
             programs.append(program)
     jurisdictions = doc.get("jurisdictions") if isinstance(doc.get("jurisdictions"), dict) else {}
     return {"version": doc.get("version"), "status": doc.get("status"), "rule": doc.get("rule"),
-            "tax_note": doc.get("tax_note"), "problem": doc.get("problem"), "jurisdictions": jurisdictions,
-            "programs": programs, "skipped": skipped}
+            "tax_note": doc.get("tax_note"), "tax_note_fr": doc.get("tax_note_fr"), "problem": doc.get("problem"),
+            "jurisdictions": jurisdictions, "programs": programs, "skipped": skipped}
 
 
 def load_subsidies(path: PathLike = None) -> dict:
@@ -1056,26 +1208,38 @@ def subsidy_policy(config: Optional[dict], province: Any, fuel: Any, sector: Any
     if province not in TERRITORIES or fuel != "electricity":
         return None
     if config is None:
-        return {"after_subsidy": False, "reason": "no subsidies configuration was supplied"}
+        return {"after_subsidy": False, "reason": "no subsidies configuration was supplied",
+                "reason_fr": "aucune configuration des subventions n'a été fournie"}
     if config.get("problem"):
-        return {"after_subsidy": False, "reason": f"data/models/subsidies.json: {config['problem']}"}
+        problem = french_of(config["problem"])
+        return {"after_subsidy": False, "reason": f"data/models/subsidies.json: {config['problem']}",
+                "reason_fr": f"data/models/subsidies.json : {problem}" if problem else None}
     entry = ((config.get("jurisdictions") or {}).get(province) or {}).get(_sector_group(sector))
     if not isinstance(entry, dict) or not isinstance(entry.get("after_subsidy"), bool):
+        group_fr = "résidentiels" if _sector_group(sector) == "residential" else "commerciaux"
         return {"after_subsidy": False,
-                "reason": f"no reviewed subsidies.json entry for {province} {_sector_group(sector)} models"}
+                "reason": f"no reviewed subsidies.json entry for {province} {_sector_group(sector)} models",
+                "reason_fr": f"aucune entrée révisée de subsidies.json pour les modèles {group_fr} ({province})"}
     if not entry["after_subsidy"]:
-        return {"after_subsidy": False, "reason": entry.get("reason") or "no after-subsidy cost is published",
-                "decided": entry.get("decided")}
+        reason = entry.get("reason") or "no after-subsidy cost is published"
+        reason_fr = entry.get("reason_fr") if entry.get("reason") else "aucun coût après subventions n'est publié"
+        return {"after_subsidy": False, "reason": reason, "reason_fr": reason_fr, "decided": entry.get("decided")}
     group = _sector_group(sector)
     # Fail closed: a program that could apply here but is not usable would otherwise silently drop out of the figure.
     broken = [row for row in config.get("skipped") or [] if row.get("province") in (province, None)
               and (not isinstance(row.get("sectors"), list) or group in row["sectors"])]
     if broken:
+        problems = [french_of(row.get("reason")) for row in broken]
         return {"after_subsidy": False, "decided": entry.get("decided"),
                 "reason": "data/models/subsidies.json: " + "; ".join(
                     f"program {row.get('id')} is not usable ({row.get('reason')})" for row in broken)
-                          + "; no after-subsidy cost is published until it is reviewed"}
-    return {"after_subsidy": True, "reason": None, "decided": entry.get("decided")}
+                          + "; no after-subsidy cost is published until it is reviewed",
+                "reason_fr": "data/models/subsidies.json : " + "; ".join(
+                    f"le programme {row.get('id')} n'est pas utilisable ({problem})"
+                    for row, problem in zip(broken, problems))
+                             + "; aucun coût après subventions n'est publié tant qu'il n'est pas révisé"
+                if all(problems) else None}
+    return {"after_subsidy": True, "reason": None, "reason_fr": None, "decided": entry.get("decided")}
 
 
 def subsidy_programs(config: Optional[dict], province: Any, sector: Any,
@@ -1119,6 +1283,7 @@ def _energy_tier_scale(unit: Any, record: dict, ctx: dict, components: list[dict
     threshold unit; a bare 'kWh' threshold needs a reviewed data/models/block_periods.json entry."""
     text = re.sub(r"\s+", " ", (unit or "").strip().lower())
     dpm = ctx["days_per_month"]
+    dpm_fr = fr.number(dpm, "g")
     volume = ctx.get("volume_unit", "kwh")
     if volume != "kwh":
         # Gas blocks: monthly volume thresholds in the model's own unit, or daily ones x days per month (Energir D1,
@@ -1126,31 +1291,47 @@ def _energy_tier_scale(unit: Any, record: dict, ctx: dict, components: list[dict
         if text in GAS_BLOCK_UNITS.get(volume, ()):
             return "month", 1.0, [], None, None
         if text in GAS_DAILY_BLOCK_UNITS.get(volume, ()):
-            return "month", dpm, [f"block threshold {VOLUME_LABELS[volume]}/day x {dpm:g}"], None, None
-        return None, 1.0, [], (f"tier threshold unit {unit!r} not supported for {VOLUME_LABELS.get(volume, volume)} "
-                               "gas blocks"), None
+            return "month", dpm, [_EnFr(f"block threshold {VOLUME_LABELS[volume]}/day x {dpm:g}",
+                                        f"seuil de tranche en {VOLUME_LABELS[volume]}/jour x {dpm_fr}")], None, None
+        label = VOLUME_LABELS.get(volume, volume)
+        return None, 1.0, [], _EnFr(f"tier threshold unit {unit!r} not supported for {label} gas blocks",
+                                    f"unité de seuil de palier {unit!r} non prise en charge pour les tranches de gaz en "
+                                    f"{label}"), None
     if text in _TIER_UNITS:
         return "month", 1.0, [], None, None
     if text in ("kwh/day", "kwh per day"):
-        return "month", dpm, [f"block threshold kWh/day x {dpm:g}"], None, None
+        return "month", dpm, [_EnFr(f"block threshold kWh/day x {dpm:g}", f"seuil de tranche en kWh/jour x {dpm_fr}")], \
+            None, None
     if re.fullmatch(r"kwh ?(?:/|per) ?(?:kw|kilowatt)(?: of (?:billing|maximum) demand)?(?:/month| per month)?", text):
-        return "kw", 1.0, ["block threshold per kW x the level's kW"], None, None
+        return "kw", 1.0, [_EnFr("block threshold per kW x the level's kW",
+                                 "seuil de tranche par kW x les kW du niveau")], None, None
     if re.fullmatch(r"kwh ?(?:/|per) ?kva(?: of (?:billing|maximum) demand)?(?:/month| per month)?", text):
-        return "kva", 1.0, [f"block threshold per kVA x the level's kVA (kW / {ctx['power_factor']:g})"], None, None
+        return "kva", 1.0, [_EnFr(f"block threshold per kVA x the level's kVA (kW / {ctx['power_factor']:g})",
+                                  f"seuil de tranche par kVA x les kVA du niveau "
+                                  f"(kW / {fr.number(ctx['power_factor'], 'g')})")], None, None
     if text != "kwh":
-        return None, 1.0, [], f"tier threshold unit {unit!r} not supported", None
+        return None, 1.0, [], _EnFr(f"tier threshold unit {unit!r} not supported",
+                                    f"unité de seuil de palier {unit!r} non prise en charge"), None
     entry = block_period_entry(record, components, ctx.get("block_periods") or [])
     if entry is None:
-        return None, 1.0, [], (f"tier threshold unit {unit!r} has no stated period (no reviewed "
-                               "data/models/block_periods.json entry)"), None
+        return None, 1.0, [], _EnFr(f"tier threshold unit {unit!r} has no stated period (no reviewed "
+                                    "data/models/block_periods.json entry)",
+                                    f"l'unité de seuil de palier {unit!r} n'indique aucune période (aucune entrée "
+                                    "révisée dans data/models/block_periods.json)"), None
     period, entry_id = entry.get("threshold_period"), entry.get("id")
-    factors = {"month": (1.0, f"block threshold kWh per month ({entry_id})"),
-               "two_months": (0.5, f"block threshold kWh per two months / 2 ({entry_id})"),
-               "day": (dpm, f"block threshold kWh per day x {dpm:g} ({entry_id})")}
+    factors = {"month": (1.0, _EnFr(f"block threshold kWh per month ({entry_id})",
+                                    f"seuil de tranche en kWh par mois ({entry_id})")),
+               "two_months": (0.5, _EnFr(f"block threshold kWh per two months / 2 ({entry_id})",
+                                         f"seuil de tranche en kWh par deux mois / 2 ({entry_id})")),
+               "day": (dpm, _EnFr(f"block threshold kWh per day x {dpm:g} ({entry_id})",
+                                  f"seuil de tranche en kWh par jour x {dpm_fr} ({entry_id})"))}
     if period not in factors:
         state = "no period stated" if period is None else f"unsupported threshold_period {period!r}"
-        return None, 1.0, [], (f"tier threshold unit {unit!r} has no stated period (data/models/block_periods.json "
-                               f"entry {entry_id}: {state})"), None
+        state_fr = "aucune période indiquée" if period is None else f"threshold_period {period!r} non pris en charge"
+        return None, 1.0, [], _EnFr(f"tier threshold unit {unit!r} has no stated period (data/models/block_periods.json "
+                                    f"entry {entry_id}: {state})",
+                                    f"l'unité de seuil de palier {unit!r} n'indique aucune période (entrée {entry_id} "
+                                    f"de data/models/block_periods.json : {state_fr})"), None
     factor, conversion = factors[period]
     return "month", factor, [conversion], None, entry_id
 
@@ -1171,20 +1352,22 @@ def _block_windows(rows: list[tuple[dict, dict]], factor: float) -> tuple[Option
     if set(numbers) <= {1, 2}:
         bounds = {float(comp["tier_threshold"]) for _, comp in rows if comp.get("tier_threshold") is not None}
         if len(bounds) != 1:
-            return None, "tier thresholds missing or inconsistent"
+            return None, _EnFr("tier thresholds missing or inconsistent", "seuils de palier manquants ou incohérents")
         boundary = bounds.pop() * factor
         return {1: (0.0, boundary), 2: (boundary, math.inf)}, None
     if numbers != list(range(1, len(rows) + 1)):
-        return None, f"tier numbers {numbers} are not 1..n"
+        return None, _EnFr(f"tier numbers {numbers} are not 1..n", f"les numéros de palier {numbers} ne sont pas 1..n")
     windows, lower = {}, 0.0
     for index, (_, comp) in enumerate(rows):
         threshold = comp.get("tier_threshold")
         if index == len(rows) - 1:
             if threshold is not None and float(threshold) * factor != lower:
-                return None, f"last tier threshold {threshold} differs from the previous upper bound {lower:g}"
+                return None, _EnFr(f"last tier threshold {threshold} differs from the previous upper bound {lower:g}",
+                                   f"le seuil du dernier palier ({threshold}) diffère de la borne supérieure précédente "
+                                   f"({fr.number(lower, 'g')})")
             upper = math.inf
         elif threshold is None or float(threshold) * factor < lower:
-            return None, "tier thresholds missing or decreasing"
+            return None, _EnFr("tier thresholds missing or decreasing", "seuils de palier manquants ou décroissants")
         else:
             upper = float(threshold) * factor
         windows[comp.get("tier_number")] = (lower, upper)
@@ -1198,19 +1381,21 @@ def _tier_windows(group: list[tuple[dict, dict]], ctx: dict, record: dict) -> li
     names = ", ".join(item["component"] for item, _ in rows)
     units = {comp.get("tier_unit") for _, comp in rows if comp.get("tier_threshold") is not None}
     if len(units) > 1:
-        return [f"tier threshold units differ {sorted(map(str, units))}: {names}"]
+        return [_EnFr(f"tier threshold units differ {sorted(map(str, units))}: {names}",
+                      f"les unités des seuils de palier diffèrent ({sorted(map(str, units))}) : {names}")]
     scale, factor, conversions, problem, entry_id = _energy_tier_scale(
         next(iter(units), "kWh/month" if ctx.get("volume_unit", "kwh") == "kwh"
              else GAS_BLOCK_UNITS.get(ctx["volume_unit"], ("",))[0]),
         record, ctx, [comp for _, comp in rows if comp.get("tier_threshold") is not None])
     if problem:
-        return [f"{problem}: {names}"]
+        return [_EnFr(f"{problem}: {names}", f"{french_of(problem)} : {names}" if french_of(problem) else None)]
     if scale in ("kw", "kva") and any(_CAP_RE.search((comp.get("component_name") or "") + " " + _note_body(comp))
                                       for _, comp in rows):
-        return [f"block threshold with a published cap that is not structured: {names}"]
+        return [_EnFr(f"block threshold with a published cap that is not structured: {names}",
+                      f"seuil de tranche avec un plafond publié qui n'est pas structuré : {names}")]
     windows, problem = _block_windows(rows, factor)
     if problem:
-        return [f"{problem}: {names}"]
+        return [_EnFr(f"{problem}: {names}", f"{french_of(problem)} : {names}" if french_of(problem) else None)]
     for item, comp in rows:
         item["tier_lower"], item["tier_upper"] = windows[comp.get("tier_number")]
         item["tier_scale"] = scale
@@ -1226,13 +1411,16 @@ def _demand_windows(group: list[tuple[dict, dict]], ctx: dict) -> list[str]:
     names = ", ".join(item["component"] for item, _ in rows)
     units = {comp.get("tier_unit") for _, comp in rows if comp.get("tier_threshold") is not None}
     if not units:
-        return [f"demand block thresholds missing: {names}"]
+        return [_EnFr(f"demand block thresholds missing: {names}", f"seuils des tranches de puissance manquants : {names}")]
     factors = {_demand_tier_factor(unit, ctx["power_factor"]) for unit in units}
     if len(factors) != 1 or None in factors:
-        return [f"demand block threshold unit {sorted(map(str, units))} not supported: {names}"]
+        return [_EnFr(f"demand block threshold unit {sorted(map(str, units))} not supported: {names}",
+                      f"unité de seuil des tranches de puissance {sorted(map(str, units))} non prise en charge : "
+                      f"{names}")]
     windows, problem = _block_windows(rows, factors.pop())
     if problem:
-        return [f"demand {problem}: {names}"]
+        return [_EnFr(f"demand {problem}: {names}",
+                      f"{french_of(problem)} (tranches de puissance) : {names}" if french_of(problem) else None)]
     for item, comp in rows:
         item["demand_lower"], item["demand_upper"] = windows[comp.get("tier_number")]
     return []
@@ -1248,17 +1436,21 @@ def _period_and_tier_checks(priced: list[tuple[dict, dict]], ctx: dict, record: 
     seasons: dict[str, list[int]] = {}
     for item, comp in priced:
         period, tier = comp.get("tou_period"), comp.get("tier_number")
+        name = item["component"]
         if item["basis"] == "kw":
             threshold = comp.get("demand_threshold_kw")
             if period:
-                blockers.append(f"time-period demand charge not computable: {item['component']}")
+                blockers.append(_EnFr(f"time-period demand charge not computable: {name}",
+                                      f"frais de puissance par période horaire non calculables : {name}"))
             elif tier is not None and threshold is not None:
-                blockers.append(f"demand block and demand threshold both set: {item['component']}")
+                blockers.append(_EnFr(f"demand block and demand threshold both set: {name}",
+                                      f"tranche de puissance et seuil de puissance tous deux définis : {name}"))
             elif tier is not None:
                 demand_groups[(item["type"], item.get("season"))].append((item, comp))
             elif threshold is not None:
                 if "kva" in (item.get("unit") or "").lower():
-                    blockers.append(f"kW demand threshold on a kVA charge not computable: {item['component']}")
+                    blockers.append(_EnFr(f"kW demand threshold on a kVA charge not computable: {name}",
+                                          f"seuil de puissance en kW sur des frais en kVA non calculable : {name}"))
                 else:
                     item["demand_lower"], item["demand_upper"] = float(threshold), math.inf
             continue
@@ -1270,23 +1462,31 @@ def _period_and_tier_checks(priced: list[tuple[dict, dict]], ctx: dict, record: 
                 item["share"] = 0.0
             elif share is None:
                 source = ctx.get("shares_id") or "no matching share set"
-                blockers.append(f"no official kWh share for TOU period '{period}' ({source}): {item['component']}")
+                source_fr = ctx.get("shares_id") or "aucun ensemble de parts correspondant"
+                blockers.append(_EnFr(f"no official kWh share for TOU period '{period}' ({source}): {name}",
+                                      f"aucune part officielle des kWh pour la période '{period}' ({source_fr}) : "
+                                      f"{name}"))
             else:
                 item["share"] = float(share)
             if item["type"] in ENERGY_TYPES:
                 energy_periods.add(period)
         if tier is not None:
             if period:
-                blockers.append(f"tiered time-of-use price not computable: {item['component']}")
+                blockers.append(_EnFr(f"tiered time-of-use price not computable: {name}",
+                                      f"prix par paliers selon l'heure non calculable : {name}"))
             else:
                 tier_groups[(item["type"], item.get("season"))].append((item, comp))
         if item["type"] in ENERGY_TYPES and item.get("months"):
             seasons.setdefault(str(item.get("season")), item["months"])
     if energy_periods and shares and energy_periods != set(shares):
-        blockers.append(f"TOU periods {sorted(energy_periods)} do not match the official share set {sorted(shares)}")
+        blockers.append(_EnFr(f"TOU periods {sorted(energy_periods)} do not match the official share set {sorted(shares)}",
+                              f"les périodes selon l'heure {sorted(energy_periods)} ne correspondent pas à l'ensemble "
+                              f"officiel de parts {sorted(shares)}"))
     if seasons and sorted(m for months in seasons.values() for m in months) != list(range(1, 13)):
-        blockers.append("seasonal energy prices do not cover each month exactly once: "
-                        + json.dumps(seasons, sort_keys=True))
+        found = json.dumps(seasons, sort_keys=True)
+        blockers.append(_EnFr("seasonal energy prices do not cover each month exactly once: " + found,
+                              "les prix saisonniers de l'énergie ne couvrent pas chaque mois exactement une fois : "
+                              + found))
     # An unseasoned first block followed by seasonal blocks (Liberty Gas NB LGS: block 1 all year, block 2 Sep-Apr and
     # May-Aug) applies in every season, so each season's blocks are bounded together with it.
     for ctype in sorted({key[0] for key in tier_groups}, key=str):
@@ -1305,7 +1505,8 @@ def _period_and_tier_checks(priced: list[tuple[dict, dict]], ctx: dict, record: 
             if key[1] is not None and comp.get("season") is None and "tier_lower" in item:
                 shared[id(item)].add((item["tier_lower"], item["tier_upper"]))
     if any(len(windows) > 1 for windows in shared.values()):
-        blockers.append("an unseasoned block has different bounds in different seasons")
+        blockers.append(_EnFr("an unseasoned block has different bounds in different seasons",
+                              "une tranche non saisonnière a des bornes différentes selon la saison"))
     for group in demand_groups.values():
         blockers.extend(_demand_windows(group, ctx))
     return blockers
@@ -1313,6 +1514,7 @@ def _period_and_tier_checks(priced: list[tuple[dict, dict]], ctx: dict, record: 
 
 _VARIANT_NAME = re.compile(r"^(.*\S)\s*\(([^()]*)\)\s*$")
 _VARIANTS_BLOCKER = "fixed charge published as variants without a selection rule: "
+_VARIANTS_BLOCKER_FR = "frais fixes publiés en variantes sans règle de sélection : "
 _CAP_RE = re.compile(r"\bup to a maximum of\b|\bcapped at\b|\bmaximum of [\d,.]+\s*(?:kilowatt-hours|kwh)", re.IGNORECASE)
 
 
@@ -1334,11 +1536,16 @@ def _fixed_variant_groups(rows: list[tuple[dict, dict]]) -> dict[str, list[tuple
 def _unmarked_fixed_variants(priced: list[tuple[dict, dict]]) -> list[str]:
     """Unconditional fixed charges printed as variants of one charge, e.g. 'Basic Charge (single phase)' and
     'Basic Charge (three phase)': never added together; a fixed_charge_variants rule may select one per level."""
-    return [_VARIANTS_BLOCKER + "; ".join(item["component"] for item, _ in members)
-            for members in _fixed_variant_groups(priced).values()]
+    return [_variants_blocker(members) for members in _fixed_variant_groups(priced).values()]
+
+
+def _variants_blocker(members: list[tuple[dict, dict]]) -> str:
+    names = "; ".join(item["component"] for item, _ in members)
+    return _EnFr(_VARIANTS_BLOCKER + names, _VARIANTS_BLOCKER_FR + names)
 
 
 _BANDS_BLOCKER = "fixed charge published as annual-volume bands without a selection rule: "
+_BANDS_BLOCKER_FR = "frais fixes publiés en tranches de volume annuel sans règle de sélection : "
 
 
 def _annual_band_groups(priced: list[tuple[dict, dict]], ctx: dict) -> dict[Any, list[tuple[dict, dict]]]:
@@ -1414,12 +1621,17 @@ def _prepare(record: dict, ctx: dict) -> dict:
                     reason = {"apply": None, "exclude": "percentage_excluded", "subsidy": "subsidy"}[pct_entry["treatment"]]
                 elif len(pct_entries) > 1 or ctx.get("percent_review"):
                     reason = "percentage_unreviewed"
-                    blockers.append(f"{EXCLUSION_TEXT[reason]} (owner decision 64): {name} ({item['value']} "
-                                    f"{item['unit']})" + (" matches more than one entry" if pct_entries else ""))
+                    several = " matches more than one entry" if pct_entries else ""
+                    several_fr = " correspond à plus d'une entrée" if pct_entries else ""
+                    blockers.append(_EnFr(f"{EXCLUSION_TEXT[reason]} (owner decision 64): {name} ({item['value']} "
+                                          f"{item['unit']})" + several,
+                                          f"{EXCLUSION_TEXT_FR[reason]} (décision 64 du responsable du projet) : {name} "
+                                          f"({item['value']} {item['unit']})" + several_fr))
                 else:
                     reason = "percentage_base_not_computable"
         if reason in ("unsupported_unit", "no_value"):
-            blockers.append(f"{EXCLUSION_TEXT[reason]}: {name} ({item['unit']})")
+            blockers.append(_EnFr(f"{EXCLUSION_TEXT[reason]}: {name} ({item['unit']})",
+                                  f"{EXCLUSION_TEXT_FR[reason]} : {name} ({item['unit']})"))
         elif reason == "market_pending":
             market.append(name)
             market_energy = True
@@ -1436,7 +1648,7 @@ def _prepare(record: dict, ctx: dict) -> dict:
             continue
         months, problem = season_months(comp, ctx["province"], ctx["usage_levels"])
         if problem:
-            blockers.append(f"{problem}: {name}")
+            blockers.append(_EnFr(f"{problem}: {name}", f"{french_of(problem)} : {name}" if french_of(problem) else None))
         assert basis is not None
         kind, factor, conversions = basis
         item.update(status="included", basis=kind, factor=factor, bucket=bucket_of(ctype, kind), months=months,
@@ -1457,8 +1669,11 @@ def _prepare(record: dict, ctx: dict) -> dict:
         # A reviewed rider whose base names no priced charge would be priced at zero: fail closed instead.
         if item["basis"] == "percent" and not any(
                 other["basis"] != "percent" and _fullmatch(item["percent_base"], other["component"]) for other, _ in priced):
-            blockers.append(f"percentage rider {item['component']}: its reviewed base "
-                            f"({item['reason'][len(PERCENT_PREFIX):]}) names no priced charge")
+            entry_id = item["reason"][len(PERCENT_PREFIX):]
+            blockers.append(_EnFr(f"percentage rider {item['component']}: its reviewed base "
+                                  f"({entry_id}) names no priced charge",
+                                  f"avenant tarifaire en pourcentage {item['component']} : sa base révisée ({entry_id}) "
+                                  "ne nomme aucun des frais évalués"))
     variant_slots: dict[str, list[tuple[int, list[tuple[dict, dict]]]]] = defaultdict(list)
     for slot, names in sorted(alternatives.items(), key=str):
         if slot not in priced_slots and not all(
@@ -1468,22 +1683,26 @@ def _prepare(record: dict, ctx: dict) -> dict:
             # variants of one charge as much as 'Charge (single phase)' and 'Charge (three phase)'.
             if slot[0] == "fixed" and len(stems) == 1 and any(_VARIANT_NAME.match(name) for name in names):
                 variant_slots[stems.pop()].append((len(blockers), alternative_rows[slot]))
-            blockers.append("charge published only as conditional alternatives: " + "; ".join(names))
+            blockers.append(_EnFr("charge published only as conditional alternatives: " + "; ".join(names),
+                                  "frais publiés seulement sous forme d'alternatives conditionnelles : "
+                                  + "; ".join(names)))
     # Each group keeps the indexes of its blockers: a fixed_charge_variants rule may resolve them per usage level.
     variant_groups = [{"members": [row for _, rows in slots for row in rows], "blockers": [i for i, _ in slots]}
                       for slots in variant_slots.values() if sum(len(rows) for _, rows in slots) > 1]
     for members in _fixed_variant_groups(priced).values():
         variant_groups.append({"members": members, "blockers": [len(blockers)]})
-        blockers.append(_VARIANTS_BLOCKER + "; ".join(item["component"] for item, _ in members))
+        blockers.append(_variants_blocker(members))
     for members in _annual_band_groups(priced, ctx).values():
         windows, problem = _block_windows(members, 1.0)
         names = "; ".join(item["component"] for item, _ in members)
         if problem:
-            blockers.append(f"annual-volume bands: {problem}: {names}")
+            blockers.append(_EnFr(f"annual-volume bands: {problem}: {names}",
+                                  f"tranches de volume annuel : {french_of(problem)} : {names}"
+                                  if french_of(problem) else None))
             continue
         variant_groups.append({"members": members, "blockers": [len(blockers)], "kind": "annual_volume_band",
                                "windows": {id(item): windows[comp.get("tier_number")] for item, comp in members}})
-        blockers.append(_BANDS_BLOCKER + names)
+        blockers.append(_EnFr(_BANDS_BLOCKER + names, _BANDS_BLOCKER_FR + names))
     grouped = {id(item) for group in variant_groups for item, _ in group["members"]}
     priced = [pair for pair in priced if id(pair[0]) not in grouped]
     if (record.get("pair") or {}).get("blocker"):
@@ -1495,15 +1714,21 @@ def _prepare(record: dict, ctx: dict) -> dict:
         energy_status = "included"
     elif energy_seen:
         energy_status = "excluded"
-        blockers.append("energy components exist but none is unconditional and in effect")
+        blockers.append(_EnFr("energy components exist but none is unconditional and in effect",
+                              "des composantes d'énergie existent, mais aucune n'est inconditionnelle et en vigueur"))
     else:
         energy_status = "absent"
     ended = _as_date(record.get("end_date"))
     if ended is not None and ended < _as_of(ctx["as_of"]):
         # A record past its own end date is not in effect, as in the coverage gate (owner decision 2026-11-19): its
         # remaining charges are never priced without the expired ones (Medicine Hat's month-dated default energy).
-        blockers.append(f"record ended on {ended.isoformat()}; no newer record is stored")
-    return {"items": items, "priced": priced, "blockers": blockers, "energy_status": energy_status,
+        blockers.append(_EnFr(f"record ended on {ended.isoformat()}; no newer record is stored",
+                              f"l'enregistrement a pris fin le {fr.day(ended.isoformat())}; aucun enregistrement plus "
+                              "récent n'est conservé"))
+    # blockers_fr: the French of each blocker, item for item ("" where there is none), for the outputs that show them
+    # (model exclusions here; archetype_costs' not-computable reasons).
+    return {"items": items, "priced": priced, "blockers": blockers,
+            "blockers_fr": [french_of(blocker) or "" for blocker in blockers], "energy_status": energy_status,
             "market_pending": market, "market_other": market_other, "power_factor": ctx["power_factor"],
             "variant_groups": variant_groups, "volume_unit": ctx.get("volume_unit", "kwh"),
             "utility": record.get("utility_name"), "tariff_code": record.get("tariff_code")}
@@ -1577,20 +1802,30 @@ def _price(prep: dict, kwh: float, kw: Optional[float],
     choices, resolved = selection or ([], set())
     reasons = [blocker for index, blocker in enumerate(prep["blockers"]) if index not in resolved]
     if kw is None and any(item["basis"] == "kw" for item, _ in prep["priced"]):
-        reasons.append("demand charges present but the usage level has no kW")
+        reasons.append(_EnFr("demand charges present but the usage level has no kW",
+                             "des frais de puissance sont présents, mais le niveau de consommation n'a pas de kW"))
     if kw is None:
-        reasons.extend(f"tier threshold unit per {item['tier_scale']} not supported at a level without kW: "
-                       f"{item['component']}" for item, _ in prep["priced"] if item.get("tier_scale") in ("kw", "kva"))
+        reasons.extend(_EnFr(f"tier threshold unit per {item['tier_scale']} not supported at a level without kW: "
+                             f"{item['component']}",
+                             f"unité de seuil de palier par {item['tier_scale']} non prise en charge à un niveau sans "
+                             f"kW : {item['component']}")
+                       for item, _ in prep["priced"] if item.get("tier_scale") in ("kw", "kva"))
     for item, _ in prep["priced"]:
         limit = item.get("annual_limit")
         if limit and not _within(float(kwh) * 12, limit):
             # e.g. Energir load balancing: below 75,000 m3 a year only; above it a load-factor formula price applies.
-            reasons.append(f"{item['component']} is priced for the reference customer only at "
-                           f"{_bounds_text(limit, limit.get('unit', ''))} a year ({limit.get('entry')}); "
-                           f"{limit.get('otherwise') or 'another price applies'}")
+            bounds = _bounds_text(limit, limit.get("unit", ""))
+            otherwise = limit.get("otherwise")
+            otherwise_fr = limit.get("otherwise_fr") if otherwise else "un autre prix s'applique"
+            reasons.append(_EnFr(f"{item['component']} is priced for the reference customer only at "
+                                 f"{bounds} a year ({limit.get('entry')}); "
+                                 f"{otherwise or 'another price applies'}",
+                                 f"{item['component']} est évalué pour le client de référence seulement à "
+                                 f"{french_of(bounds)} par année ({limit.get('entry')}); {otherwise_fr}"
+                                 if otherwise_fr else None))
     if reasons:
         return {"status": "not_computable", "cost": None, "energy_charge_subtotal": None, "reasons": reasons,
-                "amounts": [], "variants": []}
+                "reasons_fr": [french_of(reason) or "" for reason in reasons], "amounts": [], "variants": []}
     amounts: list[float] = []
     for item, _ in prep["priced"]:
         if item["basis"] == "percent":
@@ -1628,7 +1863,7 @@ def _price(prep: dict, kwh: float, kw: Optional[float],
     # math.fsum: built-in sum() of floats differs between Python 3.11 and 3.12, flipping cents
     per_kwh = math.fsum(a for (item, _), a in zip(prep["priced"], amounts) if item["basis"] == "kwh")
     return {"status": "ok", "cost": math.fsum(amounts + [v["amount"] for v in variants]),
-            "energy_charge_subtotal": per_kwh, "reasons": [], "amounts": amounts, "variants": variants}
+            "energy_charge_subtotal": per_kwh, "reasons": [], "reasons_fr": [], "amounts": amounts, "variants": variants}
 
 
 def _clean(value: Any) -> Any:
@@ -1691,17 +1926,37 @@ def record_monthly_cost(record: dict, kwh: float, kw: Optional[float] = None, *,
     return result
 
 
+# French of the record-note sentences _note_sentences quotes (written by scrapers/utilities/ntpc.py, not by a utility).
+# Exact sentences only: a reworded note keeps its stored English inside the French reason.
+RECORD_NOTES_FR = {
+    "No GNWT Cost of Living Subsidy is published for this zone on the residential rates page.":
+        "Aucune valeur de la GNWT Cost of Living Subsidy n'est publiée pour cette zone sur la page des tarifs "
+        "résidentiels.",
+    "No TPSP first-block price is published for this zone on the residential rates page.":
+        "Aucun prix de première tranche du TPSP n'est publié pour cette zone sur la page des tarifs résidentiels.",
+}
+
+
 def _note_sentences(record: dict, keyword: Any) -> Optional[str]:
-    """The sentences of a record's notes that mention a subsidy keyword (why no price is stored for it)."""
+    """The sentences of a record's notes that mention a subsidy keyword (why no price is stored for it); with their
+    French (RECORD_NOTES_FR) when every sentence has one."""
     if not isinstance(keyword, str) or not keyword:
         return None
     text = _PROVENANCE_PREFIX.sub("", record.get("notes") or "", count=1)
     hits = [sentence.strip() for sentence in re.split(r"(?<=[.!?])\s+", text) if keyword in sentence]
-    return " ".join(hits) or None
+    if not hits:
+        return None
+    french = [RECORD_NOTES_FR.get(sentence) for sentence in hits]
+    return _EnFr(" ".join(hits), " ".join(french) if all(french) else None)
 
 
 def _dates_text(component: dict) -> str:
     return f"{component.get('effective_date') or 'open'} to {component.get('end_date') or 'open'}"
+
+
+def _dates_text_fr(component: dict) -> str:
+    start, end = component.get("effective_date"), component.get("end_date")
+    return f"du {fr.day(start) if start else 'début ouvert'} au {fr.day(end) if end else 'fin ouverte'}"
 
 
 def _after_subsidy_record(prep: dict, record: dict, ctx: dict, kwh: float, kw: Optional[float],
@@ -1729,8 +1984,9 @@ def _after_subsidy_record(prep: dict, record: dict, ctx: dict, kwh: float, kw: O
     references: list[tuple[dict, list[dict]]] = []
     credits: list[tuple[dict, dict]] = []
 
-    def skip(subsidy_id: str, name: str, reason: str) -> None:
-        row = {"id": subsidy_id, "name": name, "reason": reason}
+    def skip(subsidy_id: str, name: str, reason: str, reason_fr: Optional[str] = None) -> None:
+        # The row keeps its fields; the reason carries its French (french_of) to the published not_applied lists.
+        row = {"id": subsidy_id, "name": name, "reason": _EnFr(reason, reason_fr)}
         if row not in not_applied:
             not_applied.append(row)
 
@@ -1745,14 +2001,15 @@ def _after_subsidy_record(prep: dict, record: dict, ctx: dict, kwh: float, kw: O
                  if _fullmatch(program["component_name_regex"], comp.get("component_name"))]
         if program["treatment"] == "disclose":
             if comps:
-                skip(program["id"], program["name"], program["reason"])
+                skip(program["id"], program["name"], program["reason"], program.get("reason_fr"))
             continue
         live = []
         for comp in comps:
             state = component_exclusion(comp, as_of)
             if state in ("expired", "not_yet_effective"):
                 skip(program["id"], program["name"],
-                     f"{comp.get('component_name')}: {EXCLUSION_TEXT[state]} ({_dates_text(comp)})")
+                     f"{comp.get('component_name')}: {EXCLUSION_TEXT[state]} ({_dates_text(comp)})",
+                     f"{comp.get('component_name')} : {EXCLUSION_TEXT_FR[state]} ({_dates_text_fr(comp)})")
             elif state is None:
                 reasons.append(f"{program['name']}: {comp.get('component_name')} is already priced in the cost before "
                                "subsidies")
@@ -1778,10 +2035,14 @@ def _after_subsidy_record(prep: dict, record: dict, ctx: dict, kwh: float, kw: O
         if not live:
             if not comps:
                 # A reviewed reason (owner decision 77 for NTPC's Snare zone) comes before the record's own notes.
-                note = next((row["reason"] for row in program.get("absent") or [] if _record_selected(record, row)),
-                            None) or _note_sentences(record, program.get("keyword"))
+                absent = next((row for row in program.get("absent") or [] if _record_selected(record, row)), None)
+                note = (absent or {}).get("reason") or _note_sentences(record, program.get("keyword"))
+                # The record's own notes keep their stored English inside the French unless RECORD_NOTES_FR has them.
+                note_fr = absent.get("reason_fr") if absent and absent.get("reason") else (french_of(note) or note)
+                text_fr = "aucun prix n'est enregistré pour cet enregistrement de zone"
                 skip(program["id"], program["name"],
-                     "no price is stored for this zone record" + (f" ({note.rstrip('.')})" if note else ""))
+                     "no price is stored for this zone record" + (f" ({note.rstrip('.')})" if note else ""),
+                     text_fr if not note else f"{text_fr} ({note_fr.rstrip('.')})" if note_fr else None)
             continue
         if program["treatment"] == "first_block_price":
             first_blocks.append((program, live))
@@ -1801,9 +2062,11 @@ def _after_subsidy_record(prep: dict, record: dict, ctx: dict, kwh: float, kw: O
             percentage_subsidies.append((item, entry))
         elif item.get("reason") in ("expired", "not_yet_effective"):
             # Owner decision 70: a dated subsidy applies only while its stored dates include the as-of date.
-            skip(entry["id"], name, f"{EXCLUSION_TEXT[item['reason']]} ({_dates_text(item)})")
+            skip(entry["id"], name, f"{EXCLUSION_TEXT[item['reason']]} ({_dates_text(item)})",
+                 f"{EXCLUSION_TEXT_FR[item['reason']]} ({_dates_text_fr(item)})")
         else:
-            skip(entry["id"], name, EXCLUSION_TEXT.get(item.get("reason"), str(item.get("reason"))))
+            skip(entry["id"], name, EXCLUSION_TEXT.get(item.get("reason"), str(item.get("reason"))),
+                 EXCLUSION_TEXT_FR.get(item.get("reason")))
     if len(first_blocks) > 1:
         reasons.append("more than one first-block subsidy applies: " + ", ".join(p["id"] for p, _ in first_blocks))
     if len(references) > 1:
@@ -1952,15 +2215,22 @@ def record_covers_level(record: dict, kwh: Optional[float], kw: Optional[float])
 
 def _threshold_problem(eligibility: dict, kw: Optional[float], annual_kwh: Optional[float]) -> Optional[str]:
     max_kw, max_kwh = eligibility.get("max_demand_kw"), eligibility.get("max_annual_kwh")
-    tests, texts = [], []
+    tests, texts, texts_fr = [], [], []
     if max_kw is not None:
         tests.append(kw is not None and kw <= float(max_kw))
         texts.append(f"demand {'n/a' if kw is None else f'{kw:g}'} kW vs max {float(max_kw):g} kW")
+        texts_fr.append(f"puissance de {'s.o.' if kw is None else fr.number(kw, 'g')} kW pour un maximum de "
+                        f"{fr.number(float(max_kw), 'g')} kW")
     if max_kwh is not None:
         tests.append(annual_kwh is not None and annual_kwh <= float(max_kwh))
         texts.append(f"annual use {'n/a' if annual_kwh is None else f'{annual_kwh:,.0f}'} kWh vs max {float(max_kwh):,.0f} kWh")
+        texts_fr.append(f"consommation annuelle de {'s.o.' if annual_kwh is None else fr.number(annual_kwh, ',.0f')} "
+                        f"kWh pour un maximum de {fr.number(float(max_kwh), ',.0f')} kWh")
     if tests and not any(tests):
-        return "threshold not met (" + "; ".join(texts) + ("; either test suffices)" if len(tests) > 1 else ")")
+        either = len(tests) > 1
+        return _EnFr("threshold not met (" + "; ".join(texts) + ("; either test suffices)" if either else ")"),
+                     "seuil non atteint (" + "; ".join(texts_fr)
+                     + ("; l'un ou l'autre critère suffit)" if either else ")"))
     return None
 
 
@@ -1984,21 +2254,28 @@ def tax_lines(taxes: Optional[dict], province: Any, fuel: Any, sector: Any, kwh:
         reason = None
         outside_window = False
         if line.get("kind") not in TAX_KINDS or line.get("base") not in TAX_BASES or line.get("rate") is None:
-            reason = f"unsupported line (kind {line.get('kind')!r}, base {line.get('base')!r})"
+            reason = _EnFr(f"unsupported line (kind {line.get('kind')!r}, base {line.get('base')!r})",
+                           f"ligne non prise en charge (kind {line.get('kind')!r}, base {line.get('base')!r})")
         elif sector not in (eligibility.get("sectors") or []):
-            reason = f"sector {sector} not eligible"
+            reason = _EnFr(f"sector {sector} not eligible", f"secteur {sector} non admissible")
         elif start is not None and start > as_of:
-            reason, outside_window = f"not in effect until {start.isoformat()}", True
+            reason, outside_window = _EnFr(f"not in effect until {start.isoformat()}",
+                                           f"pas en vigueur avant le {fr.day(start.isoformat())}"), True
         elif end is not None and as_of >= end:
-            reason, outside_window = f"ended {end.isoformat()}", True
+            reason, outside_window = _EnFr(f"ended {end.isoformat()}", f"terminée le {fr.day(end.isoformat())}"), True
         else:
             reason = _threshold_problem(eligibility, kw, annual)
-        brief = {"name": line.get("name"), "kind": line.get("kind"), "rate": line.get("rate"), "base": line.get("base"),
+        # name_fr: the line's official French name (data/models/taxes.json), copied for the French website.
+        names = {"name": line.get("name")}
+        if isinstance(line.get("name_fr"), str) and line["name_fr"]:
+            names["name_fr"] = line["name_fr"]
+        brief = {**names, "kind": line.get("kind"), "rate": line.get("rate"), "base": line.get("base"),
                  "order": line.get("order"), "source_url": line.get("source_url"), "confidence": line.get("confidence")}
         if reason is None:
             applied.append(brief)
         else:
-            skipped.append({"name": line.get("name"), "kind": line.get("kind"), "rate": line.get("rate"), "reason": reason})
+            skipped.append({**names, "kind": line.get("kind"), "rate": line.get("rate"), "reason": str(reason),
+                            "reason_fr": french_of(reason)})
             dated_out.append(outside_window)
     # e.g. the Ontario Electricity Rebate: 23.5% until 2026-11-01, then 15.7% (O. Reg. 328/26).
     skipped = [item for item, dated in zip(skipped, dated_out) if not (dated and item["name"] in in_window)]
@@ -2156,6 +2433,25 @@ def _model_label(key: tuple, crosswalk: dict) -> str:
     return f"{PROVINCE_NAMES.get(province, province)} {fuel} - {sector_text} - {STRUCTURE_LABELS.get(structure, structure)}"
 
 
+def _segment_fr(key: tuple, crosswalk: dict) -> str:
+    """The model's segment in French, as models.js names it ("commercial de moins de 50 kW", "commercial, petit
+    bâtiment"); an unknown band keeps the crosswalk's label."""
+    _, fuel, sector, _, band = key
+    segment = band if sector == "commercial" and band else sector
+    found = (GAS_SEGMENT_LABELS_FR.get(segment) if fuel == "gas" else None) or SEGMENT_LABELS_FR.get(segment)
+    if found:
+        return found
+    return _model_label(key, crosswalk).split(" - ", 1)[1].rsplit(" - ", 1)[0]
+
+
+def _model_label_fr(key: tuple, crosswalk: dict) -> str:
+    """The French label, "Ontario, électricité - résidentiel - selon l'heure (TOU)": the shape of the English label
+    (Rate History splits both at " - ") and the words of the title site/js/models.js builds on French pages."""
+    province, fuel, _, structure, _ = key
+    return (f"{fr.PROVINCES.get(province, province)}, {FUEL_LABELS_FR.get(fuel, fuel)} - {_segment_fr(key, crosswalk)} - "
+            f"{STRUCTURE_LABELS_FR.get(structure, structure)}")
+
+
 def _fmt_money(value: Optional[float]) -> str:
     return "n/a" if value is None else f"${value:,.2f}"
 
@@ -2164,193 +2460,368 @@ def _rates_text(values: Iterable[Any]) -> str:
     return "/".join(f"{float(value):g}%" for value in values)
 
 
-def _territorial_method_parts(model: dict) -> list[str]:
-    """Method sentences for the joint rate book, reviewed percentage riders, subsidies and interim rates (method 7T-1,
-    owner decisions 2026-11-24). Provincial models carry none of these fields, so their text is unchanged."""
+def _rates_text_fr(values: Iterable[Any]) -> str:
+    return "/".join(fr.percent(float(value)) for value in values)
+
+
+def _decided_fr(entry: dict) -> Any:
+    """An entry's 'decided' in French (its reviewed decided_fr), else as written."""
+    return entry.get("decided_fr") or entry.get("decided")
+
+
+def _territorial_method_parts(model: dict) -> list[tuple[str, str]]:
+    """Method sentences, each as (English, French), for the joint rate book, reviewed percentage riders, subsidies and
+    interim rates (method 7T-1, owner decisions 2026-11-24). Provincial models carry none of these fields, so their text
+    is unchanged."""
     parts = []
     for book in model.get("shared_rate_books") or []:
-        parts.append(f"{' and '.join(book['utilities'])} bill the same rate schedules; they count once, as "
-                     f"{book['counted_as']} ({book['id']}, decided {book.get('decided')}).")
+        parts.append((f"{' and '.join(book['utilities'])} bill the same rate schedules; they count once, as "
+                      f"{book['counted_as']} ({book['id']}, decided {book.get('decided')}).",
+                      f"{' et '.join(book['utilities'])} facturent selon le même recueil de tarifs; ils sont comptés une "
+                      f"seule fois, sous le nom de {book['counted_as']} ({book['id']}, décision : {_decided_fr(book)})."))
     riders = model.get("percentage_riders") or []
     applied = [rider for rider in riders if rider["treatment"] == "apply"]
     if applied:
-        parts.append("Percentage riders applied to the base charges named by their reviewed entry "
-                     "(data/models/percentage_riders.json; never to other riders): " + "; ".join(
-                         f"{rider['component']} {_rates_text(rider['rates_percent'])} of {rider['base']} ({rider['id']})"
-                         for rider in applied) + ".")
+        parts.append(("Percentage riders applied to the base charges named by their reviewed entry "
+                      "(data/models/percentage_riders.json; never to other riders): " + "; ".join(
+                          f"{rider['component']} {_rates_text(rider['rates_percent'])} of {rider['base']} ({rider['id']})"
+                          for rider in applied) + ".",
+                      "Avenants tarifaires en pourcentage appliqués aux frais de base que nomme leur entrée révisée "
+                      "(data/models/percentage_riders.json; jamais aux autres avenants) : " + "; ".join(
+                          f"{rider['component']} {_rates_text_fr(rider['rates_percent'])} de "
+                          f"{rider.get('base_fr') or rider['base']} ({rider['id']})" for rider in applied) + "."))
     excluded = [rider for rider in riders if rider["treatment"] == "exclude"]
     if excluded:
-        parts.append("Disclosed, not applied (a percentage of the whole bill): " + "; ".join(
-            f"{rider['component']} {_rates_text(rider['rates_percent'])} ({rider['id']})" for rider in excluded) + ".")
+        parts.append(("Disclosed, not applied (a percentage of the whole bill): " + "; ".join(
+            f"{rider['component']} {_rates_text(rider['rates_percent'])} ({rider['id']})" for rider in excluded) + ".",
+            "Présentés, mais non appliqués (un pourcentage de la facture entière) : " + "; ".join(
+                f"{rider['component']} {_rates_text_fr(rider['rates_percent'])} ({rider['id']})" for rider in excluded)
+            + "."))
     subsidies = model.get("subsidies")
     if subsidies:
         if subsidies["after_subsidy"]:
-            used = [f"{entry['name']} ({entry['utility']}) at {', '.join(entry['applied_at'])}"
-                    for entry in subsidies["programs"] + subsidies["percentage_subsidies"] if entry.get("applied_at")]
+            entries = [entry for entry in subsidies["programs"] + subsidies["percentage_subsidies"]
+                       if entry.get("applied_at")]
+            # Program names are the governments' and utilities' own: they stay as published in the French.
+            used = [f"{entry['name']} ({entry['utility']}) at {', '.join(entry['applied_at'])}" for entry in entries]
+            used_fr = [f"{entry['name']} ({entry['utility']}) à {', '.join(entry['applied_at'])}" for entry in entries]
             text = ("Costs are before subsidies: subsidy prices and credits stay out of them. The cost after automatic "
                     "subsidies applies " + ("; ".join(used) if used else "no subsidy at any level") + ".")
+            text_fr = ("Les coûts sont avant subventions : les prix et les crédits des subventions en sont exclus. Le coût "
+                       "après les subventions automatiques applique " + ("; ".join(used_fr) if used_fr
+                                                                         else "aucune subvention, à aucun niveau") + ".")
             treatments = {entry["treatment"] for entry in subsidies["programs"] if entry.get("applied_at")}
             if "reference_rates" in treatments:
                 text += (" Reference rates are all-in: where they apply they replace the zone's whole tariff, every "
                          "charge and rider (owner decision 78).")
+                text_fr += (" Les tarifs de référence sont tout compris : là où ils s'appliquent, ils remplacent le tarif "
+                            "entier de la zone, chacun de ses frais et de ses avenants (décision 78 du responsable du "
+                            "projet).")
             if "first_block_price" in treatments:
                 text += (" First-block prices are all-in: they replace the whole per-kWh price of the first-block kWh, "
                          "riders and credits included (owner decisions 76 and 78); credits not billed within the block "
                          "apply to the kWh above it.")
+                text_fr += (" Les prix de la première tranche sont tout compris : ils remplacent le prix entier par kWh "
+                            "des kWh de la première tranche, avenants et crédits compris (décisions 76 et 78 du "
+                            "responsable du projet); les crédits non facturés dans la tranche s'appliquent aux kWh "
+                            "au-delà de celle-ci.")
             if any(entry.get("seasons") for entry in subsidies["programs"] if entry.get("applied_at")):
                 text += (" Seasonal first blocks are priced once per season and month-weighted by the season's months "
                          "(usage_levels.json seasons).")
+                text_fr += (" Les premières tranches saisonnières sont évaluées une fois par saison et pondérées selon "
+                            "les mois de la saison (usage_levels.json seasons).")
             text += " " + (subsidies.get("tax_note") or "After-subsidy costs are shown before tax only.")
+            text_fr += " " + ((subsidies.get("tax_note_fr") or subsidies.get("tax_note")) if subsidies.get("tax_note")
+                              else "Les coûts après subventions sont présentés avant taxes seulement.")
         else:
             text = f"Costs are before subsidies; no after-subsidy cost is shown: {subsidies.get('reason')}"
-        skipped = sorted({f"{row['name']} ({row['utility']}): {row['reason'].rstrip('.')}"
-                          for row in subsidies["not_applied"]})
+            text_fr = ("Les coûts sont avant subventions; aucun coût après subventions n'est présenté : "
+                       f"{subsidies.get('reason_fr') or subsidies.get('reason')}")
+        skipped: dict[str, str] = {}
+        for row in subsidies["not_applied"]:
+            skipped.setdefault(f"{row['name']} ({row['utility']}): {row['reason'].rstrip('.')}",
+                               f"{row['name']} ({row['utility']}) : {(row.get('reason_fr') or row['reason']).rstrip('.')}")
         if skipped:
-            text += " Not applied: " + "; ".join(skipped) + "."
-        parts.append(text)
+            text += " Not applied: " + "; ".join(sorted(skipped)) + "."
+            text_fr += " Non appliquées : " + "; ".join(skipped[english] for english in sorted(skipped)) + "."
+        parts.append((text, text_fr))
     for entry in model.get("interim") or []:
-        parts.append(f"Interim rates, included and labelled: {entry['utility']} ({len(entry['records'])} record(s); "
-                     f"{entry['entry']}, decided {entry.get('decided')}).")
+        parts.append((f"Interim rates, included and labelled: {entry['utility']} ({len(entry['records'])} record(s); "
+                      f"{entry['entry']}, decided {entry.get('decided')}).",
+                      f"Tarifs provisoires, inclus et indiqués : {entry['utility']} "
+                      f"({_fr_count(len(entry['records']), 'enregistrement', 'enregistrements')}; {entry['entry']}, "
+                      f"décision : {_decided_fr(entry)})."))
     return parts
 
 
 def _method_text(model: dict, key: tuple, levels: list[dict], component_counts: Counter,
-                 component_examples: dict, conversions: set[str], zone_policy: str, pair_text: Optional[str] = None) -> str:
+                 component_examples: dict, conversions: set[str], zone_policy: str,
+                 pair_text: Optional[tuple[Optional[str], Optional[str]]] = None) -> tuple[str, str]:
+    """The model's method as (English, French): every sentence is built from the same values in both languages, so the
+    two always say the same thing; source evidence (utility, tariff, charge and program names, tariff codes, quoted
+    wording, ids, file paths) stays as published in the French. ``pair_text`` is the crosswalk pairs' (method_note,
+    method_note_fr)."""
     province, fuel, sector, structure, band = key
     singular, noun = UTILITY_NOUNS.get((province, fuel), DEFAULT_NOUNS)
+    singular_fr, noun_fr, feminine = NOUNS_FR.get(singular, (singular, noun, False))
     prov = PROVINCE_NAMES.get(province, province)
+    of_prov = PROVINCE_OF_FR.get(province, f"({province})")
     cov = model["coverage"]
     contributors = cov["contributing_utilities"]
     n = len(contributors)
     sector_text = model["label"].split(" - ", 1)[1].rsplit(" - ", 1)[0]
     structure_text = STRUCTURE_LABELS.get(structure, structure)
-    parts = ["Modeled comparison indicator, not a tariff anyone is billed."]
+    segment_fr = model["label_fr"].split(" - ", 1)[1].rsplit(" - ", 1)[0]
+    what_fr = f"({segment_fr}, {STRUCTURE_LABELS_FR.get(structure, structure)})"
+    parts: list[tuple[str, str]] = [("Modeled comparison indicator, not a tariff anyone is billed.",
+                                     "Indicateur de comparaison modélisé, et non un tarif facturé à qui que ce soit.")]
     if n == 1:
         only = next(u for u in model["utilities"] if u["utility"] == contributors[0])
         records = ", ".join(f"{r['name']} [{r['tariff_code']}]" for r in only["records"])
-        parts.append(f"Single source: {contributors[0]} ({records}) is the only {prov} {singular} with a computable "
-                     f"live {sector_text} {structure_text} record; no averaging.")
+        parts.append((f"Single source: {contributors[0]} ({records}) is the only {prov} {singular} with a computable "
+                      f"live {sector_text} {structure_text} record; no averaging.",
+                      f"Source unique : {contributors[0]} ({records}) est {'la seule' if feminine else 'le seul'} "
+                      f"{singular_fr} {of_prov} ayant un enregistrement en direct calculable pour ce modèle {what_fr}; "
+                      "aucune moyenne n'est calculée."))
     elif n:
         what = "at each usage level" if levels else "(component buckets only)"
-        parts.append(f"Median of {n} {prov} {noun}' {sector_text} {structure_text} tariffs {what}, each counted once "
-                     f"(zone policy '{zone_policy}': {ZONE_POLICY_TEXT[zone_policy]}; "
-                     f"{len(cov['multi_zone_utilities'])} with more than one zone record).")
+        parts.append((f"Median of {n} {prov} {noun}' {sector_text} {structure_text} tariffs {what}, each counted once "
+                      f"(zone policy '{zone_policy}': {ZONE_POLICY_TEXT[zone_policy]}; "
+                      f"{len(cov['multi_zone_utilities'])} with more than one zone record).",
+                      f"Médiane des tarifs de {n} {noun_fr} {of_prov} pour ce modèle {what_fr}"
+                      + (" à chaque niveau de consommation" if levels else ", catégories de frais seulement")
+                      + f", chaque {singular_fr} étant {'comptée' if feminine else 'compté'} une "
+                      f"seule fois (règle des zones '{zone_policy}' : {ZONE_POLICY_TEXT_FR[zone_policy]}; nombre avec "
+                      f"plus d'un enregistrement de zone : {len(cov['multi_zone_utilities'])})."))
     else:
-        parts.append("No contributing utility: every mapped record was excluded (see exclusions).")
+        parts.append(("No contributing utility: every mapped record was excluded (see exclusions).",
+                      f"{'Aucune' if feminine else 'Aucun'} {singular_fr} "
+                      f"{'contributrice' if feminine else 'contributeur'} : chaque enregistrement associé a été exclu "
+                      "(voir les exclusions)."))
     for entry in model.get("required_contributors") or []:
         if entry["withheld_at"]:
-            parts.append(f"Withheld at {', '.join(entry['withheld_at'])}: required {singular} "
-                         f"{' and '.join(entry['utilities'])} is not computable there, so the other {noun} are not "
-                         f"shown alone ({(entry.get('reason') or '').rstrip('.')}; decided {entry.get('decided')}).")
-    if pair_text:
-        parts.append(pair_text)
+            reason_fr = entry.get("reason_fr") or entry.get("reason") or ""
+            parts.append((f"Withheld at {', '.join(entry['withheld_at'])}: required {singular} "
+                          f"{' and '.join(entry['utilities'])} is not computable there, so the other {noun} are not "
+                          f"shown alone ({(entry.get('reason') or '').rstrip('.')}; decided {entry.get('decided')}).",
+                          f"Retenu à {', '.join(entry['withheld_at'])} : {'la' if feminine else 'le'} {singular_fr} "
+                          f"{'requise' if feminine else 'requis'} {' et '.join(entry['utilities'])} n'est pas "
+                          f"calculable à ce niveau; les autres {noun_fr} ne sont donc pas "
+                          f"{'présentées seules' if feminine else 'présentés seuls'} ({reason_fr.rstrip('.')}; "
+                          f"décision : {_decided_fr(entry)})."))
+    if pair_text and pair_text[0]:
+        parts.append((pair_text[0], pair_text[1] or pair_text[0]))
     tou, tiers = model.get("tou"), model.get("tiers")
     energy = model["energy"]["status"]
     if energy == "market_estimated":
-        parts.append(_estimate_method_text(model))
+        estimated = _estimate_method_text(model)
+        if estimated is not None:
+            parts.append(estimated)
     elif energy == "market_pending":
         estimate = model.get("energy_estimate") or {}
-        parts.append("Energy: market-priced energy is pending (no stored price); costs are delivery and regulatory "
-                     "charges only, never a guessed energy price."
-                     + (f" The estimate from simulated load shapes is unavailable: {estimate['reason'].rstrip('.')}."
-                        if estimate.get("reason") and estimate.get("input_problem") else ""))
+        failed = estimate.get("reason") and estimate.get("input_problem")
+        parts.append(("Energy: market-priced energy is pending (no stored price); costs are delivery and regulatory "
+                      "charges only, never a guessed energy price."
+                      + (f" The estimate from simulated load shapes is unavailable: {estimate['reason'].rstrip('.')}."
+                         if failed else ""),
+                      "Énergie : l'énergie au prix du marché est en attente (aucun prix enregistré); les coûts "
+                      "comprennent seulement les frais de livraison et de réglementation, jamais un prix de l'énergie "
+                      "deviné."
+                      + (" L'estimation fondée sur les profils de charge simulés n'est pas disponible : "
+                         f"{(estimate.get('reason_fr') or estimate['reason']).rstrip('.')}." if failed else "")))
     elif energy == "absent":
-        parts.append("Energy: the contributing records publish no energy component; costs are delivery and regulatory "
-                     "charges only.")
+        parts.append(("Energy: the contributing records publish no energy component; costs are delivery and regulatory "
+                      "charges only.",
+                      "Énergie : les enregistrements contributeurs ne publient aucune composante d'énergie; les coûts "
+                      "comprennent seulement les frais de livraison et de réglementation."))
     elif energy == "mixed":
-        parts.append("Energy: contributing records differ (some without energy); compare with care.")
+        parts.append(("Energy: contributing records differ (some without energy); compare with care.",
+                      "Énergie : les enregistrements contributeurs diffèrent (certains sans énergie); comparer avec "
+                      "prudence."))
     other = sorted({name for entry in model["energy"].get("market_indexed_excluded") or [] for name in entry["components"]})
     if other:
-        parts.append("Excludes market-indexed charges with no stored value that are not the energy price ("
-                     + "; ".join(other[:3]) + f"), pending Phase {'6C' if province == 'AB' else '6'}; the model "
-                     "state does not change.")
+        phase = "6C" if province == "AB" else "6"
+        parts.append(("Excludes market-indexed charges with no stored value that are not the energy price ("
+                      + "; ".join(other[:3]) + f"), pending Phase {phase}; the model state does not change.",
+                      "Exclut les frais indexés sur le marché sans valeur enregistrée qui ne sont pas le prix de "
+                      "l'énergie (" + "; ".join(other[:3]) + f"), en attente de la phase {phase}; l'état du modèle ne "
+                      "change pas."))
     if tou:
-        scope = "province-wide prices identical in every contributing record" if tou["identical_in_all_records"] \
+        identical = tou["identical_in_all_records"]
+        scope = "province-wide prices identical in every contributing record" if identical \
             else "prices that differ between records (median per period shown)"
+        scope_fr = ("prix provinciaux identiques dans chaque enregistrement contributeur" if identical
+                    else "prix qui diffèrent d'un enregistrement à l'autre (médiane par période)")
         order = list(tou.get("shares") or {})
         labels = sorted(tou["prices"], key=lambda label: (order.index(label) if label in order else len(order), label))
+        # TOU period labels are the stored component values: they stay as published.
         prices = ", ".join(f"{label} ${tou['prices'][label]['median']:.4f}/kWh" for label in labels)
+        prices_fr = ", ".join(f"{label} {fr.number(tou['prices'][label]['median'], '.4f')} $/kWh" for label in labels)
         shares = " / ".join(f"{share * 100:g}% {label}" for label, share in (tou.get("shares") or {}).items())
+        shares_fr = " / ".join(f"{fr.percent(share * 100)} {label}" for label, share in (tou.get("shares") or {}).items())
         title = ((tou.get("source") or {}).get("title")) or tou.get("shares_id")
-        parts.append(f"TOU energy: {scope} ({prices}; effective {', '.join(tou['effective_dates'])}), weighted "
-                     f"{shares} of monthly kWh per {title}.")
+        parts.append((f"TOU energy: {scope} ({prices}; effective {', '.join(tou['effective_dates'])}), weighted "
+                      f"{shares} of monthly kWh per {title}.",
+                      f"Énergie selon l'heure : {scope_fr} ({prices_fr}; entrée en vigueur : "
+                      f"{', '.join(fr.day(day) for day in tou['effective_dates'])}), pondérée à {shares_fr} des kWh "
+                      f"mensuels selon {title}."))
     if tiers:
-        scope = "identical in every contributing record" if tiers["identical_in_all_records"] else "differing between records"
+        identical = tiers["identical_in_all_records"]
+        scope = "identical in every contributing record" if identical else "differing between records"
+        scope_fr = "identiques dans chaque enregistrement contributeur" if identical \
+            else "qui diffèrent d'un enregistrement à l'autre"
         windows = "; ".join(f"{w['season']} tier {w['tier']} " + (f"above {w['from_kwh']:,.0f}" if w["to_kwh"] is None
                                                                   else f"{w['from_kwh']:,.0f}-{w['to_kwh']:,.0f}")
                             + " kWh" for w in tiers["windows"])
-        parts.append(f"Tiered energy ({scope}; effective {', '.join(tiers['effective_dates'])}): thresholds as "
-                     f"published ({windows}); each month uses its season's tiers and the year is month-weighted.")
+        # A stored season label stays as published; "all year" is the engine's own word.
+        all_year_fr = "toute l'année"
+        windows_fr = "; ".join(
+            f"palier {w['tier']} ({all_year_fr if w['season'] == 'all year' else w['season']}) "
+            + (f"au-delà de {fr.number(w['from_kwh'], ',.0f')}" if w["to_kwh"] is None
+               else f"de {fr.number(w['from_kwh'], ',.0f')} à {fr.number(w['to_kwh'], ',.0f')}") + " kWh"
+            for w in tiers["windows"])
+        parts.append((f"Tiered energy ({scope}; effective {', '.join(tiers['effective_dates'])}): thresholds as "
+                      f"published ({windows}); each month uses its season's tiers and the year is month-weighted.",
+                      f"Énergie par paliers (prix {scope_fr}; entrée en vigueur : "
+                      f"{', '.join(fr.day(day) for day in tiers['effective_dates'])}) : seuils tels que publiés "
+                      f"({windows_fr}); chaque mois utilise les paliers de sa saison, et l'année est pondérée par "
+                      "mois."))
     if levels:
-        parts.append("Usage levels: " + "; ".join(
+        parts.append(("Usage levels: " + "; ".join(
             (f"{lv['id']} {float(lv['quantity']):,.0f} {VOLUME_LABELS.get(lv.get('unit'), lv.get('unit'))}"
              if "quantity" in lv else
              f"{lv['id']} {lv['kwh']:,.0f} kWh" + ("" if lv.get("kw") is None else f" at {lv['kw']:g} kW")) + "/month"
-            for lv in levels) + ".")
+            for lv in levels) + ".",
+            "Niveaux de consommation : " + "; ".join(
+                f"{lv['id']} (" + (
+                    f"{fr.number(float(lv['quantity']), ',.0f')} {VOLUME_LABELS.get(lv.get('unit'), lv.get('unit'))} "
+                    "par mois" if "quantity" in lv else
+                    f"{fr.number(lv['kwh'], ',.0f')} kWh par mois"
+                    + ("" if lv.get("kw") is None else f" à {fr.number(lv['kw'], 'g')} kW")) + ")"
+                for lv in levels) + "."))
     else:
-        parts.append("No usage level is defined for this size band yet; only component buckets are reported.")
+        parts.append(("No usage level is defined for this size band yet; only component buckets are reported.",
+                      "Aucun niveau de consommation n'est encore défini pour cette tranche de taille; seules les "
+                      "catégories de frais sont présentées."))
     if conversions:
-        parts.append("Conversions: " + "; ".join(sorted(conversions)) + ".")
+        ordered = sorted(conversions)
+        parts.append(("Conversions: " + "; ".join(ordered) + ".",
+                      "Conversions : " + "; ".join(french_of(text) or text for text in ordered) + "."))
     if model.get("block_periods"):
-        parts.append("Block thresholds published in kWh without a period use reviewed data/models/block_periods.json "
-                     "entries: " + "; ".join(f"{e['id']} ({e['utility']}, "
-                                             f"{BLOCK_PERIOD_WORDS.get(e['threshold_period'], e['threshold_period'])})"
-                                             for e in model["block_periods"]) + ".")
-    lines = {}
+        parts.append(("Block thresholds published in kWh without a period use reviewed data/models/block_periods.json "
+                      "entries: " + "; ".join(f"{e['id']} ({e['utility']}, "
+                                              f"{BLOCK_PERIOD_WORDS.get(e['threshold_period'], e['threshold_period'])})"
+                                              for e in model["block_periods"]) + ".",
+                      "Les seuils de tranche publiés en kWh sans période utilisent les entrées révisées de "
+                      "data/models/block_periods.json : " + "; ".join(
+                          f"{e['id']} ({e['utility']}, "
+                          f"{BLOCK_PERIOD_WORDS_FR.get(e['threshold_period'], e['threshold_period'])})"
+                          for e in model["block_periods"]) + "."))
+    lines: dict[str, tuple[str, str]] = {}
     for level in model["levels"]:
         for line in level["with_tax"].get("lines") or []:
-            lines.setdefault(line["name"], f"{line['name']} {line['rate'] * 100:g}% of the {line['base'].replace('_', ' ')}"
-                             + (" (subtracted)" if line["kind"] == "rebate" else ""))
+            base = line["base"]
+            lines.setdefault(line["name"], (
+                f"{line['name']} {line['rate'] * 100:g}% of the {base.replace('_', ' ')}"
+                + (" (subtracted)" if line["kind"] == "rebate" else ""),
+                f"{line.get('name_fr') or line['name']} {fr.percent(line['rate'] * 100)} du "
+                f"{TAX_BASE_TEXT_FR.get(base, base.replace('_', ' '))}" + (" (en déduction)" if line["kind"] == "rebate"
+                                                                           else "")))
     if lines:
-        skipped = sorted({f"{s['name']} at {lv['id']} ({s['reason']})" for lv in model["levels"]
-                          for s in lv["with_tax"].get("not_applied") or []})
-        parts.append("With tax: " + "; ".join(lines.values()) + "; lines never compound."
-                     + (" Not applied: " + "; ".join(skipped) + "." if skipped else ""))
-    outliers = [f"{lv['id']}: " + ", ".join(f"{o['utility']} {o['deviation_pct']:+.1f}%" for o in lv["outliers"])
-                for lv in model["levels"] if lv["outliers"]]
-    if outliers:
-        parts.append("Outliers versus the median (cost without tax): " + "; ".join(outliers) + ".")
+        skipped: dict[str, str] = {}
+        for lv in model["levels"]:
+            for s in lv["with_tax"].get("not_applied") or []:
+                skipped.setdefault(f"{s['name']} at {lv['id']} ({s['reason']})",
+                                   f"{s.get('name_fr') or s['name']} à {lv['id']} ({s.get('reason_fr') or s['reason']})")
+        ordered = sorted(skipped)
+        parts.append(("With tax: " + "; ".join(english for english, _ in lines.values()) + "; lines never compound."
+                      + (" Not applied: " + "; ".join(ordered) + "." if ordered else ""),
+                      "Taxes comprises : " + "; ".join(french for _, french in lines.values())
+                      + "; les lignes ne se cumulent jamais."
+                      + (" Non appliquées : " + "; ".join(skipped[text] for text in ordered) + "." if ordered else "")))
+    flagged = [lv for lv in model["levels"] if lv["outliers"]]
+    if flagged:
+        parts.append(("Outliers versus the median (cost without tax): " + "; ".join(
+            f"{lv['id']}: " + ", ".join(f"{o['utility']} {o['deviation_pct']:+.1f}%" for o in lv["outliers"])
+            for lv in flagged) + ".",
+            "Valeurs aberrantes par rapport à la médiane (coût avant taxes) : " + "; ".join(
+                f"{lv['id']} : " + ", ".join(f"{o['utility']} {fr.percent(o['deviation_pct'], '+.1f')}"
+                                             for o in lv["outliers"]) for lv in flagged) + "."))
     if model.get("reference_customer"):
-        parts.append("Conditional charges included because the reference customer pays them (usage_levels.json "
-                     "reference_customer): " + "; ".join(
-                         f"{entry['id']} {entry['components']} (e.g. {', '.join(entry['examples'])})"
-                         for entry in model["reference_customer"]) + ".")
+        parts.append(("Conditional charges included because the reference customer pays them (usage_levels.json "
+                      "reference_customer): " + "; ".join(
+                          f"{entry['id']} {entry['components']} (e.g. {', '.join(entry['examples'])})"
+                          for entry in model["reference_customer"]) + ".",
+                      "Frais conditionnels inclus parce que le client de référence les paie (usage_levels.json "
+                      "reference_customer) : " + "; ".join(
+                          f"{entry['id']} {entry['components']} (p. ex. {', '.join(entry['examples'])})"
+                          for entry in model["reference_customer"]) + "."))
     if model.get("fixed_charge_variants"):
-        parts.append("Fixed charges published as variants of one charge (by phase, amperage, monthly peak or "
-                     "annual-volume band) are priced for the reference customer (usage_levels.json "
-                     "fixed_charge_variants): " + "; ".join(
-                         f"{entry['id']} ({entry['reference']}; decided {entry['decided']}) at "
-                         f"{', '.join(entry['levels'])}: {', '.join(entry['components'])} "
-                         f"({', '.join(entry['utilities'])})" for entry in model["fixed_charge_variants"])
-                     + "; component buckets include a variant only when the same one applies at every level.")
+        parts.append(("Fixed charges published as variants of one charge (by phase, amperage, monthly peak or "
+                      "annual-volume band) are priced for the reference customer (usage_levels.json "
+                      "fixed_charge_variants): " + "; ".join(
+                          f"{entry['id']} ({entry['reference']}; decided {entry['decided']}) at "
+                          f"{', '.join(entry['levels'])}: {', '.join(entry['components'])} "
+                          f"({', '.join(entry['utilities'])})" for entry in model["fixed_charge_variants"])
+                      + "; component buckets include a variant only when the same one applies at every level.",
+                      "Les frais fixes publiés sous forme de variantes d'un même frais (selon la phase, l'intensité, la "
+                      "pointe mensuelle ou la tranche de volume annuel) sont évalués pour le client de référence "
+                      "(usage_levels.json fixed_charge_variants) : " + "; ".join(
+                          f"{entry['id']} ({entry.get('reference_fr') or entry['reference']}; décision : "
+                          f"{_decided_fr(entry)}) à {', '.join(entry['levels'])} : {', '.join(entry['components'])} "
+                          f"({', '.join(entry['utilities'])})" for entry in model["fixed_charge_variants"])
+                      + "; les catégories de frais ne comprennent une variante que lorsque la même s'applique à tous "
+                      "les niveaux."))
     if model.get("peak_month_factor"):
         peak = model["peak_month_factor"]
-        parts.append(f"Classes and charges that follow the monthly peak use {float(peak['factor']):g} x the level "
-                     f"({peak['id']}, decided {peak.get('decided')}).")
+        parts.append((f"Classes and charges that follow the monthly peak use {float(peak['factor']):g} x the level "
+                      f"({peak['id']}, decided {peak.get('decided')}).",
+                      "Les catégories et les frais qui suivent la pointe mensuelle utilisent "
+                      f"{fr.number(float(peak['factor']), 'g')} x le niveau ({peak['id']}, décision : "
+                      f"{_decided_fr(peak)})."))
     for entry in model.get("elective_classes") or []:
         used = defaultdict(list)
         for level_id, code in entry["chosen"].items():
             used[code].append(level_id)
-        parts.append(f"{entry['utility']} customers may elect {' or '.join(entry['tariff_codes'])}; the cheaper is "
-                     f"priced at each level ({entry['id']}, decided {entry.get('decided')}): "
-                     + "; ".join(f"{code} at {', '.join(ids)}" for code, ids in sorted(used.items())) + ".")
+        parts.append((f"{entry['utility']} customers may elect {' or '.join(entry['tariff_codes'])}; the cheaper is "
+                      f"priced at each level ({entry['id']}, decided {entry.get('decided')}): "
+                      + "; ".join(f"{code} at {', '.join(ids)}" for code, ids in sorted(used.items())) + ".",
+                      f"Les clients de {entry['utility']} peuvent choisir {' ou '.join(entry['tariff_codes'])}; la "
+                      f"catégorie la moins chère est évaluée à chaque niveau ({entry['id']}, décision : "
+                      f"{_decided_fr(entry)}) : "
+                      + "; ".join(f"{code} à {', '.join(ids)}" for code, ids in sorted(used.items())) + "."))
     parts.extend(_territorial_method_parts(model))
     if component_counts:
-        parts.append("Excluded components: " + "; ".join(
+        counted = component_counts.most_common()
+        parts.append(("Excluded components: " + "; ".join(
             f"{reason.replace('_', ' ')} {count} (e.g. {', '.join(component_examples[reason])})"
-            for reason, count in component_counts.most_common()) + ".")
+            for reason, count in counted) + ".",
+            "Composantes exclues : " + "; ".join(
+                (f"{count} {EXCLUSION_COUNT_FR[reason][count > 1]}" if reason in EXCLUSION_COUNT_FR
+                 else f"{count} ({reason})") + f" (p. ex. {', '.join(component_examples[reason])})"
+                for reason, count in counted) + "."))
     left_out = sorted({e["utility"] for e in model["exclusions"] if e["scope"] in ("record", "utility")
                        and e["utility"] not in contributors})
     if left_out:
-        parts.append("Mapped but not contributing: " + ", ".join(left_out) + " (see exclusions).")
+        parts.append(("Mapped but not contributing: " + ", ".join(left_out) + " (see exclusions).",
+                      "Associés, mais sans contribution : " + ", ".join(left_out) + " (voir les exclusions)."))
     not_applied = NOT_APPLIED.get((province, fuel))
     if not_applied:
-        parts.append("Not modeled: " + "; ".join(not_applied) + ".")
-    parts.append(f"Coverage: {n} of {cov['utilities_in_province']} {prov} {fuel} {noun} with live records"
-                 + (f"; no mapped record: {', '.join(cov['missing_utilities'])}" if cov["missing_utilities"] else "")
-                 + ". Contributing: " + (", ".join(contributors) or "none") + ".")
-    parts.append(f"Generated {model['generated_from']['as_of']} from {model['generated_from']['input']}.")
-    return re.sub(r"\.\.(?=\s|$)", ".", " ".join(parts))
+        parts.append(("Not modeled: " + "; ".join(not_applied) + ".",
+                      "Non modélisé : " + "; ".join(NOT_APPLIED_FR[(province, fuel)]) + "."))
+    total = cov["utilities_in_province"]
+    parts.append((f"Coverage: {n} of {total} {prov} {fuel} {noun} with live records"
+                  + (f"; no mapped record: {', '.join(cov['missing_utilities'])}" if cov["missing_utilities"] else "")
+                  + ". Contributing: " + (", ".join(contributors) or "none") + ".",
+                  f"Couverture : {n} sur {total} {noun_fr if total > 1 else singular_fr} {of_prov} "
+                  f"({FUEL_LABELS_FR.get(fuel, fuel)}) ayant des enregistrements en direct"
+                  + (f"; aucun enregistrement associé : {', '.join(cov['missing_utilities'])}"
+                     if cov["missing_utilities"] else "")
+                  + ". Contributeurs : " + (", ".join(contributors) or "aucun") + "."))
+    parts.append((f"Generated {model['generated_from']['as_of']} from {model['generated_from']['input']}.",
+                  f"Produit le {fr.day(model['generated_from']['as_of'])} à partir de "
+                  f"{model['generated_from']['input']}."))
+    return tuple(re.sub(r"\.\.(?=\s|$)", ".", " ".join(texts)) for texts in zip(*parts))
 
 
 def required_contributors(crosswalk: dict, key: tuple) -> list[dict]:
@@ -2394,20 +2865,23 @@ def load_market_document(path: PathLike = None) -> tuple[Optional[dict], Optiona
     scrapers.utils.market_pricing; (None, reason) when it is missing or not an observed IESO file."""
     target = Path(path or MARKET_PATH)
     if not target.is_file():
-        return None, f"market history file {target.name} not found"
+        return None, _EnFr(f"market history file {target.name} not found",
+                           f"fichier d'historique du marché {target.name} introuvable")
     try:
         from scrapers.utils.market_pricing import load_ontario_market_pricing
 
         return load_ontario_market_pricing(target), None
     except Exception as exc:  # a bad market file only makes the benchmark and the estimated energy unavailable
-        return None, f"market history file {target.name} not usable ({exc})"
+        return None, _EnFr(f"market history file {target.name} not usable ({exc})",
+                           f"fichier d'historique du marché {target.name} inutilisable ({exc})")
 
 
 def _market_context(document: Any) -> dict:
     if document is _DEFAULT:
         document, problem = load_market_document()
     elif not isinstance(document, dict):
-        document, problem = None, "no market history document was supplied"
+        document, problem = None, _EnFr("no market history document was supplied",
+                                        "aucun document d'historique du marché n'a été fourni")
     else:
         problem = None
     meta = (document or {}).get("metadata")
@@ -2487,24 +2961,95 @@ _MARKET_CLOCK_TEXT = {
     "AB": "Alberta prevailing local time (AESO market time), so steps inside daylight saving move one hour later and "
           "the hour before the spring change shares the bin of AESO's HE03 price for the same hour",
 }
+_MARKET_CLOCK_TEXT_FR = {
+    "ON": "l'heure normale de l'Est toute l'année (l'heure du marché de la SIERE); les pas de temps simulés ne sont donc "
+          "pas décalés",
+    "AB": "l'heure locale en vigueur en Alberta (l'heure du marché de l'AESO); les pas de temps pendant l'heure avancée "
+          "sont donc décalés d'une heure, et l'heure qui précède le changement d'heure du printemps partage la case du "
+          "prix HE03 de l'AESO pour la même heure",
+}
 _BAND_TEXT = {"commercial_medium": "50 to 499 kW", "commercial_large": "500 to 4,999 kW"}
+_BAND_TEXT_FR = {"commercial_medium": "50 à 499 kW", "commercial_large": "500 à 4 999 kW"}
 _HEATING_TEXT = {"Electricity": "electric", "NaturalGas": "natural gas"}
+# "12 bâtiments chauffés à l'électricité": singular and plural.
+_HEATING_TEXT_FR = {"Electricity": ("chauffé à l'électricité", "chauffés à l'électricité"),
+                    "NaturalGas": ("chauffé au gaz naturel", "chauffés au gaz naturel")}
 _ESTIMATE_NOT_MODELED = {
     "ON": "Not modeled: Class A Global Adjustment (paid by peak demand factor; a customer of 1,000 kW or less is Class "
           "B), retail contracts, and the distributors' loss factors (next item).",
     "AB": "Not modeled: retailer energy charges and margins, and distribution loss factors. A site using 250,000 kWh a "
           "year or more cannot take the Rate of Last Resort, so its energy follows the pool price through a retailer.",
 }
+_ESTIMATE_NOT_MODELED_FR = {
+    "ON": "Non modélisé : l'ajustement global (AG) de catégorie A (payé selon le facteur de demande de pointe; un client de "
+          "1 000 kW ou moins est de catégorie B), les contrats de détail et les facteurs de pertes des distributeurs "
+          "(point suivant).",
+    "AB": "Non modélisé : les frais d'énergie et les marges des détaillants, ainsi que les facteurs de pertes de "
+          "distribution. Un site qui consomme 250 000 kWh par année ou plus ne peut pas bénéficier du tarif de dernier "
+          "recours; son énergie suit donc le prix du pool par l'entremise d'un détaillant.",
+}
 # The note the Ontario scraper writes on every record (scrapers/utilities/ontario_ldc.py): "Published total loss factors
 # (...): <label> <value>; <label> <value>."
 _LOSS_NOTE_RE = re.compile(r"Published total loss factors \([^)]*\): (?P<values>.+?)\.(?:\s|$)")
 _LOSS_VALUE_RE = re.compile(r"^(?P<label>.*?)\s+(?P<value>\d\.\d{2,5})$")
+# The reasons scrapers.utils.market_pricing gives when it refuses a market history or a load shape (load_shape_price,
+# historical_market_price), with their French: that module writes English only, so its templates are matched here.
+_MARKET_REASONS_FR = (
+    (r"no observed market history for province (?P<p>.+)", "aucun historique observé du marché pour la province {p}"),
+    (r"the load shape must give a non-negative kW for each of the 576 month x day type x hour bins",
+     "le profil de charge doit donner une puissance (kW) non négative pour chacune des 576 cases mois x type de jour x "
+     "heure"),
+    (r"the load shape must give a non-negative kWh for each calendar month, with a positive total",
+     "le profil de charge doit donner des kWh non négatifs pour chaque mois civil, avec un total positif"),
+    (r"the market file is not the (?P<p>\S+) rolling observed history \(derivation_method=(?P<m>.*)\)",
+     "le fichier du marché n'est pas l'historique observé glissant de {p} (derivation_method={m})"),
+    (r"bins or monthly records missing/invalid: (?P<d>.+)",
+     "cases ou enregistrements mensuels manquants ou invalides : {d}"),
+    (r"invalid as_of (?P<d>.+)", "as_of invalide : {d}"),
+    (r"the market window ends (?P<m>\d{4}-\d{2}), which is not complete on (?P<d>\d{4}-\d{2}-\d{2})",
+     "la période du marché se termine en {m:month}, un mois qui n'est pas encore complet le {d:day}"),
+    (r"stale market history: the window ends (?P<m>\d{4}-\d{2}), (?P<n>\d+) months before (?P<d>\d{4}-\d{2}-\d{2}) "
+     r"\(limit (?P<l>\d+)\)",
+     "historique du marché périmé : la période se termine en {m:month}, {n} mois avant le {d:day} (limite : {l} mois)"),
+    (r"calendar month (?P<m>\d+): time-weighted mean energy (?P<e>[\d.]+) \$/kWh is below (?P<b>[\d.]+) \$/kWh, so its "
+     r"shape factor is not meaningful",
+     "mois civil {m} : l'énergie moyenne pondérée dans le temps ({e:number} $/kWh) est inférieure à {b:number} $/kWh; "
+     "son facteur de profil n'est donc pas significatif"),
+    (r"calendar month (?P<m>\d+): the load shape uses no energy", "mois civil {m} : le profil de charge n'utilise aucune "
+                                                                  "énergie"),
+    (r"market metadata is missing", "les métadonnées du marché sont absentes"),
+    (r"market as-of date is missing or in the future", "la date des données du marché est absente ou future"),
+    (r"market window must contain 60 complete months", "la période du marché doit compter 60 mois complets"),
+    (r"market window is incomplete, future or stale", "la période du marché est incomplète, future ou périmée"),
+)
+
+
+def market_reason_fr(reason: Any) -> str:
+    """The French of a reason that scrapers.utils.market_pricing gives in English (or that this module built); "" when
+    the text is not a known template, so the caller shows the English."""
+    known = french_of(reason)
+    if known:
+        return known
+    text = str(reason or "").strip()
+    for pattern, french in _MARKET_REASONS_FR:
+        match = re.fullmatch(pattern, text)
+        if not match:
+            continue
+        values = {}
+        for name, value in match.groupdict().items():
+            values[name] = value
+            values[f"{name}:month"] = _fr_month(value)
+            values[f"{name}:day"] = fr.day(value)
+            values[f"{name}:number"] = value.replace(".", ",")
+        return re.sub(r"\{(\w+(?::\w+)?)\}", lambda found: values[found.group(1)], french)
+    return ""
 
 
 def _archetype_context(value: Any) -> dict:
     """Simulated archetypes for the estimate: _DEFAULT loads the repository's BTAP runs on first use, None disables."""
     return {"set": None if value is _DEFAULT else value, "pending": value is _DEFAULT,
-            "problem": "no simulated archetypes were supplied" if value is None else None}
+            "problem": _EnFr("no simulated archetypes were supplied", "aucun archétype simulé n'a été fourni")
+            if value is None else None}
 
 
 def _archetype_set(context: dict) -> Any:
@@ -2515,7 +3060,8 @@ def _archetype_set(context: dict) -> Any:
 
             context["set"] = load_archetypes()
         except Exception as exc:  # unreadable BTAP data only makes the estimate unavailable (market energy pending)
-            context["problem"] = f"simulated archetypes unavailable ({type(exc).__name__}: {exc})"
+            context["problem"] = _EnFr(f"simulated archetypes unavailable ({type(exc).__name__}: {exc})",
+                                       f"archétypes simulés non disponibles ({type(exc).__name__}: {exc})")
             logger.warning("Simulated archetypes unavailable: %s", exc)
     return context.get("set")
 
@@ -2553,10 +3099,10 @@ def _band_limits(crosswalk: dict, band: Any) -> Optional[tuple[float, Optional[f
 
 
 def _estimate_info(shape_id: str, shape: dict, market: dict) -> dict:
-    return {"available": False, "reason": None, "input_problem": True, "profile_id": shape_id,
+    return {"available": False, "reason": None, "reason_fr": None, "input_problem": True, "profile_id": shape_id,
             "label": shape.get("label") or ESTIMATE_LABEL, "status": shape.get("status"), "price_per_kwh": None,
             "flat_price_per_kwh": None, "price_range": None, "window": None, "market_file": market.get("file"),
-            "shape": None, "buildings": [], "assumptions": []}
+            "shape": None, "buildings": [], "assumptions": [], "assumptions_fr": []}
 
 
 def _energy_estimate(key: tuple, shape_id: str, shape: dict, market: dict, as_of: date, archetypes: dict,
@@ -2572,18 +3118,27 @@ def _energy_estimate(key: tuple, shape_id: str, shape: dict, market: dict, as_of
     province, band = key[0], key[4]
     info = _estimate_info(shape_id, shape, market)
 
-    def unavailable(reason: str) -> dict:
-        info["reason"] = reason
+    def unavailable(reason: str, reason_fr: Optional[str] = None) -> dict:
+        info["reason"] = str(reason)
+        info["reason_fr"] = reason_fr or french_of(reason) or market_reason_fr(reason) or None
         return info
+
+    def failed(where: str, where_fr: str, reason: Any) -> dict:
+        detail_fr = market_reason_fr(reason) if reason else "non calculable"
+        return unavailable(f"{where}: {reason or 'not computable'}", f"{where_fr} : {detail_fr}" if detail_fr else None)
 
     lag = shape.get("max_window_lag_months")
     if not isinstance(lag, int) or isinstance(lag, bool) or lag < 1:
-        return unavailable(f"market energy shape {shape_id} lacks a positive max_window_lag_months")
+        return unavailable(f"market energy shape {shape_id} lacks a positive max_window_lag_months",
+                           f"le profil d'énergie du marché {shape_id} n'a pas de max_window_lag_months positif")
     if limits is None:
-        return unavailable(f"size band {band} has no kW limits in the crosswalk")
+        return unavailable(f"size band {band} has no kW limits in the crosswalk",
+                           f"la tranche de taille {band} n'a pas de limites en kW dans le crosswalk")
     document = market.get("document")
     if document is None:
-        return unavailable(market.get("problem") or "no market history document")
+        problem = market.get("problem")
+        return unavailable(problem or "no market history document",
+                           None if problem else "aucun document d'historique du marché")
     from pipeline.archetype_profiles import DAY_TYPES, runs_in_band
     from scrapers.utils.market_pricing import load_shape_price
 
@@ -2595,19 +3150,26 @@ def _energy_estimate(key: tuple, shape_id: str, shape: dict, market: dict, as_of
                                  bin_kw=dict.fromkeys(keys, 1.0), month_kwh=dict.fromkeys(range(1, 13), 1.0))
         info["window"] = probe.get("window")
         if not probe.get("ok"):
-            return unavailable(probe.get("reason") or "the market history is not usable")
+            reason = probe.get("reason")
+            return unavailable(reason or "the market history is not usable",
+                               None if reason else "l'historique du marché n'est pas utilisable")
         data = _archetype_set(archetypes)
         if data is None:
-            return unavailable(archetypes.get("problem") or "no simulated archetypes")
+            problem = archetypes.get("problem")
+            return unavailable(problem or "no simulated archetypes", None if problem else "aucun archétype simulé")
         runs = sorted(runs_in_band(data, province, *limits), key=lambda run: run.datapoint_id)
         if not runs:
-            return unavailable(f"no simulated building in {province} has an average monthly peak in this size band")
+            return unavailable(f"no simulated building in {province} has an average monthly peak in this size band",
+                               f"aucun bâtiment simulé ({province}) n'a de pointe mensuelle moyenne dans cette tranche "
+                               "de taille")
         scaled = []
         for run in runs:
             total = math.fsum(run.market_month_kwh.values()) if isinstance(run.market_month_kwh, dict) else 0.0
             if set(run.market_bin_kw) != set(keys) or set(run.market_month_kwh) != set(range(1, 13)) or not total > 0:
                 return unavailable(f"{run.building_type} ({run.datapoint_id}): no complete load on the {province} "
-                                   "market clock")
+                                   "market clock",
+                                   f"{run.building_type} ({run.datapoint_id}) : aucune charge complète selon l'horloge "
+                                   f"du marché ({province})")
             scaled.append((run, total))
         # Decision 121: each building divided by its own yearly kWh (the same yearly use), then the plain mean.
         general_bins = {k: math.fsum(run.market_bin_kw[k] / total for run, total in scaled) / len(scaled) for k in keys}
@@ -2616,13 +3178,14 @@ def _energy_estimate(key: tuple, shape_id: str, shape: dict, market: dict, as_of
         priced = load_shape_price(document, province=province, bin_kw=general_bins, month_kwh=general_months,
                                   as_of=as_of, max_lag_months=lag)
         if not priced.get("ok"):
-            return unavailable(f"general load shape: {priced.get('reason') or 'not computable'}")
+            return failed("general load shape", "profil de charge général", priced.get("reason"))
         buildings = []
         for run, _ in scaled:
             own = load_shape_price(document, province=province, bin_kw=run.market_bin_kw,
                                    month_kwh=run.market_month_kwh, as_of=as_of, max_lag_months=lag)
             if not own.get("ok"):
-                return unavailable(f"{run.building_type} ({run.datapoint_id}): {own.get('reason') or 'not computable'}")
+                return failed(f"{run.building_type} ({run.datapoint_id})", f"{run.building_type} ({run.datapoint_id})",
+                              own.get("reason"))
             buildings.append({"datapoint_id": run.datapoint_id, "building_type": run.building_type,
                               "heating_fuel": run.heating_fuel, "city": run.city,
                               "floor_area_m2": round(run.floor_area_m2, 1),
@@ -2632,7 +3195,8 @@ def _energy_estimate(key: tuple, shape_id: str, shape: dict, market: dict, as_of
                               "price_per_kwh": own["price_per_kwh"]})
     except Exception as exc:  # a defect in the estimate leaves the model market_energy_pending, never breaks the build
         logger.exception("Estimated market energy %s unavailable", key_label(key))
-        return unavailable(f"estimate calculation failed ({type(exc).__name__}: {exc})")
+        return unavailable(f"estimate calculation failed ({type(exc).__name__}: {exc})",
+                           f"le calcul de l'estimation a échoué ({type(exc).__name__}: {exc})")
     buildings.sort(key=lambda b: (b["price_per_kwh"], b["building_type"], b["heating_fuel"]))
     prices = [b["price_per_kwh"] for b in buildings]
     info.update(available=True, input_problem=False, price_per_kwh=priced["price_per_kwh"],
@@ -2648,7 +3212,8 @@ def _energy_estimate(key: tuple, shape_id: str, shape: dict, market: dict, as_of
 
 def _no_estimate(shape_id: str, shape: dict, market: dict, reason: str) -> dict:
     """A model the shape covers whose records all have a stored energy price: nothing to estimate, no input problem."""
-    return {**_estimate_info(shape_id, shape, market), "reason": reason, "input_problem": False}
+    return {**_estimate_info(shape_id, shape, market), "reason": str(reason), "reason_fr": french_of(reason),
+            "input_problem": False}
 
 
 def _loss_factor_summary(contributing: dict[str, list[tuple[dict, dict]]]) -> dict:
@@ -2673,26 +3238,52 @@ def _loss_factor_summary(contributing: dict[str, list[tuple[dict, dict]]]) -> di
             "max": max(values)}
 
 
-def _estimate_assumptions(key: tuple, info: dict, document: Optional[dict], singular: str) -> list[str]:
-    """The plain-language assumptions of an available estimate (decision 119: the energy states its assumptions)."""
+def _estimate_assumptions(key: tuple, info: dict, document: Optional[dict], singular: str) -> list[tuple[str, str]]:
+    """The plain-language assumptions of an available estimate (decision 119: the energy states its assumptions), each
+    as (English, French)."""
     province, band = key[0], key[4]
     shape, window = info["shape"], info["window"] or {}
+    singular_fr = NOUNS_FR.get(singular, (singular, singular, False))[0]
     fuels = " and ".join(f"{count} {_HEATING_TEXT.get(fuel, fuel)}-heated" for fuel, count in
                          shape["heating_fuels"].items())
+    fuels_fr = " et ".join(f"{count} {_HEATING_TEXT_FR[fuel][count > 1]}" if fuel in _HEATING_TEXT_FR
+                           else f"{count} ({fuel})" for fuel, count in shape["heating_fuels"].items())
     span = f"the {window.get('months')} complete months {window.get('start_month')} to {window.get('end_month')}"
+    span_fr = (f"les {window.get('months')} mois complets de {_fr_month(window.get('start_month'))} à "
+               f"{_fr_month(window.get('end_month'))}")
     eras = Counter(entry.get("era") for entry in (document or {}).get("monthly") or [] if isinstance(entry, dict))
     if province == "ON":
+        both = eras.get("hoep") and eras.get("oemp")
         history = (f"the observed IESO history of {span}" + (f" ({eras['hoep']} months of the legacy HOEP, then "
-                   f"{eras['oemp']} of the Ontario Price)" if eras.get("hoep") and eras.get("oemp") else ""))
-        price_text = "published energy price"
+                   f"{eras['oemp']} of the Ontario Price)" if both else ""))
+        history_fr = (f"l'historique observé de la SIERE pour {span_fr}" + (
+            f" ({eras['hoep']} mois de l'ancien HOEP, puis {eras['oemp']} du prix de l'Ontario)" if both else ""))
+        price_text, price_text_fr = "published energy price", "prix publié de l'énergie"
         adder = ", plus that month's actual Class B Global Adjustment"
+        adder_fr = ", plus l'ajustement global (AG) réel de catégorie B de ce mois"
     else:
         history, price_text, adder = f"the observed AESO pool price history of {span}", "published pool price", ""
+        history_fr, price_text_fr, adder_fr = (f"l'historique observé du prix du pool de l'AESO pour {span_fr}",
+                                               "prix publié du pool", "")
     flat, price = info["flat_price_per_kwh"], info["price_per_kwh"]
     low, high = info["price_range"]["min"], info["price_range"]["max"]
-    items = [
+    clock_fr = _MARKET_CLOCK_TEXT_FR.get(province, "l'heure de l'exploitant du marché")
+    flagged = shape["quality_flagged"]
+    if flagged == 0:
+        flagged_fr = ("aucun d'entre eux ne dépasse 300 heures d'occupation où les besoins ne sont pas satisfaits (un "
+                      "indicateur de qualité de la simulation)")
+    elif flagged == 1:
+        flagged_fr = ("1 d'entre eux dépasse 300 heures d'occupation où les besoins ne sont pas satisfaits (un "
+                      "indicateur de qualité de la simulation) et est conservé")
+    else:
+        flagged_fr = (f"{flagged} d'entre eux dépassent 300 heures d'occupation où les besoins ne sont pas satisfaits "
+                      "(un indicateur de qualité de la simulation) et sont conservés")
+    items = [(
         "Estimated, not live: these customers' market energy has no published price, so the table adds this modeled "
         "amount (method 7S-2, owner decisions 119 to 123, November 25, 2026). It never counts as live coverage.",
+        "Estimation, et non une donnée en direct : l'énergie du marché de ces clients n'a pas de prix publié; le tableau "
+        "ajoute donc ce montant modélisé (méthode 7S-2, décisions 119 à 123 du responsable du projet, 25 novembre "
+        "2026). Il ne compte jamais comme une couverture en direct."), (
         f"Load shape: the general shape of the {shape['buildings']} simulated buildings in "
         f"{' and '.join(shape['cities'])} whose average monthly peak (the mean of the 12 monthly highest 15-minute "
         f"demands) is {_BAND_TEXT.get(band, band)}: {fuels}. Each building is scaled to the same yearly use and counted "
@@ -2700,46 +3291,86 @@ def _estimate_assumptions(key: tuple, info: dict, document: Optional[dict], sing
         "weekend x hour). The buildings are NECB 2020 archetypes simulated with NRCan's BTAP on CWEC 2020 typical "
         f"weather, not metered customers; {shape['quality_flagged']} of them exceed 300 occupied unmet hours (a "
         "simulation quality flag) and are kept.",
+        f"Profil de charge : le profil général de "
+        f"{_fr_count(shape['buildings'], 'bâtiment simulé', 'bâtiments simulés')} de {' et '.join(shape['cities'])} "
+        "dont la pointe mensuelle moyenne (la moyenne des 12 plus fortes demandes mensuelles sur 15 minutes) est de "
+        f"{_BAND_TEXT_FR.get(band, band)} : {fuels_fr}. Chaque bâtiment est ramené à la même consommation annuelle et "
+        "compté une seule fois, puis les profils sont moyennés heure par heure dans les 576 cases de la carte de "
+        "chaleur (mois civil x jour de semaine ou de fin de semaine x heure). Les bâtiments sont des bâtiments "
+        "archétypes conformes au CNÉB 2020, simulés avec le BTAP de RNCan sur une année météorologique type "
+        f"(CWEC 2020), et non des clients mesurés; {flagged_fr}."), (
         "Example customer unchanged: the shape sets only when the energy is used, so its price per kWh; each usage "
         "level keeps its own kWh and kW, and its energy amount is that kWh x the price.",
+        "Client type inchangé : le profil détermine seulement le moment où l'énergie est consommée, donc son prix par "
+        "kWh; chaque niveau de consommation conserve ses propres kWh et kW, et son montant d'énergie correspond à ces "
+        "kWh x le prix."), (
         f"Prices: {history}. Each month's {price_text} is multiplied by that calendar month's shape factor (the "
         "shape's load-weighted mean price over the month's time-weighted mean, 1 for a flat load)" + adder + "; a "
         "calendar month's price is the mean of its window months, and the months are weighted by the shape's own use.",
+        f"Prix : {history_fr}. Le {price_text_fr} de chaque mois est multiplié par le facteur de profil de ce mois civil "
+        "(le prix moyen du profil pondéré par la charge divisé par le prix moyen du mois pondéré dans le temps, soit 1 "
+        "pour une charge constante)" + adder_fr + "; le prix d'un mois civil est la moyenne de ses mois dans la "
+        "période, et les mois sont pondérés selon la consommation propre du profil."), (
         f"Market clock: {_MARKET_CLOCK_TEXT.get(province, 'the market operator time')}; holidays count as the weekday "
         "they fall on.",
+        f"Horloge du marché : {clock_fr}; les jours fériés comptent comme le jour de semaine où ils tombent."), (
         f"Taxes: the model's tax lines apply to each {singular}'s delivery charges plus this energy, as for any energy "
         "charge.",
+        f"Taxes : les lignes de taxes du modèle s'appliquent aux frais de livraison de chaque {singular_fr} plus cette "
+        "énergie, comme pour tous frais d'énergie."),
     ]
     if province in _ESTIMATE_NOT_MODELED:
-        items.append(_ESTIMATE_NOT_MODELED[province])
+        items.append((_ESTIMATE_NOT_MODELED[province], _ESTIMATE_NOT_MODELED_FR[province]))
     losses = info.get("loss_factors")
     if losses and losses["records"]:
-        items.append(
+        records = losses["records"]
+        items.append((
             f"Loss factors not applied, as in every model (owner decision 122): {losses['records']} contributing "
             f"records publish total loss factors of {losses['min']:.4f} to {losses['max']:.4f} (median "
             f"{losses['median']:.4f}) for a secondary-metered customer. Ontario bills market energy and the Global "
             "Adjustment on metered kWh x that factor, so the energy amount would be about "
-            f"{(losses['min'] - 1) * 100:.1f}% to {(losses['max'] - 1) * 100:.1f}% higher.")
+            f"{(losses['min'] - 1) * 100:.1f}% to {(losses['max'] - 1) * 100:.1f}% higher.",
+            "Facteurs de pertes non appliqués, comme dans tous les modèles (décision 122 du responsable du projet) : "
+            + (f"{records} enregistrements contributeurs publient" if records > 1
+               else f"{records} enregistrement contributeur publie")
+            + f" des facteurs de pertes totaux de {fr.number(losses['min'], '.4f')} à {fr.number(losses['max'], '.4f')} "
+            f"(médiane de {fr.number(losses['median'], '.4f')}) pour un client mesuré au secondaire. En Ontario, "
+            "l'énergie du marché et l'ajustement global sont facturés sur les kWh mesurés x ce facteur; le montant "
+            f"d'énergie serait donc plus élevé d'environ {fr.number((losses['min'] - 1) * 100, '.1f')} % à "
+            f"{fr.number((losses['max'] - 1) * 100, '.1f')} %."))
     elif losses:
-        items.append("Loss factors not applied, as in every model (owner decision 122); no published value was found "
-                     "in the contributing records.")
-    items.append(f"For comparison, the same use in every hour of the window costs ${flat:.4f}/kWh (the historical "
-                 f"market benchmark); the general shape's ${price:.4f}/kWh is {(price / flat - 1) * 100:+.1f}% from "
-                 f"it, and the buildings' own prices range from ${low:.4f} to ${high:.4f}/kWh.")
-    items.append("If an input fails (the market history is missing, stale or invalid, or the simulated buildings cannot "
-                 "be read), the model shows delivery charges only, labelled market energy pending, never a guessed "
-                 "price.")
+        items.append(("Loss factors not applied, as in every model (owner decision 122); no published value was found "
+                      "in the contributing records.",
+                      "Facteurs de pertes non appliqués, comme dans tous les modèles (décision 122 du responsable du "
+                      "projet); aucune valeur publiée n'a été trouvée dans les enregistrements contributeurs."))
+    items.append((f"For comparison, the same use in every hour of the window costs ${flat:.4f}/kWh (the historical "
+                  f"market benchmark); the general shape's ${price:.4f}/kWh is {(price / flat - 1) * 100:+.1f}% from "
+                  f"it, and the buildings' own prices range from ${low:.4f} to ${high:.4f}/kWh.",
+                  f"À titre de comparaison, la même consommation à chaque heure de la période coûte "
+                  f"{fr.number(flat, '.4f')} $/kWh (le point de repère historique du marché); le prix de "
+                  f"{fr.number(price, '.4f')} $/kWh du profil général s'en écarte de "
+                  f"{fr.number((price / flat - 1) * 100, '+.1f')} %, et les prix propres des bâtiments vont de "
+                  f"{fr.number(low, '.4f')} à {fr.number(high, '.4f')} $/kWh."))
+    items.append(("If an input fails (the market history is missing, stale or invalid, or the simulated buildings cannot "
+                  "be read), the model shows delivery charges only, labelled market energy pending, never a guessed "
+                  "price.",
+                  "Si une donnée d'entrée fait défaut (l'historique du marché est absent, périmé ou invalide, ou les "
+                  "bâtiments simulés ne peuvent pas être lus), le modèle présente seulement les frais de livraison, avec "
+                  "la mention « énergie du marché en attente », jamais un prix deviné."))
     return items
 
 
-def _estimate_method_text(model: dict) -> Optional[str]:
-    """The method sentence of an estimated model (decision 122: Ontario states its published loss factors)."""
+def _estimate_method_text(model: dict) -> Optional[tuple[str, str]]:
+    """The method sentence of an estimated model, as (English, French) (decision 122: Ontario states its published loss
+    factors)."""
     info = model.get("energy_estimate") or {}
     if not info.get("available"):
         return None
     province, band = model["key"]["province"], model["key"].get("size_band")
     shape, window = info["shape"], info["window"] or {}
     singular = model["coverage"]["contributor_noun"]["singular"]
+    singular_fr = NOUNS_FR.get(singular, (singular, singular, False))[0]
+    start_fr, end_fr = _fr_month(window.get("start_month")), _fr_month(window.get("end_month"))
     text = (f"Energy (estimated, method 7S-2, owner decisions 119 to 123 of 2026-11-25): the market energy, which has "
             f"no stored price, is priced at ${info['price_per_kwh']:.6f}/kWh, the {window.get('start_month')} to "
             f"{window.get('end_month')} observed "
@@ -2749,12 +3380,29 @@ def _estimate_method_text(model: dict) -> Optional[str]:
             f"${info['flat_price_per_kwh']:.6f}/kWh), x each level's kWh, added to each {singular}'s delivery cost "
             "before tax. Estimated, not live coverage; if an input fails the model falls back to delivery charges only "
             "(see the estimate's assumptions).")
+    text_fr = ("Énergie (estimée, méthode 7S-2, décisions 119 à 123 du responsable du projet, 2026-11-25) : l'énergie "
+               f"du marché, qui n'a pas de prix enregistré, est évaluée à {fr.number(info['price_per_kwh'], '.6f')} "
+               "$/kWh, soit "
+               + (f"le prix de l'énergie de la SIERE observé de {start_fr} à {end_fr}, plus l'ajustement global (AG) "
+                  "réel de catégorie B," if province == "ON" else
+                  f"le prix du pool de l'AESO observé de {start_fr} à {end_fr},")
+               + f" pour le profil de charge général de "
+               f"{_fr_count(shape['buildings'], 'bâtiment simulé', 'bâtiments simulés')} de {' et '.join(shape['cities'])} "
+               f"dont la pointe mensuelle moyenne est de {_BAND_TEXT_FR.get(band, band)} (même consommation à chaque "
+               f"heure : {fr.number(info['flat_price_per_kwh'], '.6f')} $/kWh); ce prix est multiplié par les kWh de "
+               f"chaque niveau, et le montant est ajouté au coût de livraison de chaque {singular_fr} avant taxes. "
+               "Estimation, et non une couverture en direct; si une donnée d'entrée fait défaut, le modèle revient aux "
+               "seuls frais de livraison (voir les hypothèses de l'estimation).")
     losses = info.get("loss_factors")
     if losses and losses["records"]:
         text += (f" Published total loss factors (secondary metered) of {losses['records']} contributing records: "
                  f"{losses['min']:.4f} to {losses['max']:.4f}, median {losses['median']:.4f}; not applied, as in every "
                  "model (decision 122).")
-    return text
+        text_fr += (" Facteurs de pertes totaux publiés (mesurage au secondaire) de "
+                    f"{_fr_count(losses['records'], 'enregistrement contributeur', 'enregistrements contributeurs')} : "
+                    f"{fr.number(losses['min'], '.4f')} à {fr.number(losses['max'], '.4f')}, médiane de "
+                    f"{fr.number(losses['median'], '.4f')}; non appliqués, comme dans tous les modèles (décision 122).")
+    return text, text_fr
 
 
 def _group_skips(skips: Iterable[dict], scope: str = "records") -> list[dict]:
@@ -2763,7 +3411,8 @@ def _group_skips(skips: Iterable[dict], scope: str = "records") -> list[dict]:
     for skip in skips:
         key = (skip["id"], skip.get("utility") or "", skip["reason"])
         row = grouped.setdefault(key, {"id": skip["id"], "name": skip.get("name"), "utility": skip.get("utility"),
-                                       "reason": skip["reason"], scope: []})
+                                       "reason": str(skip["reason"]),
+                                       "reason_fr": skip.get("reason_fr") or french_of(skip["reason"]), scope: []})
         for value in (skip.get("records") or [skip.get("record_id")]) if scope == "records" else [skip.get("level")]:
             if value is not None and value not in row[scope]:
                 row[scope].append(value)
@@ -2775,19 +3424,22 @@ def _after_subsidy_level(policy: dict, costs: dict, after_costs: dict, problems:
     """A level's cost after automatic subsidies, before tax only (owner decision 74, 2026-11-24): statistics over the
     same utilities as the cost before subsidies, so the two compare, and unavailable when any of them is not computable
     after subsidies (reason listed)."""
-    block = {"available": False, "reason": None, "tax_basis": BEFORE_TAX_ONLY,
+    block = {"available": False, "reason": None, "reason_fr": None, "tax_basis": BEFORE_TAX_ONLY,
              "without_tax": _money(summary_stats([])), "closest_utility": None,
              "not_computable": [{"utility": utility, "reason": reason} for utility, reason in sorted(problems.items())],
              "applied": sorted(applied), "not_applied": _group_skips(skipped)}
     if not policy["after_subsidy"]:
-        block["reason"] = policy["reason"]
+        block["reason"], block["reason_fr"] = policy["reason"], policy.get("reason_fr")
     elif withheld:
         block["reason"] = "the level is withheld (see withheld)"
+        block["reason_fr"] = "le niveau est retenu (voir les exclusions)"
     elif not costs:
         block["reason"] = "no utility is computable at this level"
+        block["reason_fr"] = "aucun distributeur n'est calculable à ce niveau"
     elif problems or set(after_costs) != set(costs):
-        block["reason"] = ("the cost after subsidies is not computable for "
-                           + ", ".join(sorted(set(problems) | (set(costs) - set(after_costs)))))
+        names = ", ".join(sorted(set(problems) | (set(costs) - set(after_costs))))
+        block["reason"] = "the cost after subsidies is not computable for " + names
+        block["reason_fr"] = "le coût après subventions n'est pas calculable pour " + names
     else:
         stats = summary_stats(after_costs.values())
         closest = closest_to_median(after_costs, stats["median"])
@@ -2808,7 +3460,8 @@ def _territorial_fields(model: dict, chosen: dict, preps: dict, crosswalk: dict,
              if isinstance(book, dict) and book.get("counted_as") in chosen]
     if books:
         model["shared_rate_books"] = [{k: book.get(k) for k in ("id", "utilities", "counted_as", "quote", "source",
-                                                                 "decided", "note")} for book in books]
+                                                                 "decided", "decided_fr", "note", "note_fr")}
+                                      for book in books]
     entries = {entry["id"]: entry for entry in ctx.get("percent_entries") or []}
     used: dict[str, dict] = {}
     for utility, record in records:
@@ -2825,6 +3478,7 @@ def _territorial_fields(model: dict, chosen: dict, preps: dict, crosswalk: dict,
         model["percentage_riders"] = [
             {**{k: row[k] for k in ("id", "utility", "component", "treatment")},
              "rates_percent": sorted(row["rates_percent"]), "base": (entries[eid].get("base") or {}).get("text"),
+             "base_fr": (entries[eid].get("base") or {}).get("text_fr"),
              **{k: entries[eid].get(k) for k in ("quote", "source_url", "location", "decided")}}
             for eid, row in sorted(used.items())]
     labels = {entry.get("id"): entry for entry in (crosswalk or {}).get("interim_rates") or [] if isinstance(entry, dict)}
@@ -2834,11 +3488,17 @@ def _territorial_fields(model: dict, chosen: dict, preps: dict, crosswalk: dict,
             interim[(utility, record["interim"])].append(record.get("id"))
     if interim:
         model["interim"] = [{"utility": utility, "entry": entry_id, "records": ids,
-                             **{k: (labels.get(entry_id) or {}).get(k) for k in ("quote", "source", "decided")}}
+                             **{k: (labels.get(entry_id) or {}).get(k) for k in ("quote", "source", "decided",
+                                                                                 "decided_fr")}}
                             for (utility, entry_id), ids in sorted(interim.items())]
         for row in model["interim"]:
             model["warnings"].append(f"Interim rates included: {row['utility']} ({len(row['records'])} record(s); "
                                      f"{row['entry']}, owner decision 72): \"{row['quote']}\"")
+            # The quote is the utility's or regulator's own wording: it stays as published inside the French.
+            model["warnings_fr"].append(
+                f"Tarifs provisoires inclus : {row['utility']} "
+                f"({_fr_count(len(row['records']), 'enregistrement', 'enregistrements')}; {row['entry']}, décision 72 "
+                f"du responsable du projet) : « {row['quote']} »")
     if policy is None:
         return
     config = ctx.get("subsidies") or {}
@@ -2870,14 +3530,16 @@ def _territorial_fields(model: dict, chosen: dict, preps: dict, crosswalk: dict,
                                     "disclosed" if program["treatment"] == "disclose" else "not_applied"),
                          "applied_at": applied_at.get(program["id"], []),
                          "replaces": (program.get("replaces") or {}).get("text"),
+                         "replaces_fr": (program.get("replaces") or {}).get("text_fr"),
                          "applies_to": (program.get("applies_to") or {}).get("text"),
                          "within_first_block": program.get("within_first_block"), "seasons": seasons,
                          "automatic": program.get("automatic"),
-                         **{k: program.get(k) for k in ("quote", "source_url", "location", "evidence", "note", "reason",
-                                                        "decided")}})
+                         **{k: program.get(k) for k in ("quote", "source_url", "location", "evidence", "note", "note_fr",
+                                                        "reason", "reason_fr", "decided")}})
         if program["treatment"] == "disclose" and not policy["after_subsidy"]:
             skipped.extend({"id": program["id"], "name": program["name"], "utility": program.get("utility"),
-                            "reason": program["reason"], "level": None} for _ in present[:1])
+                            "reason": _EnFr(program["reason"], program.get("reason_fr")), "level": None}
+                           for _ in present[:1])
     percentage = []
     for entry_id, row in sorted(used.items()):
         entry = entries[entry_id]
@@ -2891,12 +3553,13 @@ def _territorial_fields(model: dict, chosen: dict, preps: dict, crosswalk: dict,
                            "end_date": ends[0] if len(ends) == 1 else ends or None,
                            "in_force": any(item.get("reason") == "subsidy" for item in row["items"]),
                            "applied_at": applied_at.get(entry_id, []), "base": (entry.get("base") or {}).get("text"),
-                           "limit": entry.get("limit"),
+                           "base_fr": (entry.get("base") or {}).get("text_fr"), "limit": entry.get("limit"),
                            **{k: entry.get(k) for k in ("quote", "applicable", "source_url", "location", "note",
                                                         "decided")}})
     model["subsidies"] = {"after_subsidy": policy["after_subsidy"], "reason": policy["reason"],
-                          "decided": policy.get("decided"), "tax_basis": BEFORE_TAX_ONLY,
-                          "tax_note": config.get("tax_note"), "rule": config.get("rule"),
+                          "reason_fr": policy.get("reason_fr"), "decided": policy.get("decided"),
+                          "tax_basis": BEFORE_TAX_ONLY, "tax_note": config.get("tax_note"),
+                          "tax_note_fr": config.get("tax_note_fr"), "rule": config.get("rule"),
                           "programs": programs, "percentage_subsidies": percentage,
                           "not_applied": _group_skips(skipped, scope="levels"),
                           "problem": config.get("problem"), "skipped": config.get("skipped") or []}
@@ -2933,7 +3596,9 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
     exclusions: list[dict] = []
     if volume == "none":
         exclusions.append({"scope": "model", "reason": "gas records do not price one native volume unit (m3 or GJ); "
-                                                      "no usage level is evaluated"})
+                                                      "no usage level is evaluated",
+                           "reason_fr": "les enregistrements de gaz ne sont pas évalués dans une seule unité de volume "
+                                        "d'origine (m³ ou GJ); aucun niveau de consommation n'est évalué"})
     chosen: dict[str, list[tuple[dict, str, Optional[str]]]] = {}
     for utility, rows in sorted(by_utility.items()):
         rows.sort(key=lambda row: (row[1] != "default", row[0].get("tariff_code") or "", str(row[0].get("id"))))
@@ -2942,7 +3607,9 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
             if (record, zone, rule_id) not in keep:
                 exclusions.append({"scope": "record", "utility": utility, "record_id": record.get("id"),
                                    "tariff_code": record.get("tariff_code"), "zone": zone,
-                                   "reason": "zone policy default_only: not a default-zone record"})
+                                   "reason": "zone policy default_only: not a default-zone record",
+                                   "reason_fr": "règle des zones default_only : pas un enregistrement de la zone par "
+                                                "défaut"})
         if keep:
             chosen[utility] = keep
     preps = {id(record): _prepare(record, ctx) for rows in chosen.values() for record, _, _ in rows}
@@ -2956,8 +3623,9 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
                                         archetypes if archetypes is not None else _archetype_context(None),
                                         _band_limits(crosswalk, band))
         else:
-            estimate = _no_estimate(shape_id, shape, benchmark_market or {},
-                                    "no record of this model has a market energy price without a stored value")
+            estimate = _no_estimate(shape_id, shape, benchmark_market or {}, _EnFr(
+                "no record of this model has a market energy price without a stored value",
+                "aucun enregistrement de ce modèle n'a de prix de l'énergie du marché sans valeur enregistrée"))
     estimate_price = estimate["price_per_kwh"] if estimate is not None and estimate["available"] else None
     rule_levels = crosswalk_rule_levels(crosswalk)
     electives = elective_class_groups(crosswalk)
@@ -2988,25 +3656,32 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
         for utility, rows in chosen.items():
             zone_rows, reasons = [], []
             for record, zone, rule_id in rows:
+                code = record.get("tariff_code")
                 limits = rule_levels.get(rule_id)
                 if limits is not None and level.get("id") not in limits:
-                    reasons.append(f"{record.get('tariff_code')}: crosswalk rule {rule_id} covers only levels "
-                                   f"{', '.join(limits)}")
+                    reasons.append(_EnFr(f"{code}: crosswalk rule {rule_id} covers only levels {', '.join(limits)}",
+                                         f"{code} : la règle {rule_id} du crosswalk ne couvre que les niveaux "
+                                         f"{', '.join(limits)}"))
                     continue
                 if fuel == "gas":
                     problem = volume_bound_problem(record, kwh, volume, ctx.get("peak_factor"))
                     if problem:
-                        reasons.append(f"{record.get('tariff_code')}: {problem}")
+                        reasons.append(_EnFr(f"{code}: {problem}",
+                                             f"{code} : {french_of(problem)}" if french_of(problem) else None))
                         continue
                 elif not record_covers_level(record, kwh, kw):
-                    reasons.append(f"{record.get('tariff_code')}: "
-                                   f"{record.get('demand_bounds_problem') or 'eligibility does not cover the level'}")
+                    problem = record.get("demand_bounds_problem")
+                    problem_fr = french_of(problem) if problem else "l'admissibilité ne couvre pas le niveau"
+                    reasons.append(_EnFr(f"{code}: {problem or 'eligibility does not cover the level'}",
+                                         f"{code} : {problem_fr}" if problem_fr else None))
                     continue
                 prep = preps[id(record)]
                 selection = _select_variants(prep, ctx, level.get("id"), kwh)
                 priced = _price(prep, kwh, kw, selection)
                 if priced["status"] != "ok":
-                    reasons.append(f"{record.get('tariff_code')}: " + "; ".join(priced["reasons"]))
+                    found = _french_join(priced["reasons"], "; ")
+                    reasons.append(_EnFr(f"{code}: " + "; ".join(priced["reasons"]),
+                                         f"{code} : {found}" if found else None))
                     continue
                 cost, energy_subtotal = priced["cost"], priced["energy_charge_subtotal"]
                 estimated = estimate_price is not None and prep["energy_status"] == "market_pending"
@@ -3024,7 +3699,9 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
             zone_rows, elective_notes = cheapest_elective_rows(zone_rows, electives.get(utility) or [])
             if not zone_rows:
                 exclusions.append({"scope": "utility", "utility": utility, "level": level.get("id"),
-                                   "reason": " | ".join(reasons) or "no record"})
+                                   "reason": " | ".join(reasons) or "no record",
+                                   "reason_fr": (_french_join(reasons, " | ") if reasons
+                                                 else "aucun enregistrement")})
                 continue
             if all(row[1] != "default" for row in zone_rows) and any(zone == "default" for _, zone, _ in rows):
                 level_fallbacks.append(utility)
@@ -3090,11 +3767,16 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
             rules = [e for e in required if set(e.get("utilities") or []) & set(missing)]
             withheld = {"missing_required": missing, "computed_utilities": sorted(costs),
                         "rules": [e.get("id") for e in rules], "reason": " ".join(e.get("reason") or "" for e in rules)}
+            withheld["reason_fr"] = (" ".join(e.get("reason_fr") or "" for e in rules)
+                                     if all(e.get("reason_fr") or not e.get("reason") for e in rules) else None)
             withheld_missing[level.get("id")] = missing
             withheld_ids.update(id(record) for _, record in level_used)
             exclusions.append({"scope": "level", "level": level.get("id"),
                                "reason": f"required contributor not computable: {', '.join(missing)}; computed "
-                                         f"{', '.join(sorted(costs))} withheld ({withheld['reason']})"})
+                                         f"{', '.join(sorted(costs))} withheld ({withheld['reason']})",
+                               "reason_fr": f"contributeur requis non calculable : {', '.join(missing)}; les résultats "
+                                            f"calculés ({', '.join(sorted(costs))}) sont retenus "
+                                            f"({withheld['reason_fr']})" if withheld["reason_fr"] is not None else None})
             costs, taxed, line_amounts, rows_out, zone_inputs = {}, {}, defaultdict(list), [], {}
             after_costs, after_problems = {}, {}
             level_estimated = set()
@@ -3153,7 +3835,9 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
             withheld_missing["component buckets"] = missing
             withheld_ids.update(used_ids)
             exclusions.append({"scope": "model", "reason": f"required contributor not computable: {', '.join(missing)}; "
-                                                          f"{', '.join(sorted(contributing))} withheld"})
+                                                          f"{', '.join(sorted(contributing))} withheld",
+                               "reason_fr": f"contributeur requis non calculable : {', '.join(missing)}; résultats "
+                                            f"retenus : {', '.join(sorted(contributing))}"})
             contributing.clear()
             used_ids.clear()
     for utility, rows in chosen.items():
@@ -3167,19 +3851,27 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
             if id(record) in withheld_ids:
                 reason = ("computable, but withheld: required contributor(s) " + ", ".join(required_names)
                           + " not computable (see level exclusions)")
+                reason_fr = ("calculable, mais retenu : le ou les contributeurs requis (" + ", ".join(required_names)
+                             + ") ne sont pas calculables (voir les exclusions par niveau)")
             elif fuel == "gas" and levels and all(
                     volume_bound_problem(record, float(lv.get("quantity") or 0.0), volume, ctx.get("peak_factor"))
                     for lv in levels):
                 reason = "published volume eligibility covers no usage level of this model"
+                reason_fr = "l'admissibilité publiée en volume ne couvre aucun niveau de consommation de ce modèle"
             elif prep["blockers"]:
                 reason = "; ".join(prep["blockers"])
+                reason_fr = _french_join(prep["blockers"], "; ")
             elif levels and not any(record_covers_level(record, lv.get("kwh"), lv.get("kw")) for lv in levels):
                 reason = (f"eligibility ({record.get('demand_min_kw')}-{record.get('demand_max_kw')} kW) covers no usage "
                           "level of this model")
+                reason_fr = (f"l'admissibilité ({record.get('demand_min_kw')}-{record.get('demand_max_kw')} kW) ne couvre "
+                             "aucun niveau de consommation de ce modèle")
             else:
                 reason = "not used at any level (see utility exclusions)"
+                reason_fr = "aucun niveau ne l'utilise (voir les exclusions par distributeur)"
             exclusions.append({"scope": "record", "utility": utility, "record_id": record.get("id"),
-                               "tariff_code": record.get("tariff_code"), "zone": zone, "reason": reason})
+                               "tariff_code": record.get("tariff_code"), "zone": zone, "reason": reason,
+                               "reason_fr": reason_fr})
     component_counts: Counter = Counter()
     component_examples: dict[str, list[str]] = defaultdict(list)
     reference_counts: Counter = Counter()
@@ -3223,7 +3915,8 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
                     examples[slot].append(short)
     for reason, count in component_counts.most_common():
         exclusions.append({"scope": "component", "reason": reason, "text": EXCLUSION_TEXT.get(reason, reason),
-                           "count": count, "examples": component_examples[reason]})
+                           "text_fr": EXCLUSION_TEXT_FR.get(reason), "count": count,
+                           "examples": component_examples[reason]})
     # Decision 119: market energy priced by the estimate for every record without a stored price makes the model
     # market_energy_estimated; any record left unpriced (no estimate, or an input failed) keeps it pending.
     estimated = bool(pending) and not unestimated
@@ -3254,23 +3947,32 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
                        if len({tuple(sorted(id(c["source"]) for c in picks)) for picks in by_level.values()}) == 1}
     bucket_rows = {utility: [_record_buckets(prep, stable_variants.get(id(record))) for prep, record in pairs]
                    for utility, pairs in contributing.items()}
-    warnings = []
+    warnings, warnings_fr = [], []
     entry = ctx.get("shares_entry") or {}
     period_end = _PERIOD_END_RE.search(entry.get("period") or "")
     if period_end:
         month = _MONTHS.get(period_end.group(1).lower()[:3])
         if month and as_of > date(int(period_end.group(3)), month, int(period_end.group(2))):
             warnings.append(f"TOU shares {ctx.get('shares_id')} cover {entry.get('period')}; the as-of date is later")
+            # The period is the OEB report's own wording: it stays as published.
+            warnings_fr.append(f"Les parts selon l'heure {ctx.get('shares_id')} couvrent la période "
+                               f"{entry.get('period')}; la date du modèle est postérieure")
     if energy == "mixed":
-        warnings.append("contributing records differ in energy basis: " + json.dumps(dict(statuses), sort_keys=True))
+        found = json.dumps(dict(statuses), sort_keys=True)
+        warnings.append("contributing records differ in energy basis: " + found)
+        warnings_fr.append("les enregistrements contributeurs n'ont pas la même base énergétique : " + found)
     for utility, level_ids in sorted(zone_fallbacks.items()):
-        warnings.append(f"{utility}: the default-zone record is not computable at {', '.join(map(str, level_ids))}; "
+        ids = ", ".join(map(str, level_ids))
+        warnings.append(f"{utility}: the default-zone record is not computable at {ids}; "
                         "only other-zone records contribute (see exclusions)")
+        warnings_fr.append(f"{utility} : l'enregistrement de la zone par défaut n'est pas calculable à {ids}; seuls les "
+                           "enregistrements d'autres zones contribuent (voir les exclusions)")
     singular, plural = UTILITY_NOUNS.get((province, fuel), DEFAULT_NOUNS)
     model = {
         "id": key_label(key),
         "key": {"province": province, "fuel": fuel, "sector": sector, "structure": structure, "size_band": band},
         "label": _model_label(key, crosswalk),
+        "label_fr": _model_label_fr(key, crosswalk),
         "state": state,
         "provenance": "modeled",
         "cost_basis": cost_basis,
@@ -3300,6 +4002,7 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
                                for rid, count in sorted(reference_counts.items())],
         "exclusions": exclusions,
         "warnings": warnings,
+        "warnings_fr": warnings_fr,
         "generated_from": {"as_of": as_of.isoformat(), "input": input_label},
     }
     if block_ids:
@@ -3312,8 +4015,9 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
         for level_id, utility, record, choice in variant_uses:
             rule = rules.get(choice["rule"]) or {}
             row = summary.setdefault(choice["rule"], {"id": choice["rule"], "reference": rule.get("reference"),
-                                                      "decided": rule.get("decided"), "levels": [], "components": [],
-                                                      "utilities": []})
+                                                      "reference_fr": rule.get("reference_fr"),
+                                                      "decided": rule.get("decided"), "decided_fr": rule.get("decided_fr"),
+                                                      "levels": [], "components": [], "utilities": []})
             for field, value in (("levels", str(level_id)), ("components", choice["item"]["component"]),
                                  ("utilities", utility)):
                 if value not in row[field]:
@@ -3326,15 +4030,17 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
             group = configs.get(note["group"]) or {}
             entry = chosen_by_group.setdefault(note["group"], {
                 "id": note["group"], "utility": utility, "tariff_codes": list(group.get("tariff_codes") or []),
-                "rule": group.get("rule"), "decided": group.get("decided"), "chosen": {}})
+                "rule": group.get("rule"), "decided": group.get("decided"), "decided_fr": group.get("decided_fr"),
+                "chosen": {}})
             entry["chosen"][str(level_id)] = note["chosen"]
         model["elective_classes"] = [chosen_by_group[key] for key in sorted(chosen_by_group)]
     if ctx.get("peak_factor") and levels:
-        model["peak_month_factor"] = {k: ctx["peak_factor"].get(k) for k in ("id", "factor", "decided", "basis")}
+        model["peak_month_factor"] = {k: ctx["peak_factor"].get(k) for k in ("id", "factor", "decided", "decided_fr",
+                                                                            "basis")}
     if required:
         model["required_contributors"] = [
             {"id": e.get("id"), "utilities": list(e.get("utilities") or []), "reason": e.get("reason"),
-             "decided": e.get("decided"),
+             "reason_fr": e.get("reason_fr"), "decided": e.get("decided"), "decided_fr": e.get("decided_fr"),
              "withheld_at": [str(level_id) for level_id, names in withheld_missing.items()
                              if set(names) & set(e.get("utilities") or [])]} for e in required]
     _territorial_fields(model, chosen, preps, crosswalk, ctx, policy, level_out)
@@ -3342,12 +4048,15 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
         if estimate["available"]:
             if province == "ON":
                 estimate["loss_factors"] = _loss_factor_summary(contributing)
-            estimate["assumptions"] = _estimate_assumptions(key, estimate, (benchmark_market or {}).get("document"),
-                                                            singular)
+            assumptions = _estimate_assumptions(key, estimate, (benchmark_market or {}).get("document"), singular)
+            estimate["assumptions"] = [english for english, _ in assumptions]
+            estimate["assumptions_fr"] = [french for _, french in assumptions]
         model["energy_estimate"] = estimate
     has_pairs = any(record.get("pair") for rows in chosen.values() for record, _, _ in rows)
-    model["method"] = _method_text(model, key, levels, component_counts, component_examples, conversions, zone_policy,
-                                   pair_config(crosswalk).get("method_note") if has_pairs else None)
+    pair_cfg = pair_config(crosswalk)
+    model["method"], model["method_fr"] = _method_text(
+        model, key, levels, component_counts, component_examples, conversions, zone_policy,
+        (pair_cfg.get("method_note"), pair_cfg.get("method_note_fr")) if has_pairs else None)
     configs = usage_levels.get("market_benchmarks") or {}
     # Decision 123: the flat (same use every hour) benchmark stays for the estimate's note and Rate History's line.
     if (province in ("ON", "AB") and fuel == "electricity" and sector == "commercial"
@@ -3428,18 +4137,26 @@ def compose_pairs(live: Iterable[dict], crosswalk: dict) -> tuple[dict[int, list
             if record.get("utility_name") != unit["wires"]:
                 continue
             cls = classes.get(record.get("tariff_code"))
+            code = record.get("tariff_code")
+            unpaired = _EnFr(f"wires class {code} has no retail pairing in crosswalk pairs",
+                             f"la catégorie de réseau {code} n'est jumelée à aucun tarif de détail dans les jumelages "
+                             "(pairs) du crosswalk")
             if cls is None:
-                blocker = f"wires class {record.get('tariff_code')} has no retail pairing in crosswalk pairs"
+                blocker = unpaired
                 retail = None
             elif not cls.get("retail_code"):
-                blocker, retail = f"no Rate of Last Resort record for {record.get('tariff_code')} sites: " \
-                                  f"{cls.get('retail_missing') or 'not configured'}", None
+                missing = cls.get("retail_missing")
+                missing_fr = cls.get("retail_missing_fr") if missing else "non configuré"
+                blocker, retail = _EnFr(f"no Rate of Last Resort record for {code} sites: {missing or 'not configured'}",
+                                        f"aucun enregistrement du tarif de dernier recours pour les sites {code} : "
+                                        f"{missing_fr}" if missing_fr else None), None
             else:
                 retail = by_code.get((unit.get("retail"), cls["retail_code"]))
-                blocker = None if retail is not None else \
-                    f"Rate of Last Resort record {unit.get('retail')} {cls['retail_code']} is not live"
-            market_blocker = f"wires class {record.get('tariff_code')} has no retail pairing in crosswalk pairs" \
-                if cls is None else None
+                blocker = None if retail is not None else _EnFr(
+                    f"Rate of Last Resort record {unit.get('retail')} {cls['retail_code']} is not live",
+                    f"l'enregistrement du tarif de dernier recours {unit.get('retail')} {cls['retail_code']} n'est pas "
+                    "en direct")
+            market_blocker = unpaired if cls is None else None
             variants[id(record)] = [_pair_composite(unit, record, retail, "retail", cfg, blocker),
                                     _pair_composite(unit, record, None, "market", cfg, market_blocker)]
     return variants, wires_units, retail_utilities
@@ -3473,9 +4190,12 @@ def apply_usage_bounds(record: dict, crosswalk: dict) -> dict:
         wanted = (_kw(demand.get("min_kw"), 0.0), _kw(demand.get("max_kw"), math.inf))
         record = {**record, "demand_bounds_entry": demand.get("id")}
         if stored != wanted:
-            record["demand_bounds_problem"] = (f"reviewed demand_bounds {demand.get('id')} ({wanted[0]:g}-{wanted[1]:g} "
-                                               f"kW) differs from the stored eligibility ({stored[0]:g}-{stored[1]:g} "
-                                               "kW); the entry needs a new review")
+            record["demand_bounds_problem"] = _EnFr(
+                f"reviewed demand_bounds {demand.get('id')} ({wanted[0]:g}-{wanted[1]:g} kW) differs from the stored "
+                f"eligibility ({stored[0]:g}-{stored[1]:g} kW); the entry needs a new review",
+                f"l'entrée révisée demand_bounds {demand.get('id')} ({fr.number(wanted[0], 'g')}-"
+                f"{fr.number(wanted[1], 'g')} kW) diffère de l'admissibilité enregistrée ({fr.number(stored[0], 'g')}-"
+                f"{fr.number(stored[1], 'g')} kW); l'entrée doit être révisée de nouveau")
         else:
             record["demand_inclusive"] = [bool(demand.get("min_inclusive", True)),
                                           bool(demand.get("max_inclusive", False))]
@@ -3515,33 +4235,58 @@ def volume_bound_problem(record: dict, quantity: float, unit: str,
     bounds = record.get("volume_bounds")
     if bounds:
         if bounds.get("unit") != unit:
-            return f"reviewed usage_bounds {bounds.get('id')} is in {bounds.get('unit')}, not the model's {label}"
+            return _EnFr(f"reviewed usage_bounds {bounds.get('id')} is in {bounds.get('unit')}, not the model's {label}",
+                         f"l'entrée révisée usage_bounds {bounds.get('id')} est en {bounds.get('unit')}, et non dans "
+                         f"l'unité du modèle ({label})")
         if bounds.get("basis") == "peak_month":
             if not peak_factor:
-                return f"the class follows the monthly peak ({bounds.get('id')}) but no peak_month_factors entry applies"
+                return _EnFr(f"the class follows the monthly peak ({bounds.get('id')}) but no peak_month_factors entry "
+                             "applies",
+                             f"la catégorie suit la pointe mensuelle ({bounds.get('id')}), mais aucune entrée "
+                             "peak_month_factors ne s'applique")
             volume = float(quantity) * float(peak_factor["factor"])
-            what = f"peak month {volume:,.2f} {label} ({float(peak_factor['factor']):g} x the level, {peak_factor['id']})"
+            factor = float(peak_factor["factor"])
+            what = f"peak month {volume:,.2f} {label} ({factor:g} x the level, {peak_factor['id']})"
+            what_fr = (f"le mois de pointe de {fr.number(volume, ',.2f')} {label} ({fr.number(factor, 'g')} x le "
+                       f"niveau, {peak_factor['id']})")
         else:
             wanted = (None if bounds.get("min") is None else float(bounds["min"]),
                       None if bounds.get("max") is None else float(bounds["max"]))
             if stored_unit is not None and (stored_unit, lo, hi) != (unit, *wanted):
-                return (f"reviewed usage_bounds {bounds.get('id')} ({_bounds_text(bounds, unit)}) differs from the stored "
-                        f"eligibility ({lo}-{hi} {record.get('usage_unit')}); the entry needs a new review")
+                reviewed = _bounds_text(bounds, unit)
+                return _EnFr(f"reviewed usage_bounds {bounds.get('id')} ({reviewed}) differs from the stored "
+                             f"eligibility ({lo}-{hi} {record.get('usage_unit')}); the entry needs a new review",
+                             f"l'entrée révisée usage_bounds {bounds.get('id')} ({french_of(reviewed)}) diffère de "
+                             f"l'admissibilité enregistrée ({lo}-{hi} {record.get('usage_unit')}); l'entrée doit être "
+                             "révisée de nouveau")
             volume = float(quantity) * 12
             what = f"annual volume {volume:,.0f} {label}"
+            what_fr = f"le volume annuel de {fr.number(volume, ',.0f')} {label}"
         if not _within(volume, bounds):
-            return f"{what} is outside the class eligibility ({_bounds_text(bounds, unit)}: \"{bounds.get('quote')}\")"
+            # The quote is the tariff's own wording: it stays as published inside the French.
+            limits = _bounds_text(bounds, unit)
+            return _EnFr(f"{what} is outside the class eligibility ({limits}: \"{bounds.get('quote')}\")",
+                         f"{what_fr} est hors de l'admissibilité de la catégorie ({french_of(limits)} : "
+                         f"« {bounds.get('quote')} »)")
         return None
     if stored_unit is None:
         return None
     if stored_unit != unit:
-        return f"stored eligibility in {record.get('usage_unit')!r} cannot be compared with {label} levels"
+        return _EnFr(f"stored eligibility in {record.get('usage_unit')!r} cannot be compared with {label} levels",
+                     f"l'admissibilité enregistrée en {record.get('usage_unit')!r} ne peut pas être comparée aux "
+                     f"niveaux en {label}")
     annual = float(quantity) * 12
+    annual_fr = fr.number(annual, ",.0f")
     if annual in (lo, hi):
-        return (f"annual volume {annual:,.0f} {label} is on a stored class bound, and no reviewed usage_bounds entry "
-                "says whether the bound is included")
+        return _EnFr(f"annual volume {annual:,.0f} {label} is on a stored class bound, and no reviewed usage_bounds "
+                     "entry says whether the bound is included",
+                     f"le volume annuel de {annual_fr} {label} se trouve sur une borne enregistrée de la catégorie, et "
+                     "aucune entrée révisée usage_bounds n'indique si la borne est incluse")
     if (lo is not None and annual < lo) or (hi is not None and annual > hi):
-        return f"annual volume {annual:,.0f} {label} is outside the stored eligibility ({lo}-{hi} {record.get('usage_unit')})"
+        return _EnFr(f"annual volume {annual:,.0f} {label} is outside the stored eligibility ({lo}-{hi} "
+                     f"{record.get('usage_unit')})",
+                     f"le volume annuel de {annual_fr} {label} est hors de l'admissibilité enregistrée ({lo}-{hi} "
+                     f"{record.get('usage_unit')})")
     return None
 
 
@@ -3632,8 +4377,9 @@ def build_models(rates: Union[list[dict], dict], crosswalk: dict, usage_levels: 
                 document = json.loads(path.read_text(encoding="utf-8"))
             except (OSError, ValueError) as exc:
                 logger.warning("Alberta benchmark history unavailable: %s", exc)
-                benchmarks[province] = {"document": None, "problem":
-                                       f"Alberta market history file is missing or unreadable ({type(exc).__name__})."}
+                benchmarks[province] = {"document": None, "problem": _EnFr(
+                    f"Alberta market history file is missing or unreadable ({type(exc).__name__}).",
+                    f"le fichier d'historique du marché de l'Alberta est absent ou illisible ({type(exc).__name__}).")}
             else:
                 benchmarks[province] = _market_context(document)
     models = [_build_model(key, groups[key], crosswalk=crosswalk, usage_levels=usage_levels, taxes=taxes,

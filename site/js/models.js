@@ -617,13 +617,16 @@
     }
 
     function labelParts(model) {
-        const value = dataText(model, "label");
         // A French page without the pipeline's French label names the options from the model key instead.
-        const label = value.source ? "" : value.text;
+        if (dataText(model, "label").source) return {};
+        const label = String((lang === "fr" ? model.label_fr : model.label) || "");
         const first = label.indexOf(" - ");
         const last = label.lastIndexOf(" - ");
         if (first < 0 || last <= first) return {};
-        return { segment: label.slice(first + 3, last), structure: label.slice(last + 3) };
+        // Each part is a pipeline text of its own: it gets the French spacing (and, in the test-only pseudo language, its
+        // own markers) once split, so a part never loses them.
+        const part = text => (lang === "fr" ? dataText({ text, text_fr: text }, "text").text : text);
+        return { segment: part(label.slice(first + 3, last)), structure: part(label.slice(last + 3)) };
     }
 
     function optionLabel(field, value, model) {

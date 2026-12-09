@@ -128,6 +128,7 @@
       "note": "Sites using 250,000 kWh a year or more are not eligible for the Rate of Last Resort; their energy follows the Alberta pool price, which has no stored value: the 50-499 kW and 500-4,999 kW models estimate it from the general load shape of the simulated Calgary buildings and the observed AESO pool price history (method 7S-2); it is pending otherwise."
     },
     "method_note": "Alberta service areas: each wires utility is paired with the Rate of Last Resort provider for its area (ENMAX Power + ENMAX Energy Corporation in Calgary; ATCO Electric + Direct Energy Regulated Services; EPCOR Distribution + EPCOR Energy Alberta in the EPCOR Distribution area; FortisAlberta + EPCOR Energy Alberta in the FortisAlberta area); each service area counts once and every component keeps its own source and dates. The cities of Lethbridge and Red Deer publish both their distribution tariff and their area's Rate of Last Resort, and the City of Medicine Hat's bundled rate covers its delivery charges and its own default energy price, so each city is one service area. Rate of Last Resort energy (price fixed to December 31, 2026) applies only below 250,000 kWh a year; at larger levels the wires charges are used alone and energy follows the Alberta pool price (estimated in the 50-499 kW and 500-4,999 kW models from simulated load shapes, method 7S-2; pending otherwise). Direct Energy Regulated Services' daily administration charge is not included (its current value is published without an effective date). EPCOR Distribution's 2026 rates are interim (medium confidence).",
+    "method_note_fr": "Zones de service de l'Alberta : chaque société de réseau est jumelée au fournisseur du tarif de dernier recours de sa zone (ENMAX Power + ENMAX Energy Corporation à Calgary; ATCO Electric + Direct Energy Regulated Services; EPCOR Distribution + EPCOR Energy Alberta dans la zone d'EPCOR Distribution; FortisAlberta + EPCOR Energy Alberta dans la zone de FortisAlberta); chaque zone de service compte une seule fois, et chaque composante conserve sa propre source et ses propres dates. Les villes de Lethbridge et de Red Deer publient à la fois leur tarif de distribution et le tarif de dernier recours de leur zone, et le tarif groupé de la Ville de Medicine Hat couvre ses frais de livraison et son propre prix de l'énergie par défaut; chaque ville est donc une zone de service. L'énergie au tarif de dernier recours (prix fixé jusqu'au 31 décembre 2026) ne s'applique qu'en deçà de 250 000 kWh par année; aux niveaux supérieurs, seuls les frais de réseau sont utilisés, et l'énergie suit le prix du pool de l'Alberta (estimé dans les modèles de 50 à 499 kW et de 500 à 4 999 kW à partir de profils de charge simulés, méthode 7S-2; en attente autrement). Les frais d'administration quotidiens de Direct Energy Regulated Services ne sont pas inclus (leur valeur actuelle est publiée sans date d'entrée en vigueur). Les tarifs 2026 d'EPCOR Distribution sont provisoires (confiance moyenne).",
     "units": [
       {"id": "ab-enmax", "label": "ENMAX Power + ENMAX Energy Corporation", "area": "ENMAX Power service area (Calgary)",
        "wires": "ENMAX Power", "retail": "ENMAX Energy Corporation",
@@ -143,7 +144,7 @@
        "classes": [
          {"wires_code": "D11", "retail_code": "RoLR-Res"},
          {"wires_code": "D21", "retail_code": "RoLR-SB"},
-         {"wires_code": "D31", "retail_code": null, "retail_missing": "no Rate of Last Resort pairing is configured for D31 (its bands start at 500 kW)"}
+         {"wires_code": "D31", "retail_code": null, "retail_missing": "no Rate of Last Resort pairing is configured for D31 (its bands start at 500 kW)", "retail_missing_fr": "aucun jumelage au tarif de dernier recours n'est configuré pour D31 (ses tranches commencent à 500 kW)"}
        ]},
       {"id": "ab-epcor", "label": "EPCOR Distribution + EPCOR Energy Alberta", "area": "EPCOR Distribution service area (Edmonton)",
        "wires": "EPCOR Distribution", "retail": "EPCOR Energy Alberta",
@@ -151,7 +152,7 @@
          {"wires_code": "DAS-R", "retail_code": "RoLR-Res-EDTI"},
          {"wires_code": "DAS-SC", "retail_code": "RoLR-SB-EDTI"},
          {"wires_code": "DAS-MC", "retail_code": "RoLR-SB-EDTI"},
-         {"wires_code": "DAS-TOU", "retail_code": null, "retail_missing": "no Rate of Last Resort pairing is configured for DAS-TOU (150 kVA and over)"}
+         {"wires_code": "DAS-TOU", "retail_code": null, "retail_missing": "no Rate of Last Resort pairing is configured for DAS-TOU (150 kVA and over)", "retail_missing_fr": "aucun jumelage au tarif de dernier recours n'est configuré pour DAS-TOU (150 kVA et plus)"}
        ]},
       {"id": "ab-fortis", "label": "FortisAlberta + EPCOR Energy Alberta", "area": "FortisAlberta service area",
        "wires": "FortisAlberta", "retail": "EPCOR Energy Alberta",
@@ -159,7 +160,7 @@
          {"wires_code": "11", "retail_code": "RoLR-Res-FAI"},
          {"wires_code": "41", "retail_code": "RoLR-SB-FAI"},
          {"wires_code": "61", "retail_code": "RoLR-SB-FAI"},
-         {"wires_code": "63", "retail_code": null, "retail_missing": "no Rate of Last Resort pairing is configured for Rate 63 (over 2,000 kW)"}
+         {"wires_code": "63", "retail_code": null, "retail_missing": "no Rate of Last Resort pairing is configured for Rate 63 (over 2,000 kW)", "retail_missing_fr": "aucun jumelage au tarif de dernier recours n'est configuré pour le tarif 63 (plus de 2 000 kW)"}
        ]},
       {"id": "ab-lethbridge", "label": "City of Lethbridge Electric Utility", "area": "City of Lethbridge",
        "wires": "City of Lethbridge Electric Utility", "retail": "City of Lethbridge Electric Utility",
@@ -183,7 +184,9 @@
     {"id": "nl-residential-newfoundland-power", "province": "NL", "fuel": "electricity", "sector": "residential",
      "utilities": ["Newfoundland Power"],
      "reason": "The Newfoundland and Labrador residential model needs Newfoundland Power; without it the model would show NL Hydro's Labrador zone alone, which is not representative.",
+     "reason_fr": "Le modèle résidentiel de Terre-Neuve-et-Labrador a besoin de Newfoundland Power; sans lui, le modèle présenterait seulement la zone du Labrador de NL Hydro, qui n'est pas représentative.",
      "decided": "user 2026-10-16",
+     "decided_fr": "utilisateur, 16 octobre 2026",
      "note": "Engine: at a usage level where a listed utility is not computable, the level is withheld (not computable, reason listed) instead of showing the other utilities alone. Since 2026-10-30 (user decision) its amperage variants are priced for the reference customer (single-phase 200 A, usage_levels.json fixed_charge_variants); the level is withheld only if Newfoundland Power becomes not computable again."}
   ],
   "usage_bounds": [
@@ -254,6 +257,7 @@
     {"id": "mb-centra-sgs-lgs", "utility": "Centra Gas Manitoba", "tariff_codes": ["COM-SGS", "COM-LGS"], "rule": "the cheaper at each level (cost before tax)",
      "quote": "Small general service - Less than 680,000 m3 of natural gas used annually ... you can switch between this class and the large general service class. Large general service - Less than 680,000 m3",
      "source": "https://www.hydro.mb.ca/account/rates/commercial/", "decided": "owner 2026-11-20 (decision 19)",
+     "decided_fr": "responsable du projet, 20 novembre 2026 (décision 19)",
      "note": "Both classes serve the same customers, who elect one; the model prices the cheaper at each level and names it (with November 2026 prices, Small General Service up to about 1,346 m³ a month)."}
   ],
   "demand_bounds": [
@@ -271,18 +275,22 @@
      "quote": "Joint YEC/ATCO Electric Yukon schedule; the serving utility depends on location.",
      "source": "https://www.atcoelectricyukon.com/content/dam/aey-website/en-ca/assets/services-rates/yecl-yec-rate-schedules-10-2026.pdf",
      "decided": "owner 2026-11-24 (decision 66)",
-     "note": "Yukon Energy and Yukon Electrical Company (ATCO Electric Yukon) store the same Yukon Utilities Board schedules (every component and source identical, checked 2026-11-24). The joint rate book counts once, through Yukon Energy's records; Yukon Electrical Company's records are duplicate_variant and the two utilities count as one in the coverage."}
+     "decided_fr": "responsable du projet, 24 novembre 2026 (décision 66)",
+     "note": "Yukon Energy and Yukon Electrical Company (ATCO Electric Yukon) store the same Yukon Utilities Board schedules (every component and source identical, checked 2026-11-24). The joint rate book counts once, through Yukon Energy's records; Yukon Electrical Company's records are duplicate_variant and the two utilities count as one in the coverage.",
+     "note_fr": "Yukon Energy et Yukon Electrical Company (ATCO Electric Yukon) enregistrent les mêmes barèmes de la Yukon Utilities Board (chaque composante et chaque source sont identiques, vérification du 2026-11-24). Le recueil de tarifs commun compte une seule fois, au moyen des enregistrements de Yukon Energy; les enregistrements de Yukon Electrical Company sont des duplicate_variant, et les deux distributeurs comptent pour un seul dans la couverture."}
   ],
   "interim_rates": [
     {"id": "nu-qulliq-interim-2025", "utility": "Qulliq Energy Corporation", "notes_search": "\\binterim rates\\b",
      "quote": "The Utility Rates Review Council (URRC) has authorized Qulliq Energy Corporation (QEC) to implement interim electricity rates, effective April 1, 2025. ... The interim rates will remain in place until final rates are approved.",
      "source": "https://www.qec.nu.ca/interim-electricity-rates-effective-april-1-2025-general-rate-application",
      "decided": "owner 2026-11-24 (decision 72)",
+     "decided_fr": "responsable du projet, 24 novembre 2026 (décision 72)",
      "note": "Included in the medians and labelled interim. The label applies only while the record's own notes still say the rates are interim (notes_search, case-insensitive), so final rates drop it without a config edit."},
     {"id": "nt-naka-interim-2026-07", "utility": "Naka Power Utilities (NWT)", "notes_search": "\\binterim refundable rates\\b",
      "quote": "These changes are interim refundable rates and will be reviewed again before final rates are set.",
      "source": "https://www.nakapower.com/en-ca/customer-billing-rates/rates-regulations/rate-updates-july-2026.html",
      "decided": "owner 2026-11-24 (decision 72)",
+     "decided_fr": "responsable du projet, 24 novembre 2026 (décision 72)",
      "note": "The July 1, 2026 rider changes (Riders A, F and R; E and H from Decision 15-2025) are interim. Included in the medians and labelled interim while the record's notes say so."}
   ],
   "rules": [

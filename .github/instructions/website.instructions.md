@@ -281,6 +281,9 @@ Owner decisions 44-57 (2026-11-23) and 80-84 (2026-11-24).
   against frozen live records, and model monitoring's `rate_history_series` check reports any series
   line that no tariff's newest live version carries after a data run. Where the records carrying a
   series line disagree, each value is drawn with its tariff count; none is picked.
+- Both reviewed lists carry hand-written French beside their display texts (`group_fr`, `label_fr`, `note_fr`,
+  `lines[].label_fr`; events `label_fr`, `detail_fr`, `sources[].label_fr`); a new entry needs them too (their tests
+  check completeness). Quoted official text (an event's checked quote) is never translated.
 - Every chart has a data table (it scrolls sideways on phones) and a CSV download (cells that could
   start a spreadsheet formula are escaped). The address (`#rate-history/...`) remembers the chart.
   Build with `createElement`/`createElementNS` and `textContent` only, and link only http(s) URLs.
@@ -292,8 +295,9 @@ Owner decisions 44-57 (2026-11-23) and 80-84 (2026-11-24).
   `site/js/i18n-apply.js` (translates the static page), then the view scripts. Identifiers, hash routes
   (`#rate-history/...`), data files, download columns and file names are the same in both languages.
 - **Language link:** `#lang-toggle` names the other language in that language (GCWeb pattern) and keeps the view and
-  chart. It stays `hidden` until every view is translated and the owner confirms its placement (navigation changes
-  need owner approval).
+  chart. It stays `hidden` until the owner confirms its placement (navigation changes need owner approval; decision
+  10 of the coverage matrix); `test_language_link_is_ready_to_show_at_the_top_right` keeps it ready to show (above
+  the title, at least 24 px, the first stop after the skip link).
 - **Interface text:** the English text is its own key. Scripts call `t("Text with {name}", { name })` and
   `tp("{n} month", "{n} months", count)` with double-quoted literal keys only (literals joined with `+` are fine), so
   the tests can find every key; a label table wraps its values with `t()` where it is defined (the language is fixed

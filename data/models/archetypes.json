@@ -4,7 +4,9 @@
  "label": "SIMULATED",
  "decided": "Owner decisions 86-114 (2026-11-24) and 166-167 (2026-11-26).",
  "basis": "Archetype costs (owner decisions 86-114): each simulated BTAP building is priced month by month over its simulated year with the utility tariffs stored today for the city named in its weather file, in the rate class its own simulated load qualifies for under each utility's published limits. Per-day and per-30-day charges use each month's actual days, blocks apply per month, demand charges use the month's highest 15-minute demand (kVA = kW / the usage levels' power factor) with each tariff's ratchet over a repeating simulated year, time-of-use and on-peak energy is split by the simulated hours in clock time, and taxes and rebates follow data/models/taxes.json. Market energy (Ontario market price plus Class B Global Adjustment, Alberta pool energy) is estimated from the building's own load shape and the observed market history, as in owner decision 12. A comparison at today's prices, not a forecast or a bill (decision 114).",
+ "basis_fr": "Coûts des archétypes (décisions 86 à 114 du responsable du projet) : chaque bâtiment simulé avec le BTAP est évalué mois par mois sur son année simulée avec les tarifs des distributeurs enregistrés aujourd'hui pour la ville nommée dans son fichier météorologique, dans la catégorie tarifaire à laquelle sa propre charge simulée donne droit selon les limites publiées de chaque distributeur. Les frais par jour et par 30 jours tiennent compte du nombre réel de jours de chaque mois, les paliers s'appliquent par mois, les frais de puissance utilisent la puissance maximale sur 15 minutes du mois (kVA = kW / le facteur de puissance des niveaux de consommation) avec le cliquet de puissance de chaque tarif sur une année simulée qui se répète, l'énergie selon l'heure de consommation et en période de pointe est répartie selon les heures simulées, à l'heure de l'horloge, et les taxes et remises suivent data/models/taxes.json. L'énergie du marché (prix du marché de l'Ontario plus ajustement global de catégorie B, énergie du pool de l'Alberta) est estimée à partir du profil de charge propre au bâtiment et de l'historique du marché observé, comme le prévoit la décision 12 du responsable du projet. Il s'agit d'une comparaison aux prix d'aujourd'hui, et non d'une prévision ni d'une facture (décision 114).",
  "caveat": "Simulated NECB 2020 archetype buildings (NRCan BTAP, CWEC 2020 typical weather), not real buildings or bills: costs at today's stored tariffs for comparison only.",
+ "caveat_fr": "Bâtiments archétypes simulés conformes au CNÉB 2020 (BTAP de RNCan, année météorologique type CWEC 2020), et non des bâtiments ou des factures réels : coûts aux tarifs enregistrés aujourd'hui, à titre de comparaison seulement.",
  "reviews_max_age_days": 365,
  "simulations": {
   "profile_reference": "usage_levels.market_energy_shapes.BTAP_NECB2020_BAND_GENERAL_SHAPE",
@@ -43,6 +45,7 @@
   "decided": "owner decisions 92, 103, 111 and 167",
   "rule": "Each apartment run is one bulk-metered whole-building account (the building's own electricity and gas meters), priced on the class the utility's published wording gives such buildings.",
   "note": "Priced as one bulk-metered building account; tenants with their own meters (individually metered or sub-metered suites) would be priced on residential rates instead.",
+  "note_fr": "Évalué comme un seul compte d'immeuble à compteur collectif; des locataires ayant leur propre compteur (logements à compteur individuel ou à sous-compteur) seraient plutôt évalués aux tarifs résidentiels.",
   "building_types": {
    "LowriseApartment": {
     "dwelling_units": 17,
@@ -267,5 +270,13 @@
   "Contract, interruptible and seasonal gas services (decision 4); Enbridge's Rider I expansion surcharges (conditional).",
   "Primary-voltage service, customer-owned transformers and contract demand (decision 113).",
   "Daylight saving in the simulated schedules: the buildings run an hour later on the clock in summer (decision 112)."
+ ],
+ "not_applied_fr": [
+  "Les contrats avec des détaillants, les agents de commercialisation d'énergie et l'ajustement global de catégorie A (décision 98).",
+  "Les frais et les marges des détaillants de l'Alberta au-delà du prix du pool pour les sites qui consomment 250 000 kWh ou plus par année.",
+  "Les frais d'accès local (Local Access Fee) de la Ville de Calgary (aucun taux dans le barème d'ENMAX Power), comme dans les modèles représentatifs.",
+  "Les services de gaz sous contrat, interruptibles et saisonniers (décision 4); les suppléments d'expansion du Rider I d'Enbridge (conditionnels).",
+  "Le service à la tension primaire, les transformateurs appartenant au client et la puissance souscrite (décision 113).",
+  "L'heure avancée dans les horaires simulés : les bâtiments fonctionnent une heure plus tard à l'horloge en été (décision 112)."
  ]
 }

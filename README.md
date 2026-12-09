@@ -147,8 +147,11 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
 - **French:** adding `?lang=fr` to the address shows every view in French (1,067 interface texts,
   agent-drafted and checked by tests: none missing, and none left in English). Tariff and charge
   names, prices as published and other official wording stay as published, marked as English for
-  screen readers. Still in English: the texts the pipeline writes (model methods, exclusion and class
-  reasons, notes); the language link at the top of the page stays hidden until they are translated.
+  screen readers. The texts the pipeline writes (model methods, exclusion and class reasons, notes,
+  the market and Rate History explanations) have French versions from December 9; each published file
+  gains them at its next refresh (the models, spark gap, archetypes and market histories are rebuilt
+  by the workflows the December 9 push starts). The "Français" link at the top of the page is ready but
+  stays hidden until the owner confirms its placement.
 - **Branding and contact:** places for an organization's name, logo and contact link are ready and
   stay empty until approved assets are set as repository variables (see AGENTS.md, Deploy Site).
 - **Accessibility:** every view passes automated WCAG 2.2 level AA checks, in English and in French,
@@ -198,12 +201,13 @@ matrix):
 - The Canmet handover: destination, migration procedure, branding and cutover date.
 - A proposed monitoring warning for a tariff its scraper stopped refreshing (the Hydro-Québec and
   Eastward problems above went unreported because each utility still had other live records).
+- Showing the "Français" link at the top right of the page (ready and tested; until then the French
+  version is reached by adding `?lang=fr` to the address).
 
-**Next approved work:** French for the texts the pipeline writes, then the visible language link and
-French handover notes; a manual accessibility review (screen reader, zoom and text spacing); and the
-2027 Ontario tariffs as they are issued.
+**Next approved work:** a manual accessibility review (screen reader, zoom and text spacing), French
+handover documentation once the handover is approved, and the 2027 Ontario tariffs as they are issued.
 
-**Validation:** all 2,869 tests passed on Python 3.11 using `pytest tests`.
+**Validation:** all 2,909 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the
 [parser gap report](docs/live_parser_gap_report.md) lists class-level gaps and exclusions.

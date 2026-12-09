@@ -19,6 +19,11 @@ them: [website.instructions.md](website.instructions.md).
 - Never fill gaps: a blank LFDA is never zero, a missing hourly total stays blank, monthly references
   never fill hourly gaps and unrecoverable hours are disclosed, never invented. Zero and negative
   prices are valid.
+- French texts (bilingual interface, brief section 11, 2026-12-09): each explanatory text a builder writes for the
+  website has a French sibling `<key>_fr` (a list item for item; `source_codes_fr` with the same keys), built with
+  `pipeline/french.py`; `market_quarterly.build_document` requires `weighting_fr`. Official wording stays English
+  without a `_fr`: the IESO's HOEP retirement statement, document and report titles (`sources[].name`), IESO/AESO
+  report and field names inside French sentences, cross-check identifiers and the derivation method.
 
 ## Ontario definitions and defaults
 
