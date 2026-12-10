@@ -137,6 +137,10 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
     December 8; the next Monthly Scrape stores them.
   - Maritime Electric's website blocks GitHub, so it is updated by hand (yearly review by
     September 1, 2027).
+  - The Utilities Consumer Advocate's website (ucahelps.alberta.ca), whose table the Alberta default
+    electricity prices and ATCO Gas's default gas rate must match, reset every connection on
+    December 10 (the rest of alberta.ca answered). Nothing stored has changed; if it is still down at
+    the January runs, those prices stay estimates until it returns.
 
 **Website** (seven views, described in [What This Project Does](#what-this-project-does))
 
@@ -176,8 +180,9 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
 live tariffs, same-date corrections and a separate, labelled model package) as `data-exports-...`
 releases after each data run that changes them. The first,
 [data-exports-2026-12-09-05a6fb2bf04d](https://github.com/MaxPr1me/canada-utility-rates/releases/tag/data-exports-2026-12-09-05a6fb2bf04d),
-was published on December 9. The website does not link to the packages yet: that placement awaits the
-owner's navigation decision.
+was published on December 9, and a second followed the December 10 model refresh; both were checked from their
+published files (digests, record counts, a byte-for-byte rebuild, live records only). The website does not link to
+the packages yet: that placement awaits the owner's navigation decision.
 
 **Coming up**
 
