@@ -1,6 +1,6 @@
 # ATCOGasScraper
 
-> 52 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -21,6 +21,7 @@
 - **_flat()** (6 connections) — `scrapers/utilities/atco_gas.py`
 - **._rider_e()** (5 connections) — `scrapers/utilities/atco_gas.py`
 - **_amount()** (5 connections) — `scrapers/utilities/atco_gas.py`
+- **._pdf_pages()** (5 connections) — `scrapers/utilities/atco_gas.py`
 - **.scrape()** (5 connections) — `scrapers/utilities/atco_gas.py`
 - **_Page** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **RiderTable** (4 connections) — `scrapers/utilities/atco_gas.py`
@@ -28,18 +29,17 @@
 - **._today()** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **_soup_text()** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **ClassSpec** (3 connections) — `scrapers/utilities/atco_gas.py`
-- **Commodity** (3 connections) — `scrapers/utilities/atco_gas.py`
-- *... and 27 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (13 shared connections)
+- [re](re.md) (21 shared connections)
 - [TariffRecord](TariffRecord.md) (7 shared connections)
-- [RateComponent](RateComponent.md) (6 shared connections)
-- [DocumentPage](DocumentPage.md) (4 shared connections)
-- [.fetch_page](fetch_page.md) (3 shared connections)
-- [enmax_power.py](enmax_power.py.md) (2 shared connections)
+- [DocumentPage](DocumentPage.md) (5 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [.fetch_bytes](fetch_bytes.md) (1 shared connections)
+- [RateComponent](RateComponent.md) (1 shared connections)
+- [.fetch_page](fetch_page.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 - [json](json.md) (1 shared connections)
 
@@ -49,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 152 (98%)
+- EXTRACTED: 155 (98%)
 - INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 

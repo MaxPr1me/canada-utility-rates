@@ -2,7 +2,7 @@
 
 > God node · 288 connections · `scrapers/base.py`
 
-**Community:** [RateComponent](RateComponent.md)
+**Community:** [re](re.md)
 
 ## Connections by Relation
 
@@ -88,7 +88,7 @@
 - BCHydroScraper `INFERRED`
 - [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) `INFERRED`
 - [NBPowerScraper](NBPowerScraper.md) `INFERRED`
-- NewfoundlandPowerScraper `INFERRED`
+- [NewfoundlandPowerScraper](NewfoundlandPowerScraper.md) `INFERRED`
 - [ATCOGasScraper](ATCOGasScraper.md) `INFERRED`
 - HydroQuebecScraper `INFERRED`
 - NLHydroScraper `INFERRED`
@@ -96,7 +96,7 @@
 - _build_record() `INFERRED`
 - [SaskEnergyScraper](SaskEnergyScraper.md) `INFERRED`
 - YukonEnergyScraper `INFERRED`
-- HeritageGasScraper `INFERRED`
+- [HeritageGasScraper](HeritageGasScraper.md) `INFERRED`
 - LibertyGasNBScraper `INFERRED`
 - _tariff() `INFERRED`
 - *…and 28 more `uses` connection(s) not listed (lowest-degree first to go)*

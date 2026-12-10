@@ -26,7 +26,7 @@
 
 - [generate_market_pricing.py](generate_market_pricing.py.md) (17 shared connections)
 - [MarketDataError](MarketDataError.md) (8 shared connections)
-- [enmax_power.py](enmax_power.py.md) (2 shared connections)
+- [re](re.md) (2 shared connections)
 
 ## Source Files
 

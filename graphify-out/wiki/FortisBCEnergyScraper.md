@@ -33,11 +33,13 @@
 
 ## Relationships
 
-- [RateComponent](RateComponent.md) (14 shared connections)
+- [re](re.md) (19 shared connections)
 - [TariffRecord](TariffRecord.md) (11 shared connections)
-- [re](re.md) (6 shared connections)
-- [.fetch_page](fetch_page.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [RateComponent](RateComponent.md) (1 shared connections)
+- [.fetch_page](fetch_page.md) (1 shared connections)
+- [FortisAlbertaScraper](FortisAlbertaScraper.md) (1 shared connections)
+- [.fetch_bytes](fetch_bytes.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files

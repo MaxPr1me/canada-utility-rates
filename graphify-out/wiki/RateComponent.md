@@ -1,65 +1,60 @@
 # RateComponent
 
-> 87 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **RateComponent** (288 connections) — `scrapers/base.py`
 - **.mark_fallback()** (44 connections) — `scrapers/base.py`
-- **extract_effective_date()** (26 connections) — `scrapers/utils/parsing.py`
 - **._try_live_scrape()** (25 connections) — `scrapers/utilities/hydro_quebec.py`
 - **HydroQuebecScraper** (22 connections) — `scrapers/utilities/hydro_quebec.py`
-- **.now_iso()** (19 connections) — `scrapers/base.py`
 - **._parse_building_extras()** (19 connections) — `scrapers/utilities/hydro_quebec.py`
-- **._try_live_scrape()** (17 connections) — `scrapers/utilities/saskpower.py`
-- **SaskPowerScraper** (16 connections) — `scrapers/utilities/saskpower.py`
 - **._parse_optional_domestic_rates()** (12 connections) — `scrapers/utilities/hydro_quebec.py`
 - **._parse_large_power_rates()** (11 connections) — `scrapers/utilities/hydro_quebec.py`
-- **._order_context()** (11 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_residential_tariffs()** (11 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_business_tariff()** (10 connections) — `scrapers/utilities/bc_hydro.py`
-- **._parse_residential_schedules()** (9 connections) — `scrapers/utilities/saskpower.py`
-- **._parse_transformation()** (9 connections) — `scrapers/utilities/saskpower.py`
-- **._parse_residential_pdf()** (8 connections) — `scrapers/utilities/saskpower.py`
-- **._parse_farm_rates()** (8 connections) — `scrapers/utilities/saskpower.py`
-- **._parse_supplied_services()** (8 connections) — `scrapers/utilities/saskpower.py`
-- **._parse_net_metering_tariff()** (7 connections) — `scrapers/utilities/bc_hydro.py`
 - **._parse_dr_commitment()** (7 connections) — `scrapers/utilities/hydro_quebec.py`
 - **._run_section()** (7 connections) — `scrapers/utilities/hydro_quebec.py`
-- **._parse_standard_charges()** (6 connections) — `scrapers/utilities/bc_hydro.py`
 - **._parse_domestic_rates()** (6 connections) — `scrapers/utilities/hydro_quebec.py`
 - **._parse_dr_leeway()** (6 connections) — `scrapers/utilities/hydro_quebec.py`
-- *... and 62 more nodes in this community*
+- **._parse_rate_d()** (5 connections) — `scrapers/utilities/hydro_quebec.py`
+- **._parse_rate_g()** (5 connections) — `scrapers/utilities/hydro_quebec.py`
+- **._parse_rate_m()** (5 connections) — `scrapers/utilities/hydro_quebec.py`
+- **.scrape()** (5 connections) — `scrapers/utilities/hydro_quebec.py`
+- **._seed_data()** (5 connections) — `scrapers/utilities/hydro_quebec.py`
+- **g9_common()** (4 connections) — `scrapers/utilities/hydro_quebec.py`
+- **._option_section()** (3 connections) — `scrapers/utilities/hydro_quebec.py`
+- **voltage_credits()** (3 connections) — `scrapers/utilities/hydro_quebec.py`
+- **domestic_supply_credit()** (2 connections) — `scrapers/utilities/hydro_quebec.py`
+- **supply_credit()** (2 connections) — `scrapers/utilities/hydro_quebec.py`
+- **finish()** (2 connections) — `scrapers/utilities/hydro_quebec.py`
+- **build()** (2 connections) — `scrapers/utilities/hydro_quebec.py`
+- **finish()** (2 connections) — `scrapers/utilities/hydro_quebec.py`
+- **.__init__()** (2 connections) — `scrapers/utilities/hydro_quebec.py`
+- **flex_components()** (2 connections) — `scrapers/utilities/hydro_quebec.py`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (73 shared connections)
-- [DocumentPage](DocumentPage.md) (59 shared connections)
-- [re](re.md) (54 shared connections)
-- [.fetch_page](fetch_page.md) (25 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (16 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (14 shared connections)
-- [fortisalberta.py](fortisalberta.py.md) (12 shared connections)
-- [NBPowerScraper](NBPowerScraper.md) (11 shared connections)
-- [.__init__](__init__.md) (9 shared connections)
-- [SaskEnergyScraper](SaskEnergyScraper.md) (9 shared connections)
-- [ManitobaHydroScraper](ManitobaHydroScraper.md) (9 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (9 shared connections)
+- [re](re.md) (26 shared connections)
+- [TariffRecord](TariffRecord.md) (25 shared connections)
+- [DocumentPage](DocumentPage.md) (11 shared connections)
+- [extract_effective_date](extract_effective_date.md) (6 shared connections)
+- [.fetch_bytes](fetch_bytes.md) (5 shared connections)
+- [.__init__](__init__.md) (3 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (3 shared connections)
+- [FortisAlbertaScraper](FortisAlbertaScraper.md) (2 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (2 shared connections)
+- [ATCOElectricScraper](ATCOElectricScraper.md) (1 shared connections)
+- [ATCOGasScraper](ATCOGasScraper.md) (1 shared connections)
+- [CentraGasScraper](CentraGasScraper.md) (1 shared connections)
 
 ## Source Files
 
 - `scrapers/base.py`
-- `scrapers/utilities/bc_hydro.py`
 - `scrapers/utilities/hydro_quebec.py`
-- `scrapers/utilities/nova_scotia_power.py`
-- `scrapers/utilities/ontario_ldc.py`
-- `scrapers/utilities/saskpower.py`
-- `scrapers/utils/parsing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 519 (91%)
-- INFERRED: 52 (9%)
+- EXTRACTED: 163 (98%)
+- INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -33,16 +33,15 @@
 
 ## Relationships
 
-- [re](re.md) (12 shared connections)
-- [enmax_power.py](enmax_power.py.md) (9 shared connections)
+- [re](re.md) (26 shared connections)
 - [TariffRecord](TariffRecord.md) (5 shared connections)
-- [RateComponent](RateComponent.md) (5 shared connections)
 - [DocumentPage](DocumentPage.md) (3 shared connections)
-- [.fetch_page](fetch_page.md) (3 shared connections)
+- [.fetch_page](fetch_page.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [.fetch_bytes](fetch_bytes.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 - [io](io.md) (1 shared connections)
-- [ntpc.py](ntpc.py.md) (1 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (1 shared connections)
 
 ## Source Files
 

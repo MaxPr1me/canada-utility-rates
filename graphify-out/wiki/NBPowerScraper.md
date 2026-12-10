@@ -1,6 +1,6 @@
 # NBPowerScraper
 
-> 52 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **._parse_residential()** (7 connections) — `scrapers/utilities/nb_power.py`
 - **_cents_total()** (7 connections) — `scrapers/utilities/nb_power.py`
 - **extract_tables()** (7 connections) — `scrapers/utils/parsing.py`
+- **bs4** (7 connections)
 - **._parse_fast_charging()** (6 connections) — `scrapers/utilities/nb_power.py`
 - **._parse_large_industrial()** (6 connections) — `scrapers/utilities/nb_power.py`
 - **._parse_recreational_lighting()** (6 connections) — `scrapers/utilities/nb_power.py`
@@ -28,19 +29,21 @@
 - **.scrape()** (6 connections) — `scrapers/utilities/nb_power.py`
 - **_table_after()** (6 connections) — `scrapers/utilities/nb_power.py`
 - **._seed_data_gs1()** (5 connections) — `scrapers/utilities/nb_power.py`
-- **._seed_data_residential()** (5 connections) — `scrapers/utilities/nb_power.py`
-- *... and 27 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (20 shared connections)
+- [re](re.md) (38 shared connections)
 - [TariffRecord](TariffRecord.md) (19 shared connections)
-- [RateComponent](RateComponent.md) (11 shared connections)
-- [enmax_power.py](enmax_power.py.md) (8 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (2 shared connections)
+- [RateComponent](RateComponent.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 - [.fetch_page](fetch_page.md) (1 shared connections)
+- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (1 shared connections)
 - [ntpc.py](ntpc.py.md) (1 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (1 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 164 (99%)
+- EXTRACTED: 170 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

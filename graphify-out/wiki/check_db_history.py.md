@@ -33,10 +33,13 @@
 
 ## Relationships
 
-- [json](json.md) (10 shared connections)
-- [os](os.md) (4 shared connections)
+- [json](json.md) (4 shared connections)
+- [hashlib](hashlib.md) (3 shared connections)
+- [run_scrape.py](run_scrape.py.md) (2 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
+- [os](os.md) (2 shared connections)
+- [pathlib](pathlib.md) (2 shared connections)
 - [re](re.md) (1 shared connections)
-- [run_scrape.py](run_scrape.py.md) (1 shared connections)
 
 ## Source Files
 

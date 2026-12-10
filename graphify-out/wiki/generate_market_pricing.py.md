@@ -39,12 +39,12 @@
 - [main](main.md) (5 shared connections)
 - [parse_hoep_averages](parse_hoep_averages.md) (5 shared connections)
 - [market_pricing.py](market_pricing.py.md) (4 shared connections)
-- [io](io.md) (4 shared connections)
-- [json](json.md) (3 shared connections)
+- [io](io.md) (3 shared connections)
 - [os](os.md) (2 shared connections)
-- [enmax_power.py](enmax_power.py.md) (1 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (1 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
+- [re](re.md) (2 shared connections)
+- [pathlib](pathlib.md) (2 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (1 shared connections)
+- [json](json.md) (1 shared connections)
 
 ## Source Files
 

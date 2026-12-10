@@ -28,7 +28,7 @@
 - [main](main.md) (2 shared connections)
 - [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
 - [parse_hoep_averages](parse_hoep_averages.md) (1 shared connections)
-- [enmax_power.py](enmax_power.py.md) (1 shared connections)
+- [re](re.md) (1 shared connections)
 
 ## Source Files
 

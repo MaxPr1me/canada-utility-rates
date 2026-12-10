@@ -28,7 +28,7 @@
 - [market_pricing.py](market_pricing.py.md) (2 shared connections)
 - [io](io.md) (2 shared connections)
 - [main](main.md) (1 shared connections)
-- [enmax_power.py](enmax_power.py.md) (1 shared connections)
+- [re](re.md) (1 shared connections)
 
 ## Source Files
 

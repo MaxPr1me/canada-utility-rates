@@ -1,59 +1,60 @@
 # build_alberta_market.py
 
-> 31 nodes
+> 53 nodes
 
 ## Key Concepts
 
 - **build_alberta_market.py** (46 connections) — `scripts/build_alberta_market.py`
+- **aeso.py** (24 connections) — `scrapers/utilities/aeso.py`
 - **build()** (17 connections) — `scripts/build_alberta_market.py`
 - **MarketDataError** (14 connections) — `scripts/build_alberta_market.py`
+- **._try_live_scrape()** (12 connections) — `scrapers/utilities/aeso.py`
+- **parse_pool_price_csv()** (12 connections) — `scrapers/utilities/aeso.py`
 - **main()** (10 connections) — `scripts/build_alberta_market.py`
 - **load_summary()** (9 connections) — `scripts/build_alberta_market.py`
+- **output_bytes()** (9 connections) — `scripts/build_alberta_market.py`
+- **AESOVerificationError** (8 connections) — `scrapers/utilities/aeso.py`
 - **Source** (7 connections) — `scripts/build_alberta_market.py`
+- **parse_metadata()** (7 connections) — `scrapers/utilities/aeso.py`
+- **report_csv_url()** (7 connections) — `scrapers/utilities/aeso.py`
 - **check_hours()** (7 connections) — `scripts/build_alberta_market.py`
 - **read_archive()** (7 connections) — `scripts/build_alberta_market.py`
+- **metadata_document()** (6 connections) — `scrapers/utilities/aeso.py`
+- **tempfile** (6 connections)
+- **verify_recent_prices()** (5 connections) — `scrapers/utilities/aeso.py`
 - **quarterly_document()** (5 connections) — `scripts/build_alberta_market.py`
 - **.get()** (5 connections) — `scripts/build_alberta_market.py`
 - **write_outputs()** (5 connections) — `scripts/build_alberta_market.py`
 - **SourceMissing** (4 connections) — `scripts/build_alberta_market.py`
+- **get_hours()** (4 connections) — `scripts/build_alberta_market.py`
 - **expected_labels()** (4 connections) — `scripts/build_alberta_market.py`
 - **parse_summary()** (4 connections) — `scripts/build_alberta_market.py`
-- **date** (4 connections)
-- **Path** (4 connections)
-- **month_keys()** (3 connections) — `scripts/build_alberta_market.py`
-- **shift_month()** (3 connections) — `scripts/build_alberta_market.py`
-- **summary_url()** (3 connections) — `scripts/build_alberta_market.py`
-- **get_summary()** (2 connections) — `scripts/build_alberta_market.py`
-- **_load()** (2 connections) — `scripts/build_alberta_market.py`
-- **.__init__()** (2 connections) — `scripts/build_alberta_market.py`
-- **ValueError** (1 connections)
-- **Observed AESO pool history; no tariff values, customer load shapes or Ontario…** (1 connections) — `scripts/build_alberta_market.py`
-- **Missing or inconsistent official evidence; retain the last good outputs.** (1 connections) — `scripts/build_alberta_market.py`
-- *... and 6 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [aeso.py](aeso.py.md) (13 shared connections)
-- [io](io.md) (10 shared connections)
-- [os](os.md) (6 shared connections)
-- [json](json.md) (5 shared connections)
-- [enmax_power.py](enmax_power.py.md) (4 shared connections)
-- [market_pricing.py](market_pricing.py.md) (3 shared connections)
-- [re](re.md) (2 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
-- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (1 shared connections)
-- [run_scrape.py](run_scrape.py.md) (1 shared connections)
-- [ntpc.py](ntpc.py.md) (1 shared connections)
+- [re](re.md) (15 shared connections)
+- [io](io.md) (11 shared connections)
+- [TariffRecord](TariffRecord.md) (6 shared connections)
+- [market_pricing.py](market_pricing.py.md) (5 shared connections)
+- [os](os.md) (5 shared connections)
+- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (4 shared connections)
+- [json](json.md) (3 shared connections)
+- [export_packages.py](export_packages.py.md) (3 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
+- [pathlib](pathlib.md) (2 shared connections)
+- [.fetch_bytes](fetch_bytes.md) (1 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files
 
+- `scrapers/utilities/aeso.py`
 - `scripts/build_alberta_market.py`
 
 ## Audit Trail
 
-- EXTRACTED: 107 (96%)
-- INFERRED: 5 (4%)
+- EXTRACTED: 172 (97%)
+- INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

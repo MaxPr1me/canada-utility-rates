@@ -1,9 +1,10 @@
 # re
 
-> 122 nodes
+> 114 nodes
 
 ## Key Concepts
 
+- **RateComponent** (288 connections) — `scrapers/base.py`
 - **BaseScraper** (107 connections) — `scrapers/base.py`
 - **parse_html()** (100 connections) — `scrapers/utils/parsing.py`
 - **base.py** (74 connections) — `scrapers/base.py`
@@ -15,7 +16,6 @@
 - **ontario_ldc.py** (44 connections) — `scrapers/utilities/ontario_ldc.py`
 - **manitoba_hydro.py** (30 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **dataclasses** (29 connections)
-- **maritime_electric.py** (25 connections) — `scrapers/utilities/maritime_electric.py`
 - **yukon_energy.py** (25 connections) — `scrapers/utilities/yukon_energy.py`
 - **hydro_quebec.py** (23 connections) — `scrapers/utilities/hydro_quebec.py`
 - **find_pdf_links()** (20 connections) — `scrapers/utils/parsing.py`
@@ -29,29 +29,28 @@
 - **change_detection.py** (18 connections) — `scrapers/utils/change_detection.py`
 - **centra_gas.py** (17 connections) — `scrapers/utilities/centra_gas.py`
 - **newfoundland_power.py** (17 connections) — `scrapers/utilities/newfoundland_power.py`
-- *... and 97 more nodes in this community*
+- *... and 89 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (55 shared connections)
-- [RateComponent](RateComponent.md) (48 shared connections)
-- [enmax_power.py](enmax_power.py.md) (43 shared connections)
-- [DocumentPage](DocumentPage.md) (34 shared connections)
-- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (32 shared connections)
-- [.fetch_page](fetch_page.md) (30 shared connections)
-- [NBPowerScraper](NBPowerScraper.md) (20 shared connections)
-- [ManitobaHydroScraper](ManitobaHydroScraper.md) (19 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (15 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (14 shared connections)
-- [re](re.md) (13 shared connections)
-- [ATCOGasScraper](ATCOGasScraper.md) (13 shared connections)
+- [re](re.md) (90 shared connections)
+- [TariffRecord](TariffRecord.md) (66 shared connections)
+- [DocumentPage](DocumentPage.md) (43 shared connections)
+- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (40 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (30 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (30 shared connections)
+- [RateComponent](RateComponent.md) (26 shared connections)
+- [ManitobaHydroScraper](ManitobaHydroScraper.md) (25 shared connections)
+- [extract_effective_date](extract_effective_date.md) (22 shared connections)
+- [fortisalberta.py](fortisalberta.py.md) (20 shared connections)
+- [.fetch_bytes](fetch_bytes.md) (20 shared connections)
+- [ATCOGasScraper](ATCOGasScraper.md) (19 shared connections)
 
 ## Source Files
 
 - `scrapers/base.py`
 - `scrapers/utilities/bc_hydro.py`
 - `scrapers/utilities/centra_gas.py`
-- `scrapers/utilities/enbridge_gas.py`
 - `scrapers/utilities/energir.py`
 - `scrapers/utilities/epcor_gas.py`
 - `scrapers/utilities/fortisbc_energy.py`
@@ -59,7 +58,6 @@
 - `scrapers/utilities/hydro_quebec.py`
 - `scrapers/utilities/liberty_gas_nb.py`
 - `scrapers/utilities/manitoba_hydro.py`
-- `scrapers/utilities/maritime_electric.py`
 - `scrapers/utilities/nelson_hydro.py`
 - `scrapers/utilities/newfoundland_power.py`
 - `scrapers/utilities/nova_scotia_power.py`
@@ -68,11 +66,13 @@
 - `scrapers/utilities/qulliq.py`
 - `scrapers/utilities/saskenergy.py`
 - `scrapers/utilities/saskpower.py`
+- `scrapers/utilities/summerland.py`
+- `scrapers/utilities/summerside_electric.py`
 
 ## Audit Trail
 
-- EXTRACTED: 1008 (99%)
-- INFERRED: 6 (1%)
+- EXTRACTED: 1186 (96%)
+- INFERRED: 55 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

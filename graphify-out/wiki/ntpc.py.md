@@ -1,11 +1,12 @@
 # ntpc.py
 
-> 52 nodes
+> 55 nodes
 
 ## Key Concepts
 
 - **ntpc.py** (48 connections) — `scrapers/utilities/ntpc.py`
 - **._try_live_scrape()** (16 connections) — `scrapers/utilities/ntpc.py`
+- **NTPCScraper** (12 connections) — `scrapers/utilities/ntpc.py`
 - **_Reject** (12 connections) — `scrapers/utilities/ntpc.py`
 - **._interruptible()** (11 connections) — `scrapers/utilities/ntpc.py`
 - **_page_subsidies()** (10 connections) — `scrapers/utilities/ntpc.py`
@@ -21,7 +22,6 @@
 - **build_records()** (7 connections) — `scrapers/utilities/ntpc.py`
 - **_iso()** (7 connections) — `scrapers/utilities/ntpc.py`
 - **parse_schedule_index()** (7 connections) — `scrapers/utilities/ntpc.py`
-- **bs4** (7 connections)
 - **_Block** (6 connections) — `scrapers/utilities/ntpc.py`
 - **_content()** (6 connections) — `scrapers/utilities/ntpc.py`
 - **_parse_block()** (6 connections) — `scrapers/utilities/ntpc.py`
@@ -29,22 +29,20 @@
 - **_ResidentialPage** (5 connections) — `scrapers/utilities/ntpc.py`
 - **_schedule_component()** (5 connections) — `scrapers/utilities/ntpc.py`
 - **_norm()** (5 connections) — `scrapers/utilities/ntpc.py`
-- *... and 27 more nodes in this community*
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (12 shared connections)
-- [enmax_power.py](enmax_power.py.md) (12 shared connections)
-- [RateComponent](RateComponent.md) (6 shared connections)
-- [TariffRecord](TariffRecord.md) (6 shared connections)
-- [DocumentPage](DocumentPage.md) (5 shared connections)
-- [.__init__](__init__.md) (5 shared connections)
-- [.fetch_page](fetch_page.md) (3 shared connections)
+- [re](re.md) (30 shared connections)
+- [TariffRecord](TariffRecord.md) (7 shared connections)
+- [DocumentPage](DocumentPage.md) (6 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (3 shared connections)
+- [.fetch_bytes](fetch_bytes.md) (2 shared connections)
 - [run_scrape.py](run_scrape.py.md) (2 shared connections)
-- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (1 shared connections)
+- [.__init__](__init__.md) (1 shared connections)
+- [extract_effective_date](extract_effective_date.md) (1 shared connections)
+- [.fetch_page](fetch_page.md) (1 shared connections)
 - [NBPowerScraper](NBPowerScraper.md) (1 shared connections)
-- [archive_ontario_price.py](archive_ontario_price.py.md) (1 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +50,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 168 (97%)
-- INFERRED: 5 (3%)
+- EXTRACTED: 170 (96%)
+- INFERRED: 8 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

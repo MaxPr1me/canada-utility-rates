@@ -28,8 +28,7 @@
 
 - [re](re.md) (11 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (7 shared connections)
-- [._energy_entries](_energy_entries.md) (1 shared connections)
-- [TariffRecord](TariffRecord.md) (1 shared connections)
+- [._energy_entries](_energy_entries.md) (2 shared connections)
 
 ## Source Files
 
