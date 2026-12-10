@@ -10,7 +10,8 @@ an accessible name and form fields a label (4.1.2, 1.3.1, 3.3.2), text contrast 
 are not marked by colour alone (1.4.1), targets of at least 24 px (2.5.8, with its inline-link exception), no
 sideways page scrolling (1.4.10), ARIA references that resolve and no duplicate ids (4.1.2), named images, charts and
 canvases (1.1.1), page language and title (3.1.1, 2.4.2), no text cut off with a reader's text spacing (1.4.12, at
-1280 px in English, and at 683 px, a 200% zoom, and 320 px in French); plus the keyboard paths: the skip link (2.4.1), the
+1280 px in English, and at 683 px, a 200% zoom, and 320 px in French), and in forced colours (Windows High Contrast)
+a visible current view and pressed sub-tab and charts that keep their colours; plus the keyboard paths: the skip link (2.4.1), the
 current view (4.1.2), the filter lists, the details window (2.1.1, 2.1.2, 2.4.3) and a visible focus indicator at
 every stop (2.4.7). These checks do not replace a manual review with a screen reader and zoom: see
 .github/instructions/website.instructions.md.
@@ -324,6 +325,56 @@ def test_text_spacing_cuts_off_no_text(open_site, width, lang):
     walk_views(page, audit)
     assert not reports, json.dumps(reports, indent=1, ensure_ascii=False)
     assert not errors
+
+
+# Forced colours (Windows High Contrast; 2026-12-10): the browser drops author fills, so the current view and a pressed
+# sub-tab must still differ from their neighbours (shown with the system highlight), the heatmap keeps its data colours
+# and the market charts keep their white background behind their own colours.
+FORCED_STATES = r"""() => {
+  const look = el => { const s = getComputedStyle(el); return `${s.backgroundColor} / ${s.color}`; };
+  const out = {};
+  for (const [name, selector, chosen] of [
+      ['nav', '.nav-tab', el => el.classList.contains('active')],
+      ['across', '.across-subtab', el => el.getAttribute('aria-pressed') === 'true'],
+      ['history', '.rh-subtab', el => el.getAttribute('aria-pressed') === 'true']]) {
+    const all = [...document.querySelectorAll(selector)];
+    out[name] = {on: [...new Set(all.filter(chosen).map(look))], off: [...new Set(all.filter(el => !chosen(el)).map(look))]};
+  }
+  return out;
+}"""
+
+
+def test_forced_colours_keep_the_current_view_pressed_tabs_and_chart_colours(open_site):
+    page, errors = open_site()
+    page.emulate_media(forced_colors="active")
+    page.locator('[data-view="rate-history"]').click()
+    expect(page.locator("#rh-chart svg").first).to_be_visible()
+    page.locator('.rh-subtab[data-rh-family="market"]').click()  # no sub-tab is pressed until one is chosen
+    expect(page.locator('.rh-subtab[data-rh-family="market"]')).to_have_attribute("aria-pressed", "true")
+    for name, look in page.evaluate(FORCED_STATES).items():
+        assert len(look["on"]) == 1 and look["on"][0] not in look["off"], (name, look)
+    expect(page.locator("#rh-chart .rh-svg").first).to_be_visible()
+    assert page.locator(".rh-swatch").evaluate_all(
+        "keys => new Set(keys.map(key => getComputedStyle(key).backgroundColor)).size") > 1
+    assert page.locator(".rh-svg").first.evaluate("svg => getComputedStyle(svg).backgroundColor") == WHITE
+    page.locator('[data-view="market"]').click()
+    expect(page.locator(".market-headline-value")).to_be_visible()
+    cells = page.locator(".heatmap-cell").evaluate_all(
+        "cells => new Set(cells.map(cell => getComputedStyle(cell).backgroundColor)).size")
+    assert cells > 2
+    assert page.locator("canvas").evaluate_all(
+        "canvases => canvases.map(canvas => getComputedStyle(canvas).backgroundColor)") == [WHITE] * 2
+    page.locator('[data-view="archetypes"]').click()
+    page.locator(".arch-open").first.click()
+    expect(page.locator("#arch-detail .arch-chart")).to_be_visible()
+    assert page.locator("#arch-detail .arch-chart").evaluate("svg => getComputedStyle(svg).backgroundColor") == WHITE
+    keys = page.locator("#arch-detail .arch-key").evaluate_all(
+        "keys => keys.map(key => getComputedStyle(key, '::before').backgroundColor)")
+    assert keys and all(key not in (WHITE, "rgba(0, 0, 0, 0)") for key in keys)  # each key keeps its fuel colour
+    assert not errors
+
+
+WHITE = "rgb(255, 255, 255)"
 
 
 def test_heatmap_values_are_offered_as_a_table(open_site):

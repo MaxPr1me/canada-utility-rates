@@ -392,14 +392,16 @@ pass, and no manual review has been done yet.
     English, and at 683 px (a 1366 px screen zoomed to 200%, 1.4.4) and 320 px in French
     (`test_text_spacing_cuts_off_no_text`). `tests/test_rate_browser_site.py` repeats it with a long utility name in
     the filter list and on its button.
+  - forced colours (Windows High Contrast; 2026-12-10, `test_forced_colours_keep_the_current_view_pressed_tabs_and_chart_colours`):
+    the current view and a pressed sub-tab differ from their neighbours, the heatmap cells, legend keys and fuel keys
+    keep their colours, and the canvas and SVG charts keep their white background.
 
   Its keyboard test checks the skip link (2.4.1), the current view, the filter lists, the details window (2.1.1,
   2.1.2, 2.4.3) and a visible focus ring at each of the first 40 stops (2.4.7).
 - Not covered (manual review still to do): screen reader use (NVDA, JAWS, VoiceOver), zoom to 200% and 400% in a real
-  browser (the 683 px and 320 px checks stand in for them), overlapping text under text spacing, forced colours or
-  high-contrast
-  mode, content on hover, the reading order of whole views, and plain language. Chart colours are checked only
-  through their text alternatives.
+  browser (the 683 px and 320 px checks stand in for them), overlapping text under text spacing, a real High Contrast
+  theme (the forced-colours check above is an emulation), content on hover, the reading order of whole views, and
+  plain language. Chart colours are checked only through their text alternatives.
 - Conventions:
   - **Colours:** use the `style.css` variables. `--color-text-secondary` (#5c636a) and `--color-primary` (#0b5ed7)
     pass on every page tint, and `--color-control-border` (#868e96) gives form fields 3:1. A new colour needs its
@@ -411,6 +413,11 @@ pass, and no manual review has been done yet.
     control outside running text is at least 24 px.
   - **Long text:** wraps (`overflow-wrap: anywhere`); never cut it off with `overflow: hidden` or an ellipsis, so
     nothing is lost with a reader's text spacing (the filter buttons and list options wrap long utility names).
+  - **Forced colours:** the browser replaces author colours, so never show a state only by a fill. The
+    `@media (forced-colors: active)` block at the end of `style.css` paints the current tab and pressed buttons with
+    `Highlight`/`HighlightText` and lets the colour-coded data (heatmap cells, legend and fuel keys) and the charts
+    (canvas, `.rh-svg`, `.arch-chart`, on white) keep their own colours (`forced-color-adjust: none`). A new pressed
+    control or chart joins that block and the forced-colours test.
   - **Focus:** the global `:focus-visible` ring (2 px `--color-primary-dark`). Never remove an outline without a
     replacement.
   - **States:** the nav marks the current view with `aria-current="page"`; filter buttons are named by their label

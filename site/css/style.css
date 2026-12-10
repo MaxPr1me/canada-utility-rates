@@ -1241,3 +1241,23 @@ ul.comparison-warning { padding-left: 2.25rem; margin: 0 0 1rem; }
 @media (max-width: 768px) {
   .market-headline-value { font-size: 1.75rem; }
 }
+
+/* Windows High Contrast and other forced-colour modes (2026-12-10). The browser replaces author colours with the
+   reader's system colours, so a state or value shown only by a fill disappears: the current view, the pressed
+   sub-tabs and buttons, the heatmap's colours, the legend keys and the charts' white backgrounds. States use the
+   system highlight instead, and the colour-coded data keeps its own colours on white (each chart also has a values
+   table). The extra `html` outranks the per-view stylesheets, which load later. */
+@media (forced-colors: active) {
+  html .nav-tab.active,
+  html .rh-subtab[aria-pressed="true"],
+  html .rh-range-btn[aria-pressed="true"],
+  html .across-subtab[aria-pressed="true"],
+  html .compare-add[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+  html .heatmap-cell, html .heatmap-legend-bar, html .rh-swatch, html .arch-key::before { forced-color-adjust: none; }
+  html canvas, html .rh-svg, html .arch-chart { forced-color-adjust: none; background: #fff; }
+}

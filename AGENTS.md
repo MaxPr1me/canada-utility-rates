@@ -242,8 +242,9 @@ swap of the two amounts.
 international web accessibility standard. Every view can be used with a keyboard: a "Skip to main content" link
 appears at the first Tab, the rate cards open with Enter, and Escape closes lists and windows. Screen readers
 hear the names and states of the controls. Colours have enough contrast, and nothing is shown by colour alone.
-The pages also fit a 320-pixel-wide phone screen, and no text is cut off when a reader widens the spacing of
-letters, words and lines (long names wrap instead). `tests/test_site_accessibility.py` checks these points on
+The pages also fit a 320-pixel-wide phone screen, no text is cut off when a reader widens the spacing of
+letters, words and lines (long names wrap instead), and in Windows High Contrast the current tab and pressed
+buttons stay marked and the charts keep their colours. `tests/test_site_accessibility.py` checks these points on
 every view at each test run, in English and in French. A person has not yet reviewed the site with a screen reader or at high zoom, so never
 describe it as certified or fully compliant. The rules for changing the site are in the
 [website rules](.github/instructions/website.instructions.md#accessibility-wcag-22-level-aa-workstream-of-2026-12-09).

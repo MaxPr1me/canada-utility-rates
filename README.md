@@ -168,7 +168,8 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
   at desktop width and on a 320-pixel phone screen: keyboard use (with a skip link), names and states
   for screen readers, contrast, 24-pixel targets, no sideways scrolling, and no text cut off with a
   reader's wider letter, word and line spacing (December 9: long utility names in the filters now
-  wrap instead of ending in "..."). A manual review with a
+  wrap instead of ending in "..."). In Windows High Contrast (forced colours, December 10) the current
+  tab and pressed buttons stay marked and the charts keep their colours. A manual review with a
   screen reader and high zoom is still to do, so the site is not described as certified.
 
 **Downloads:** the Data Exports workflow publishes versioned JSONL and CSV packages (current and past
@@ -223,7 +224,7 @@ matrix):
 **Next approved work:** a manual accessibility review (screen reader and zoom), French
 handover documentation once the handover is approved, and the 2027 Ontario tariffs as they are issued.
 
-**Validation:** all 2,919 tests passed on Python 3.11 using `pytest tests`.
+**Validation:** all 2,920 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the
 [parser gap report](docs/live_parser_gap_report.md) lists class-level gaps and exclusions.
