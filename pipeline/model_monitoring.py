@@ -698,7 +698,8 @@ def input_checks(root: Path, now: datetime) -> list[dict]:
         problems.extend(f"{finding['code']}: {finding['message']}" for finding in coverage["global"]
                         if finding["level"] == "error")
         checks.append({"id": "coverage", "ok": coverage["passed"], "details": problems,
-                       "warnings": coverage["warnings"], "freshness": coverage["freshness"]})
+                       "warnings": coverage["warnings"], "freshness": coverage["freshness"],
+                       "not_refreshed": coverage["not_refreshed"]})
     except (OSError, ValueError, KeyError, TypeError) as exc:
         checks.append({"id": "coverage", "ok": False, "details": [f"Coverage inputs cannot be checked: {exc}"]})
     try:
@@ -1112,6 +1113,9 @@ def main(argv: list[str] | None = None) -> int:
               "checks": input_checks(ROOT, now)}
     coverage = next((check for check in report["checks"] if check["id"] == "coverage"), {})
     freshness = coverage.pop("freshness", None)
+    # Live tariffs the utility's latest run did not store again (coverage gate warning, 2026-12-10): shown in the
+    # job summary only, never a failed check, so it neither opens nor keeps the monitoring issue open.
+    report["not_refreshed"] = coverage.pop("not_refreshed", None)
     context = None
     if args.github_context:
         context = read_json(args.github_context)
@@ -1189,6 +1193,11 @@ def main(argv: list[str] | None = None) -> int:
               + (f" ({', '.join(flagged)})" if flagged else "")
               + f"; quarterly report run: {'yes' if report['freshness']['report_run'] else 'no'}"
               f" ({report['freshness']['reason']}).")
+    if report["not_refreshed"] is not None:
+        missed = report["not_refreshed"]
+        print(f"Live tariffs not stored again by their utility's latest run: {len(missed)} utilities"
+              + (" (" + "; ".join(f"{name}: {len(items)}" for name, items in missed.items()) + ")" if missed else "")
+              + ".")
     if report.get("scope_note"):
         print(report["scope_note"])
     return 1 if failed else 0

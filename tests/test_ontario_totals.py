@@ -13,10 +13,13 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "export_ontario_totals"
-spec = importlib.util.spec_from_file_location(NAME, ROOT / "scripts" / f"{NAME}.py")
-t = importlib.util.module_from_spec(spec)
-sys.modules[NAME] = t
-spec.loader.exec_module(t)
+if NAME in sys.modules:  # one copy per test session (see tests/test_live_parsers.py IESO6A__load_script)
+    t = sys.modules[NAME]
+else:
+    spec = importlib.util.spec_from_file_location(NAME, ROOT / "scripts" / f"{NAME}.py")
+    t = importlib.util.module_from_spec(spec)
+    sys.modules[NAME] = t
+    spec.loader.exec_module(t)
 m, arc, gmp = t.market, t.arc, t.gmp
 
 

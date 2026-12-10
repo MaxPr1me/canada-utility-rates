@@ -100,7 +100,7 @@ More commands: [Common Commands](#common-commands). If something goes wrong:
 
 ## Current Status
 
-*Where things stand on December 9, 2026. This section stays short and current: finished work is
+*Where things stand on December 10, 2026. This section stays short and current: finished work is
 described in the sections below, dated history is in git, and the open work queue with its pending
 decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-things-stand).*
 
@@ -113,13 +113,16 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
   December 4 (scrape runs 47 and 48).
 - **Coverage gate:** passes (89 of 89 utilities live and audited). "Coverage complete" is still not
   claimed: its scoped wording will be drafted for the owner's approval after the January renewals.
+  Since December 10 it also warns, without failing, when a utility's latest run did not store one of
+  its current live tariffs again; it names the four problems below (Lethbridge, EPCOR Distribution,
+  Eastward and Hydro-Québec).
 - **Known source problems:**
   - EPCOR Distribution's December 2 run stored only estimates. A dry run gives 5 live records, so
     the next run that includes it should store them again (monitoring issue
     [#11](https://github.com/MaxPr1me/canada-utility-rates/issues/11)).
   - Énergir's December gas supply price is not stored yet. An owner rule (November 20) requires its
     supply page and both of its price-history workbooks to agree, and the workbooks do not list
-    December yet (checked December 9). Until they do, the three Québec gas models are not computable
+    December yet (checked again December 10). Until they do, the three Québec gas models are not computable
     and Rate History has no December line; relaxing the rule is the owner's decision (issue #11).
   - Eastward Energy (registered as Heritage Gas) began writing its General Service date as
     "December 1st", so the December 4 run did not store General Service's December price and Nova
@@ -129,6 +132,9 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
   - Hydro-Québec revised the wording of its business Demand Response Commitment Option during the
     year, so that one record had not been refreshed since November. The parser was updated on
     December 9; the next Monthly Scrape stores it again (its credits did not change).
+  - Lethbridge changed its utility rates page in December, so the December 2 run did not store its
+    six distribution classes again (their November prices are still shown). The parser was fixed on
+    December 8; the next Monthly Scrape stores them.
   - Maritime Electric's website blocks GitHub, so it is updated by hand (yearly review by
     September 1, 2027).
 
@@ -187,8 +193,10 @@ owner's navigation decision.
   soon as the Ontario Energy Board issues them, each used from its own date. A class a new tariff no
   longer prints is marked ended the day before (Canadian Niagara Power splits its 50-4,999 kW class).
 - **January 4:** the monthly-price run (Énergir, Eastward, Liberty, Medicine Hat and ATCO Gas's
-  default rate). Medicine Hat recalculates its rate that day; if it posts later, the owner starts a
-  Medicine Hat run.
+  default rate, and since December 10 the four Alberta Rate of Last Resort sellers: DERS, ENMAX
+  Energy, EPCOR Energy Alberta and Red Deer), so a 2027-2028 term posted by then is stored without a
+  manual run. Medicine Hat recalculates its rate that day; if it or a seller posts later, the owner
+  starts a run for it.
 - **January 8 and 15:** dated ledger reviews (the Alberta Rate of Last Resort providers and Medicine
   Hat; EPCOR Distribution, Lethbridge and Red Deer). The first full January run also opens the first
   quarterly "Rates not updated in a year" report.
@@ -206,15 +214,16 @@ matrix):
 - Large buildings at 5,000 kW and above: reference scenarios and the energy method.
 - The calculator's accepted file formats for interval readings.
 - The Canmet handover: destination, migration procedure, branding and cutover date.
-- A proposed monitoring warning for a tariff its scraper stopped refreshing (the Hydro-Québec and
-  Eastward problems above went unreported because each utility still had other live records).
+- Two provisional choices made on December 10 while the owner was unavailable (each reversible): the
+  four Alberta Rate of Last Resort sellers are re-read on the 4th of each month, and the new "not stored
+  again by its latest run" warning stays on run pages and summaries instead of the monitoring issue.
 - Showing the "Français" link at the top right of the page (ready and tested; until then the French
   version is reached by adding `?lang=fr` to the address).
 
 **Next approved work:** a manual accessibility review (screen reader and zoom), French
 handover documentation once the handover is approved, and the 2027 Ontario tariffs as they are issued.
 
-**Validation:** all 2,917 tests passed on Python 3.11 using `pytest tests`.
+**Validation:** all 2,919 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the
 [parser gap report](docs/live_parser_gap_report.md) lists class-level gaps and exclusions.

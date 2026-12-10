@@ -266,12 +266,17 @@ async function reportWorkflow({ github, context, core }) {
     const unknown = report.checks.filter(check => check.ok === null);
     if (failed.length || unknown.length) core.warning(`Model monitoring: ${failed.length} problem checks; ${unknown.length} awaiting evidence.`);
     const stale = report.freshness ? Object.keys(report.freshness.utilities) : [];
+    // Live tariffs the utility's latest run did not store again (2026-12-10): summary only, never an issue.
+    const missed = report.not_refreshed && typeof report.not_refreshed === "object" ? report.not_refreshed : null;
     await core.summary.addHeading("Model monitoring")
         .addRaw(`${failed.length} problem checks; ${unknown.length} awaiting evidence. No database was written.\n\n`)
         .addRaw([...failed, ...unknown].flatMap(check => check.details.map(detail => `- ${detail}`)).join("\n"))
         .addRaw(report.freshness ? `\n\n**Rates not updated in a year:** ${stale.length ? stale.join(", ") : "none"}`
             + ` (quarterly report run: ${report.freshness.report_run ? "yes" : "no"}, ${report.freshness.reason}).\n`
             : "\n\nRates not updated in a year: not checked (the coverage inputs could not be read).\n")
+        .addRaw(missed ? `\n**Live tariffs not stored again by their utility's latest run:** `
+            + (Object.keys(missed).length ? Object.entries(missed).map(([name, items]) =>
+                `${name} (${items.map(item => item.tariff).join("; ")})`).join(", ") : "none") + ".\n" : "")
         .write();
     await syncIssue({ github, context, report });
     // After the monitoring issue, so a problem here never holds back the input and refresh problems.

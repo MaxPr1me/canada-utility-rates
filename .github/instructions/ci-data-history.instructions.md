@@ -41,7 +41,9 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   `github.event.schedule` reach the shell only through `env`.
 - **Monthly-price run (owner decisions 2026-11-20 and 2026-11-23):** the active registry entries with
   `monthly_price_refresh: true` (`run_scrape --monthly-price-refresh`), whose monthly price is usually
-  posted after the 1st. "Run scrapers" selects it when `$SCHEDULE` equals the cron string, which must
+  posted after the 1st. Since 2026-12-10 the group also holds the four Alberta Rate of Last Resort
+  sellers whose new two-year term appears after January 1 (DERS, ENMAX Energy, EPCOR Energy Alberta,
+  Red Deer; provisional, owner unavailable). "Run scrapers" selects it when `$SCHEDULE` equals the cron string, which must
   equal `MONTHLY_PRICE_CRON` in `pipeline/model_monitoring.py` (a test checks both). It uses the same
   restore, tests, history check and publication as every run.
 - **Input check (owner decision 2026-11-20):** after the checkout and before anything is installed,
@@ -259,7 +261,7 @@ The following workflow decisions were approved on 2026-11-17.
   `site/data/rates.json` and `data/sources/coverage_ledger.json`.
 - Errors: `no_live_output` (no live record whose effective date has been reached and whose end date
   has not passed), `no_audit`, `stale_audit`, `deferred_open`, `monitor_overdue`, `ledger_orphan`,
-  `ledger_invalid`. Warnings: `monitor_due_soon`, `live_expiring`, `not_updated_in_a_year`.
+  `ledger_invalid`. Warnings: `monitor_due_soon`, `live_expiring`, `not_updated_in_a_year`, `not_refreshed`.
 - **`not_updated_in_a_year` (owner decisions 2026-11-23 and 2026-11-24):** a lag of a few months is
   acceptable, a year is the alarm. Each official document behind a utility's current live prices
   (a component's `source_url`, else its tariff's) is checked on its own, so a stale tariff sheet
@@ -271,6 +273,17 @@ The following workflow decisions were approved on 2026-11-17.
   ended price is a `live_expiring`/`no_live_output` question). A document is flagged strictly after
   the anniversary of that date (29 February falls due on 28 February). The result's `freshness`
   field lists the flagged documents, and the summary names the utilities. It is never an error.
+- **`not_refreshed` (2026-12-10; provisional, owner unavailable, matrix decision 9):** a current live
+  tariff that the utility's latest stored run did not store again. A run re-stores each tariff it reads
+  under its own `scrape_run_id`, so the newest version of a tariff (the site's grouping: name and
+  customer class) that is live and not ended but carries an older run id than the utility's newest
+  record (estimates included) was missed: a parser that failed closed on one class, a renamed tariff or
+  a run that fell back to estimates. Hydro-Québec's Demand Response Commitment and Eastward's General
+  Service went unreported this way until December 9. The result's `not_refreshed` field lists them, the
+  summary names the utilities, and `model_monitoring` copies the list into its report and job summary
+  only: it is never a failed check, so it neither opens nor keeps the monitoring issue open (the owner's
+  freshness policy accepts a lag of a few months). Fix the parser, or end a tariff the utility dropped;
+  the next run that stores it clears the warning.
 - Ledger schema 1: per registry name an `audit` {date, basis, source}, the string lists `excluded`,
   `source_blocked` and `deferred`, a `monitor` {item, review_by}, an optional `stored_name` and an
   optional entry-only `manual_update` {reason, decided, review_by} (exactly these keys; review_by on

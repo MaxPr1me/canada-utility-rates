@@ -15889,6 +15889,10 @@ IESO6A_SCRIPT = IESO6A_ROOT / "scripts" / "generate_market_pricing.py"
 
 
 def IESO6A__load_script():
+    # Reuse a copy another test module already loaded: executing a script twice gives two MarketDataError classes,
+    # and an error raised by one copy then escapes a pytest.raises written with the other (seen 2026-12-09).
+    if "generate_market_pricing" in sys.modules:
+        return sys.modules["generate_market_pricing"]
     spec = importlib.util.spec_from_file_location("generate_market_pricing", IESO6A_SCRIPT)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)

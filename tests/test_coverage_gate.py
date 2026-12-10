@@ -156,6 +156,41 @@ def test_summary_names_utilities_without_live_output_and_counts_codes():
     assert "no_live_output 1 (A)" in summary and "no_audit 1" in summary and "deferred_open 1" in summary
 
 
+def _stored(utility, tariff, run, effective="2026-01-01", provenance="live", cls="commercial", end=None):
+    return {**_live(utility, effective, end, provenance), "name": tariff, "customer_class": cls, "scrape_run_id": run}
+
+
+def test_a_live_tariff_the_latest_run_did_not_store_again_is_a_warning():
+    # 2026-12-10: Hydro-Québec's Demand Response Commitment and Eastward's General Service stayed "current" although
+    # their utility's latest run no longer stored them, and nothing reported it because each utility still had other
+    # live records. Only the newest version of each tariff (the site's grouping) counts.
+    records = [
+        _stored("A", "Kept", 47), _stored("A", "Missed", 46),
+        _stored("A", "Missed", 47, cls="residential"),  # another class of the same name is another tariff
+        _stored("A", "Updated", 40), _stored("A", "Updated", 47, effective="2026-06-01"),
+        _stored("A", "Ended", 40, end="2026-09-30"),  # an ended price is a coverage question, not this one
+        _stored("A", "Now an estimate", 40), _stored("A", "Now an estimate", 47, "2026-06-01", provenance="seed"),
+        {**_stored("A", "No run id", 1), "scrape_run_id": None},
+        # A utility whose latest run stored only estimates (EPCOR Distribution on 2026-12-02): every live tariff the
+        # site still shows is named.
+        _stored("B", "Delivery", 46, "2026-10-01"), _stored("B", "Delivery", 47, "2024-01-01", provenance="seed"),
+        _stored("B", "Small", 46),
+    ]
+    registry = _registry(("A", "active"), ("B", "active"), ("C", "active"))
+    result = gate.evaluate(registry, records + [_stored("C", "Only", 12)],
+                           _ledger(A={"audit": AUDIT}, B={"audit": AUDIT}, C={"audit": AUDIT}), AS_OF)
+    assert result["passed"] and result["warnings"] == {"not_refreshed": 2}
+    assert result["not_refreshed"] == {
+        "A": [{"tariff": "Missed", "stored_by_run": 46, "latest_run": 47}],
+        "B": [{"tariff": "Delivery", "stored_by_run": 46, "latest_run": 47},
+              {"tariff": "Small", "stored_by_run": 46, "latest_run": 47}],
+    }
+    assert "warnings: not_refreshed 2 (A, B)" in gate.format_summary(result)
+    message = next(f["message"] for f in result["utilities"]["A"] if f["code"] == "not_refreshed")
+    assert message == "1 current live tariff(s) not stored again by its latest run (run 47): Missed (last stored by run 46)"
+    assert gate.not_refreshed_tariffs([{**_stored("D", "X", 3), "scrape_run_id": True}], AS_OF) == []
+
+
 SOURCE = "https://example.test/schedule"
 OTHER = "https://example.test/other"
 

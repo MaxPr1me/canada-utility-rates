@@ -199,6 +199,29 @@ def test_a_failed_estimate_is_reported_while_the_model_shows_delivery_charges_on
     assert check["ok"] is True and check["details"] == []
 
 
+def test_tariffs_not_stored_by_the_latest_run_are_reported_but_never_a_failed_check(document, tmp_path, monkeypatch,
+                                                                                     capsys):
+    # 2026-12-10 (provisional, owner unavailable): the coverage gate's not_refreshed warning reaches the job summary
+    # through the report, outside the checks, so it neither opens nor keeps the monitoring issue open.
+    history = monitoring.record_refresh(None, document, receipt(document))
+    paths = {name: tmp_path / f"{name}.json" for name in ("models", "history", "report")}
+    monitoring.write_json(paths["history"], history)
+    monitoring.write_json(paths["models"], document)
+    missed = {"Hydro-Qu\u00e9bec": [{"tariff": "Demand Response - Commitment Option (Business)",
+                                     "stored_by_run": 34, "latest_run": 47}]}
+    monkeypatch.setattr(monitoring, "input_checks", lambda *args: [
+        {"id": "coverage", "ok": True, "details": [], "warnings": {"not_refreshed": 1}, "freshness": {},
+         "not_refreshed": missed}])
+    assert monitoring.main(["--models", str(paths["models"]), "--history", str(paths["history"]),
+                            "--report", str(paths["report"]), "--dry-run"]) == 0
+    report = monitoring.read_json(paths["report"])
+    assert report["not_refreshed"] == missed
+    assert all("not_refreshed" not in check for check in report["checks"])
+    assert all(check["ok"] is not False for check in report["checks"])
+    assert ("Live tariffs not stored again by their utility's latest run: 1 utilities (Hydro-Qu\u00e9bec: 1)."
+            in capsys.readouterr().out)
+
+
 def test_observed_benchmarks_are_compared_separately(document):
     level = document["models"][0]["levels"][0]
     level["market_benchmark"] = {"available": True, "without_tax": {"median": 200},

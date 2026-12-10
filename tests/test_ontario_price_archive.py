@@ -15,6 +15,9 @@ SCRIPT = ROOT / "scripts" / "archive_ontario_price.py"
 
 
 def _load_script():
+    # One copy per test session (see the note in tests/test_live_parsers.py IESO6A__load_script).
+    if "archive_ontario_price" in sys.modules:
+        return sys.modules["archive_ontario_price"]
     spec = importlib.util.spec_from_file_location("archive_ontario_price", SCRIPT)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)

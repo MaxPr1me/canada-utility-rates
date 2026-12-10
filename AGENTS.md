@@ -438,6 +438,13 @@ supply prices have ended, so the models leave those tariffs out. These five are 
 run before reporting their failures from the 1st, and names them only if the run on the 4th fails
 too or has not refreshed them within a day.
 
+The four Alberta Rate of Last Resort sellers that post a new two-year term on their own pages (Direct
+Energy Regulated Services, ENMAX Energy, EPCOR Energy Alberta and the City of Red Deer) are in the same
+group since December 10, 2026 (a provisional choice made while the owner was unavailable; removing the
+flag undoes it). Their 2025-2026 term ends December 31, and they usually post the next one after
+January 1: the run on the 4th then stores it without anyone starting a run. In other months it re-reads
+unchanged prices and stores nothing new.
+
 If the City of Medicine Hat posts its month after the run on the 4th (likely in January 2027: it
 recalculates its rate on the first business day of the quarter, Monday January 4), start Monthly
 Scrape with the utility `City of Medicine Hat Electric Utility` once the new month appears on the
@@ -664,6 +671,18 @@ gate reports it as `live_expiring` or `no_live_output`).
    which also replaces an issue still open.
 
 Details: the [CI rules](.github/instructions/ci-data-history.instructions.md#coverage-gate-scriptscoverage_gatepy-owner-decisions-2026-10-30).
+
+### A tariff was "not stored again by its latest run"
+
+**What happened:** the coverage gate note on a Monthly Scrape run page, or the "Model monitoring" summary of a
+run, names a utility with a tariff that its latest run did not store again (since December 10, 2026). The
+website still shows that tariff's last stored version as current, but the scraper no longer read it: usually the
+utility changed a word or a date on one schedule and the scraper rejected that schedule, or the run fell back to
+estimates for the whole utility. It is a warning only: it never blocks a run or opens an issue.
+
+**What to do:** run a dry run for that utility (`python -m pipeline.run_scrape --utility "Name" --dry-run`) and
+read its warnings for the named tariff. Fix the scraper (or, if the utility really stopped offering the tariff,
+make the scraper end it), push, and let the next Monthly Scrape store it: the warning then disappears by itself.
 
 ### The Ontario Price Archive opened an issue
 
@@ -991,7 +1010,7 @@ The detailed rules are in the area files: [all scrapers](.github/instructions/sc
 | **COP (coefficient of performance)** | The heat a heat pump delivers for each unit of electricity it uses. A *seasonal* COP averages a heating season, including any backup heat; it falls as the climate gets colder. |
 | **AFUE** | Annual fuel utilization efficiency: the seasonal efficiency rating of a home furnace (new gas furnaces must reach 95% and new oil furnaces 83% under the Energy Efficiency Regulations). Commercial equipment is rated by its steady-state *thermal efficiency* instead. |
 | **Heating value** | The energy in a cubic metre of natural gas (or a litre of oil), used to turn m³ or litres into GJ or kWh. Each gas utility publishes its own (for example Énergir bills at 37.89 MJ/m³). |
-| **Coverage gate** | `scripts/coverage_gate.py`: the check that must pass before anyone may say nationwide live-rate coverage is complete. It fails while any active utility has no live record, no recent audit, an open deferred item or an overdue review. It also warns, without failing, about documents whose prices have not changed for more than a year. |
+| **Coverage gate** | `scripts/coverage_gate.py`: the check that must pass before anyone may say nationwide live-rate coverage is complete. It fails while any active utility has no live record, no recent audit, an open deferred item or an overdue review. It also warns, without failing, about documents whose prices have not changed for more than a year, and about a current live tariff that its utility's latest run did not store again. |
 | **LDC** | Local Distribution Company — the utility that delivers electricity to your home (common in Ontario). |
 | **OEB** | Ontario Energy Board — the regulator that sets many Ontario utility rates. |
 | **QRAM** | Quarterly Rate Adjustment Mechanism — the Ontario Energy Board process that resets Ontario natural gas supply prices every three months. |

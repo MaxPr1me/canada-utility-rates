@@ -19,8 +19,9 @@ GitHub, so its labelled estimates are refreshed by hand (Maritime Electric, owne
 counts as live output; pipeline/model_monitoring.py accepts that utility's estimates until review_by.
 
 Warnings (never fail the gate): ``monitor_due_soon``, ``live_expiring`` (every live record ends within
---warn-days) and ``not_updated_in_a_year``. ``ledger_orphan`` (a ledger entry for a utility that is not active) and
-``ledger_invalid`` are errors.
+--warn-days), ``not_updated_in_a_year`` and ``not_refreshed`` (a current live tariff that the utility's latest stored
+run did not store again: see ``not_refreshed_tariffs``). ``ledger_orphan`` (a ledger entry for a utility that is not
+active) and ``ledger_invalid`` are errors.
 
 ``not_updated_in_a_year`` (owner decisions 2026-11-23 and 2026-11-24): data not updated in a year is the key
 freshness concern, while a lag of a few months is acceptable. Each official document behind a utility's current live
@@ -57,6 +58,7 @@ LIST_KEYS = ("excluded", "source_blocked", "deferred")
 ENTRY_KEYS = {"audit", "monitor", "manual_update", "freshness_exempt", "freshness_review", "notes", "stored_name",
               "group", *LIST_KEYS}
 FRESHNESS_CODE = "not_updated_in_a_year"
+NOT_REFRESHED_CODE = "not_refreshed"
 FRESHNESS_FINDINGS = ("legitimate", "parser_fixed", "moved_on")
 GROUP_KEYS = {"audit", "monitor", "notes", *LIST_KEYS}
 ERROR_ORDER = ("no_live_output", "no_audit", "stale_audit", "deferred_open", "monitor_overdue",
@@ -248,6 +250,45 @@ def stale_documents(versions: list[dict], entry, as_of: date) -> list[dict]:
     return stale
 
 
+def _run_id(record: dict) -> int | None:
+    value = record.get("scrape_run_id")
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def not_refreshed_tariffs(records: list[dict], as_of: date) -> list[dict]:
+    """One utility's current live tariffs that its latest stored run did not store again (2026-12-10).
+
+    ``records`` are every exported version of one utility, estimates included. A run stores each tariff it reads under
+    its own run id again (the upsert refreshes ``scrape_run_id``), so the newest version of a tariff (the site's own
+    grouping: name and customer class, newest effective date) that is live and not ended but carries an older run id
+    than the utility's latest run was not read by that run: a parser that failed closed on one class, a renamed
+    tariff, or a run that fell back to estimates. Hydro-Québec's Demand Response Commitment (not refreshed since run
+    34) and Eastward's General Service went unreported until December 9, 2026 because each utility still had other
+    live records. Records without a run id are left out. A warning only (provisional choice of 2026-12-10, made while
+    the owner was unavailable): the owner's freshness policy accepts a lag of a few months (2026-11-23).
+    """
+    runs = [run for run in (_run_id(record) for record in records) if run is not None]
+    if not runs:
+        return []
+    latest = max(runs)
+    newest: dict[tuple, dict] = {}
+    for record in records:
+        effective = _day(record.get("effective_date"))
+        if effective is None or _run_id(record) is None:
+            continue
+        key = (record.get("name"), record.get("customer_class"))
+        if key not in newest or effective > _day(newest[key]["effective_date"]):
+            newest[key] = record
+    stale = []
+    for (name, _), record in sorted(newest.items(), key=lambda item: str(item[0])):
+        end = _day(record.get("end_date"))
+        if record.get("provenance") != "live" or (end is not None and end < as_of):
+            continue
+        if _run_id(record) < latest:
+            stale.append({"tariff": name, "stored_by_run": _run_id(record), "latest_run": latest})
+    return stale
+
+
 def is_live_on(record: dict, as_of: date) -> bool:
     """A live record that is in effect on the as-of date (an undated end means open-ended)."""
     if record.get("provenance") != "live":
@@ -392,13 +433,16 @@ def evaluate(registry: dict, rates: list[dict], ledger: dict, as_of: date,
 
     live_by_utility: dict[str, list[dict]] = {}
     versions_by_utility: dict[str, list[dict]] = {}
+    records_by_utility: dict[str, list[dict]] = {}
     for record in rates:
+        records_by_utility.setdefault(record.get("utility_name"), []).append(record)
         if record.get("provenance") == "live":
             versions_by_utility.setdefault(record.get("utility_name"), []).append(record)
         if is_live_on(record, as_of):
             live_by_utility.setdefault(record.get("utility_name"), []).append(record)
 
     freshness: dict[str, list[dict]] = {}
+    not_refreshed: dict[str, list[dict]] = {}
     warn_cutoff = as_of + timedelta(days=warn_days)
     for utility in active:
         name = utility["name"]
@@ -419,6 +463,13 @@ def evaluate(registry: dict, rates: list[dict], ledger: dict, as_of: date,
             add(name, "warning", FRESHNESS_CODE, "no price change stored for more than a year in "
                 + "; ".join(f"{item['document']} (last change {item['last_change']}, due {item['due']})"
                             for item in stale))
+        missed = not_refreshed_tariffs(records_by_utility.get(stored_name, []), as_of)
+        if missed:
+            not_refreshed[name] = missed
+            add(name, "warning", NOT_REFRESHED_CODE,
+                f"{len(missed)} current live tariff(s) not stored again by its latest run (run "
+                f"{missed[0]['latest_run']}): " + "; ".join(f"{item['tariff']} (last stored by run "
+                                                            f"{item['stored_by_run']})" for item in missed))
         entry = entries.get(name)
         if not isinstance(entry, dict) or not isinstance(entry.get("audit"), dict):
             add(name, "error", "no_audit", "no ledger audit entry")
@@ -477,6 +528,7 @@ def evaluate(registry: dict, rates: list[dict], ledger: dict, as_of: date,
         "global": global_findings,
         "utilities": {n: findings[n] for n in sorted(findings)},
         "freshness": {n: freshness[n] for n in sorted(freshness)},
+        "not_refreshed": {n: not_refreshed[n] for n in sorted(not_refreshed)},
     }
 
 
@@ -496,9 +548,11 @@ def format_summary(result: dict) -> str:
             detail = f" ({', '.join(names)})" if code == "no_live_output" and names else ""
             parts.append(f"{code} {result['errors'][code]}{detail}")
     if result["warnings"]:
-        # The run-page notice names the utilities not updated in a year (owner decision 2026-11-23).
+        # The run-page notice names the utilities not updated in a year (owner decision 2026-11-23) and those with a
+        # live tariff their latest run did not store again (2026-12-10).
+        named = {FRESHNESS_CODE: result.get("freshness", {}), NOT_REFRESHED_CODE: result.get("not_refreshed", {})}
         parts.append("warnings: " + ", ".join(
-            f"{c} {n}" + (f" ({', '.join(result.get('freshness', {}))})" if c == FRESHNESS_CODE else "")
+            f"{c} {n}" + (f" ({', '.join(named[c])})" if named.get(c) else "")
             for c, n in sorted(result["warnings"].items())))
     return head + ("; " + "; ".join(parts) if parts else "")
 

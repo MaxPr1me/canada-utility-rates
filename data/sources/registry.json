@@ -2380,6 +2380,7 @@
       "scraper_module": "scrapers.utilities.direct_energy_regulated",
       "scraper_class": "DirectEnergyRegulatedScraper",
       "status": "partial",
+      "monthly_price_refresh": true,
       "sources": [
         {
           "url": "https://www.directenergy.ca/en/regulated/residential-electricity-rates",
@@ -2409,6 +2410,7 @@
       "scraper_module": "scrapers.utilities.enmax_energy",
       "scraper_class": "ENMAXEnergyScraper",
       "status": "partial",
+      "monthly_price_refresh": true,
       "sources": [
         {
           "url": "https://www.enmax.com/rateoflastresort",
@@ -2438,6 +2440,7 @@
       "scraper_module": "scrapers.utilities.epcor_energy_alberta",
       "scraper_class": "EPCOREnergyAlbertaScraper",
       "status": "partial",
+      "monthly_price_refresh": true,
       "sources": [
         {
           "url": "https://www.epcor.com/ca/en/ab/edmonton/start-services/home/compare-electricity-rates/rate-of-last-resort.html",
@@ -2787,6 +2790,7 @@
       "scraper_module": "scrapers.utilities.red_deer",
       "scraper_class": "RedDeerScraper",
       "status": "partial",
+      "monthly_price_refresh": true,
       "sources": [
         {
           "url": "https://www.reddeer.ca/city-services/electric-light-and-power/understanding-your-electricity-bill-and-meter/delivery-rates-and-charges/",
