@@ -1,6 +1,6 @@
 # graphify_hook.py
 
-> 70 nodes
+> 72 nodes
 
 ## Key Concepts
 
@@ -26,18 +26,18 @@
 - **read_pin()** (7 connections) — `scripts/graphify_hook.py`
 - **uninstall()** (7 connections) — `scripts/graphify_hook.py`
 - **working_changes()** (7 connections) — `scripts/graphify_hook.py`
+- **callflow_sections()** (6 connections) — `scripts/graphify_hook.py`
 - **existing_hook()** (6 connections) — `scripts/graphify_hook.py`
 - **graph_summary()** (6 connections) — `scripts/graphify_hook.py`
-- **hook_bytes()** (6 connections) — `scripts/graphify_hook.py`
-- *... and 45 more nodes in this community*
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
 - [os](os.md) (10 shared connections)
-- [json](json.md) (6 shared connections)
+- [json](json.md) (7 shared connections)
 - [re](re.md) (4 shared connections)
 - [pathlib](pathlib.md) (4 shared connections)
-- [callflow_sections](callflow_sections.md) (3 shared connections)
+- [resource_monitor.py](resource_monitor.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 208 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 210 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

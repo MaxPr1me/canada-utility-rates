@@ -1,6 +1,6 @@
 # export_packages.py
 
-> 52 nodes
+> 53 nodes
 
 ## Key Concepts
 
@@ -11,10 +11,8 @@
 - **_date_text()** (9 connections) — `pipeline/export_packages.py`
 - **load_inputs()** (8 connections) — `pipeline/export_packages.py`
 - **_read_json()** (7 connections) — `pipeline/export_packages.py`
-- **main()** (7 connections) — `pipeline/export_packages.py`
 - **tariff_document()** (7 connections) — `pipeline/export_packages.py`
 - **tariff_documents()** (6 connections) — `pipeline/export_packages.py`
-- **tempfile** (6 connections)
 - **check_generation()** (5 connections) — `pipeline/export_packages.py`
 - **_csv()** (5 connections) — `pipeline/export_packages.py`
 - **csv_cell()** (5 connections) — `pipeline/export_packages.py`
@@ -24,23 +22,25 @@
 - **Any** (5 connections)
 - **content_digest()** (4 connections) — `pipeline/export_packages.py`
 - **correction_documents()** (4 connections) — `pipeline/export_packages.py`
+- **_gzip()** (4 connections) — `pipeline/export_packages.py`
 - **model_documents()** (4 connections) — `pipeline/export_packages.py`
 - **schema_document()** (4 connections) — `pipeline/export_packages.py`
 - **tariff_key()** (4 connections) — `pipeline/export_packages.py`
+- **gzip** (4 connections)
 - **_stat()** (3 connections) — `pipeline/export_packages.py`
 - **component_rows()** (3 connections) — `pipeline/export_packages.py`
-- *... and 27 more nodes in this community*
+- *... and 28 more nodes in this community*
 
 ## Relationships
 
-- [os](os.md) (8 shared connections)
+- [os](os.md) (10 shared connections)
 - [json](json.md) (6 shared connections)
-- [re](re.md) (5 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
-- [pathlib](pathlib.md) (4 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (3 shared connections)
+- [re](re.md) (6 shared connections)
+- [pathlib](pathlib.md) (3 shared connections)
 - [build_models](build_models.md) (2 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (2 shared connections)
 - [market_pricing.py](market_pricing.py.md) (2 shared connections)
+- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (2 shared connections)
 - [io](io.md) (1 shared connections)
 
 ## Source Files
@@ -49,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 133 (100%)
+- EXTRACTED: 131 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,10 +1,11 @@
 # parse_html
 
-> 20 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **medicine_hat.py** (24 connections) — `scrapers/utilities/medicine_hat.py`
+- **calendar** (14 connections)
 - **._try_live_scrape()** (10 connections) — `scrapers/utilities/medicine_hat.py`
 - **parse_energy_page()** (10 connections) — `scrapers/utilities/medicine_hat.py`
 - **parse_rates()** (10 connections) — `scrapers/utilities/medicine_hat.py`
@@ -16,6 +17,7 @@
 - **_tables()** (4 connections) — `scrapers/utilities/medicine_hat.py`
 - **_iso()** (3 connections) — `scrapers/utilities/medicine_hat.py`
 - **.scrape()** (3 connections) — `scrapers/utilities/medicine_hat.py`
+- **.__init__()** (2 connections) — `scrapers/utilities/medicine_hat.py`
 - **_prices()** (2 connections) — `scrapers/utilities/medicine_hat.py`
 - **date** (2 connections)
 - **medicine_hat.py — Scraper for the City of Medicine Hat Electric Utility…** (1 connections) — `scrapers/utilities/medicine_hat.py`
@@ -27,14 +29,18 @@
 
 ## Relationships
 
-- [re](re.md) (17 shared connections)
+- [re](re.md) (20 shared connections)
 - [NBPowerScraper](NBPowerScraper.md) (5 shared connections)
 - [DocumentPage](DocumentPage.md) (4 shared connections)
-- [.fetch_page](fetch_page.md) (2 shared connections)
-- [json](json.md) (2 shared connections)
+- [.fetch_page](fetch_page.md) (3 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (3 shared connections)
 - [RateComponent](RateComponent.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
+- [.price_fuel](price_fuel.md) (1 shared connections)
+- [json](json.md) (1 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -42,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 64 (96%)
+- EXTRACTED: 77 (96%)
 - INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 

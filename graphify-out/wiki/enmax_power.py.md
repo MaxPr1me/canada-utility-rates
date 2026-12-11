@@ -33,9 +33,9 @@
 
 ## Relationships
 
-- [re](re.md) (26 shared connections)
+- [re](re.md) (27 shared connections)
 - [DocumentPage](DocumentPage.md) (14 shared connections)
-- [.fetch_page](fetch_page.md) (6 shared connections)
+- [.fetch_page](fetch_page.md) (5 shared connections)
 - [RateComponent](RateComponent.md) (3 shared connections)
 - [NBPowerScraper](NBPowerScraper.md) (3 shared connections)
 - [os](os.md) (1 shared connections)

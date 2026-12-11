@@ -1,22 +1,19 @@
 # SaskEnergyScraper
 
-> 24 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **SaskEnergyScraper** (20 connections) — `scrapers/utilities/saskenergy.py`
 - **.parse_pages()** (12 connections) — `scrapers/utilities/saskenergy.py`
 - **.parse_fees()** (10 connections) — `scrapers/utilities/saskenergy.py`
-- **._try_live_scrape()** (9 connections) — `scrapers/utilities/saskenergy.py`
 - **._date()** (6 connections) — `scrapers/utilities/saskenergy.py`
 - **date** (6 connections)
 - **._build()** (5 connections) — `scrapers/utilities/saskenergy.py`
 - **._carbon()** (5 connections) — `scrapers/utilities/saskenergy.py`
 - **._industrial_rows()** (5 connections) — `scrapers/utilities/saskenergy.py`
 - **._num()** (5 connections) — `scrapers/utilities/saskenergy.py`
-- **.scrape()** (5 connections) — `scrapers/utilities/saskenergy.py`
 - **._effective()** (4 connections) — `scrapers/utilities/saskenergy.py`
-- **._seed_data()** (4 connections) — `scrapers/utilities/saskenergy.py`
 - **._norm()** (3 connections) — `scrapers/utilities/saskenergy.py`
 - **._page_text()** (3 connections) — `scrapers/utilities/saskenergy.py`
 - **._service_rows()** (3 connections) — `scrapers/utilities/saskenergy.py`
@@ -27,16 +24,13 @@
 - **Build tariffs from page texts keyed residential/business/carbon/retailers. Each…** (1 connections) — `scrapers/utilities/saskenergy.py`
 - **Build the one-time service fee record from the service fees page and dated…** (1 connections) — `scrapers/utilities/saskenergy.py`
 - **Scrape SaskEnergy natural gas rates for Saskatchewan.** (1 connections) — `scrapers/utilities/saskenergy.py`
-- **Fetch each official page independently and parse complete classes.** (1 connections) — `scrapers/utilities/saskenergy.py`
 
 ## Relationships
 
-- [NBPowerScraper](NBPowerScraper.md) (7 shared connections)
-- [RateComponent](RateComponent.md) (5 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (10 shared connections)
 - [re](re.md) (3 shared connections)
+- [RateComponent](RateComponent.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
-- [.fetch_page](fetch_page.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 64 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 54 (96%)
+- INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

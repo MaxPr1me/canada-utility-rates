@@ -4,35 +4,32 @@
 
 ## Key Concepts
 
-- **main()** (6 connections) — `scripts/generate_market_pricing.py`
-- **write_document()** (6 connections) — `scripts/generate_market_pricing.py`
-- **http_get()** (5 connections) — `scripts/generate_market_pricing.py`
-- **parse_args()** (4 connections) — `scripts/generate_market_pricing.py`
-- **.__init__()** (3 connections) — `scripts/generate_market_pricing.py`
-- **Path** (3 connections)
-- **Namespace** (1 connections)
-- **Write the JSON document atomically (temporary file, then os.replace), so a…** (1 connections) — `scripts/generate_market_pricing.py`
+- **main()** (13 connections) — `pipeline/spark_gap.py`
+- **load_json()** (8 connections) — `pipeline/spark_gap.py`
+- **load_config()** (6 connections) — `pipeline/spark_gap.py`
+- **_oil_file_problem()** (5 connections) — `pipeline/spark_gap.py`
+- **Path** (4 connections)
+- **format_summary()** (2 connections) — `pipeline/spark_gap.py`
+- **Exception** (1 connections)
+- **(English, French) reason for a heating-oil price file that could not be read.** (1 connections) — `pipeline/spark_gap.py`
 
 ## Relationships
 
-- [generate_market_pricing.py](generate_market_pricing.py.md) (5 shared connections)
-- [archive_ontario_price.py](archive_ontario_price.py.md) (2 shared connections)
-- [json](json.md) (2 shared connections)
+- [json](json.md) (10 shared connections)
+- [spark_gap.py](spark_gap.py.md) (5 shared connections)
+- [build_spark_gap](build_spark_gap.md) (3 shared connections)
+- [spark_gap_problems](spark_gap_problems.md) (2 shared connections)
 - [pathlib](pathlib.md) (1 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (1 shared connections)
-- [os](os.md) (1 shared connections)
-- [_actual_rates](_actual_rates.md) (1 shared connections)
-- [parse_hoep_csv](parse_hoep_csv.md) (1 shared connections)
-- [ReportSource](ReportSource.md) (1 shared connections)
+- [re](re.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/generate_market_pricing.py`
+- `pipeline/spark_gap.py`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (95%)
-- INFERRED: 1 (5%)
+- EXTRACTED: 31 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

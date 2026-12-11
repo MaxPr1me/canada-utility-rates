@@ -38,7 +38,7 @@
 - [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
 - [fortisbc_electric.py](fortisbc_electric.py.md) `EXTRACTED`
 - [ntpc.py](ntpc.py.md) `EXTRACTED`
-- [ontario_ldc.py](ontario_ldc.py.md) `EXTRACTED`
+- ontario_ldc.py `EXTRACTED`
 - [run_scrape.py](run_scrape.py.md) `EXTRACTED`
 - [fortisalberta.py](fortisalberta.py.md) `EXTRACTED`
 - epcor_gas_ontario.py `EXTRACTED`
@@ -49,7 +49,7 @@
 - enmax_energy.py `EXTRACTED`
 - atco_gas.py `EXTRACTED`
 - alberta_rolr.py `EXTRACTED`
-- lethbridge.py `EXTRACTED`
+- [lethbridge.py](lethbridge.py.md) `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
 - nb_power.py `EXTRACTED`
@@ -82,7 +82,7 @@
 - *…and 250 more `references` connection(s) not listed (lowest-degree first to go)*
 
 ### uses
-- [NovaScotiaPowerScraper](NovaScotiaPowerScraper.md) `INFERRED`
+- NovaScotiaPowerScraper `INFERRED`
 - [EnbridgeGasScraper](EnbridgeGasScraper.md) `INFERRED`
 - [CentraGasScraper](CentraGasScraper.md) `INFERRED`
 - [OntarioLDCScraper](OntarioLDCScraper.md) `INFERRED`
@@ -91,7 +91,7 @@
 - BCHydroScraper `INFERRED`
 - [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) `INFERRED`
 - [NBPowerScraper](NBPowerScraper.md) `INFERRED`
-- [NewfoundlandPowerScraper](NewfoundlandPowerScraper.md) `INFERRED`
+- NewfoundlandPowerScraper `INFERRED`
 - main() `INFERRED`
 - [ATCOGasScraper](ATCOGasScraper.md) `INFERRED`
 - HydroQuebecScraper `INFERRED`

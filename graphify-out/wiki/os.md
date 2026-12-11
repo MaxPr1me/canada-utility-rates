@@ -1,6 +1,6 @@
 # os
 
-> 41 nodes
+> 39 nodes
 
 ## Key Concepts
 
@@ -11,16 +11,16 @@
 - **requests** (12 connections)
 - **subprocess** (10 connections)
 - **download()** (9 connections) — `scripts/pull_history_db.py`
-- **repository_or_none()** (9 connections) — `pipeline/repository.py`
 - **resolve_repository()** (9 connections) — `pipeline/repository.py`
 - **server_url()** (8 connections) — `pipeline/repository.py`
 - **resolve_asset()** (8 connections) — `scripts/pull_history_db.py`
+- **main()** (7 connections) — `pipeline/export_packages.py`
 - **RepositoryError** (6 connections) — `pipeline/repository.py`
 - **PullError** (6 connections) — `scripts/pull_history_db.py`
 - **origin_repository()** (6 connections) — `pipeline/repository.py`
 - **shutil** (6 connections)
+- **tempfile** (6 connections)
 - **main()** (5 connections) — `scripts/pull_history_db.py`
-- **_user_agent()** (4 connections) — `scrapers/base.py`
 - **file_sha256()** (4 connections) — `scripts/pull_history_db.py`
 - **Path** (4 connections)
 - **backup_path()** (3 connections) — `scripts/pull_history_db.py`
@@ -29,33 +29,33 @@
 - **content_hash()** (3 connections) — `scrapers/utils/parsing.py`
 - **download_prefix()** (3 connections) — `scripts/pull_history_db.py`
 - **release_api()** (3 connections) — `scripts/pull_history_db.py`
-- *... and 16 more nodes in this community*
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (13 shared connections)
+- [re](re.md) (18 shared connections)
+- [export_packages.py](export_packages.py.md) (10 shared connections)
 - [graphify_hook.py](graphify_hook.py.md) (10 shared connections)
-- [json](json.md) (9 shared connections)
-- [export_packages.py](export_packages.py.md) (8 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (5 shared connections)
-- [pathlib](pathlib.md) (5 shared connections)
-- [math](math.md) (3 shared connections)
+- [json](json.md) (8 shared connections)
+- [pathlib](pathlib.md) (6 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
 - [check_db_history.py](check_db_history.py.md) (3 shared connections)
 - [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (3 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
+- [resource_monitor.py](resource_monitor.py.md) (3 shared connections)
+- [math](math.md) (2 shared connections)
 - [run_scrape.py](run_scrape.py.md) (2 shared connections)
 - [io](io.md) (2 shared connections)
 
 ## Source Files
 
+- `pipeline/export_packages.py`
 - `pipeline/repository.py`
-- `scrapers/base.py`
 - `scrapers/utils/parsing.py`
 - `scripts/pull_history_db.py`
 
 ## Audit Trail
 
-- EXTRACTED: 148 (99%)
+- EXTRACTED: 149 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

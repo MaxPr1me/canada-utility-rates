@@ -31,12 +31,11 @@
 
 ## Relationships
 
-- [NBPowerScraper](NBPowerScraper.md) (7 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (8 shared connections)
 - [re](re.md) (6 shared connections)
-- [RateComponent](RateComponent.md) (6 shared connections)
-- [.fetch_page](fetch_page.md) (2 shared connections)
+- [RateComponent](RateComponent.md) (5 shared connections)
+- [.fetch_page](fetch_page.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files
 

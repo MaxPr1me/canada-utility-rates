@@ -1,6 +1,6 @@
 # EnergirScraper
 
-> 40 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **._parse_d5()** (12 connections) — `scrapers/utilities/energir.py`
 - **._monthly_prices()** (12 connections) — `scrapers/utilities/energir.py`
 - **.parse_pages()** (11 connections) — `scrapers/utilities/energir.py`
+- **._try_live_scrape()** (11 connections) — `scrapers/utilities/energir.py`
 - **._parse_d1()** (9 connections) — `scrapers/utilities/energir.py`
 - **._shared_components()** (8 connections) — `scrapers/utilities/energir.py`
 - **._build()** (7 connections) — `scrapers/utilities/energir.py`
@@ -28,14 +29,14 @@
 - **._long_date()** (4 connections) — `scrapers/utilities/energir.py`
 - **._seed_data()** (4 connections) — `scrapers/utilities/energir.py`
 - **_month()** (4 connections) — `scrapers/utilities/energir.py`
-- **_month_end()** (4 connections) — `scrapers/utilities/energir.py`
-- *... and 15 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
 - [re](re.md) (10 shared connections)
-- [NBPowerScraper](NBPowerScraper.md) (8 shared connections)
-- [RateComponent](RateComponent.md) (7 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (10 shared connections)
+- [RateComponent](RateComponent.md) (6 shared connections)
+- [.fetch_page](fetch_page.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
@@ -44,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 119 (97%)
+- EXTRACTED: 127 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

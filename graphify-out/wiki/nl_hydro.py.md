@@ -37,8 +37,7 @@
 - [RateComponent](RateComponent.md) (14 shared connections)
 - [NBPowerScraper](NBPowerScraper.md) (13 shared connections)
 - [DocumentPage](DocumentPage.md) (13 shared connections)
-- [.fetch_page](fetch_page.md) (4 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (3 shared connections)
+- [.fetch_page](fetch_page.md) (7 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files

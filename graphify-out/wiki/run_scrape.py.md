@@ -1,6 +1,6 @@
 # run_scrape.py
 
-> 60 nodes
+> 59 nodes
 
 ## Key Concepts
 
@@ -12,16 +12,15 @@
 - **monthly_price_utilities()** (8 connections) — `scrapers/registry.py`
 - **get_active_utilities()** (7 connections) — `scrapers/registry.py`
 - **suggest_names()** (7 connections) — `scrapers/registry.py`
-- **derive_provenance()** (6 connections) — `pipeline/export_json.py`
 - **canonical_snapshot()** (6 connections) — `pipeline/run_scrape.py`
 - **store_results()** (6 connections) — `pipeline/run_scrape.py`
 - **tally_provenance()** (6 connections) — `pipeline/run_scrape.py`
 - **validate_batch()** (6 connections) — `scrapers/utils/validation.py`
 - **load_scraper()** (5 connections) — `pipeline/run_scrape.py`
-- **run_identity()** (5 connections) — `pipeline/model_monitoring.py`
 - **dispatch_input_errors()** (5 connections) — `scrapers/registry.py`
 - **main()** (5 connections) — `scrapers/registry.py`
 - **normalize_name()** (5 connections) — `scrapers/registry.py`
+- **utc_now()** (4 connections) — `pipeline/model_monitoring.py`
 - **emit_github_notice()** (4 connections) — `pipeline/run_scrape.py`
 - **format_github_notice()** (4 connections) — `pipeline/run_scrape.py`
 - **format_summary_markdown()** (4 connections) — `pipeline/run_scrape.py`
@@ -29,22 +28,23 @@
 - **summarize_run()** (4 connections) — `pipeline/run_scrape.py`
 - **is_excluded_class_estimate()** (4 connections) — `scrapers/base.py`
 - **get_utility()** (4 connections) — `scrapers/registry.py`
-- *... and 35 more nodes in this community*
+- **unicodedata** (4 connections)
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
-- [pathlib](pathlib.md) (18 shared connections)
+- [pathlib](pathlib.md) (17 shared connections)
 - [re](re.md) (13 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (11 shared connections)
+- [main](main.md) (7 shared connections)
 - [json](json.md) (6 shared connections)
 - [NBPowerScraper](NBPowerScraper.md) (6 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (3 shared connections)
 - [os](os.md) (2 shared connections)
 - [ntpc.py](ntpc.py.md) (2 shared connections)
 - [validate_tariff](validate_tariff.md) (1 shared connections)
 
 ## Source Files
 
-- `pipeline/export_json.py`
 - `pipeline/model_monitoring.py`
 - `pipeline/run_scrape.py`
 - `scrapers/base.py`
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 149 (96%)
+- EXTRACTED: 146 (96%)
 - INFERRED: 6 (4%)
 - AMBIGUOUS: 0 (0%)
 

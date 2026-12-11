@@ -1,6 +1,6 @@
 # naka_power.py
 
-> 33 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -23,13 +23,13 @@
 - **_between()** (3 connections) — `scrapers/utilities/naka_power.py`
 - **.scrape()** (3 connections) — `scrapers/utilities/naka_power.py`
 - **_table()** (3 connections) — `scrapers/utilities/naka_power.py`
+- **.__init__()** (2 connections) — `scrapers/utilities/naka_power.py`
 - **date** (2 connections)
 - **naka_power.py — Scraper for Naka Power Utilities (NWT) Ltd. (Northwest…** (1 connections) — `scrapers/utilities/naka_power.py`
 - **(PDF URL, ISO date) of the "Rate Schedule (effective <date>)" links; every zone…** (1 connections) — `scrapers/utilities/naka_power.py`
 - **(ISO effective date, whether it calls the changes interim) of Naka's rate-…** (1 connections) — `scrapers/utilities/naka_power.py`
 - **{rider: {zone: {value, unit, date, decision}}}; a table without exactly one row…** (1 connections) — `scrapers/utilities/naka_power.py`
-- **Class schedules in page order; each reads only its own text, up to the next…** (1 connections) — `scrapers/utilities/naka_power.py`
-- *... and 8 more nodes in this community*
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
@@ -37,9 +37,8 @@
 - [DocumentPage](DocumentPage.md) (7 shared connections)
 - [NBPowerScraper](NBPowerScraper.md) (5 shared connections)
 - [RateComponent](RateComponent.md) (4 shared connections)
-- [.fetch_page](fetch_page.md) (2 shared connections)
+- [.fetch_page](fetch_page.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 91 (93%)
+- EXTRACTED: 92 (93%)
 - INFERRED: 7 (7%)
 - AMBIGUOUS: 0 (0%)
 
