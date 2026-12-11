@@ -1254,14 +1254,23 @@ def extract_tariff_pages(pdf_bytes: bytes, minimum_characters: int = 20, y_toler
     return pages
 
 
-def numbering_gap(sheet: TariffSheet) -> Optional[str]:
+def _complete_run(numbering: Sequence[tuple[Optional[int], Optional[int]]]) -> bool:
+    total = numbering[0][1] if numbering else None
+    return bool(total) and list(numbering) == [(number, total) for number in range(1, total + 1)]
+
+
+def numbering_gap(sheet: TariffSheet, document: Sequence[TariffSheet] = ()) -> Optional[str]:
     """Why the tariff pages read are not one complete "Page 1 of N" to "Page N of N" run (None if they are).
 
     Checked for documents read from a configured page range, so a range that cuts or repeats a tariff page fails
-    closed instead of silently losing a class, its loss factors or its allowances.
+    closed instead of silently losing a class, its loss factors or its allowances. A tariff that numbers its pages
+    across all its rate zones (Alectra's 2027 Schedule A: "Page 1 of 67" to "Page 67 of 67" over five zones) is
+    checked as one run: ``document`` holds every zone sheet of the document in page order, and their pages must
+    then form the complete run in that order.
     """
-    total = sheet.page_numbering[0][1] if sheet.page_numbering else None
-    if total and sheet.page_numbering == [(number, total) for number in range(1, total + 1)]:
+    if _complete_run(sheet.page_numbering):
+        return None
+    if len(document) > 1 and _complete_run([pair for zone in document for pair in zone.page_numbering]):
         return None
     printed = ", ".join(f"{number or '?'} of {count or '?'}" for number, count in sheet.page_numbering)
     return f"the tariff pages read are not one complete 'Page 1 of N' to 'Page N of N' run (read: {printed or 'none'})"

@@ -3015,7 +3015,7 @@ class TestEnergirLive:
 
     @pytest.mark.parametrize(("column", "value", "expected"), [
         (2, "11.000", "supply price history workbook (2.86 $/GJ, 11.000 ¢/m³) differs"),
-        (1, "", "has no November 2026 price"),
+        (1, "", "has no November 2026 price and the tariff in force (as of October 1, 2026) does not print it"),
     ])
     def test_supply_history_disagreement_fails_closed(self, document, column, value, expected):
         from datetime import date
@@ -3044,6 +3044,26 @@ class TestEnergirLive:
         record = self.parse(document, supply_page=page)["Residential — Rate D1"]
         assert "Natural Gas Supply" not in {c.component_name for c in record.components}
         assert "differs from the supply-price page" in record.notes
+
+    # Owner decision 170 (2026-12-11): while the workbook does not list the month yet, a tariff edition of that month
+    # printing the page's price confirms it; a workbook that lists the month must still agree.
+    def test_tariff_of_the_month_confirms_supply_until_the_workbook_lists_it(self, document):
+        rows = document["supply_history_workbook"]["sheets"]["2026-2021"]
+        october = next(r for r in rows if r and r[0] == "October")
+        october[1], october[2] = "", ""
+        record = self.parse(document)["Residential — Rate D1"]
+        supply = next(c for c in record.components if c.component_name == "Natural Gas Supply")
+        assert (supply.charge_value, supply.effective_date, supply.end_date) == (0.15535, "2026-10-01", "2026-10-31")
+        assert ("matches the Conditions of Service and Tariff as of October 1, 2026, article 11.1.2.1 (the five-year "
+                "supply price history workbook does not list October 2026 yet)") in supply.source_detail
+        assert "Gas supply is not included" not in record.notes
+
+    def test_workbook_that_disagrees_fails_closed_even_when_the_tariff_agrees(self, document):
+        rows = document["supply_history_workbook"]["sheets"]["2026-2021"]
+        next(r for r in rows if r and r[0] == "October")[2] = "15.600"
+        record = self.parse(document)["Residential — Rate D1"]
+        assert "Natural Gas Supply" not in {c.component_name for c in record.components}
+        assert "supply price history workbook (4.10 $/GJ, 15.600 ¢/m³) differs from the page" in record.notes
 
 
 class TestEnergirD3D4Live:
@@ -9171,9 +9191,14 @@ def test_onl_tariff_documents_config_integrity():
         # Entries for the same zones are editions of one tariff (owner decision 41): each has its own case number.
         editions: dict[tuple, list[str]] = {}
         for doc in docs:
-            assert set(doc) - {"extract", "connection_rate"} == {"url", "case_number", "zones", "default_zone"}, name
+            assert set(doc) - {"extract", "connection_rate", "zone_labels"} == {
+                "url", "case_number", "zones", "default_zone"}, name
             if "connection_rate" in doc:
                 assert doc["connection_rate"] == oeb_tariff.CONNECTION_RATE_NOT_PRINTED, name
+            if "zone_labels" in doc:  # a zone printed under a new name keeps its established, different label
+                labels = doc["zone_labels"]
+                assert labels and all(isinstance(k, str) and isinstance(v, str) and k == ONL_clean_zone(k)
+                                      and v == ONL_clean_zone(v) and k != v for k, v in labels.items()), name
             if "extract" in doc:
                 options = doc["extract"]
                 assert options and set(options) <= {"y_tolerance", "page_range"}, name
@@ -10311,6 +10336,56 @@ def test_onx_cnpi_page_range_must_hold_one_complete_tariff(monkeypatch):
     scraper, records = ONX_run(monkeypatch, ONX_CNPI, ONX_FROM, {"cnpi_2027": cut})
     assert scraper.tariff_rejections["sheet:"].startswith("configured PDF pages 9-21: the tariff pages read")
     assert ONX_doc("cnpi_2027")["url"] not in {r.source_url for r in records}
+
+
+def test_onx_page_numbering_may_run_across_rate_zones():
+    """Alectra's 2027 Schedule A numbers "Page 1 of 67" to "67 of 67" across its five zones: the zones of the
+    document form the run together, in page order; a missing, repeated or reordered page still fails closed."""
+    def sheet(*numbers, total=4):
+        return oeb_tariff.TariffSheet(source_url="u", today="2027-01-01",
+                                      page_numbering=[(n, total) for n in numbers])
+
+    first, second = sheet(1, 2), sheet(3, 4)
+    assert oeb_tariff.numbering_gap(first) is not None  # on its own, one zone is not a complete tariff
+    assert oeb_tariff.numbering_gap(first, [first, second]) is None
+    assert oeb_tariff.numbering_gap(second, [first, second]) is None
+    for other in (sheet(3), sheet(3, 3, 4), sheet(4, 3), sheet(3, 4, total=5)):
+        assert "read: 1 of 4, 2 of 4" in oeb_tariff.numbering_gap(first, [first, other])
+    assert oeb_tariff.numbering_gap(first, [second, first]) is not None
+
+
+def test_onx_alectra_2027_horizon_keeps_its_established_zone_label(monkeypatch):
+    """The 2027 tariff prints "Horizon Rate Zone" where earlier editions print "Horizon Utilities Rate Zone" (the
+    decision's "legacy Horizon Utilities rate zone"): its records keep their names and codes and say what is printed."""
+    pages = ONX_pages("alectra_2027_horizon")
+    monkeypatch.setattr(ONL_OntarioLDCScraper, "_fetch_tariff_pages", lambda self, url, **options: pages)
+    configured = next(d for d in ontario_ldc.OEB_TARIFF_DOCUMENTS["Alectra Utilities"]
+                      if d["case_number"] == "EB-2025-0252")
+    assert configured["zone_labels"] == {"Horizon": "Horizon Utilities"}
+    doc = {key: value for key, value in configured.items() if key != "extract"}  # one zone saved: no page range
+    scraper = ONL_OntarioLDCScraper(registry_entry={"name": "Alectra Utilities"})
+    try:
+        [(_, horizon)] = scraper._load_sheets(doc, ONX_FROM)
+        assert scraper.tariff_rejections == {}
+        assert (horizon.rate_zone, horizon.case_number, horizon.effective_date) == (
+            "Horizon Utilities Rate Zone", "EB-2025-0252", "2027-01-01")
+        demand = {r.tariff_code: r for r in scraper._tariff_demand_records(doc, horizon, ONX_FROM)}
+        assert set(demand) == {"GS 50-4,999 kW-HORIZON-UTILITIES", "LU-HORIZON-UTILITIES",
+                               "LARGE-USE-WITH-DEDICATED-ASSETS-HORIZON-UTILITIES"}
+        assert demand["LU-HORIZON-UTILITIES"].tariff_name == "Horizon Utilities Rate Zone - Large Use (delivery only)"
+        printed = 'prints this zone as "Horizon Rate Zone"; its records keep the established name'
+        assert all(printed in r.notes for r in demand.values())
+        energy = scraper._energy_entries(doc, horizon, ONX_FROM)
+        assert {(e["group"], e["label"]) for e in energy} == {("residential", "Horizon Utilities"),
+                                                             ("gs", "Horizon Utilities")}
+        assert all(printed in " ".join(e["class_notes"]) for e in energy)
+        # Without the reviewed label the same pages would start new tariffs under the printed name.
+        bare = {key: value for key, value in doc.items() if key != "zone_labels"}
+        [(_, printed_zone)] = ONL_OntarioLDCScraper(registry_entry={"name": "Alectra Utilities"})._load_sheets(
+            bare, ONX_FROM)
+        assert printed_zone.rate_zone == "Horizon Rate Zone"
+    finally:
+        ontario_ldc.clear_oeb_cache()
 
 
 # ======================================================================

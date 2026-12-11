@@ -35,7 +35,7 @@ import re
 import xml.etree.ElementTree as ET
 from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
-from typing import Optional
+from typing import Optional, Sequence
 
 from scrapers.base import EXCLUDED_CLASS_FALLBACK_REASON, BaseScraper, TariffRecord, RateComponent
 from scrapers.utils import oeb_tariff
@@ -918,6 +918,11 @@ OEB_DEFAULT_ZONES: dict[str, dict[str, str]] = {
 #                 the approved tariff prints no Retail Transmission Connection rate, so
 #                 classes without any connection line are accepted (with a note);
 #                 every other document requires one
+#   zone_labels   optional {zone as printed: established label}, reviewed against the decision:
+#                 an edition that prints a known rate zone under a new name keeps the zone's
+#                 established label, so its records stay the same tariffs (names, codes, Rate
+#                 History) and it supersedes the earlier edition's zone; every record built from
+#                 it notes the printed name
 # Several entries may cover the same rate zones: the newest edition in effect is used, and
 # one whose effective date has not come is the next edition (configure it as soon as the
 # OEB publishes it; it takes over on its own date; owner decision 41).
@@ -934,10 +939,26 @@ OEB_TARIFF_DOCUMENTS: dict[str, list[dict]] = {
         "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/943758/File/document",
         "case_number": "EB-2024-0115", "zones": None, "default_zone": "",
     }],
-    "Alectra Utilities": [{
-        "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/927401/File/document",
-        "case_number": "EB-2025-0055", "zones": None, "default_zone": "PowerStream",
-    }],
+    # The 2027 Decision and Rate Order (EB-2025-0252, Custom IR 2027-2031, issued 2026-12-10) is a 199-page PDF:
+    # decision and order (pages 1-29), Schedule A (cover page 30; tariff pages 31-97, "Page 1 of 67" to "67 of 67",
+    # numbered across the Brampton, Enersource, Guelph, Horizon and PowerStream rate zones, effective and
+    # implemented January 1, 2027, each page printing the case number), then Schedule B, the revised settlement
+    # proposal; only the tariff pages are read. It takes over from the 2026 edition on its own date (owner decision
+    # 41). Its tariff prints "Horizon Rate Zone" where earlier editions print "Horizon Utilities Rate Zone"; the
+    # decision names the same zone ("the legacy Horizon Utilities rate zone", page 13; "five rate zones (Brampton,
+    # Enersource, Guelph, Horizon, and PowerStream)", page 3), so it keeps its established label.
+    "Alectra Utilities": [
+        {
+            "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/927401/File/document",
+            "case_number": "EB-2025-0055", "zones": None, "default_zone": "PowerStream",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967328),
+            "case_number": "EB-2025-0252", "zones": None, "default_zone": "PowerStream",
+            "extract": {"page_range": [31, 97]},
+            "zone_labels": {"Horizon": "Horizon Utilities"},
+        },
+    ],
     "Hydro One Networks Inc.": [{
         "url": "https://www.hydroone.com/abouthydroone/RegulatoryInformation/rateschedules/"
                "Documents/Distribution%20Rates/dec_rate_order_HydroOne_20251223.PDF",
@@ -1867,6 +1888,29 @@ class OntarioLDCScraper(BaseScraper):
         extract = getattr(oeb_tariff, "extract_tariff_pages", extract_pdf_pages)
         return extract(self._fetch_oeb(url), **options)
 
+    def _apply_zone_labels(self, doc: dict, sheets) -> None:
+        """Give a zone that this edition prints under a new name its established label (``zone_labels``).
+
+        Records then keep their names and codes, and the edition supersedes the earlier one's zone
+        (``_newest_per_zone``). Each classification notes the printed name, so every record built from the sheet
+        says what the source prints.
+        """
+        labels = {clean_zone(printed).casefold(): label for printed, label in doc.get("zone_labels", {}).items()}
+        for sheet in sheets:
+            label = labels.get(clean_zone(sheet.rate_zone).casefold())
+            if not label:
+                continue
+            printed = sheet.rate_zone or ""
+            suffix = re.search(r"\s+(?:Rate Zone|Service Area)$", printed)
+            sheet.rate_zone = label + (suffix.group(0) if suffix else "")
+            note = (f"The approved tariff {sheet.case_number or ''} prints this zone as \"{printed}\"; its records "
+                    f"keep the established name \"{sheet.rate_zone}\" (the same rate zone).").replace("  ", " ")
+            for cls in sheet.classifications:
+                if note not in cls.notes:
+                    cls.notes.append(note)
+            self.logger.info("OEB tariff %s for %s prints the %r zone as %r", doc["url"], self._ldc_name,
+                             sheet.rate_zone, printed)
+
     def _load_sheets(self, doc: dict, today: date) -> list[tuple[dict, "oeb_tariff.TariffSheet"]]:
         """Fetch and parse one tariff document; return the accepted (doc, zone sheet) pairs."""
         url = doc["url"]
@@ -1885,14 +1929,16 @@ class OntarioLDCScraper(BaseScraper):
             return []
         wanted = doc.get("zones")
         wanted_labels = None if wanted is None else {clean_zone(z).casefold() for z in wanted}
+        self._apply_zone_labels(doc, zones.values())
+        document = list(zones.values())  # every zone sheet, in page order (page numbering may run across zones)
         accepted = []
         pending = False
-        for raw_zone, sheet in zones.items():
-            zone = clean_zone(raw_zone)
+        for sheet in document:
+            zone = clean_zone(sheet.rate_zone)
             if wanted_labels is not None and zone.casefold() not in wanted_labels:
                 continue
-            reason = self._sheet_problem(doc, sheet, today)
-            if reason and not self._sheet_problem(doc, sheet, today, ignore_future=True):
+            reason = self._sheet_problem(doc, sheet, today, document=document)
+            if reason and not self._sheet_problem(doc, sheet, today, ignore_future=True, document=document):
                 # A next edition configured before its effective date (owner decision 41, 2026-11-23: new
                 # editions need no change on the day): used from that date, reported only if nothing else
                 # is in effect for the zone (_try_live_scrape).
@@ -1963,7 +2009,8 @@ class OntarioLDCScraper(BaseScraper):
                 ended.append(record)
         return ended
 
-    def _sheet_problem(self, doc: dict, sheet, today: date, ignore_future: bool = False) -> Optional[str]:
+    def _sheet_problem(self, doc: dict, sheet, today: date, ignore_future: bool = False,
+                       document: Sequence = ()) -> Optional[str]:
         errors = [e for e in sheet.errors if not (ignore_future and _FUTURE_SHEET_ERROR.fullmatch(e))]
         if errors:
             return "; ".join(errors)
@@ -1975,7 +2022,7 @@ class OntarioLDCScraper(BaseScraper):
         if doc.get("case_number") and sheet.case_number != doc["case_number"]:
             return f"case number {sheet.case_number!r} is not the configured {doc['case_number']!r}"
         page_range = doc.get("extract", {}).get("page_range")
-        if page_range and (gap := oeb_tariff.numbering_gap(sheet)):
+        if page_range and (gap := oeb_tariff.numbering_gap(sheet, document)):
             return f"configured PDF pages {page_range[0]}-{page_range[1]}: {gap}"
         if (today - date.fromisoformat(sheet.effective_date)).days > _TARIFF_STALE_DAYS:
             return f"tariff effective {sheet.effective_date} is stale (likely superseded)"

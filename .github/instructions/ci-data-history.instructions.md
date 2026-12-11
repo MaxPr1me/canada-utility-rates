@@ -43,7 +43,7 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   `monthly_price_refresh: true` (`run_scrape --monthly-price-refresh`), whose monthly price is usually
   posted after the 1st. Since 2026-12-10 the group also holds the four Alberta Rate of Last Resort
   sellers whose new two-year term appears after January 1 (DERS, ENMAX Energy, EPCOR Energy Alberta,
-  Red Deer; provisional, owner unavailable). "Run scrapers" selects it when `$SCHEDULE` equals the cron string, which must
+  Red Deer; owner decision 171 of 2026-12-11). "Run scrapers" selects it when `$SCHEDULE` equals the cron string, which must
   equal `MONTHLY_PRICE_CRON` in `pipeline/model_monitoring.py` (a test checks both). It uses the same
   restore, tests, history check and publication as every run.
 - **Input check (owner decision 2026-11-20):** after the checkout and before anything is installed,
@@ -273,7 +273,7 @@ The following workflow decisions were approved on 2026-11-17.
   ended price is a `live_expiring`/`no_live_output` question). A document is flagged strictly after
   the anniversary of that date (29 February falls due on 28 February). The result's `freshness`
   field lists the flagged documents, and the summary names the utilities. It is never an error.
-- **`not_refreshed` (2026-12-10; provisional, owner unavailable, matrix decision 9):** a current live
+- **`not_refreshed` (2026-12-10; owner decision 172 of 2026-12-11: summaries only, never the issue):** a current live
   tariff that the utility's latest stored run did not store again. A run re-stores each tariff it reads
   under its own `scrape_run_id`, so the newest version of a tariff (the site's grouping: name and
   customer class) that is live and not ended but carries an older run id than the utility's newest

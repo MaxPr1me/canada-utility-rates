@@ -206,7 +206,7 @@ def test_french_page_sets_language_title_and_language_link(open_site):  # noqa: 
     assert page.title() == "Tarifs des services publics du Canada"
     expect(page.locator('.nav-tab[data-view="rates"]')).to_have_text("Explorateur de tarifs")
     link = page.locator("#lang-toggle")
-    expect(link).to_be_hidden()  # shown once every view is translated (site/js/i18n.js)
+    expect(link).to_be_visible()  # owner decision 175 (2026-12-11)
     assert (link.text_content(), link.get_attribute("lang"), link.get_attribute("hreflang")) == ("English", "en", "en")
     assert link.get_attribute("href") == "/"
     page.locator('[data-view="rate-history"]').click()
@@ -235,12 +235,12 @@ def test_french_walk_has_no_missing_translation_or_page_error(open_site):  # noq
 
 
 @pytest.mark.parametrize("width", [1280, 320])
-def test_language_link_is_ready_to_show_at_the_top_right(open_site, width):  # noqa: F811
-    """Hidden until the owner confirms its placement; once shown it sits above the title, 24 px or taller, and is the
-    first stop after the skip link."""
+def test_language_link_shows_at_the_top_right(open_site, width):  # noqa: F811
+    """Shown since owner decision 175 (2026-12-11): it sits above the title, 24 px or taller, and is the first stop
+    after the skip link."""
     for lang, text in (("en", "Fran\u00e7ais"), ("fr", "English")):
         page, errors = open_site(width=width, lang=lang)
-        page.evaluate("document.getElementById('lang-toggle').hidden = false")
+        expect(page.locator("#lang-toggle")).to_be_visible()
         link, title = page.locator("#lang-toggle").bounding_box(), page.locator("header h1").bounding_box()
         assert link["height"] >= 24 and link["y"] + link["height"] <= title["y"]
         assert link["x"] + link["width"] <= width

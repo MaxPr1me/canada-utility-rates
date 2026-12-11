@@ -64,7 +64,7 @@ Decisions marked 2026-10-09 are the owner's.
   term and its price apart, so it accepts several terms only while it prints one price. The selected
   price must still match the UCA table for that term.
 - DERS, ENMAX Energy, EPCOR Energy Alberta and Red Deer are in the registry's `monthly_price_refresh`
-  group (2026-12-10, provisional while the owner was unavailable): a new term they post after the 1st
+  group (since 2026-12-10; owner decision 171 of 2026-12-11): a new term they post after the 1st
   (January 2027, then January 2029) is stored by the Monthly Scrape on the 4th. Lethbridge already prints
   its 2027-2028 price; Medicine Hat was already in the group.
 - **Direct Energy Regulated Services** (ATCO Electric area): energy price for residential and small
@@ -105,7 +105,7 @@ Decisions marked 2026-11-04 and 2026-11-19 are the owner's.
   printed term covers today, from the "Term" table (since December 2026) or the older year table;
   different candidates fail closed. The 2027-2028 price is printed as energy plus non-energy costs
   and their total: the parts must add up to the total, which is stored as the one charge with the
-  parts in the notes (provisional choice of 2026-12-08, made while the owner was unavailable; it keeps
+  parts in the notes (owner decision 169 of 2026-12-11, confirming the choice of 2026-12-08; it keeps
   the Rate History line comparable with 2026's single price). The page text contains zero-width
   spaces.
 - **Red Deer** (61, 63, 64, 78): Schedule A values must equal the Delivery Rates and Charges page,

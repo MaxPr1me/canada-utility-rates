@@ -17,7 +17,10 @@ The tariff prints supply and cap-and-trade prices only "as of" its edition date 
 says they "may be adjusted monthly" and "quarterly": since the owner decision of
 2026-11-20 both come from the supply-price page for the current month. Supply ends
 at month end and cap-and-trade at quarter end; a month the page does not show yet is
-left out (fail closed) instead of reusing an older price.
+left out (fail closed) instead of reusing an older price. Owner decision 170
+(2026-12-11): the page's supply price is confirmed by the price history workbook or,
+while the workbook does not list the month yet, by a tariff edition of that month
+that prints the same price; any source that disagrees leaves it out.
 
 Quebec gas rates are regulated by the Regie de l'energie. Prices are published
 in cents per m3 and stored as $/m3 (a plain /100 conversion; no heat-content
@@ -301,7 +304,9 @@ class EnergirScraper(BaseScraper):
         Returns {"supply": {...} | None, "supply_problem": str | None, "cteas": {...} | None, "cteas_problem": ...}.
         A month the page does not show, a workbook that disagrees or a tariff that contradicts the page leaves that
         price out (owner decision 2026-11-20); the cap-and-trade price then falls back to the tariff's own value while
-        today is still in the tariff edition's quarter, because the tariff says it is adjusted quarterly.
+        today is still in the tariff edition's quarter, because the tariff says it is adjusted quarterly. Owner
+        decision 170 (2026-12-11): while the supply workbook does not list the month yet, a tariff edition of that
+        month printing the page's price confirms it instead (Énergir posts the workbook later in the month).
         """
         current = date(today.year, today.month, 1)
         result: dict = {"supply": None, "supply_problem": None, "cteas": None, "cteas_problem": None}
@@ -329,21 +334,29 @@ class EnergirScraper(BaseScraper):
             history = self._history_value(histories.get("supply"), current, "¢/m³")
             history_gj = self._history_value(histories.get("supply"), current, "$/GJ")
             cst = self._cst_price(tariff, SUPPLY_PATTERN, "supply", edition)
-            if history is None or history_gj is None:
-                result["supply_problem"] = f"the supply price history workbook has no {_month(current)} price"
-            elif round(history, 3) != round(cents, 3) or round(history_gj, 2) != round(gj, 2):
-                result["supply_problem"] = (f"the supply price history workbook ({history_gj:.2f} $/GJ, "
-                                            f"{history:.3f} ¢/m³) differs from the page ({gj:.2f} $/GJ, "
-                                            f"{cents:.3f} ¢/m³) for {_month(current)}")
-            elif (edition.year, edition.month) == (current.year, current.month) and cst is not None \
-                    and round(cst * 100, 3) != round(cents, 3):
+            listed = history is not None and history_gj is not None
+            same_month = (edition.year, edition.month) == (current.year, current.month) and cst is not None
+            if (history is not None and round(history, 3) != round(cents, 3)) or (
+                    history_gj is not None and round(history_gj, 2) != round(gj, 2)):
+                shown = ", ".join(part for part in (
+                    f"{history_gj:.2f} $/GJ" if history_gj is not None else "",
+                    f"{history:.3f} ¢/m³" if history is not None else "") if part)
+                result["supply_problem"] = (f"the supply price history workbook ({shown}) differs from the page "
+                                            f"({gj:.2f} $/GJ, {cents:.3f} ¢/m³) for {_month(current)}")
+            elif same_month and round(cst * 100, 3) != round(cents, 3):
                 result["supply_problem"] = (f"the tariff's {_month(current)} supply price ({cst * 100:.3f} ¢/m³) "
                                             f"differs from the supply-price page ({cents:.3f} ¢/m³)")
+            elif not listed and not same_month:
+                result["supply_problem"] = (f"the supply price history workbook has no {_month(current)} price and "
+                                            f"the tariff in force (as of {_long(edition)}) does not print it")
             else:
+                confirmed = ("matches the five-year supply price history workbook" if listed else
+                             f"matches the Conditions of Service and Tariff as of {_long(edition)}, article 11.1.2.1 "
+                             f"(the five-year supply price history workbook does not list {_month(current)} yet)")
                 result["supply"] = {
                     "value": round(cents / 100, 6), "start": current, "end": _month_end(current),
                     "detail": (f"Énergir natural gas supply prices page, price effective {_long(current)}: {gj:.2f} "
-                               f"$/GJ and {cents:.3f} ¢/m³; matches the five-year supply price history workbook"),
+                               f"$/GJ and {cents:.3f} ¢/m³; {confirmed}"),
                 }
             cteas = cteas_numbers[column]
             cteas_history = self._history_value(histories.get("cteas"), current, "¢/m³")

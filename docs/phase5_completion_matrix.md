@@ -2,7 +2,7 @@
 
 ## Where things stand
 
-*Updated December 10, 2026. This section is the current work queue. The sections after it are the
+*Updated December 11, 2026. This section is the current work queue. The sections after it are the
 record of completed milestones and the class-level detail; dated activity history is kept in git
 and in the maintainer's local history.*
 
@@ -13,73 +13,81 @@ development resource monitor).
 
 | Workstream | Status | Next step or gate |
 |---|---|---|
-| Phase closeout: live sources, dated reviews, renewals | All 89 active utilities have live output and the coverage gate passes; the twelve December 15 ledger reviews were done December 8. Monitoring issue #11 lists two items: EPCOR Distribution's December 2 run stored only estimates (dry run 5 live), and Énergir's December supply price is withheld by the owner's November 20 cross-check (its price-history workbooks do not list December yet), so the Québec gas models and Rate History lack December. Found and fixed December 9 (not yet stored): Eastward Energy's General Service (its page's "December 1st" date; Nova Scotia's commercial gas models are not computable until a run stores it) and Hydro-Québec's Demand Response Commitment wording | EPCOR: confirm that the next run stores it live (the owner can read the December 2 job log). Énergir: owner decision. Heritage Gas: an owner-started Monthly Scrape stores December, else January 1. The scoped "coverage complete" wording follows the January renewals |
-| January 1 readiness | Alberta default-rate scrapers select the term covering the run date; Yukon stays live after its relief ends March 31, 2027; a next Ontario tariff edition can be configured before its date and previewed with `python -m scrapers.utilities.ontario_ldc --utility NAME --as-of DATE` (all December 8). December 9: Canadian Niagara Power (EB-2026-0029, Schedule A pages only) and Rideau St. Lawrence (EB-2026-0069, its rate year moves from May 1 to January 1) are configured for January 1; a demand class a new edition no longer prints is ended the day before (CNPI's GS 50-4,999 kW) | Add the other 20 January rate orders as the OEB issues them (none final on December 9; last year most came on December 11, and CNPI's, Alectra's and Hydro One's final orders on December 22-23); the January runs (calendar below) |
+| Phase closeout: live sources, dated reviews, renewals | All 89 active utilities have live output and the coverage gate passes; the twelve December 15 ledger reviews were done December 8. Monitoring issue #11 lists two items: EPCOR Distribution's December 2 run stored only estimates (dry run 5 live), and Énergir's December supply price is withheld by the owner's November 20 cross-check (its price-history workbooks do not list December yet), so the Québec gas models and Rate History lack December. Found and fixed December 9 (not yet stored): Eastward Energy's General Service (its page's "December 1st" date; Nova Scotia's commercial gas models are not computable until a run stores it) and Hydro-Québec's Demand Response Commitment wording | EPCOR, Eastward and Hydro-Québec: the owner starts a Monthly Scrape for each (December 11); confirm that each stores live. Énergir: owner decision 170 (December 11) also accepts a month confirmed by a tariff edition of that month; the parser follows it (dry run: December's 9.510 ¢/m³ live), and a Monthly Scrape for Énergir stores it. The scoped "coverage complete" wording follows the January renewals (decision 173) |
+| January 1 readiness | Alberta default-rate scrapers select the term covering the run date; Yukon stays live after its relief ends March 31, 2027; a next Ontario tariff edition can be configured before its date and previewed with `python -m scrapers.utilities.ontario_ldc --utility NAME --as-of DATE` (all December 8). December 9: Canadian Niagara Power (EB-2026-0029, Schedule A pages only) and Rideau St. Lawrence (EB-2026-0069, its rate year moves from May 1 to January 1) are configured for January 1; a demand class a new edition no longer prints is ended the day before (CNPI's GS 50-4,999 kW) | Alectra's final 2027 order (EB-2025-0252, issued December 10) configured December 11: its tariff pages 31-97, numbered across five rate zones, with the Horizon zone keeping its established name (preview as of January 1, 2027: 44 live). Add the other 19 as the OEB issues them (none other final on December 11; re-checks December 12 and 22-23, when CNPI's and Hydro One's came last year); the January runs (calendar below) |
 | Live-only rate views and Copy | Done and published December 8 | None |
-| Download packages (JSONL and CSV) | Published: the Data Exports workflow released the first package, `data-exports-2026-12-09-05a6fb2bf04d`, after the December 9 Ontario Price Archive run, and `data-exports-2026-12-10-617941fbbb1f` after the December 10 model refresh. Both verified on December 10 from the published assets: digests and record counts match their manifests, the source files match the recorded commit, a rebuild reproduces every file byte for byte, and they hold live records only (CSV and JSONL agree; published zeros stay zero, market-linked charges stay "variable") | The site link waits for the navigation decision |
-| Broader comparisons | Expanded tariff Compare built December 9: up to four tariffs side by side, charges grouped by type at their published precision, absent charge types and differing units labelled (nothing converted or totalled), tax, rebate, subsidy and delivery-only boundaries explained, in English and French. Broader representative-model panels: not built | Owner decisions 3 (where the model panels go) and 4 (gas unit conversions; time-of-use, tier and demand charts) |
-| Large users (5,000 kW and above) | Research done: scenario and method proposal (decisions D1-D10). The models stay delivery-only with market energy pending | Owner approval of scenarios and method, then implementation as a new method version |
-| Cost calculator | Not built; an input-format proposal for interval files is ready (17 decisions) | Owner approval of the input formats, the scenario-year rules and the navigation placement |
-| French/English interface and accessibility | Accessibility: every view passes automated WCAG 2.2 AA checks at 1280 and 320 px, in English and in French, including text spacing (no text cut off, also at a 200% zoom; long filter names now wrap) and, since December 10, forced colours (Windows High Contrast: the current tab and pressed buttons stay marked, charts keep their colours) (`tests/test_site_accessibility.py`, December 9). French interface built December 9: `?lang=fr` translates every view (agent-drafted Canadian French in `site/js/i18n/`), with French numbers and dates, official source text kept as published and marked English, a completeness test and a pseudo-language scan of every view (`tests/test_site_i18n.py`); the texts the pipeline writes (model methods, reasons and notes, spark gap, archetype and market explanations, Rate History lists) carry French `<key>_fr` versions, published as each file is next rebuilt; branding and contact slots stay empty until configured; French quick start in `docs/fr/` | Next: the language link (ready, hidden) once the owner confirms its placement (decision 10); French handover documentation with the approved handover. Manual accessibility review (screen reader, zoom, a real High Contrast theme, overlapping text) |
-| Fork portability and Canmet handover | The repository identity is configurable (database download, scraper identification, simulation links, site footer; December 8); the site's organization name, logo and contact link come from optional repository variables and stay empty until set (December 9); a migration procedure is drafted (decisions H1-H7). Checked December 10: no operational code names the original repository (only provenance links in data and documentation do); a clean Windows checkout (fresh clone, new Python 3.11 environment) ran the quick start in about 9 minutes, and its export matched the published data apart from generation time and path; pointed at a repository that does not exist, the database download stopped with a clear error instead of falling back to the original. Linux setup is exercised by every workflow run on Ubuntu | Owner: destination identity, migration procedure, branding assets and contact, cutover. No repository-setting change or migration without approval |
+| Download packages (JSONL and CSV) | Published: the Data Exports workflow released the first package, `data-exports-2026-12-09-05a6fb2bf04d`, after the December 9 Ontario Price Archive run, and `data-exports-2026-12-10-617941fbbb1f` after the December 10 model refresh. Both verified on December 10 from the published assets: digests and record counts match their manifests, the source files match the recorded commit, a rebuild reproduces every file byte for byte, and they hold live records only (CSV and JSONL agree; published zeros stay zero, market-linked charges stay "variable") | A Downloads tab, last in the tab row (owner decision 176, December 11) |
+| Broader comparisons | Expanded tariff Compare built December 9: up to four tariffs side by side, charges grouped by type at their published precision, absent charge types and differing units labelled (nothing converted or totalled), tax, rebate, subsidy and delivery-only boundaries explained, in English and French. Broader representative-model panels: not built | Decided December 11, to build: Across-Canada's first sub-tab becomes "Typical costs" with fuel and customer selectors (decisions 177-178), gas ranked by price per GJ with each utility's published heating value (179), a time-of-use strip and a tier-step chart (180) |
+| Large users (5,000 kW and above) | Research done: scenario and method proposal (decisions D1-D10). The models stay delivery-only with market energy pending | Approved December 11 (decisions 190-192), to build as a new method version: the 5,000 kW reference (2,570,500 kWh a month) with Ontario and Alberta market energy estimated from the simulated 500-4,999 kW load shape at the observed hourly prices |
+| Cost calculator | Not built; its method, input formats and placement were approved on December 11 (decisions 182-189) | Build: the pricing rules ported to JavaScript with parity tests, manual monthly entry first, then interval uploads (Green Button and BTAP first) with peaks derived from the readings |
+| French/English interface and accessibility | Accessibility: every view passes automated WCAG 2.2 AA checks at 1280 and 320 px, in English and in French, including text spacing (no text cut off, also at a 200% zoom; long filter names now wrap) and, since December 10, forced colours (Windows High Contrast: the current tab and pressed buttons stay marked, charts keep their colours) (`tests/test_site_accessibility.py`, December 9). French interface built December 9: `?lang=fr` translates every view (agent-drafted Canadian French in `site/js/i18n/`), with French numbers and dates, official source text kept as published and marked English, a completeness test and a pseudo-language scan of every view (`tests/test_site_i18n.py`); the texts the pipeline writes (model methods, reasons and notes, spark gap, archetype and market explanations, Rate History lists) carry French `<key>_fr` versions, published as each file is next rebuilt; branding and contact slots stay empty until configured; French quick start in `docs/fr/` | The language link is shown since December 11 (decision 175). Next: French handover documentation. Manual accessibility review by the owner (screen reader, zoom, a real High Contrast theme, overlapping text) |
+| Fork portability and Canmet handover | The repository identity is configurable (database download, scraper identification, simulation links, site footer; December 8); the site's organization name, logo and contact link come from optional repository variables and stay empty until set (December 9); a migration procedure is drafted (decisions H1-H7). Checked December 10: no operational code names the original repository (only provenance links in data and documentation do); a clean Windows checkout (fresh clone, new Python 3.11 environment) ran the quick start in about 9 minutes, and its export matched the published data apart from generation time and path; pointed at a repository that does not exist, the database download stopped with a clear error instead of falling back to the original. Linux setup is exercised by every workflow run on Ubuntu | Approved December 11 (decisions 193-200): destination `canmet-energy/canada-utility-rates` (website `canmet-energy.github.io/canada-utility-rates`), cutover on January 25, 2027, LEEP and CanmetENERGY-Ottawa named in the header with a contact link. Build the migration mode (synthetic tests) and the cutover runbook now; each repository-setting, migration and cutover step still waits for the owner's go at the time |
 | Development resource monitor | Built December 8 (`scripts/resource_monitor.py`; optional, never used by CI or contributors) | The owner's responsiveness check during a normal call |
 
-**Decisions waiting for the owner** (the work they block is parked; silence is not approval). Asked again on
-December 10 with no answer; where a reversible choice was needed, it is marked provisional:
+**Owner decisions of December 11, 2026 (169-200).** The owner answered every waiting question. They are
+summarized here; each is written into the rules of its area as its work lands.
 
-1. Lethbridge 2027-2028 price: stored as one total with its energy and non-energy parts in a note
-   (provisional, December 8; kept December 10); confirm, or choose separate charges.
-2. Énergir supply cross-check (owner rule of November 20): keep withholding a month's supply price
-   (and with it the Québec gas models and the Rate History line) until Énergir's price-history
-   workbooks list it, or accept the supply page and the tariff when they agree. The rule stays in force
-   (December 10 dry run: the workbooks still have no December; recommendation: accept page + tariff
-   agreement and keep checking the workbooks once they list the month).
-3. Navigation: where the site links the downloads, the calculator and the broader model comparison panels
-   (the expanded tariff Compare stays in its own view). Recommended: downloads as a footer link plus a short
-   link in the Rate Browser and Representative Models views (no new tab); the model panels by turning
-   Across-Canada's first sub-tab into "Typical costs" with fuel and customer selectors (it would still open on
-   residential electricity at 1,000 kWh, as today; this reopens owner decision 144, which keeps that sub-tab to
-   complete modelled residential electricity, so it also needs a choice on showing the Ontario and Alberta business
-   models with their labelled estimated market energy, recommended yes as in the spark gap, decision 138); the
-   calculator as a new tab after Compare plus an "Estimate a
-   monthly cost" button in each tariff's details.
-4. Comparisons: gas unit conversions (m³ and GJ), and time-of-use, tier and demand charts. Recommended: rank
-   gas by price per GJ using each utility's own published heating value (the spark gap's reviewed values; the
-   labelled CER factor only for Centra and EPCOR Aylmer, which publish none), monthly costs staying in each
-   utility's unit; a time-of-use strip (896 stored charges use Ontario's seven standard hour descriptions; other
-   utilities' hours after review) and a tier-step chart (274 of 280 tiered tariffs store structured thresholds);
-   no demand ladder for now.
-5. Large users (D1-D10): which tariffs count as building service, reference and sensitivity demand,
-   energy per kW, the Ontario Global Adjustment basis, the market-energy method, voltage, ratchets,
-   power factor, data-centre-like loads, and jurisdictions without a clean tariff.
-6. Calculator: the interval file formats (Green Button, BTAP timestep, EnergyPlus meter output) and
-   the rules that map readings to a scenario year (17 decisions, each with a recommendation), and its method.
-   Recommended method: the model engine's pricing rules ported to JavaScript with tests that price every
-   computable tariff in both engines and require identical results (a Python-in-the-browser alternative costs a
-   10 MB first load); monthly manual entry first; any assumption that fills a missing input (Ontario's dated
-   time-of-use split, a 0.90 power factor, the average month) only as a labelled opt-in, once approved.
-7. Canmet handover (H1-H7): destination identity, migration mode, branding and contact, copies of
-   published download packages, source shutdown, default branch and smoke runs.
-8. January Alberta refresh: provisional December 10 (reversible by removing the flag): DERS, ENMAX
-   Energy, EPCOR Energy Alberta and Red Deer joined the registry's `monthly_price_refresh` group, so the
-   Monthly Scrape on the 4th stores a 2027-2028 term posted after January 1. Alternatives: January only,
-   or no flag and an owner-started Monthly Scrape for province AB.
-9. Monitoring: provisional December 10: the coverage gate's non-blocking `not_refreshed` warning (a
-   current live tariff its utility's latest run did not store again) appears on run pages and in the
-   monitoring job summary, never in the monitoring issue. It names today's four problems (Lethbridge,
-   EPCOR Distribution, Eastward, Hydro-Québec) and nothing else. Alternative: also list it in the issue.
-10. Language link (December 9): show the "Français" / "English" link at the top right of the header
-    (GCWeb placement; ready and tested at 1280 and 320 px). Until then the French site is reached by adding
-    `?lang=fr` to the address. Recommended: show it.
+- **Data and monitoring:**
+  - Lethbridge's 2027-2028 price stays one total charge, with its parts in a note (169).
+  - Énergir's monthly supply price is stored when its supply page and its tariff agree. Once its
+    price-history workbooks list the month, they must agree too (170). This replaces the
+    workbook-first rule of November 20.
+  - Confirmed: the four Alberta Rate of Last Resort sellers stay in the run on the 4th (171), and the
+    "not stored again" warning stays on run pages and summaries (172).
+  - The "coverage complete" wording is drafted after the January renewals, for the owner's approval
+    (173).
+  - Every published download package is kept (174).
+- **Website:**
+  - The "Français" / "English" link is shown (175).
+  - The download packages get their own Downloads tab (176).
+  - Across-Canada's first sub-tab becomes "Typical costs", with fuel and customer selectors (177).
+    It still opens on residential electricity at 1,000 kWh. This reopens decision 144.
+  - It includes the Ontario and Alberta business models, with their labelled estimated market energy
+    (178).
+  - Gas is ranked by price per GJ using each utility's own published heating value, and the labelled
+    CER factor for Centra and EPCOR Aylmer (179). Costs stay in each utility's billing unit.
+  - A time-of-use strip and a tier-step chart are added; no demand ladder (180).
+  - The median time-of-use, tier and demand-band outputs stay parked (181).
+- **Calculator:**
+  - A Calculator tab after Compare, plus an "Estimate a monthly cost" button in each tariff's
+    details (182).
+  - The model engine's pricing rules are ported to JavaScript, with tests that require identical
+    results in both engines (183).
+  - Three opt-in labelled assumptions: Ontario's dated time-of-use split, a 0.90 power factor and the
+    average month (184).
+  - The input rules for uploaded interval files are approved (185), with these changes:
+    - peaks are derived from the readings; a coarser file's peak can be used only by opt-in, as a
+      labelled lower bound (186);
+    - a reviewed list gives each tariff's demand interval (187);
+    - a plausibility check on uploaded units (188);
+    - reviewed reuse of the owner's own SPARK code (189).
+- **Large users (5,000 kW and above):**
+  - Only the reference scenario is built: 5,000 kW and 2,570,500 kWh a month, at a 0.90 power factor
+    (190). The 10,000 kW, ratchet and data-centre sensitivities are deferred.
+  - Ontario's Global Adjustment is on the Class B basis (191).
+  - Ontario and Alberta market energy is estimated at the observed hourly prices of the latest 60
+    complete months, using the simulated 500-4,999 kW buildings' load shape scaled up (192). It is
+    labelled, and extends the decision 119 exception.
+- **Handover:**
+  - Destination `canmet-energy/canada-utility-rates`, website
+    `canmet-energy.github.io/canada-utility-rates` (193).
+  - The migration mode is built now, tested on synthetic databases (194).
+  - Cutover on January 25, 2027, with the destination's test runs that day (195).
+  - LEEP and CanmetENERGY-Ottawa are named in the header, with a contact link in the footer (196).
+  - No publication authorization reference is needed (197).
+  - The published download packages are copied to the destination (198).
+  - Afterwards, this repository's workflows are disabled and the repository is archived (199).
+  - `main` stays the default branch (200).
+  - Every repository-setting, migration and cutover step still waits for the owner's go at the time.
 
-The detailed proposals for 5 to 7 are kept with the maintainer (one cites private customer files)
-and are presented for approval.
+The detailed proposals behind 185-192 are kept with the maintainer (one cites private customer files).
 
 **Calendar (upcoming dated checks):**
 
 - **December 15:** Ontario Price Archive and Source Health.
-- **Around December 11-12 and 22-23:** check the OEB document search for the remaining Ontario January
-  rate orders (query in the maintainer's task list) and configure each one issued.
+- **December 12 and 22-23:** check the OEB document search for the remaining Ontario January rate
+  orders (Alectra's final order came on December 10; query in the maintainer's task list) and
+  configure each one issued.
 - **December 31:** the Alberta Rate of Last Resort term ends. The UCA table lists the 2027-2028
   prices (checked December 8: DERS 10.82, ENMAX 10.85, EPCOR 10.81 cents/kWh) and Lethbridge's page
   prints its own ($0.10756/kWh); the providers', Red Deer's and Medicine Hat's pages do not yet, so
@@ -87,16 +95,18 @@ and are presented for approval.
   Penticton's yearly prices end; NS Power is expected to return estimates until it posts a complete
   2027 book.
 - **January 1:** Monthly Scrape; Alberta quarterly riders; Enbridge and EPCOR Ontario QRAM; the
-  Ontario January rate orders (Canadian Niagara Power and Rideau St. Lawrence configured; Canadian
-  Niagara Power's 2026 GS 50-4,999 kW class is stored as ended on December 31). Remove their 2026
-  entries once a run on or after January 1 has stored the 2027 records and that ended class.
-- **January 4:** the monthly-price run (since December 10 also the four Alberta Rate of Last Resort
-  sellers, decision 8); Medicine Hat recalculates its rate that day (the owner starts a Medicine Hat run
+  Ontario January rate orders (Canadian Niagara Power, Rideau St. Lawrence and Alectra configured;
+  Canadian Niagara Power's 2026 GS 50-4,999 kW class is stored as ended on December 31). Remove their
+  2026 entries once a run on or after January 1 has stored the 2027 records and that ended class.
+- **January 4:** the monthly-price run (also the four Alberta Rate of Last Resort sellers, owner
+  decision 171); Medicine Hat recalculates its rate that day (the owner starts a Medicine Hat run
   if it posts later).
 - **January 8:** ledger reviews for DERS, ENMAX Energy, EPCOR Energy Alberta and Medicine Hat;
   **January 15:** EPCOR Distribution, Lethbridge and Red Deer. The strict gate fails the day after a
   review date passes.
 - **First full January Monthly Scrape:** the first quarterly "Rates not updated in a year" issue.
+- **January 25, 2027:** cutover to `canmet-energy/canada-utility-rates` (decisions 193-200), each step
+  after the owner's go.
 - **February 4 and 27:** 14 and 61 ledger audits expire under the gate's 120-day rule.
 - **March 15:** Qulliq and Naka Power reviews; **March 25:** the Yukon relief end (both Yukon
   utilities); **April 15:** the Yukon rate book; **June 15:** NTPC Snare.

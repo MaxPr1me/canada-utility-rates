@@ -100,7 +100,7 @@ More commands: [Common Commands](#common-commands). If something goes wrong:
 
 ## Current Status
 
-*Where things stand on December 10, 2026. This section stays short and current: finished work is
+*Where things stand on December 11, 2026. This section stays short and current: finished work is
 described in the sections below, dated history is in git, and the open work queue with its pending
 decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-things-stand).*
 
@@ -118,29 +118,31 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
   Eastward and Hydro-Québec).
 - **Known source problems:**
   - EPCOR Distribution's December 2 run stored only estimates. A dry run gives 5 live records, so
-    the next run that includes it should store them again (monitoring issue
+    the next run that includes it should store them again; the owner is starting one (monitoring issue
     [#11](https://github.com/MaxPr1me/canada-utility-rates/issues/11)).
-  - Énergir's December gas supply price is not stored yet. An owner rule (November 20) requires its
-    supply page and both of its price-history workbooks to agree, and the workbooks do not list
-    December yet (checked again December 10). Until they do, the three Québec gas models are not computable
-    and Rate History has no December line; relaxing the rule is the owner's decision (issue #11).
+  - Énergir's December gas supply price is not stored yet: the November 20 rule waited for its
+    price-history workbooks, which still do not list December. On December 11 the owner decided that a
+    month is also confirmed by a tariff edition of that month printing the same price (decision 170; a
+    workbook that lists the month must still agree). The parser follows it since December 11 (a dry run
+    reads December's 9.510 ¢/m³, confirmed by the December 1 tariff); until a run stores it, the three
+    Québec gas models are not computable and Rate History has no December line (issue #11).
   - Eastward Energy (registered as Heritage Gas) began writing its General Service date as
     "December 1st", so the December 4 run did not store General Service's December price and Nova
     Scotia's two commercial gas models are not computable. The parser was fixed on December 9; the
-    owner can start Monthly Scrape for `Heritage Gas` to store December now, otherwise the January
-    runs store January's price.
+    owner is starting Monthly Scrape for `Heritage Gas` to store December, otherwise the January runs
+    store January's price.
   - Hydro-Québec revised the wording of its business Demand Response Commitment Option during the
     year, so that one record had not been refreshed since November. The parser was updated on
-    December 9; the next Monthly Scrape stores it again (its credits did not change).
+    December 9; the owner is starting a Monthly Scrape for it (its credits did not change).
   - Lethbridge changed its utility rates page in December, so the December 2 run did not store its
     six distribution classes again (their November prices are still shown). The parser was fixed on
     December 8; the next Monthly Scrape stores them.
   - Maritime Electric's website blocks GitHub, so it is updated by hand (yearly review by
     September 1, 2027).
   - The Utilities Consumer Advocate's website (ucahelps.alberta.ca), whose table the Alberta default
-    electricity prices and ATCO Gas's default gas rate must match, reset every connection on
-    December 10 (the rest of alberta.ca answered). Nothing stored has changed; if it is still down at
-    the January runs, those prices stay estimates until it returns.
+    electricity prices and ATCO Gas's default gas rate must match, has reset every connection since
+    December 10 (still on December 11; the rest of alberta.ca answers). Nothing stored has changed; if it
+    is still down at the January runs, those prices stay estimates until it returns.
 
 **Website** (seven views, described in [What This Project Does](#what-this-project-does))
 
@@ -164,10 +166,11 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
   screen readers. The texts the pipeline writes (model methods, exclusion and class reasons, notes,
   the market and Rate History explanations) have French versions from December 9; each published file
   gains them at its next refresh (the models, spark gap, archetypes and market histories are rebuilt
-  by the workflows the December 9 push starts). The "Français" link at the top of the page is ready but
-  stays hidden until the owner confirms its placement.
+  by the workflows the December 9 push starts). Since December 11 the "Français" / "English" link at the
+  top right of the page switches language on the same view (owner decision 175).
 - **Branding and contact:** places for an organization's name, logo and contact link are ready and
-  stay empty until approved assets are set as repository variables (see AGENTS.md, Deploy Site).
+  stay empty until set as repository variables (see AGENTS.md, Deploy Site). The owner chose LEEP and
+  CanmetENERGY-Ottawa, named as links, and a contact link for the Canmet handover (decision 196).
 - **Accessibility:** every view passes automated WCAG 2.2 level AA checks, in English and in French,
   at desktop width and on a 320-pixel phone screen: keyboard use (with a skip link), names and states
   for screen readers, contrast, 24-pixel targets, no sideways scrolling, and no text cut off with a
@@ -182,7 +185,7 @@ releases after each data run that changes them. The first,
 [data-exports-2026-12-09-05a6fb2bf04d](https://github.com/MaxPr1me/canada-utility-rates/releases/tag/data-exports-2026-12-09-05a6fb2bf04d),
 was published on December 9, and a second followed the December 10 model refresh; both were checked from their
 published files (digests, record counts, a byte-for-byte rebuild, live records only). The website does not link to
-the packages yet: that placement awaits the owner's navigation decision.
+the packages yet: a Downloads tab is next (owner decision 176, December 11).
 
 **Coming up**
 
@@ -195,41 +198,36 @@ the packages yet: that placement awaits the owner's navigation decision.
   return estimates until it posts a complete 2027 rate book.
 - **January 1:** the Monthly Scrape; Alberta quarterly riders, Enbridge and EPCOR gas supply prices,
   and the 2027 Ontario tariffs with January rate years. Canadian Niagara Power's and Rideau
-  St. Lawrence's are already configured (Rideau moves from May to January); the other 20 are added as
-  soon as the Ontario Energy Board issues them, each used from its own date. A class a new tariff no
-  longer prints is marked ended the day before (Canadian Niagara Power splits its 50-4,999 kW class).
+  St. Lawrence's are already configured (Rideau moves from May to January), and so is Alectra's (issued
+  December 10; its five rate zones, Horizon keeping its established name); the other 19 are added as soon
+  as the Ontario Energy Board issues them, each used from its own date. A class a new tariff no longer
+  prints is marked ended the day before (Canadian Niagara Power splits its 50-4,999 kW class).
 - **January 4:** the monthly-price run (Énergir, Eastward, Liberty, Medicine Hat and ATCO Gas's
-  default rate, and since December 10 the four Alberta Rate of Last Resort sellers: DERS, ENMAX
-  Energy, EPCOR Energy Alberta and Red Deer), so a 2027-2028 term posted by then is stored without a
+  default rate, and the four Alberta Rate of Last Resort sellers: DERS, ENMAX Energy, EPCOR Energy
+  Alberta and Red Deer, owner decision 171), so a 2027-2028 term posted by then is stored without a
   manual run. Medicine Hat recalculates its rate that day; if it or a seller posts later, the owner
   starts a run for it.
 - **January 8 and 15:** dated ledger reviews (the Alberta Rate of Last Resort providers and Medicine
   Hat; EPCOR Distribution, Lethbridge and Red Deer). The first full January run also opens the first
   quarterly "Rates not updated in a year" report.
+- **January 25, 2027:** the project moves to
+  [canmet-energy/canada-utility-rates](https://github.com/canmet-energy/canada-utility-rates), with the
+  website at `canmet-energy.github.io/canada-utility-rates` (owner decisions 193-200). Each step (the
+  copy of the database and its history, the website settings, the test runs) waits for the owner's go.
 - **February 4 and 27:** 14, then 61 ledger audits reach the coverage gate's 120-day limit and must be
   redone. Later dates are in the matrix.
 
-**Waiting for the owner's decisions** (the work they block is parked; the full list is in the
-matrix):
+**Owner decisions of December 11** (169-200; summarized in the
+[matrix](docs/phase5_completion_matrix.md#where-things-stand)): every waiting question was answered,
+including the provisional choices of December 8 and 10, which the owner confirmed.
 
-- Lethbridge's 2027-2028 price is stored as one total with its energy and non-energy parts in a note
-  (a provisional choice: confirm it or choose separate charges).
-- Whether to relax the Énergir cross-check above.
-- Where the website links the downloads, the calculator and the broader model comparison panels.
-- Gas unit conversions for comparisons, and new chart types (time-of-use, tier and demand).
-- Large buildings at 5,000 kW and above: reference scenarios and the energy method.
-- The calculator's accepted file formats for interval readings.
-- The Canmet handover: destination, migration procedure, branding and cutover date.
-- Two provisional choices made on December 10 while the owner was unavailable (each reversible): the
-  four Alberta Rate of Last Resort sellers are re-read on the 4th of each month, and the new "not stored
-  again by its latest run" warning stays on run pages and summaries instead of the monitoring issue.
-- Showing the "Français" link at the top right of the page (ready and tested; until then the French
-  version is reached by adding `?lang=fr` to the address).
+**Next approved work, in order:** website scripts served from the site itself with a Content Security
+Policy, a Downloads tab, the 5,000 kW model (a new method version), the "Typical costs" comparison in
+Across-Canada, time-of-use and tier charts, the cost calculator (manual entry first, then interval
+files), and the handover preparation (migration mode, branding, French handover documents). The owner
+is doing a manual accessibility review and the 2027 Ontario tariffs are added as they are issued.
 
-**Next approved work:** a manual accessibility review (screen reader and zoom), French
-handover documentation once the handover is approved, and the 2027 Ontario tariffs as they are issued.
-
-**Validation:** all 2,920 tests passed on Python 3.11 using `pytest tests`.
+**Validation:** all 2,924 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the
 [parser gap report](docs/live_parser_gap_report.md) lists class-level gaps and exclusions.
@@ -919,7 +917,7 @@ One line per phase; the work queue and the decisions it waits for are in the
 - **Phase 6: Market Integration** — done: Ontario and Alberta market history, market-linked charges stored as "Variable", the market-indexed products and gas supply prices with their own periods (6A-6E).
 - **Phase 7: Representative Models** — in progress: electricity models for the provinces and territories (with labelled estimated market energy for the larger Ontario and Alberta businesses) and natural gas models for homes and small and mid-size buildings are done. The 5,000 kW and over models wait for an approved method; contract, interruptible and seasonal gas classes come later with their own decision.
 - **Phase 8: Representative Model Refresh Automation** — done: public change history and problem-only monitoring under the [approved policy](.github/instructions/representative-models.instructions.md#change-monitoring-phase-8-owner-decision-2026-11-17).
-- **Phase 9: Product Follow-up** — in progress. Done: the Across-Canada comparison with the spark gap, the Rate History and Building Archetypes tabs, live-only rate views with Copy buttons, the download packages (first release December 9), automated accessibility checks, the French version (`?lang=fr`, pipeline texts included) and the expanded Compare (up to four tariffs, charges grouped by type). Next: the visible language link once its placement is approved, then the broader model comparison panels and the cost calculator once their decisions are made (no hosted API is planned), and the handover to a Canmet repository.
+- **Phase 9: Product Follow-up** — in progress. Done: the Across-Canada comparison with the spark gap, the Rate History and Building Archetypes tabs, live-only rate views with Copy buttons, the download packages (first release December 9), automated accessibility checks, the French version (`?lang=fr` or the "Français" link, pipeline texts included) and the expanded Compare (up to four tariffs, charges grouped by type). Next (owner decisions 169-200, December 11): a Downloads tab, the 5,000 kW model, the "Typical costs" comparison, time-of-use and tier charts and the cost calculator (no hosted API is planned), then the handover to `canmet-energy/canada-utility-rates` on January 25, 2027.
 
 ---
 

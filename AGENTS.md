@@ -223,7 +223,7 @@ Power) are labelled.
 | File | What it does |
 |---|---|
 | `site/index.html` | The page and its views: **Rate Browser**, **Rate History**, **Market Pricing**, **Representative Models**, **Building Archetypes**, **Across-Canada** and **Compare** (up to four tariffs side by side, their charges grouped by type; never a bill total and never a unit conversion). |
-| `site/js/i18n.js`, `site/js/i18n/` | The French version of the website (since December 9, 2026): adding `?lang=fr` to the address shows the interface in French. `i18n.js` picks the language and writes numbers and dates the French way ("1 234,56 $", "5 janv. 2026"); each `fr-*.js` file holds the French text of one part of the site, one entry per English sentence. Tariff and charge names, prices as stored and other official wording stay as published, marked as English for screen readers. A test fails when an English text has no French entry. |
+| `site/js/i18n.js`, `site/js/i18n/` | The French version of the website (since December 9, 2026): the "Français" link at the top right of the page (shown since December 11, 2026) or `?lang=fr` in the address shows the interface in French. `i18n.js` picks the language and writes numbers and dates the French way ("1 234,56 $", "5 janv. 2026"); each `fr-*.js` file holds the French text of one part of the site, one entry per English sentence. Tariff and charge names, prices as stored and other official wording stay as published, marked as English for screen readers. A test fails when an English text has no French entry. |
 | `site/js/site-config.js` | Deployment settings that Deploy Site writes for the repository it publishes: the footer's repository and licence links and, once approved, the organization's name, link and logo at the top of the page and a contact link in the footer. The saved copy names none of them, so these places stay empty. |
 | `site/js/app.js` | The main logic: loads the data, shows the newest version of each tariff when it is live (estimates are never shown), and runs the filters, rate cards, detail windows, Compare (up to four tariffs side by side, their charges grouped by type, never totalled) and the Market Pricing page (Ontario or Alberta). A price with an end date shows its period, and an "Ended" tag once that date has passed. A tariff's detail window has a "History" button that opens it in Rate History, and each card and detail window has a "Copy" button that copies the whole tariff as plain text (English or French labels by page language; a manual-copy box if the browser refuses). |
 | `site/js/rate-history.js` | The Rate History page: the recent price changes, then bar charts of each stored price period (as wide as the period lasts), of the regulated and default prices, of quarterly market averages and of quarterly model costs, each with a table, a CSV download and a shareable link. It charts only live prices collected since September 29, 2026 (the market history goes back further), never estimates, never adds charges together and never extends a price that has ended. |
@@ -441,10 +441,9 @@ too or has not refreshed them within a day.
 
 The four Alberta Rate of Last Resort sellers that post a new two-year term on their own pages (Direct
 Energy Regulated Services, ENMAX Energy, EPCOR Energy Alberta and the City of Red Deer) are in the same
-group since December 10, 2026 (a provisional choice made while the owner was unavailable; removing the
-flag undoes it). Their 2025-2026 term ends December 31, and they usually post the next one after
-January 1: the run on the 4th then stores it without anyone starting a run. In other months it re-reads
-unchanged prices and stores nothing new.
+group since December 10, 2026 (owner decision 171, December 11, 2026). Their 2025-2026 term ends
+December 31, and they usually post the next one after January 1: the run on the 4th then stores it
+without anyone starting a run. In other months it re-reads unchanged prices and stores nothing new.
 
 If the City of Medicine Hat posts its month after the run on the 4th (likely in January 2027: it
 recalculates its rate on the first business day of the quarter, Monday January 4), start Monthly

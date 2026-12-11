@@ -66,11 +66,19 @@ Market history: [market-data.instructions.md](market-data.instructions.md).
     (Kingston 6, Midland 1, Grimsby 4). Never fix such a PDF with a guessed value.
   - `"extract": {"page_range": [first, last]}` (PDF pages, inclusive) for a Decision and Rate Order that
     also reprints other tariffs, for example a settlement proposal with the old tariff and draft pages
-    (Canadian Niagara Power 2027: Schedule A on pages 9-21 of 402). The pages read must hold one
-    complete "Page 1 of N" to "Page N of N" tariff (`numbering_gap`), else the document is rejected; a
-    range beyond the PDF reads nothing.
+    (Canadian Niagara Power 2027: Schedule A on pages 9-21 of 402; Alectra 2027: tariff pages 31-97 of
+    199). The pages read must hold one complete "Page 1 of N" to "Page N of N" tariff (`numbering_gap`),
+    else the document is rejected; a range beyond the PDF reads nothing. A multi-zone tariff may number
+    its pages across all its zones (Alectra 2027: "Page 1 of 67" to "67 of 67" over five zones): the zone
+    sheets of the document then form the run together, in page order (2026-12-11).
   - `"connection_rate": "not_printed"` for PUC Distribution only: its approved tariff prints no
     Retail Transmission Connection rate, so every PUC record carries a note saying so.
+  - `"zone_labels": {"printed": "established"}` when a new edition prints a known rate zone under a new
+    name, reviewed against the decision (Alectra 2027 prints "Horizon Rate Zone"; the decision says "the
+    legacy Horizon Utilities rate zone"): the zone keeps its established label, so its records keep their
+    names, codes and Rate History lines and the edition supersedes the earlier one's zone. Every record
+    built from it notes the printed name (`_apply_zone_labels`, 2026-12-11). Without it the renamed zone
+    would start new tariffs while the old ones stayed current.
 
 ## Classes and energy
 

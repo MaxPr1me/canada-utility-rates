@@ -7,8 +7,8 @@ commandes sont identiques).*
 **Consultez les tarifs d'électricité et de gaz naturel de toutes les provinces et de tous les territoires du
 Canada.** Ce projet recueille les tarifs officiels des distributeurs, les enregistre dans une base de données
 structurée et les présente dans un site Web statique publié avec GitHub Pages. Il porte sur les tarifs utiles pour
-comprendre les coûts énergétiques des bâtiments. Le site s'affiche en français en ajoutant `?lang=fr` à son
-adresse.
+comprendre les coûts énergétiques des bâtiments. Le site s'affiche en français avec le lien « Français » en haut à
+droite de la page, ou en ajoutant `?lang=fr` à son adresse.
 
 Vous débutez avec Python ou la ligne de commande? Suivez ces étapes dans l'ordre. Tapez chaque commande dans un
 terminal ouvert dans le dossier du projet (Windows : appuyez sur `Win + R`, tapez `cmd`, puis Entrée; Mac : ouvrez
@@ -79,7 +79,8 @@ python -m http.server --directory site 8000
 
 Ouvrez http://localhost:8000/?lang=fr (choisissez un autre port libre si le 8000 est occupé) pour voir les sept
 vues : Explorateur de tarifs, Historique des tarifs, Prix du marché, Modèles représentatifs, Archétypes de
-bâtiments, Partout au Canada et Comparer. Sans `?lang=fr`, le site s'affiche en anglais. Ouvrir directement le
+bâtiments, Partout au Canada et Comparer. Sans `?lang=fr`, le site s'affiche en anglais; le lien « Français » ou
+« English » en haut à droite change de langue. Ouvrir directement le
 fichier HTML (`file://`) ne charge pas les données de façon fiable. Appuyez sur `Ctrl + C` pour arrêter le serveur.
 
 **Limites importantes :**

@@ -199,8 +199,8 @@
         return url.pathname + url.search + url.hash;
     }
 
-    // GCWeb pattern: the link names the other language in that language. It stays hidden (index.html) until every
-    // view is translated and its placement is confirmed (brief section 11: navigation changes need approval).
+    // GCWeb pattern: the link names the other language in that language. index.html shows it (owner decision 175,
+    // 2026-12-11) with a working English-page default; this keeps it on the current view and chart.
     let linkWatched = false;
     function updateLanguageLink() {
         const link = document.getElementById("lang-toggle");
