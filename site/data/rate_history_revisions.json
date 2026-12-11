@@ -3,8 +3,8 @@
   "kind": "rate_history_revisions",
   "rule": "A same-date correction is a price line whose value changed (beyond floating-point rounding) between live (officially verified or live-parsed) database snapshots while its tariff version and the line itself (type, name, unit, tier, time-of-use period, season, sub-component and effective date) stayed the same; estimates are never used. The site shows the latest value with 'revised on <date>' (owner decision 55, 2026-11-23).",
   "latest_snapshot": {
-    "scrape_run_id": 48,
-    "snapshot_date": "2026-12-04"
+    "scrape_run_id": 49,
+    "snapshot_date": "2026-12-11"
   },
   "revisions": []
 }

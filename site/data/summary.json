@@ -1,8 +1,8 @@
 {
-  "last_updated": "2026-12-04T16:42:48.769305+00:00",
+  "last_updated": "2026-12-11T16:07:17.100667+00:00",
   "total_utilities": 98,
-  "total_tariffs": 1922,
-  "total_components": 21210,
+  "total_tariffs": 1923,
+  "total_components": 21220,
   "provinces_covered": [
     "AB",
     "BC",
@@ -28,15 +28,15 @@
     "other",
     "residential"
   ],
-  "live_tariffs": 1438,
+  "live_tariffs": 1439,
   "seed_tariffs": 484,
   "last_scrape_run": {
-    "id": 48,
-    "started_at": "2026-12-04T16:41:50.716769+00:00",
-    "finished_at": "2026-12-04T16:42:45.363259+00:00",
+    "id": 49,
+    "started_at": "2026-12-11T16:07:03.412785+00:00",
+    "finished_at": "2026-12-11T16:07:14.768983+00:00",
     "status": "completed",
-    "utilities_attempted": 5,
-    "utilities_succeeded": 5,
+    "utilities_attempted": 1,
+    "utilities_succeeded": 1,
     "errors": null,
     "notes": null
   },
