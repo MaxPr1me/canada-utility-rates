@@ -2701,9 +2701,11 @@
         const image = src => (typeof src === "string" && (https(src)
             || /^(?!.*\.\.)[A-Za-z0-9][\w./-]*\.(?:svg|png|webp|jpe?g)$/i.test(src)) ? src : null);
 
-        const organization = config.organization && typeof config.organization === "object" ? config.organization : null;
-        const brand = document.getElementById("site-brand");
-        if (brand && organization) {
+        // Up to two organizations side by side (owner decision 196, 2026-12-11: LEEP and CanmetENERGY-Ottawa), each
+        // linked to its page in the page language; an older single "organization" setting still works.
+        const organizations = (Array.isArray(config.organizations) ? config.organizations : [config.organization])
+            .filter(entry => entry && typeof entry === "object").slice(0, 2);
+        const signature = organization => {
             const name = pick(organization.name);
             const logo = organization.logo && typeof organization.logo === "object" ? organization.logo : {};
             const alt = pick(logo.alt);
@@ -2719,18 +2721,23 @@
                 parts.push(img);
             }
             if (name.text) parts.push(labelled(Object.assign(document.createElement("span"), { className: "site-brand-name" }), name));
-            const url = https(organization.url);
-            if (parts.length) {
-                if (url) {
-                    const link = document.createElement("a");
-                    link.href = url;
-                    link.append(...parts);
-                    brand.replaceChildren(link);
-                } else {
-                    brand.replaceChildren(...parts);
-                }
-                brand.hidden = false;
+            if (!parts.length) return null;
+            const target = typeof organization.url === "string" ? { text: organization.url, lang: null } : pick(organization.url);
+            const url = https(target.text);
+            const item = document.createElement(url ? "a" : "span");
+            item.className = "site-brand-item";
+            if (url) {
+                item.href = url;
+                if (target.lang) item.hreflang = target.lang;
             }
+            item.append(...parts);
+            return item;
+        };
+        const brand = document.getElementById("site-brand");
+        const items = organizations.map(signature).filter(Boolean);
+        if (brand && items.length) {
+            brand.replaceChildren(...items);
+            brand.hidden = false;
         }
 
         const contact = config.contact && typeof config.contact === "object" ? config.contact : null;

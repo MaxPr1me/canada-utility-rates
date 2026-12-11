@@ -42,13 +42,16 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
   applied by `applySiteConfig()`. The tracked copy names no repository (`null`); Deploy Site rewrites it
   in the build job for the repository it publishes. Without an `https` address the repository link stays
   hidden and the licence name stays plain text: never hard-code an owner's address in `site/`.
-- **Branding and contact slots (brief section 11, 2026-12-09):** `#site-brand` (header) and `#contact-link`
-  (footer) stay empty and hidden until the settings carry `organization` (`name` and `logo.alt` as `{ en, fr }`,
-  an https `url`, a `logo.src` that is https or an image path inside the site) or `contact` (an https or `mailto:`
-  `url`, an optional `{ en, fr }` label; "Contact us" otherwise). Deploy Site fills them from the optional
-  `CUC_*` repository variables (ci-data-history rules). A text missing in the page language shows the other one,
-  marked with its `lang`; a logo needs its own alternative text unless the organization's name is written beside
-  it. Never add government wordmarks or a contact address without the owner's approval of the asset.
+- **Branding and contact slots (brief section 11, 2026-12-09; two organizations, owner decision 196, 2026-12-11):**
+  `#site-brand` (header) and `#contact-link` (footer) stay empty and hidden until the settings carry `organizations`
+  (up to two, shown side by side; each with `name` and `logo.alt` as `{ en, fr }`, a `url` that is an https address
+  or an `{ en, fr }` pair of them, and a `logo.src` that is https or an image path inside the site; an older single
+  `organization` still works) or `contact` (an https or `mailto:` `url`, an optional `{ en, fr }` label; "Contact
+  us" otherwise). Deploy Site fills them from the optional `CUC_*` repository variables (ci-data-history rules). A
+  text or link missing in the page language shows the other one, marked with its `lang` (`hreflang` on a link); a
+  logo needs its own alternative text unless the organization's name is written beside it. `.site-brand` is a flex
+  row, so it keeps a `[hidden]` rule. Never add government wordmarks or a contact address without the owner's
+  approval of the asset (decision 196 approves LEEP and CanmetENERGY-Ottawa as linked names, not logos yet).
 
 ## Provenance display
 

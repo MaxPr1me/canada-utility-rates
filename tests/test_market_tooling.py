@@ -101,8 +101,10 @@ def test_deploy_runs_only_after_successful_runs_and_checks_out_main():
     assert f"\n          {MAIN_CHECKOUT}\n" in text
 
 
-BRANDING_VARIABLES = ("ORGANIZATION_NAME_EN", "ORGANIZATION_NAME_FR", "ORGANIZATION_URL", "LOGO_URL", "LOGO_ALT_EN",
-                      "LOGO_ALT_FR", "CONTACT_URL", "CONTACT_LABEL_EN", "CONTACT_LABEL_FR")
+BRANDING_VARIABLES = ("ORGANIZATION_NAME_EN", "ORGANIZATION_NAME_FR", "ORGANIZATION_URL", "ORGANIZATION_URL_FR",
+                      "LOGO_URL", "LOGO_ALT_EN", "LOGO_ALT_FR", "ORGANIZATION2_NAME_EN", "ORGANIZATION2_NAME_FR",
+                      "ORGANIZATION2_URL", "ORGANIZATION2_URL_FR", "LOGO2_URL", "LOGO2_ALT_EN", "LOGO2_ALT_FR",
+                      "CONTACT_URL", "CONTACT_LABEL_EN", "CONTACT_LABEL_FR")
 
 
 def _deploy_settings(tmp_path, monkeypatch, **variables):
@@ -133,9 +135,9 @@ def test_deploy_writes_the_footer_settings_for_the_repository_it_publishes(tmp_p
     config = _deploy_settings(tmp_path, monkeypatch)
     assert config == {"repositoryUrl": "https://github.com/fork-owner/fork-rates",
                       "licenceUrl": "https://github.com/fork-owner/fork-rates/blob/HEAD/LICENSE",
-                      "organization": None, "contact": None}
+                      "organizations": [], "contact": None}
     tracked = (WORKFLOWS.parents[1] / "site" / "js" / "site-config.js").read_text(encoding="utf-8")
-    assert "repositoryUrl: null, licenceUrl: null, organization: null, contact: null" in tracked
+    assert "repositoryUrl: null, licenceUrl: null, organizations: [], contact: null" in tracked
     assert "github.com" not in tracked
 
 
@@ -144,16 +146,34 @@ def test_deploy_writes_only_safe_branding_and_contact_settings(tmp_path, monkeyp
                               ORGANIZATION_NAME_FR="Agence exemple", ORGANIZATION_URL="https://example.org/",
                               LOGO_URL="img/signature.svg", LOGO_ALT_EN="Example Agency",
                               CONTACT_URL="mailto:rates@example.org", CONTACT_LABEL_FR="Écrivez-nous")
-    assert config["organization"] == {"name": {"en": "Example Agency", "fr": "Agence exemple"},
-                                      "url": "https://example.org/",
-                                      "logo": {"src": "img/signature.svg", "alt": {"en": "Example Agency", "fr": ""}}}
+    assert config["organizations"] == [{"name": {"en": "Example Agency", "fr": "Agence exemple"},
+                                        "url": {"en": "https://example.org/", "fr": None},
+                                        "logo": {"src": "img/signature.svg", "alt": {"en": "Example Agency", "fr": ""}}}]
     assert config["contact"] == {"url": "mailto:rates@example.org", "label": {"en": "", "fr": "\u00c9crivez-nous"}}
     # Scripts, other schemes and paths leaving the site are dropped; a contact needs an address.
     unsafe = _deploy_settings(tmp_path, monkeypatch, ORGANIZATION_NAME_EN="Agency", ORGANIZATION_URL="javascript:alert(1)",
                               LOGO_URL="../../secret.svg", CONTACT_URL="http://example.org/contact",
                               CONTACT_LABEL_EN="Contact")
-    assert unsafe["organization"] == {"name": {"en": "Agency", "fr": ""}, "url": None, "logo": None}
+    assert unsafe["organizations"] == [{"name": {"en": "Agency", "fr": ""}, "url": None, "logo": None}]
     assert unsafe["contact"] is None
+
+
+def test_deploy_writes_two_organizations_with_their_own_english_and_french_links(tmp_path, monkeypatch):
+    """Owner decision 196 (2026-12-11): LEEP alongside CanmetENERGY-Ottawa, named as links, until logos are approved."""
+    config = _deploy_settings(
+        tmp_path, monkeypatch,
+        ORGANIZATION_NAME_EN="Local Energy Efficiency Partnerships (LEEP)",
+        ORGANIZATION_NAME_FR="Partenariat local pour l\u2019efficacit\u00e9 \u00e9nerg\u00e9tique (LEEP)",
+        ORGANIZATION_URL="https://natural-resources.canada.ca/leep",
+        ORGANIZATION_URL_FR="https://ressources-naturelles.canada.ca/leep",
+        ORGANIZATION2_NAME_EN="CanmetENERGY in Ottawa", ORGANIZATION2_NAME_FR="Canmet\u00c9NERGIE \u00e0 Ottawa",
+        ORGANIZATION2_URL="https://natural-resources.canada.ca/ottawa",
+        ORGANIZATION2_URL_FR="javascript:alert(1)")
+    first, second = config["organizations"]
+    assert first["url"] == {"en": "https://natural-resources.canada.ca/leep",
+                            "fr": "https://ressources-naturelles.canada.ca/leep"} and first["logo"] is None
+    assert second == {"name": {"en": "CanmetENERGY in Ottawa", "fr": "Canmet\u00c9NERGIE \u00e0 Ottawa"},
+                      "url": {"en": "https://natural-resources.canada.ca/ottawa", "fr": None}, "logo": None}
 
 
 def test_deploy_publishes_the_artifact_in_a_later_job_than_the_upload():

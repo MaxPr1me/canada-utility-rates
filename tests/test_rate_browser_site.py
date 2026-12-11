@@ -372,12 +372,14 @@ def test_footer_links_follow_the_deployment_settings_only(open_site, site_config
     assert not errors
 
 
-BRANDING = ('window.CUC_SITE_CONFIG = {"repositoryUrl": null, "licenceUrl": null, "organization": {"name": '
-            '{"en": "Example Agency", "fr": "Agence exemple"}, "url": "https://example.org/", "logo": {"src": '
-            '"https://example.org/signature.svg", "alt": {"en": "Example Agency signature", "fr": ""}}}, '
+BRANDING = ('window.CUC_SITE_CONFIG = {"repositoryUrl": null, "licenceUrl": null, "organizations": [{"name": '
+            '{"en": "Example Agency", "fr": "Agence exemple"}, "url": {"en": "https://example.org/", '
+            '"fr": "https://exemple.org/"}, "logo": {"src": "https://example.org/signature.svg", "alt": '
+            '{"en": "Example Agency signature", "fr": ""}}}, {"name": {"en": "Example Centre", "fr": ""}, '
+            '"url": {"en": "https://example.org/centre", "fr": null}, "logo": null}], '
             '"contact": {"url": "mailto:rates@example.org", "label": {"en": "", "fr": ""}}};')
-UNSAFE_BRANDING = ('window.CUC_SITE_CONFIG = {"organization": {"name": {"en": "Agency"}, "url": "javascript:alert(1)", '
-                   '"logo": {"src": "javascript:alert(1)", "alt": {"en": "Logo"}}}, '
+UNSAFE_BRANDING = ('window.CUC_SITE_CONFIG = {"organizations": [{"name": {"en": "Agency"}, "url": "javascript:alert(1)", '
+                   '"logo": {"src": "javascript:alert(1)", "alt": {"en": "Logo"}}}], '
                    '"contact": {"url": "http://example.org/contact", "label": {"en": "Contact"}}};')
 
 
@@ -390,22 +392,31 @@ def test_branding_and_contact_slots_stay_empty_until_configured(open_site):
     assert page.locator("#contact-link").get_attribute("href") is None
     assert not errors
 
+    # Two organizations side by side (owner decision 196, 2026-12-11), each linked to its page.
     page, errors = open_site(site_config=BRANDING)
     brand = page.locator("#site-brand a")
-    expect(brand).to_have_attribute("href", "https://example.org/")
-    expect(brand.locator(".site-brand-name")).to_have_text("Example Agency")
-    expect(brand.locator("img")).to_have_attribute("alt", "Example Agency signature")
+    expect(brand).to_have_count(2)
+    expect(brand.first).to_have_attribute("href", "https://example.org/")
+    expect(brand.first.locator(".site-brand-name")).to_have_text("Example Agency")
+    expect(brand.first.locator("img")).to_have_attribute("alt", "Example Agency signature")
+    expect(brand.last).to_have_attribute("href", "https://example.org/centre")
+    expect(brand.last).to_have_text("Example Centre")
     contact = page.locator("#contact-link")
     expect(contact).to_have_text("Contact us")
     expect(contact).to_have_attribute("href", "mailto:rates@example.org")
     assert not errors
 
-    # French page: the French name; a text with no French version shows the English one, marked as English.
+    # French page: the French names and links; a text or link with no French version shows the English one, marked.
     page, errors = open_site(site_config=BRANDING, query="?lang=fr")
-    expect(page.locator("#site-brand .site-brand-name")).to_have_text("Agence exemple")
+    brand = page.locator("#site-brand a")
+    expect(brand.first.locator(".site-brand-name")).to_have_text("Agence exemple")
+    expect(brand.first).to_have_attribute("href", "https://exemple.org/")
     logo = page.locator("#site-brand img")
     expect(logo).to_have_attribute("alt", "Example Agency signature")
     expect(logo).to_have_attribute("lang", "en")
+    expect(brand.last).to_have_attribute("href", "https://example.org/centre")
+    expect(brand.last).to_have_attribute("hreflang", "en")
+    expect(brand.last.locator(".site-brand-name")).to_have_attribute("lang", "en")
     expect(page.locator("#contact-link")).to_have_text("Nous joindre")
     assert not errors
 

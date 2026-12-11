@@ -67,15 +67,25 @@ jobs:
       # site/js/site-config.js names none, so a copy deployed elsewhere never points at this repository.
       # Branding and contact (brief section 11, 2026-12-09) come from optional repository variables; while
       # they are unset the slots stay empty. Only https (mailto: for the contact) and site image paths are kept.
+      # Up to two organizations (owner decision 196, 2026-12-11: LEEP alongside CanmetENERGY-Ottawa), each with
+      # its own English and French link.
       - name: Write the deployment settings
         env:
           REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
           ORGANIZATION_NAME_EN: ${{ vars.CUC_ORGANIZATION_NAME_EN }}
           ORGANIZATION_NAME_FR: ${{ vars.CUC_ORGANIZATION_NAME_FR }}
           ORGANIZATION_URL: ${{ vars.CUC_ORGANIZATION_URL }}
+          ORGANIZATION_URL_FR: ${{ vars.CUC_ORGANIZATION_URL_FR }}
           LOGO_URL: ${{ vars.CUC_LOGO_URL }}
           LOGO_ALT_EN: ${{ vars.CUC_LOGO_ALT_EN }}
           LOGO_ALT_FR: ${{ vars.CUC_LOGO_ALT_FR }}
+          ORGANIZATION2_NAME_EN: ${{ vars.CUC_ORGANIZATION2_NAME_EN }}
+          ORGANIZATION2_NAME_FR: ${{ vars.CUC_ORGANIZATION2_NAME_FR }}
+          ORGANIZATION2_URL: ${{ vars.CUC_ORGANIZATION2_URL }}
+          ORGANIZATION2_URL_FR: ${{ vars.CUC_ORGANIZATION2_URL_FR }}
+          LOGO2_URL: ${{ vars.CUC_LOGO2_URL }}
+          LOGO2_ALT_EN: ${{ vars.CUC_LOGO2_ALT_EN }}
+          LOGO2_ALT_FR: ${{ vars.CUC_LOGO2_ALT_FR }}
           CONTACT_URL: ${{ vars.CUC_CONTACT_URL }}
           CONTACT_LABEL_EN: ${{ vars.CUC_CONTACT_LABEL_EN }}
           CONTACT_LABEL_FR: ${{ vars.CUC_CONTACT_LABEL_FR }}
@@ -99,12 +109,19 @@ jobs:
           url = os.environ["REPOSITORY_URL"]
           config = {"repositoryUrl": url, "licenceUrl": url + "/blob/HEAD/LICENSE"}
           https = r"https://[^\s\"<>]+"
-          name = both("ORGANIZATION_NAME")
-          logo = address("LOGO_URL", https + r"|(?!.*\.\.)[A-Za-z0-9][\w./-]*\.(?:svg|png|webp|jpe?g)")
-          config["organization"] = {
-              "name": name, "url": address("ORGANIZATION_URL", https),
-              "logo": {"src": logo, "alt": both("LOGO_ALT")} if logo else None,
-          } if name or logo else None
+          image = https + r"|(?!.*\.\.)[A-Za-z0-9][\w./-]*\.(?:svg|png|webp|jpe?g)"
+
+          def organization(prefix, logo_prefix):
+              name = both(f"{prefix}_NAME")
+              logo = address(f"{logo_prefix}_URL", image)
+              if not name and not logo:
+                  return None
+              links = {"en": address(f"{prefix}_URL", https), "fr": address(f"{prefix}_URL_FR", https)}
+              return {"name": name, "url": links if any(links.values()) else None,
+                      "logo": {"src": logo, "alt": both(f"{logo_prefix}_ALT")} if logo else None}
+
+          config["organizations"] = [entry for entry in (organization("ORGANIZATION", "LOGO"),
+                                                         organization("ORGANIZATION2", "LOGO2")) if entry]
           contact = address("CONTACT_URL", r"(?:https://|mailto:)[^\s\"<>]+")
           config["contact"] = {"url": contact, "label": both("CONTACT_LABEL")} if contact else None
           with open("site/js/site-config.js", "w", encoding="utf-8") as handle:

@@ -214,9 +214,9 @@ including the provisional choices of December 8 and 10, which the owner confirme
 
 **Next approved work, in order:** the 5,000 kW model (a new method version), the "Typical costs"
 comparison in Across-Canada, time-of-use and tier charts, the cost calculator (manual entry first,
-then interval files), and the handover preparation (branding, French handover documents, the cutover
-runbook; the database migration mode is built). The owner is doing a manual accessibility review and
-the 2027 Ontario tariffs are added as they are issued.
+then interval files), and the handover preparation (French handover documents and the cutover
+runbook; the database migration mode and the two-organization branding are built). The owner is doing a
+manual accessibility review and the 2027 Ontario tariffs are added as they are issued.
 
 **Validation:** all 2,942 tests passed on Python 3.11 using `pytest tests`.
 
