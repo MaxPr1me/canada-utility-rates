@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-11T20:30:11.540005+00:00",
+  "last_updated": "2026-12-11T20:37:20.328549+00:00",
   "total_utilities": 98,
   "total_tariffs": 1923,
   "total_components": 21225,
@@ -31,9 +31,9 @@
   "live_tariffs": 1439,
   "seed_tariffs": 484,
   "last_scrape_run": {
-    "id": 52,
-    "started_at": "2026-12-11T20:29:55.504348+00:00",
-    "finished_at": "2026-12-11T20:30:08.857627+00:00",
+    "id": 53,
+    "started_at": "2026-12-11T20:37:13.708292+00:00",
+    "finished_at": "2026-12-11T20:37:17.715820+00:00",
     "status": "completed",
     "utilities_attempted": 1,
     "utilities_succeeded": 1,
