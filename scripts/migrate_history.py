@@ -19,6 +19,9 @@ It fails closed at the first problem:
 4. Backups are uploaded first, then rates.db, then migration-manifest.json (source and destination, cutoff, digests,
    counts and the run address). Until rates.db is there, the next Monthly Scrape's restore step fails instead of
    reading a half-copied release as a new history.
+5. Every published download package (data-exports-*) is copied too (owner decision 198), oldest first, each as a
+   draft completed with every asset (digests checked) and then published, never marked latest; a package already
+   there is skipped and one that differs stops the copy.
 
 It runs no scrape and writes no site data. Standard library only.
 """
@@ -95,6 +98,31 @@ class GitHub:
     def upload(self, release: dict, name: str, data: bytes) -> dict:
         target = release["upload_url"].split("{", 1)[0] + "?name=" + urllib.parse.quote(name)
         return json.loads(self._request(target, data, "application/octet-stream"))
+
+    def releases(self, repository: str) -> list[dict]:
+        found: list[dict] = []
+        for page in range(1, 11):
+            batch = json.loads(self._request(f"{self.api}/repos/{repository}/releases?per_page=100&page={page}"))
+            found.extend(batch)
+            if len(batch) < 100:
+                break
+        return found
+
+    def create_package(self, repository: str, tag: str, title: str, notes: str) -> dict:
+        body = {"tag_name": tag, "name": title, "body": notes, "draft": True, "make_latest": "false"}
+        return json.loads(self._request(f"{self.api}/repos/{repository}/releases", json.dumps(body).encode(),
+                                        "application/json"))
+
+    def publish(self, repository: str, release: dict) -> dict:
+        body = json.dumps({"draft": False, "make_latest": "false"}).encode()
+        request = urllib.request.Request(f"{self.api}/repos/{repository}/releases/{release['id']}", data=body,
+                                         method="PATCH", headers={
+                                             "User-Agent": "canada-utility-rates-migration",
+                                             "Accept": "application/vnd.github+json",
+                                             "Authorization": f"Bearer {self.token}",
+                                             "Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.loads(response.read())
 
 
 def _assets(release: Optional[dict]) -> dict[str, dict]:
@@ -205,6 +233,48 @@ def migrate(client, source: str, target: str, expected: str, cutoff: int, run_ur
             "manifest": manifest}
 
 
+PACKAGE = re.compile(r"data-exports-\d{4}-\d{2}-\d{2}-[0-9a-f]{12}")
+
+
+def copy_packages(client, source: str, target: str) -> dict:
+    """Copies every published download package (owner decision 198, 2026-12-11), oldest first so the newest stays the
+    newest; each release is created as a draft, given every asset (digests checked), then published, never marked
+    latest. A package already published in the destination with the same assets is skipped; one whose assets differ
+    stops the copy. Unpublished drafts are completed. Returns {"copied": [...], "skipped": [...]}."""
+    def published(release: dict) -> bool:
+        return not release.get("draft") and bool(release.get("published_at"))
+
+    packages = sorted((r for r in client.releases(source) if PACKAGE.fullmatch(r.get("tag_name") or "") and published(r)),
+                      key=lambda r: (r["published_at"], r["tag_name"]))
+    existing = {r.get("tag_name"): r for r in client.releases(target)}
+    copied, skipped = [], []
+    for package in packages:
+        tag, assets = package["tag_name"], _assets(package)
+        for name, asset in assets.items():
+            if not str(asset.get("digest") or "").startswith("sha256:"):
+                raise MigrationError(f"the source package {tag} lists no SHA-256 digest for {name}")
+        release = existing.get(tag)
+        have = _assets(release)
+        for name, asset in have.items():
+            if name not in assets or asset.get("digest") != assets[name].get("digest"):
+                raise MigrationError(f"the destination's {tag} differs from the source ({name}); packages are never "
+                                     "overwritten")
+        if release is not None and published(release) and set(have) == set(assets):
+            skipped.append(tag)
+            continue
+        if release is not None and published(release):
+            raise MigrationError(f"the destination's published {tag} lacks assets; complete it by hand")
+        if release is None:
+            notes = ((package.get("body") or "").rstrip() + f"\n\nCopied from {source} during the handover; first "
+                     f"published there on {package['published_at'][:10]}.").strip()
+            release = client.create_package(target, tag, package.get("name") or tag, notes)
+        for name in sorted(set(assets) - set(have)):
+            client.upload(release, name, fetch(client, assets[name]))
+        client.publish(target, release)
+        copied.append(tag)
+    return {"copied": copied, "skipped": skipped}
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Copy the history database from another repository's data-history "
                                                  "release (Monthly Scrape migration mode).")
@@ -225,6 +295,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         result = migrate(GitHub(os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")), args.source.strip(),
                          args.target.strip(), args.expected_sha256.strip().lower(), int(args.cutoff_run),
                          args.run_url, args.workdir)
+        packages = copy_packages(GitHub(os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")),
+                                 args.source.strip(), args.target.strip())
     except (MigrationError, OSError, ValueError) as exc:
         print(f"::error title=Migration::{exc}")
         return 1
@@ -232,6 +304,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(f"::notice title=Migration::Copied {', '.join(result['uploaded'])} from {args.source}")
     else:
         print(f"::notice title=Migration::Nothing to do: the {TAG} release already holds this migration")
+    print(f"::notice title=Download packages::Copied {len(packages['copied'])}, already present "
+          f"{len(packages['skipped'])}")
     return 0
 
 

@@ -79,7 +79,10 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   existing history is never overwritten); skips identical assets, so an interrupted copy resumes and a finished
   one re-runs as a no-op; and uploads the backups, then rates.db, then `migration-manifest.json` (source,
   destination, cutoff, digests, counts, run address). A release without rates.db makes the next restore fail,
-  never start an empty database. `utility` and `province` must stay empty. Each migration run needs the owner's
+  never start an empty database. It then copies every published `data-exports-*` release (owner decision 198):
+  oldest first, each created as a draft, given every asset (digests checked) and then published with
+  `make_latest: false`; a package already published there is skipped, one that differs stops the run, and an
+  unfinished draft is completed. `utility` and `province` must stay empty. Each migration run needs the owner's
   go at the time (decision 193). `tests/test_migrate_history.py` covers it on synthetic databases.
 
 ## All workflows

@@ -431,8 +431,9 @@ and its dated backups from this repository's `data-history` release, started by 
 box (this repository's `OWNER/NAME`), the **expected_sha256** box (the fingerprint GitHub shows for `rates.db`
 on this repository's `data-history` release page) and the **cutoff_scrape_run** box (the number of the last
 scrape run here, after which this repository's data workflows are switched off). It scrapes nothing, checks
-every fingerprint and the database itself, never overwrites a different database, and can simply be started
-again if it stops halfway. Every step of the move waits for the owner's go.
+every fingerprint and the database itself, never overwrites a different database, then copies every published
+download package too, and can simply be started again if it stops halfway. Every step of the move waits for the
+owner's go; the step-by-step plan is in [docs/handover.md](docs/handover.md).
 
 The **Ontario Price Archive** workflow can be started the same way. The owner's computer has no
 GitHub command-line tool, so start workflows from the website. **Deploy Site** can also be run by

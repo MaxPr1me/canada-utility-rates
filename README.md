@@ -204,7 +204,8 @@ every earlier one (owner decision 176; Deploy Site writes that list when it publ
 - **January 25, 2027:** the project moves to
   [canmet-energy/canada-utility-rates](https://github.com/canmet-energy/canada-utility-rates), with the
   website at `canmet-energy.github.io/canada-utility-rates` (owner decisions 193-200). Each step (the
-  copy of the database and its history, the website settings, the test runs) waits for the owner's go.
+  copy of the database and its history, the website settings, the test runs) waits for the owner's go:
+  see the [handover runbook](docs/handover.md) ([en français](docs/fr/transfert.md)).
 - **February 4 and 27:** 14, then 61 ledger audits reach the coverage gate's 120-day limit and must be
   redone. Later dates are in the matrix.
 
@@ -214,9 +215,10 @@ including the provisional choices of December 8 and 10, which the owner confirme
 
 **Next approved work, in order:** the 5,000 kW model (a new method version), the "Typical costs"
 comparison in Across-Canada, time-of-use and tier charts, the cost calculator (manual entry first,
-then interval files), and the handover preparation (French handover documents and the cutover
-runbook; the database migration mode and the two-organization branding are built). The owner is doing a
-manual accessibility review and the 2027 Ontario tariffs are added as they are issued.
+then interval files). The handover preparation is done: the database migration mode (which also copies
+the download packages), the two-organization branding and the step-by-step runbook in English and
+French. The owner is doing a manual accessibility review and the 2027 Ontario tariffs are added as they
+are issued.
 
 **Validation:** all 2,942 tests passed on Python 3.11 using `pytest tests`.
 
@@ -403,7 +405,7 @@ canada-utility-costs/
 │
 ├── tests/                    ← Regression tests (run them with: pytest tests)
 │   └── fixtures/             ← Source-derived fixtures and frozen export samples; other tests also use inline text
-├── docs/                     ← Guides and reference (docs/fr/: French quick start)
+├── docs/                     ← Guides and reference, including the handover runbook (handover.md); docs/fr/: French quick start and runbook
 ├── .github/
 │   ├── workflows/            ← GitHub Actions automation
 │   ├── copilot-instructions.md ← Development workflow for AI agents
