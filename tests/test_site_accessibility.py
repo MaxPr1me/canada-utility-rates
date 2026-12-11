@@ -463,3 +463,31 @@ def test_keyboard_paths_skip_link_views_filters_and_details(open_site):
             missing.append(state["what"])
     assert not missing
     assert not errors
+
+
+# Records what the page's Content Security Policy blocks; registered before any page script runs.
+CSP_LISTENER = """window.__cspBlocked = [];
+document.addEventListener('securitypolicyviolation',
+    e => window.__cspBlocked.push(e.effectiveDirective + ' ' + (e.blockedURI || 'inline')));"""
+
+
+def test_every_view_loads_nothing_from_other_sites_and_obeys_its_csp(browser, model_template, files):  # noqa: F811
+    """Interval contract D17 (owner decision 185, 2026-12-11): the chart library is served by the site itself
+    (site/vendor) and the Content Security Policy allows scripts and data from this site only. Every view and opened
+    state is walked with the real library: no request leaves the site and the policy blocks nothing."""
+    outside = []
+    context, page, errors = new_page(browser, model_template, files=files, init_script=CSP_LISTENER,
+                                     outside=outside)
+    try:
+        policy = page.locator('meta[http-equiv="Content-Security-Policy"]').get_attribute("content")
+        assert "script-src 'self';" in policy and "connect-src 'self';" in policy and "object-src 'none'" in policy
+        assert page.evaluate("typeof Chart") == "function"
+        walk_views(page, lambda state: None)
+        page.locator('[data-view="market"]').click()
+        expect(page.locator("#market-monthly-canvas")).to_be_visible()  # drawn by the library, no fallback notice
+        expect(page.locator(".market-chart-notice")).to_have_count(0)
+        assert outside == []
+        assert page.evaluate("window.__cspBlocked") == []
+        assert not errors
+    finally:
+        context.close()

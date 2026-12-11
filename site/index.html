@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <!-- Scripts and data come from this site only (interval contract D17, owner decision 185 of 2026-12-11); inline
+         styles stay allowed because style attributes cannot run code; images may be https (an approved logo). -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Canada Utility Rates</title>
     <link rel="stylesheet" href="css/style.css">
@@ -474,7 +477,7 @@
     <script src="js/i18n/fr-archetypes.js"></script>
     <script src="js/i18n/fr-across-canada.js"></script>
     <script src="js/i18n-apply.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+    <script src="vendor/chart.js/chart.umd.min.js"></script>
     <script src="js/site-config.js"></script>
     <script src="js/app.js"></script>
     <script src="js/models.js"></script>

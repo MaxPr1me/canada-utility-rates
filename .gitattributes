@@ -1,3 +1,5 @@
 data/market/PUB_PriceHOEPPredispOR_2025_v119.csv -text
 data/market/ontario_total_* text eol=lf
 graphify-out/** linguist-generated=true text eol=lf
+# Third-party files kept byte for byte as published (site/vendor/manifest.json holds their SHA-256).
+site/vendor/** -text

@@ -1,0 +1,16 @@
+{
+  "_note": "Third-party scripts served by the site itself instead of a CDN (interval contract D17, approved by owner decision 185 of 2026-12-11), so the Content Security Policy in index.html can allow scripts from this site only. Each file is the unmodified file of the official npm package, checked against the package's published integrity; tests/test_site_vendor.py checks every digest. To update: download the new package from the npm registry, verify its integrity, copy the file and its licence, and update this entry.",
+  "packages": {
+    "chart.js": {
+      "version": "4.6.3",
+      "license": "MIT",
+      "files": {
+        "chart.js/chart.umd.min.js": "aa7281a46b2bee72d57d87f710ff7d4e085b6c44681b0eb79556dd2513c96ea8",
+        "chart.js/LICENSE.md": "41a84aa2caba645f966a18d9c2056b73e6d3a81d80bc0046bc0011a2634d4cce"
+      },
+      "source": "https://registry.npmjs.org/chart.js/-/chart.js-4.6.3.tgz",
+      "integrity": "sha512-KbF9XJ3USE/eqhh5yNJh5fNIu/yDtVabYaNk2SueG86wpmN4XPAp+EAiOsTMQWdvnhUEDfvqd3RJuM37cWEKXg==",
+      "retrieved": "2026-12-11"
+    }
+  }
+}

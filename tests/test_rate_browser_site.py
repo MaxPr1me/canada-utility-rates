@@ -158,7 +158,7 @@ def browser():
 def _route(request, rates=None):
     url = urlparse(request.request.url)
     path = url.path.lstrip("/")
-    if url.hostname != "utility.test":
+    if url.hostname != "utility.test" or path.startswith("vendor/"):  # no chart library: these views need none
         request.fulfill(content_type="application/javascript", body="")
     elif path == "data/rates.json":
         request.fulfill(json=RATES if rates is None else rates)

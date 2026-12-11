@@ -1,14 +1,32 @@
 ---
-description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History), js/i18n.js and js/i18n/ (English/French interface) and the site/data/ JSON it reads. Covers the seven views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare (up to four tariffs grouped by charge type, never totalled or converted), the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, the deployment settings and branding/contact slots, the bilingual interface (t()/tp() keys, French dictionaries, source text marked lang=en, dataText for pipeline texts, French glossary, completeness and pseudo-language tests), offline browser tests, and accessibility (WCAG 2.2 AA automated checks in both languages, colour tokens, focus, dialog and filter-list keyboard behaviour, the heatmap values table)."
+description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History), js/i18n.js and js/i18n/ (English/French interface) and the site/data/ JSON it reads. Covers the seven views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare (up to four tariffs grouped by charge type, never totalled or converted), the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, the deployment settings and branding/contact slots, the Content Security Policy and the vendored Chart.js (site/vendor), the bilingual interface (t()/tp() keys, French dictionaries, source text marked lang=en, dataText for pipeline texts, French glossary, completeness and pseudo-language tests), offline browser tests, and accessibility (WCAG 2.2 AA automated checks in both languages, colour tokens, focus, dialog and filter-list keyboard behaviour, the heatmap values table)."
 applyTo: "site/**"
 ---
 # Static website
 
-A plain HTML, CSS and JavaScript single-page app (Chart.js from a CDN), deployed to GitHub Pages and
-reading `site/data/`. The Rate History charts are hand-built SVG instead: Chart.js cannot draw a bar as
-wide as a price period, and SVG keeps working if the CDN fails. Model data rules, including
+A plain HTML, CSS and JavaScript single-page app, deployed to GitHub Pages and reading `site/data/`. Its one
+third-party script, Chart.js, is served by the site itself from `site/vendor/` (see "Content Security Policy and
+vendored scripts" below). The Rate History charts are hand-built SVG instead: Chart.js cannot draw a bar as
+wide as a price period, and SVG keeps working if the library fails to load. Model data rules, including
 Across-Canada's: [representative-models.instructions.md](representative-models.instructions.md). Market
 file rules: [market-data.instructions.md](market-data.instructions.md).
+
+## Content Security Policy and vendored scripts (interval contract D17, owner decision 185, 2026-12-11)
+
+- `index.html` sets the policy in a `<meta http-equiv="Content-Security-Policy">` before any script or stylesheet:
+  scripts, data (`connect-src`) and fonts from this site only, no plugins (`object-src 'none'`), `base-uri` and
+  `form-action` limited to this site, images from this site, `data:` or `https:` (an approved logo). Inline styles stay
+  allowed (style attributes cannot run code; the tests also inject style sheets to simulate a reader's spacing).
+  Never add an inline `<script>`, an `on...=` attribute, `eval` or `new Function`, or a script, font or data file
+  from another site: the policy blocks them. Links to other sites are not affected.
+- Third-party files live in `site/vendor/`, unmodified, each listed in `site/vendor/manifest.json` with its version,
+  licence, npm source, package integrity and the SHA-256 of every file (`tests/test_site_vendor.py` checks them;
+  `.gitattributes` keeps them byte for byte with `-text`). To update one, download the package from the npm
+  registry, verify its published integrity, copy the file and its licence and update the manifest.
+- `test_every_view_loads_nothing_from_other_sites_and_obeys_its_csp` (tests/test_site_accessibility.py) walks every
+  view with the real library and fails on any request to another site or anything the policy blocks. The other
+  browser tests answer `vendor/` like another site (an empty script or a test's stub), so they keep testing the page
+  without the library.
 
 ## Views
 
@@ -120,7 +138,7 @@ stays a comparison of published charges: never a total, a bill, a ranking or a c
   every bin (a dash for no observed hours); it stays open across re-renders. Explain the unrecoverable OEMP gap
   on the page.
 - Keep the always-visible note that market-billed customers now pay the OEMP plus GA.
-- If the Chart.js CDN fails, the tables, heatmaps and region switching keep working.
+- If the chart library fails to load, the tables, heatmaps and region switching keep working.
 
 ## Representative Models (`site/js/models.js`)
 

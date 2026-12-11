@@ -25,7 +25,7 @@ def markets(built):
 
 
 @pytest.mark.parametrize("width", [390, 1280])
-def test_region_switching_with_cdn_failure(open_site, payload, markets, width):
+def test_region_switching_when_the_chart_library_fails(open_site, payload, markets, width):
     page, _, errors = open_site(payload, markets=markets, width=width)
     page.locator('[data-view="market"]').click()
     expect(page.locator("#market-headline-title")).to_contain_text("Class B GA")

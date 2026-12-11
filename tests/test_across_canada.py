@@ -81,7 +81,8 @@ def open_site(browser):
                 request.fulfill(json=markets[path])
             elif path.startswith("data/"):
                 request.fulfill(json=[] if path in ("data/missing.json", "data/source_review_report.json") else {})
-            elif urlparse(request.request.url).hostname != "utility.test":
+            elif urlparse(request.request.url).hostname != "utility.test" or path.startswith("vendor/"):
+                # The chart library (site/vendor) is replaced by chart_stub, or fails to load when there is none.
                 request.fulfill(content_type="application/javascript", body=chart_stub or "")
             else:
                 file = SITE / (path or "index.html")

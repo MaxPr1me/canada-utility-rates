@@ -1838,7 +1838,7 @@
         }
     }
 
-    // Keep the canvas mounted so region switches still work when the CDN is unavailable.
+    // Keep the canvas mounted so region switches still work when the chart library fails to load.
     function marketChartCanvas(id, fallback) {
         const canvas = document.getElementById(id);
         if (!canvas) return null;

@@ -218,13 +218,20 @@ def models_payload():
     return _builds()["export_like"]
 
 
-def make_route(documents, missing):
-    """Every request answered locally; optional files not supplied answer HTTP 404 (not published yet)."""
+def make_route(documents, missing, outside=None):
+    """Every request answered locally; optional files not supplied answer HTTP 404 (not published yet).
+
+    The site's own files are served as they are, the chart library in site/vendor included. A request to another
+    host is answered with an empty script, or recorded in ``outside`` and refused when a list is given."""
     def route(request):
         url = urlparse(request.request.url)
         path = url.path.lstrip("/")
         if url.hostname != "utility.test":
-            request.fulfill(content_type="application/javascript", body="")
+            if outside is not None:
+                outside.append(request.request.url)
+                request.abort()
+            else:
+                request.fulfill(content_type="application/javascript", body="")
         elif path in documents and path not in missing:
             request.fulfill(json=documents[path])
         elif path in OPTIONAL or path in missing:
@@ -240,7 +247,8 @@ def make_route(documents, missing):
     return route
 
 
-def new_page(browser, models_payload, *, width=1280, rates=None, files=None, missing=(), hash_="", init_script=None):
+def new_page(browser, models_payload, *, width=1280, rates=None, files=None, missing=(), hash_="", init_script=None,
+             outside=None):
     context = browser.new_context(viewport={"width": width, "height": 900}, timezone_id="America/Toronto",
                                   accept_downloads=True)
     context.clock.set_fixed_time(NOW)
@@ -250,7 +258,7 @@ def new_page(browser, models_payload, *, width=1280, rates=None, files=None, mis
                  "data/rate_history_events.json": EVENTS, "data/representative_models.json": models_payload,
                  "data/model_change_history.json": {}}
     documents.update(ALL_FILES if files is None else files)
-    context.route("**/*", make_route(documents, set(missing)))
+    context.route("**/*", make_route(documents, set(missing), outside))
     page = context.new_page()
     errors = []
     # A deliberately missing optional file is a 404 that Chromium reports as a resource error; anything else fails.

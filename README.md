@@ -109,34 +109,24 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
 - **Live rates:** 990 current tariffs read from official sources, from all 89 active registered
   utilities in the 13 provinces and territories (the newest stored version of each tariff). The
   database also keeps 484 labelled estimates (fallback values), which the website never shows.
-- **Latest stored runs:** the full Monthly Scrape of December 2 and the monthly-price run of
-  December 4 (scrape runs 47 and 48).
+- **Latest stored runs:** the full Monthly Scrape of December 2, the monthly-price run of December 4
+  and three single-utility runs started by the owner on December 11 (Eastward Energy, EPCOR
+  Distribution and Hydro-Québec; scrape runs 47 to 51).
 - **Coverage gate:** passes (89 of 89 utilities live and audited). "Coverage complete" is still not
   claimed: its scoped wording will be drafted for the owner's approval after the January renewals.
   Since December 10 it also warns, without failing, when a utility's latest run did not store one of
-  its current live tariffs again; it names the four problems below (Lethbridge, EPCOR Distribution,
-  Eastward and Hydro-Québec).
+  its current live tariffs again; after the December 11 runs it names only Lethbridge (below).
 - **Known source problems:**
-  - EPCOR Distribution's December 2 run stored only estimates. A dry run gives 5 live records, so
-    the next run that includes it should store them again; the owner is starting one (monitoring issue
-    [#11](https://github.com/MaxPr1me/canada-utility-rates/issues/11)).
   - Énergir's December gas supply price is not stored yet: the November 20 rule waited for its
     price-history workbooks, which still do not list December. On December 11 the owner decided that a
     month is also confirmed by a tariff edition of that month printing the same price (decision 170; a
     workbook that lists the month must still agree). The parser follows it since December 11 (a dry run
-    reads December's 9.510 ¢/m³, confirmed by the December 1 tariff); until a run stores it, the three
-    Québec gas models are not computable and Rate History has no December line (issue #11).
-  - Eastward Energy (registered as Heritage Gas) began writing its General Service date as
-    "December 1st", so the December 4 run did not store General Service's December price and Nova
-    Scotia's two commercial gas models are not computable. The parser was fixed on December 9; the
-    owner is starting Monthly Scrape for `Heritage Gas` to store December, otherwise the January runs
-    store January's price.
-  - Hydro-Québec revised the wording of its business Demand Response Commitment Option during the
-    year, so that one record had not been refreshed since November. The parser was updated on
-    December 9; the owner is starting a Monthly Scrape for it (its credits did not change).
+    reads December's 9.510 ¢/m³, confirmed by the December 1 tariff); until a run for Énergir stores it,
+    the three Québec gas models are not computable and Rate History has no December line (monitoring
+    issue [#11](https://github.com/MaxPr1me/canada-utility-rates/issues/11)).
   - Lethbridge changed its utility rates page in December, so the December 2 run did not store its
     six distribution classes again (their November prices are still shown). The parser was fixed on
-    December 8; the next Monthly Scrape stores them.
+    December 8 (a dry run gives 8 live records); the next run that includes Lethbridge stores them.
   - Maritime Electric's website blocks GitHub, so it is updated by hand (yearly review by
     September 1, 2027).
   - The Utilities Consumer Advocate's website (ucahelps.alberta.ca), whose table the Alberta default
@@ -221,11 +211,11 @@ the packages yet: a Downloads tab is next (owner decision 176, December 11).
 [matrix](docs/phase5_completion_matrix.md#where-things-stand)): every waiting question was answered,
 including the provisional choices of December 8 and 10, which the owner confirmed.
 
-**Next approved work, in order:** website scripts served from the site itself with a Content Security
-Policy, a Downloads tab, the 5,000 kW model (a new method version), the "Typical costs" comparison in
-Across-Canada, time-of-use and tier charts, the cost calculator (manual entry first, then interval
-files), and the handover preparation (migration mode, branding, French handover documents). The owner
-is doing a manual accessibility review and the 2027 Ontario tariffs are added as they are issued.
+**Next approved work, in order:** a Downloads tab, the 5,000 kW model (a new method version), the
+"Typical costs" comparison in Across-Canada, time-of-use and tier charts, the cost calculator (manual
+entry first, then interval files), and the handover preparation (migration mode, branding, French
+handover documents). The owner is doing a manual accessibility review and the 2027 Ontario tariffs
+are added as they are issued.
 
 **Validation:** all 2,924 tests passed on Python 3.11 using `pytest tests`.
 
@@ -373,6 +363,7 @@ canada-utility-costs/
 │   ├── js/rate-history.js    ← Rate History: recent changes and hand-built SVG history charts
 │   ├── js/spark-gap.js       ← Across-Canada sub-tabs and the spark gap view (reads spark_gap.json only)
 │   ├── js/archetypes.js      ← Building Archetypes tab (reads archetype_costs.json only)
+│   ├── vendor/               ← Chart.js served by the site itself, unmodified, with manifest.json (version, licence, SHA-256)
 │   └── data/                 ← Nine pipeline exports plus separately maintained market/audit data
 │       ├── rates.json        ← All tariff/component data
 │       ├── utilities.json    ← Utility metadata
