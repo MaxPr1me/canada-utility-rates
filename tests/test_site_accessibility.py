@@ -28,6 +28,7 @@ from playwright.sync_api import expect
 from tests.test_across_canada import model_template  # noqa: F401
 from tests.test_alberta_market import built  # noqa: F401
 from tests.test_archetypes_site import ARCH, document  # noqa: F401
+from tests.test_downloads_site import DOWNLOADS
 from tests.test_market_rolling import _base, _month_keys
 from tests.test_rate_history_site import ALL_FILES, browser, new_page  # noqa: F401
 from tests.test_spark_gap import inputs, result  # noqa: F401
@@ -168,7 +169,8 @@ def files(built, document, result):  # noqa: F811
     ontario["metadata"]["window"].update(start_month=keys[0], end_month=keys[-1], months=60)
     return {**ALL_FILES, "data/market_pricing_ontario.json": ontario,
             "data/market_pricing_alberta.json": copy.deepcopy(built[0]),
-            ARCH: copy.deepcopy(document), SPARK: copy.deepcopy(result)}
+            ARCH: copy.deepcopy(document), SPARK: copy.deepcopy(result),
+            "data/downloads.json": copy.deepcopy(DOWNLOADS)}
 
 
 @pytest.fixture
@@ -242,6 +244,10 @@ def walk_views(page, visit):
     page.locator(".rate-card .compare-add").nth(1).click()
     expect(page.locator(".comparison-table")).to_be_visible()
     visit("Compare")
+
+    page.locator('[data-view="downloads"]').click()
+    expect(page.locator("#downloads-content table")).to_be_visible()
+    visit("Downloads")
 
 
 def _every_view(page):

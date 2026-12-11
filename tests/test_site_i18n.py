@@ -47,7 +47,7 @@ PSEUDO = "window.CUC_I18N_PSEUDO = true;"
 PSEUDO_CHECKED_STATES = set(filter(None, os.environ.get("CUC_I18N_STATES", "").split(";"))) or {
     "Rate Browser", "Rate Browser, province list open", "Rate Browser, details window", "Rate History",
     "Market Pricing, Ontario", "Market Pricing, Alberta", "Representative Models", "Building Archetypes, detail open",
-    "Across-Canada", "Across-Canada, spark gap", "Compare", "Copy dialog",
+    "Across-Canada", "Across-Canada, spark gap", "Compare", "Downloads", "Copy dialog",
 }
 # Words that are the same in both languages: units, and Intl's French month and day abbreviations.
 NEUTRAL_WORDS = {"kWh", "kW", "kVA", "kVAh", "MWh", "GJ", "m", "m³", "m²", "Mo", "kWh/mois"}

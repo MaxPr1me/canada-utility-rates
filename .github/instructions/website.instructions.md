@@ -1,5 +1,5 @@
 ---
-description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History), js/i18n.js and js/i18n/ (English/French interface) and the site/data/ JSON it reads. Covers the seven views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare (up to four tariffs grouped by charge type, never totalled or converted), the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, the deployment settings and branding/contact slots, the Content Security Policy and the vendored Chart.js (site/vendor), the bilingual interface (t()/tp() keys, French dictionaries, source text marked lang=en, dataText for pipeline texts, French glossary, completeness and pseudo-language tests), offline browser tests, and accessibility (WCAG 2.2 AA automated checks in both languages, colour tokens, focus, dialog and filter-list keyboard behaviour, the heatmap values table)."
+description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History), js/i18n.js and js/i18n/ (English/French interface) and the site/data/ JSON it reads. Covers the eight views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare (up to four tariffs grouped by charge type, never totalled or converted), the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, the deployment settings and branding/contact slots, the Content Security Policy and the vendored Chart.js (site/vendor), the bilingual interface (t()/tp() keys, French dictionaries, source text marked lang=en, dataText for pipeline texts, French glossary, completeness and pseudo-language tests), offline browser tests, and accessibility (WCAG 2.2 AA automated checks in both languages, colour tokens, focus, dialog and filter-list keyboard behaviour, the heatmap values table)."
 applyTo: "site/**"
 ---
 # Static website
@@ -30,10 +30,11 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
 
 ## Views
 
-- Seven views: **Rate Browser** (filters, cards, details), **Rate History** (how stored prices changed),
+- Eight views: **Rate Browser** (filters, cards, details), **Rate History** (how stored prices changed),
   **Market Pricing**, **Representative Models**, **Building Archetypes** (simulated building costs),
-  **Across-Canada** (residential comparison and, in its second sub-tab, the spark gap) and **Compare**
-  (up to four tariffs). Across-Canada and Compare stay separate.
+  **Across-Canada** (residential comparison and, in its second sub-tab, the spark gap), **Compare**
+  (up to four tariffs) and **Downloads** (the data packages; last in the tab row, owner decision 176).
+  Across-Canada and Compare stay separate.
 - Test over HTTP (`python -m http.server --directory site 8000`); opening the HTML file directly does
   not reliably load the JSON.
 - **Deployment settings (fork portability, 2026-12-08):** the footer's "View on GitHub" and licence
@@ -139,6 +140,22 @@ stays a comparison of published charges: never a total, a bill, a ranking or a c
   on the page.
 - Keep the always-visible note that market-billed customers now pay the OEMP plus GA.
 - If the chart library fails to load, the tables, heatmaps and region switching keep working.
+
+## Downloads (`site/js/downloads.js`, owner decision 176, 2026-12-11)
+
+- The last tab. It reads `data/downloads.json` once, the first time the tab opens. Deploy Site writes that file
+  into the published copy only (`scripts/describe_downloads.py`; CI rules), so a local copy has none: the tab then
+  says where the packages are listed, with the release list from the deployment settings when they name a
+  repository. A file with `"latest": null` shows its `releases_url` and the reason, marked `lang="en"`.
+- It shows the newest package: its tag, data date and publication date, its counts, a table of its files (name as a
+  download link, the builder's English description, format, size, records, SHA-256) inside a focusable `.rm-table-wrap`
+  region, the manifest and release page links, every published package, and how to check a file's SHA-256.
+- Built with DOM methods only; only `https` addresses from the file become links; file names, formats, digests,
+  descriptions and commands are source text marked `lang="en"`. Download links in the table are at least 24 px tall
+  (no inline-link exception in a table cell). The page never calls the GitHub API: the Content Security Policy
+  (`connect-src 'self'`) would refuse it.
+- `tests/test_downloads_site.py` covers the table, unsafe data, the notices and French; the accessibility walk and the
+  pseudo-language scan include the "Downloads" state.
 
 ## Representative Models (`site/js/models.js`)
 

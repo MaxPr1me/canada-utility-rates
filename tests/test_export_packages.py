@@ -292,7 +292,10 @@ def test_the_workflow_publishes_after_each_data_publication_without_writing_data
     workflow = yaml.safe_load((workflows / "data-exports.yml").read_text(encoding="utf-8"))
     deploy = yaml.safe_load((workflows / "deploy.yml").read_text(encoding="utf-8"))
     triggers, deploy_triggers = workflow.get("on", workflow.get(True)), deploy.get("on", deploy.get(True))
-    assert triggers["workflow_run"]["workflows"] == deploy_triggers["workflow_run"]["workflows"]
+    # Deploy Site follows the same data publications, and Data Exports itself so the Downloads tab lists a package
+    # it has just published (owner decision 176, 2026-12-11).
+    assert deploy_triggers["workflow_run"]["workflows"] == triggers["workflow_run"]["workflows"] + ["Data Exports"]
+    assert workflow["name"] == "Data Exports"
     assert "workflow_dispatch" in triggers and "push" not in triggers and "schedule" not in triggers
     assert workflow["permissions"] == {"contents": "write"}
     assert workflow["concurrency"]["group"] == "data-exports"  # not a data writer: never utility-data-updates

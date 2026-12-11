@@ -740,8 +740,8 @@ def test_the_other_views_still_load(open_site):
     expect(page.locator(".rate-card").first).to_be_visible()
     expect(page.locator(".nav-tab")).to_have_text(["Rate Browser", "Rate History", "Market Pricing", "Representative Models",
                                                    re.compile("^Building Archetypes"), "Across-Canada",
-                                                   re.compile("^Compare")])
-    for view in ("rate-history", "market", "models", "archetypes", "across-canada", "compare", "rates"):
+                                                   re.compile("^Compare"), "Downloads"])
+    for view in ("rate-history", "market", "models", "archetypes", "across-canada", "compare", "downloads", "rates"):
         page.locator(f'[data-view="{view}"]').click()
         expect(page.locator(f"#view-{view}")).to_be_visible()
         if view == "across-canada":

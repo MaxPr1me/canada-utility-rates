@@ -103,7 +103,9 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
 - The three data writers take turns through the `utility-data-updates` concurrency group (rules in
   the market-data instructions).
 - **Data Exports** (`data-exports.yml`, owner decision 2026-12-08): `workflow_run` after the same three
-  workflows as Deploy Site (and dispatch), checking out the default branch. Not a data writer: its own
+  workflows as Deploy Site (and dispatch), checking out the default branch; Deploy Site also follows Data
+  Exports itself, so the Downloads tab lists a new package soon after it is published (owner decision 176,
+  2026-12-11). Not a data writer: its own
   `data-exports` concurrency group, `contents: write` only for releases, no commit and no database
   access. `pipeline/export_packages.py` builds the package from the committed `site/data/` files and
   fails closed on missing or malformed inputs and on mixed generations (the models' `records_considered`
@@ -112,10 +114,17 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   comes from the uncompressed file contents, so unchanged data publishes nothing. The release is created
   as a draft with every asset, then published with `--latest=false`. Unpublished `data-exports-` drafts
   (only failed runs leave them, whatever their tag) are removed first; published versions are never
-  deleted (no retention policy is approved). GitHub refuses an empty release asset (the first run, on
+  deleted (owner decision 174, 2026-12-11: every published package is kept). GitHub refuses an empty release asset (the first run, on
   2026-12-08, failed on an empty corrections JSONL), so every tariff file, the corrections included, is
   gzipped and the builder refuses to write an empty file.
   `tests/test_export_packages.py` covers the package and the workflow's shape.
+- **Downloads tab description** (owner decision 176, 2026-12-11): Deploy Site's build job runs
+  `scripts/describe_downloads.py` (standard library only) before it uploads the site. It lists the releases with
+  the job's token (`contents: read`), takes the newest published `data-exports-*` release, downloads its
+  `manifest.json` without the token (the asset address redirects to storage that refuses a second credential) and
+  writes `site/data/downloads.json` into the published copy only (git-ignored). A problem (no package, an API or
+  asset failure, a manifest that does not match its release) writes `"latest": null` with the reason and a
+  workflow warning; it never fails the deploy. `tests/test_describe_downloads.py` covers it.
 - Known harmless warning: "git ... exit code 128" in the checkout post-step, because
   `.claude/worktrees/agent-*` are committed gitlinks without `.gitmodules`.
 - The owner dispatches workflows from the GitHub web UI; there is no local `gh` CLI.

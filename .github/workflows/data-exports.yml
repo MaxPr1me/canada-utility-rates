@@ -9,8 +9,9 @@
 # unchanged data publishes nothing. The release is created as a draft with every file attached and only
 # then published, so a package is never visible half-uploaded; unpublished drafts left by failed runs are
 # removed first. GitHub refuses empty assets, so the builder never writes an empty file. Published versions
-# are never deleted (no retention policy has been approved). Releases are
-# not marked "latest", so the data-history release keeps its place.
+# are never deleted (owner decision 174, 2026-12-11: every published package is kept). Releases are
+# not marked "latest", so the data-history release keeps its place. Deploy Site follows this workflow, so the
+# Downloads tab lists a new package shortly after it is published.
 
 name: Data Exports
 

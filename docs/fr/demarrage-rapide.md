@@ -77,9 +77,9 @@ modèles fonctionnent même si le panneau d'historique, facultatif, n'est pas di
 python -m http.server --directory site 8000
 ```
 
-Ouvrez http://localhost:8000/?lang=fr (choisissez un autre port libre si le 8000 est occupé) pour voir les sept
+Ouvrez http://localhost:8000/?lang=fr (choisissez un autre port libre si le 8000 est occupé) pour voir les huit
 vues : Explorateur de tarifs, Historique des tarifs, Prix du marché, Modèles représentatifs, Archétypes de
-bâtiments, Partout au Canada et Comparer. Sans `?lang=fr`, le site s'affiche en anglais; le lien « Français » ou
+bâtiments, Partout au Canada, Comparer et Téléchargements. Sans `?lang=fr`, le site s'affiche en anglais; le lien « Français » ou
 « English » en haut à droite change de langue. Ouvrir directement le
 fichier HTML (`file://`) ne charge pas les données de façon fiable. Appuyez sur `Ctrl + C` pour arrêter le serveur.
 

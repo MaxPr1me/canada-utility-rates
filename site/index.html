@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/rate-history.css">
     <link rel="stylesheet" href="css/spark-gap.css">
     <link rel="stylesheet" href="css/archetypes.css">
+    <link rel="stylesheet" href="css/downloads.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content" data-i18n>Skip to main content</a>
@@ -32,6 +33,7 @@
             <button class="nav-tab" data-view="archetypes"><span data-i18n>Building Archetypes</span> <span class="arch-tab-badge" data-i18n>Simulated</span></button>
             <button class="nav-tab" data-view="across-canada" data-i18n>Across-Canada</button>
             <button class="nav-tab" data-view="compare"><span data-i18n>Compare</span> <span id="compare-count">0/4</span></button>
+            <button class="nav-tab" data-view="downloads" data-i18n>Downloads</button>
         </nav>
     </header>
 
@@ -437,6 +439,17 @@
             <section id="comparison-container"></section>
         </div>
 
+        <!-- ── Downloads View (owner decision 176, 2026-12-11; js/downloads.js) ── -->
+        <div id="view-downloads" class="view-panel hidden">
+            <section class="market-header">
+                <h2 data-i18n>Download the Data</h2>
+                <p data-i18n>Versioned packages of the stored rates for spreadsheets, analysis tools and AI assistants.</p>
+            </section>
+            <p class="section-desc" data-i18n>Each package holds the current live tariffs and every stored live version of them with all their charges, in JSON Lines and CSV (compressed with gzip), the same-date corrections and a separate package of the representative models. Estimates are never included, and the models are comparison aids, not bills.</p>
+            <p class="section-desc" data-i18n>A new package is published after each data update that changes the data, and every earlier package stays available.</p>
+            <div id="downloads-content" class="downloads-content"></div>
+        </div>
+
         <!-- Rate detail modal (shared, outside both views) -->
         <div id="modal-overlay" class="modal-overlay hidden">
             <div class="modal" role="dialog" aria-modal="true">
@@ -476,6 +489,7 @@
     <script src="js/i18n/fr-models.js"></script>
     <script src="js/i18n/fr-archetypes.js"></script>
     <script src="js/i18n/fr-across-canada.js"></script>
+    <script src="js/i18n/fr-downloads.js"></script>
     <script src="js/i18n-apply.js"></script>
     <script src="vendor/chart.js/chart.umd.min.js"></script>
     <script src="js/site-config.js"></script>
@@ -485,5 +499,6 @@
     <script src="js/spark-gap.js"></script>
     <script src="js/archetypes.js"></script>
     <script src="js/rate-history.js"></script>
+    <script src="js/downloads.js"></script>
 </body>
 </html>

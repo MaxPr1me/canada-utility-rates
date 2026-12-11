@@ -19,6 +19,7 @@ DEPLOY_WORKFLOW = WORKFLOWS / "deploy.yml"
 SCRAPE_WORKFLOW = WORKFLOWS / "scrape.yml"
 ARCHIVE_WORKFLOW = WORKFLOWS / "ontario-price-archive.yml"
 BENCHMARK_WORKFLOW = WORKFLOWS / "market-benchmarks.yml"
+EXPORTS_WORKFLOW = WORKFLOWS / "data-exports.yml"
 SITE_MARKET_FILE = ROOT / "site" / "data" / "market_pricing_ontario.json"
 LEGACY_SCRATCH_FILE = ROOT / "logs" / "market_pricing_legacy_2020_2024.json"
 SUCCESS_ONLY = "github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'"
@@ -87,9 +88,11 @@ def test_rolling_builder_still_writes_the_site_file_that_the_archive_workflow_co
 
 def test_deploy_follows_the_monthly_scrape_and_the_ontario_price_archive_by_name():
     sources = _workflow_run_sources(DEPLOY_WORKFLOW.read_text(encoding="utf-8"))
-    assert sorted(sources) == ["Market Benchmarks", "Monthly Scrape", "Ontario Price Archive"]
+    # Data Exports too: the Downloads tab lists a package it has just published (owner decision 176, 2026-12-11).
+    assert sorted(sources) == ["Data Exports", "Market Benchmarks", "Monthly Scrape", "Ontario Price Archive"]
     # A renamed workflow would silently stop triggering deploys.
-    assert {_workflow_name(path) for path in (SCRAPE_WORKFLOW, ARCHIVE_WORKFLOW, BENCHMARK_WORKFLOW)} == set(sources)
+    assert {_workflow_name(path) for path in (SCRAPE_WORKFLOW, ARCHIVE_WORKFLOW, BENCHMARK_WORKFLOW,
+                                              EXPORTS_WORKFLOW)} == set(sources)
 
 
 def test_deploy_runs_only_after_successful_runs_and_checks_out_main():

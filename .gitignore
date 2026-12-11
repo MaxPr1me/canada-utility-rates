@@ -58,6 +58,9 @@ logs/
 .local/
 /local only/
 
+# Written by Deploy Site into the published copy only (scripts/describe_downloads.py)
+site/data/downloads.json
+
 # Environment
 .env
 .env.local

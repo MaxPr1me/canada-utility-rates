@@ -77,10 +77,10 @@ if the optional history panel is unavailable.
 python -m http.server --directory site 8000
 ```
 
-Open http://localhost:8000 (pick another free port if 8000 is busy) to see seven views: Rate
-Browser, Rate History, Market Pricing, Representative Models, Building Archetypes, Across-Canada and
-Compare; http://localhost:8000/?lang=fr shows them in French. Opening the HTML file directly (`file://`)
-does not load the data reliably. Press `Ctrl + C` to stop the server.
+Open http://localhost:8000 (pick another free port if 8000 is busy) to see eight views: Rate
+Browser, Rate History, Market Pricing, Representative Models, Building Archetypes, Across-Canada,
+Compare and Downloads; http://localhost:8000/?lang=fr shows them in French. Opening the HTML file directly
+(`file://`) does not load the data reliably. Press `Ctrl + C` to stop the server.
 
 **Important limitations:**
 
@@ -134,7 +134,7 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
     December 10 (still on December 11; the rest of alberta.ca answers). Nothing stored has changed; if it
     is still down at the January runs, those prices stay estimates until it returns.
 
-**Website** (seven views, described in [What This Project Does](#what-this-project-does))
+**Website** (eight views, described in [What This Project Does](#what-this-project-does))
 
 - The Rate Browser, its details and Compare show only live rates, and every tariff has a **Copy**
   button that copies the whole tariff as plain text.
@@ -174,8 +174,9 @@ live tariffs, same-date corrections and a separate, labelled model package) as `
 releases after each data run that changes them. The first,
 [data-exports-2026-12-09-05a6fb2bf04d](https://github.com/MaxPr1me/canada-utility-rates/releases/tag/data-exports-2026-12-09-05a6fb2bf04d),
 was published on December 9, and a second followed the December 10 model refresh; both were checked from their
-published files (digests, record counts, a byte-for-byte rebuild, live records only). The website does not link to
-the packages yet: a Downloads tab is next (owner decision 176, December 11).
+published files (digests, record counts, a byte-for-byte rebuild, live records only). Since December 11 the website's
+**Downloads** tab lists the newest package with its files, sizes, record counts and SHA-256 fingerprints, and links to
+every earlier one (owner decision 176; Deploy Site writes that list when it publishes the site).
 
 **Coming up**
 
@@ -211,13 +212,13 @@ the packages yet: a Downloads tab is next (owner decision 176, December 11).
 [matrix](docs/phase5_completion_matrix.md#where-things-stand)): every waiting question was answered,
 including the provisional choices of December 8 and 10, which the owner confirmed.
 
-**Next approved work, in order:** a Downloads tab, the 5,000 kW model (a new method version), the
-"Typical costs" comparison in Across-Canada, time-of-use and tier charts, the cost calculator (manual
-entry first, then interval files), and the handover preparation (migration mode, branding, French
-handover documents). The owner is doing a manual accessibility review and the 2027 Ontario tariffs
-are added as they are issued.
+**Next approved work, in order:** the 5,000 kW model (a new method version), the "Typical costs"
+comparison in Across-Canada, time-of-use and tier charts, the cost calculator (manual entry first,
+then interval files), and the handover preparation (migration mode, branding, French handover
+documents). The owner is doing a manual accessibility review and the 2027 Ontario tariffs are added
+as they are issued.
 
-**Validation:** all 2,924 tests passed on Python 3.11 using `pytest tests`.
+**Validation:** all 2,942 tests passed on Python 3.11 using `pytest tests`.
 
 The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; the
 [parser gap report](docs/live_parser_gap_report.md) lists class-level gaps and exclusions.
@@ -230,7 +231,7 @@ The [coverage matrix](docs/phase5_completion_matrix.md) holds the work queue; th
 2. **Stores** everything in a normalized SQLite database that preserves every rate detail — not just a single "cost per kWh" number.
 3. **Tracks history** — each stored scrape appends snapshots. Only the Monthly Scrape workflow stores scrapes: it keeps `data/db/rates.db` in the `data-history` GitHub release with dated backups and checks that history only grows; local copies are read-only mirrors (`python scripts/pull_history_db.py`).
 4. **Exports** the data as JSON for the GitHub Pages static site.
-5. **Serves** a browsable web interface with seven views: **Rate Browser** (multi-select filters, confidence indicators and source attribution), **Rate History** (bar charts of how stored prices changed: tariff and regulated or default prices collected since September 29, 2026, quarterly market averages since 2020 and quarterly model costs; never estimates), **Market Pricing** (observed Ontario and Alberta market history with a monthly chart, table and heatmap), **Representative Models** (typical monthly electricity costs for the ten provinces and the three territories, the territories also after automatic subsidies, and natural gas costs for homes and small and mid-size commercial buildings in each utility's m³ or GJ, without and with tax), **Building Archetypes** (the owner's 68 simulated NECB 2020 buildings in Toronto and Calgary priced for a year at today's stored tariffs, each in the rate class its own simulated load qualifies for; labelled simulated, never a bill), **Across-Canada** (two sub-tabs: residential electricity compared by province and territory, and the **spark gap**: the price of a kWh of electricity against a kWh of each region's usual heating fuel, with the heat pump efficiency that would make up the difference) and **Compare** (up to four tariffs side by side, their charges grouped by type; never a bill total or a unit conversion).
+5. **Serves** a browsable web interface with eight views: **Rate Browser** (multi-select filters, confidence indicators and source attribution), **Rate History** (bar charts of how stored prices changed: tariff and regulated or default prices collected since September 29, 2026, quarterly market averages since 2020 and quarterly model costs; never estimates), **Market Pricing** (observed Ontario and Alberta market history with a monthly chart, table and heatmap), **Representative Models** (typical monthly electricity costs for the ten provinces and the three territories, the territories also after automatic subsidies, and natural gas costs for homes and small and mid-size commercial buildings in each utility's m³ or GJ, without and with tax), **Building Archetypes** (the owner's 68 simulated NECB 2020 buildings in Toronto and Calgary priced for a year at today's stored tariffs, each in the rate class its own simulated load qualifies for; labelled simulated, never a bill), **Across-Canada** (two sub-tabs: residential electricity compared by province and territory, and the **spark gap**: the price of a kWh of electricity against a kWh of each region's usual heating fuel, with the heat pump efficiency that would make up the difference) and **Compare** (up to four tariffs side by side, their charges grouped by type; never a bill total or a unit conversion), and **Downloads** (the newest versioned data package, its files with their sizes, record counts and SHA-256, and every earlier package).
 6. **Provides automation** through monthly scraping, separate Pages deployment, non-blocking source-health runs, a twice-monthly Ontario Price archive and market history update, Alberta market history and model refreshes, problem-only model monitoring and versioned download packages.
 
 **Scope: building energy costs.** The work supports building energy-cost analysis, including
@@ -347,7 +348,7 @@ canada-utility-costs/
 │   └── inventory/            ← Full utility inventory
 │
 ├── site/                     ← Static website (deployed to GitHub Pages)
-│   ├── index.html            ← Seven views, including Rate History, Building Archetypes, Across-Canada and Compare (up to four tariffs)
+│   ├── index.html            ← Eight views, including Rate History, Building Archetypes, Across-Canada, Compare (up to four tariffs) and Downloads
 │   ├── css/style.css         ← Styles inc. multi-select filters, heatmap, confidence
 │   ├── css/models.css        ← Representative Models styles, incl. the estimated market energy note
 │   ├── css/across-canada.css ← Residential national comparison table
@@ -363,6 +364,7 @@ canada-utility-costs/
 │   ├── js/rate-history.js    ← Rate History: recent changes and hand-built SVG history charts
 │   ├── js/spark-gap.js       ← Across-Canada sub-tabs and the spark gap view (reads spark_gap.json only)
 │   ├── js/archetypes.js      ← Building Archetypes tab (reads archetype_costs.json only)
+│   ├── js/downloads.js       ← Downloads tab (reads downloads.json, which Deploy Site writes when it publishes)
 │   ├── vendor/               ← Chart.js served by the site itself, unmodified, with manifest.json (version, licence, SHA-256)
 │   └── data/                 ← Nine pipeline exports plus separately maintained market/audit data
 │       ├── rates.json        ← All tariff/component data

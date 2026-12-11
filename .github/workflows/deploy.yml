@@ -6,6 +6,8 @@
 #   - Ontario Price Archive (ontario-price-archive.yml, 1st and 15th): the
 #     Market Pricing history site/data/market_pricing_ontario.json
 #   - Market Benchmarks: Alberta market history and refreshed representative models
+#   - Data Exports: a newly published download package, which the Downloads tab
+#     lists (it commits nothing; owner decision 176, 2026-12-11)
 # They push with the default GITHUB_TOKEN, and such pushes trigger no
 # workflows: without workflow_run, a market update committed on the 15th
 # would wait for the next deploy (user decision 2026-10-30: also follow the
@@ -31,15 +33,17 @@ on:
   push:
     branches: [main]
 
-  # Each name must equal the name: line of that workflow file.
+  # Each name must equal the name: line of that workflow file. Data Exports is followed too, so the Downloads tab
+  # lists a package it has just published (owner decision 176, 2026-12-11).
   workflow_run:
-    workflows: ["Monthly Scrape", "Ontario Price Archive", "Market Benchmarks"]
+    workflows: ["Monthly Scrape", "Ontario Price Archive", "Market Benchmarks", "Data Exports"]
     types: [completed]
 
   # Also allow manual deploys
   workflow_dispatch:
 
 permissions:
+  contents: read
   pages: write
   id-token: write
 
@@ -107,6 +111,14 @@ jobs:
               handle.write("// Written by the Deploy Site workflow for the repository it publishes.\n"
                            "window.CUC_SITE_CONFIG = " + json.dumps(config) + ";\n")
           PY
+
+      # The Downloads tab lists the newest published download package (owner decision 176, 2026-12-11): its files,
+      # sizes, record counts and SHA-256 from the release's manifest. The file goes into the published copy only;
+      # any problem leaves a notice on the tab, never a failed deploy (scripts/describe_downloads.py).
+      - name: Describe the latest download package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/describe_downloads.py --out site/data/downloads.json
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
