@@ -13784,7 +13784,7 @@
   {
     "id": 3027,
     "utility_id": 507,
-    "scrape_run_id": 46,
+    "scrape_run_id": 50,
     "name": "Commercial/Industrial 150 kVA to <5,000 kVA Secondary Distribution and Transmission (DAS-TOU)",
     "tariff_code": "DAS-TOU",
     "utility_type": "electricity",
@@ -13811,9 +13811,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 80388,
+        "id": 92301,
         "tariff_id": 3027,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "demand",
         "component_name": "Distribution Demand Charge",
         "sub_component": null,
@@ -13837,12 +13837,12 @@
         "source_detail": "DAS tariff PDF page 6 (Price Schedule DAS-TOU, cell DAS-TOU2) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kW of billing demand per day. Billing demand is the greater of the highest metered demand in the billing period, 85% of the highest metered demand in the 12-month period including and ending with the billing period, the estimated demand, the Contracted Minimum Demand, or 50 kilowatts.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80390,
+        "id": 92303,
         "tariff_id": 3027,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "distribution",
         "component_name": "Distribution Off-Peak Energy Charge",
         "sub_component": null,
@@ -13866,12 +13866,12 @@
         "source_detail": "DAS tariff PDF page 6 (Price Schedule DAS-TOU, cell DAS-TOU4) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kWh of Off-Peak energy at the meter (all energy outside the On-Peak hours).",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80389,
+        "id": 92302,
         "tariff_id": 3027,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "distribution",
         "component_name": "Distribution On-Peak Energy Charge",
         "sub_component": null,
@@ -13895,12 +13895,12 @@
         "source_detail": "DAS tariff PDF page 6 (Price Schedule DAS-TOU, cell DAS-TOU3) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kWh of On-Peak energy at the meter.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80387,
+        "id": 92300,
         "tariff_id": 3027,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "fixed",
         "component_name": "Distribution Customer Charge",
         "sub_component": null,
@@ -13924,12 +13924,12 @@
         "source_detail": "DAS tariff PDF page 6 (Price Schedule DAS-TOU, cell DAS-TOU1) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per site per day.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80396,
+        "id": 92309,
         "tariff_id": 3027,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider G - Balancing Pool Rider",
         "sub_component": null,
@@ -13953,12 +13953,12 @@
         "source_detail": "Rider G PDF page 1 (row SAS-TOU, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. Balancing Pool Rider, effective January 1, 2026 to December 31, 2026; Energy Charge column of the rider table for SAS-TOU. Based on proposed Rider F in AESO 2026 ISO Tariff Update Application Proceeding 30427. Rider G does not apply to Rider LAF and Rider J.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80397,
+        "id": 92310,
         "tariff_id": 3027,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider J - SAS True-Up Rider",
         "sub_component": null,
@@ -13982,12 +13982,12 @@
         "source_detail": "Rider J PDF page 1 (row SAS-TOU, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. SAS True-Up Rider, effective January 1, 2026 to December 31, 2026; Energy Charge column of the rider table for SAS-TOU. A negative value is a credit.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80398,
+        "id": 92311,
         "tariff_id": 3027,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider K - Transmission Charge Deferral Account True-Up Rider",
         "sub_component": null,
@@ -14011,12 +14011,12 @@
         "source_detail": "Rider K PDF page 1 (row SAS-TOU, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. Transmission Charge Deferral Account True-Up Rider, effective October 1, 2026 (no end date printed); Energy Charge column of the rider table for SAS-TOU. Based on approved AESO 2026 ISO Tariff Update Application (Proceeding 30427).",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80391,
+        "id": 92304,
         "tariff_id": 3027,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Energy Charge",
         "sub_component": null,
@@ -14040,12 +14040,12 @@
         "source_detail": "SAS tariff PDF page 6 (Price Schedule SAS-TOU, cell SAS-TOU1) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kWh of energy.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80392,
+        "id": 92305,
         "tariff_id": 3027,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Capacity Charge",
         "sub_component": null,
@@ -14069,12 +14069,12 @@
         "source_detail": "SAS tariff PDF page 6 (Price Schedule SAS-TOU, cell SAS-TOU2) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kW of billing demand per day. Billing demand is the greater of the highest metered demand in the billing period, 85% of the highest metered demand in the 12-month period including and ending with the billing period, the estimated demand, the Contracted Minimum Demand, or 50 kilowatts.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80393,
+        "id": 92306,
         "tariff_id": 3027,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Other System Support (OSS) Charge",
         "sub_component": null,
@@ -14098,12 +14098,12 @@
         "source_detail": "SAS tariff PDF page 6 (Price Schedule SAS-TOU, cell SAS-TOU3) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Other System Support charge, per kW per day as printed.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80394,
+        "id": 92307,
         "tariff_id": 3027,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Operating Reserve Charge",
         "sub_component": null,
@@ -14127,12 +14127,12 @@
         "source_detail": "SAS tariff PDF page 6 (Price Schedule SAS-TOU, cell SAS-TOU4) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Market-indexed: kWh delivered in each hour x 8.09% x the AESO pool price for that hour (SAS-TOU4); it varies hourly, so no value is shown.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80395,
+        "id": 92308,
         "tariff_id": 3027,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Demand Charge",
         "sub_component": null,
@@ -14156,14 +14156,14 @@
         "source_detail": "SAS tariff PDF page 6 (Price Schedule SAS-TOU, cell SAS-TOU5) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kW of Peak Metered Demand per day; the Peak Metered Demand is the highest metered demand in the billing period.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       }
     ]
   },
   {
     "id": 3026,
     "utility_id": 507,
-    "scrape_run_id": 46,
+    "scrape_run_id": 50,
     "name": "Commercial/Industrial 50 kVA to <150 kVA Distribution and Transmission (DAS-MC)",
     "tariff_code": "DAS-MC",
     "utility_type": "electricity",
@@ -14190,9 +14190,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 80379,
+        "id": 92292,
         "tariff_id": 3026,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "demand",
         "component_name": "Distribution Demand Charge",
         "sub_component": null,
@@ -14216,12 +14216,12 @@
         "source_detail": "DAS tariff PDF page 5 (Price Schedule DAS-MC, cell DAS-MC2) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kVA of billing demand per day. Billing demand is the greater of the highest metered demand in the billing period, 85% of the highest metered demand in the 12-month period including and ending with the billing period, the estimated demand, the contract demand, or 5 kVA.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80380,
+        "id": 92293,
         "tariff_id": 3026,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "distribution",
         "component_name": "Distribution Energy Charge",
         "sub_component": null,
@@ -14245,12 +14245,12 @@
         "source_detail": "DAS tariff PDF page 5 (Price Schedule DAS-MC, cell DAS-MC3) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kWh of energy at the meter.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80378,
+        "id": 92291,
         "tariff_id": 3026,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "fixed",
         "component_name": "Distribution Customer Charge",
         "sub_component": null,
@@ -14274,12 +14274,12 @@
         "source_detail": "DAS tariff PDF page 5 (Price Schedule DAS-MC, cell DAS-MC1) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per site per day.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80384,
+        "id": 92297,
         "tariff_id": 3026,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider G - Balancing Pool Rider",
         "sub_component": null,
@@ -14303,12 +14303,12 @@
         "source_detail": "Rider G PDF page 1 (row SAS-MC, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. Balancing Pool Rider, effective January 1, 2026 to December 31, 2026; Energy Charge column of the rider table for SAS-MC. Based on proposed Rider F in AESO 2026 ISO Tariff Update Application Proceeding 30427. Rider G does not apply to Rider LAF and Rider J.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80385,
+        "id": 92298,
         "tariff_id": 3026,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider J - SAS True-Up Rider",
         "sub_component": null,
@@ -14332,12 +14332,12 @@
         "source_detail": "Rider J PDF page 1 (row SAS-MC, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. SAS True-Up Rider, effective January 1, 2026 to December 31, 2026; Energy Charge column of the rider table for SAS-MC.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80386,
+        "id": 92299,
         "tariff_id": 3026,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider K - Transmission Charge Deferral Account True-Up Rider",
         "sub_component": null,
@@ -14361,12 +14361,12 @@
         "source_detail": "Rider K PDF page 1 (row SAS-MC, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. Transmission Charge Deferral Account True-Up Rider, effective October 1, 2026 (no end date printed); Energy Charge column of the rider table for SAS-MC. Based on approved AESO 2026 ISO Tariff Update Application (Proceeding 30427).",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80381,
+        "id": 92294,
         "tariff_id": 3026,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Capacity Charge",
         "sub_component": null,
@@ -14390,12 +14390,12 @@
         "source_detail": "SAS tariff PDF page 5 (Price Schedule SAS-MC, cell SAS-MC1) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kVA of billing demand per day. Billing demand is the greater of the highest metered demand in the billing period, 90% of the highest metered demand in the 12-month period including and ending with the billing period, the estimated demand, the Contracted Minimum Demand, or 5 kVA.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80382,
+        "id": 92295,
         "tariff_id": 3026,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Energy Charge",
         "sub_component": null,
@@ -14419,12 +14419,12 @@
         "source_detail": "SAS tariff PDF page 5 (Price Schedule SAS-MC, cell SAS-MC2) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kWh of energy.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80383,
+        "id": 92296,
         "tariff_id": 3026,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Demand Charge",
         "sub_component": null,
@@ -14448,14 +14448,14 @@
         "source_detail": "SAS tariff PDF page 5 (Price Schedule SAS-MC, cell SAS-MC3) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kVA of Peak Metered Demand per day; the Peak Metered Demand is the highest metered demand in the billing period.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       }
     ]
   },
   {
     "id": 3025,
     "utility_id": 507,
-    "scrape_run_id": 46,
+    "scrape_run_id": 50,
     "name": "Commercial/Industrial <50 kVA Distribution and Transmission (DAS-SC)",
     "tariff_code": "DAS-SC",
     "utility_type": "electricity",
@@ -14482,9 +14482,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 80373,
+        "id": 92286,
         "tariff_id": 3025,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "distribution",
         "component_name": "Distribution Energy Charge",
         "sub_component": null,
@@ -14508,12 +14508,12 @@
         "source_detail": "DAS tariff PDF page 4 (Price Schedule DAS-SC, cell DAS-SC2) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kWh of energy at the meter.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80372,
+        "id": 92285,
         "tariff_id": 3025,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "fixed",
         "component_name": "Distribution Customer Charge",
         "sub_component": null,
@@ -14537,12 +14537,12 @@
         "source_detail": "DAS tariff PDF page 4 (Price Schedule DAS-SC, cell DAS-SC1) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per site per day.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80375,
+        "id": 92288,
         "tariff_id": 3025,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider G - Balancing Pool Rider",
         "sub_component": null,
@@ -14566,12 +14566,12 @@
         "source_detail": "Rider G PDF page 1 (row SAS-SC, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. Balancing Pool Rider, effective January 1, 2026 to December 31, 2026; Energy Charge column of the rider table for SAS-SC. Based on proposed Rider F in AESO 2026 ISO Tariff Update Application Proceeding 30427. Rider G does not apply to Rider LAF and Rider J.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80376,
+        "id": 92289,
         "tariff_id": 3025,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider J - SAS True-Up Rider",
         "sub_component": null,
@@ -14595,12 +14595,12 @@
         "source_detail": "Rider J PDF page 1 (row SAS-SC, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. SAS True-Up Rider, effective January 1, 2026 to December 31, 2026; Energy Charge column of the rider table for SAS-SC. A negative value is a credit.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80377,
+        "id": 92290,
         "tariff_id": 3025,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider K - Transmission Charge Deferral Account True-Up Rider",
         "sub_component": null,
@@ -14624,12 +14624,12 @@
         "source_detail": "Rider K PDF page 1 (row SAS-SC, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. Transmission Charge Deferral Account True-Up Rider, effective October 1, 2026 (no end date printed); Energy Charge column of the rider table for SAS-SC. Based on approved AESO 2026 ISO Tariff Update Application (Proceeding 30427).",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80374,
+        "id": 92287,
         "tariff_id": 3025,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Energy Charge",
         "sub_component": null,
@@ -14653,7 +14653,7 @@
         "source_detail": "SAS tariff PDF page 4 (Price Schedule SAS-SC, cell SAS-SC1) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kWh of energy.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       }
     ]
   },
@@ -14778,7 +14778,7 @@
   {
     "id": 3028,
     "utility_id": 507,
-    "scrape_run_id": 46,
+    "scrape_run_id": 50,
     "name": "Primary Commercial/Industrial >=150 kVA Distribution and Transmission (DAS-TOUP)",
     "tariff_code": "DAS-TOUP",
     "utility_type": "electricity",
@@ -14805,9 +14805,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 80400,
+        "id": 92313,
         "tariff_id": 3028,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "demand",
         "component_name": "Distribution Demand Charge",
         "sub_component": null,
@@ -14831,12 +14831,12 @@
         "source_detail": "DAS tariff PDF page 8 (Price Schedule DAS-TOUP, cell DAS-TOUP2) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kW of billing demand per day. Billing demand is the greater of the highest metered demand in the billing period, 85% of the highest metered demand in the 12-month period including and ending with the billing period, the estimated demand, the Contracted Minimum Demand, or 50 kilowatts.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80402,
+        "id": 92315,
         "tariff_id": 3028,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "distribution",
         "component_name": "Distribution Off-Peak Energy Charge",
         "sub_component": null,
@@ -14860,12 +14860,12 @@
         "source_detail": "DAS tariff PDF page 8 (Price Schedule DAS-TOUP, cell DAS-TOUP4) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kWh of Off-Peak energy at the meter (all energy outside the On-Peak hours).",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80401,
+        "id": 92314,
         "tariff_id": 3028,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "distribution",
         "component_name": "Distribution On-Peak Energy Charge",
         "sub_component": null,
@@ -14889,12 +14889,12 @@
         "source_detail": "DAS tariff PDF page 8 (Price Schedule DAS-TOUP, cell DAS-TOUP3) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kWh of On-Peak energy at the meter.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80399,
+        "id": 92312,
         "tariff_id": 3028,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "fixed",
         "component_name": "Distribution Customer Charge",
         "sub_component": null,
@@ -14918,12 +14918,12 @@
         "source_detail": "DAS tariff PDF page 8 (Price Schedule DAS-TOUP, cell DAS-TOUP1) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per site per day.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80408,
+        "id": 92321,
         "tariff_id": 3028,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider G - Balancing Pool Rider",
         "sub_component": null,
@@ -14947,12 +14947,12 @@
         "source_detail": "Rider G PDF page 1 (row SAS-TOUP, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. Balancing Pool Rider, effective January 1, 2026 to December 31, 2026; Energy Charge column of the rider table for SAS-TOUP. Based on proposed Rider F in AESO 2026 ISO Tariff Update Application Proceeding 30427. Rider G does not apply to Rider LAF and Rider J.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80409,
+        "id": 92322,
         "tariff_id": 3028,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider J - SAS True-Up Rider",
         "sub_component": null,
@@ -14976,12 +14976,12 @@
         "source_detail": "Rider J PDF page 1 (row SAS-TOUP, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. SAS True-Up Rider, effective January 1, 2026 to December 31, 2026; Energy Charge column of the rider table for SAS-TOUP. A negative value is a credit.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80410,
+        "id": 92323,
         "tariff_id": 3028,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider K - Transmission Charge Deferral Account True-Up Rider",
         "sub_component": null,
@@ -15005,12 +15005,12 @@
         "source_detail": "Rider K PDF page 1 (row SAS-TOUP, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. Transmission Charge Deferral Account True-Up Rider, effective October 1, 2026 (no end date printed); Energy Charge column of the rider table for SAS-TOUP. Based on approved AESO 2026 ISO Tariff Update Application (Proceeding 30427).",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80403,
+        "id": 92316,
         "tariff_id": 3028,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Energy Charge",
         "sub_component": null,
@@ -15034,12 +15034,12 @@
         "source_detail": "SAS tariff PDF page 8 (Price Schedule SAS-TOUP, cell SAS-TOUP1) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kWh of energy.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80404,
+        "id": 92317,
         "tariff_id": 3028,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Capacity Charge",
         "sub_component": null,
@@ -15063,12 +15063,12 @@
         "source_detail": "SAS tariff PDF page 8 (Price Schedule SAS-TOUP, cell SAS-TOUP2) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kW of billing demand per day. Billing demand is the greater of the highest metered demand in the billing period, 85% of the highest metered demand in the 12-month period including and ending with the billing period, the estimated demand, the Contracted Minimum Demand, or 50 kilowatts.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80405,
+        "id": 92318,
         "tariff_id": 3028,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Other System Support (OSS) Charge",
         "sub_component": null,
@@ -15092,12 +15092,12 @@
         "source_detail": "SAS tariff PDF page 8 (Price Schedule SAS-TOUP, cell SAS-TOUP3) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Other System Support charge, per kW per day as printed.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80406,
+        "id": 92319,
         "tariff_id": 3028,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Operating Reserve Charge",
         "sub_component": null,
@@ -15121,12 +15121,12 @@
         "source_detail": "SAS tariff PDF page 8 (Price Schedule SAS-TOUP, cell SAS-TOUP4) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Market-indexed: kWh delivered in each hour x 7.99% x the AESO pool price for that hour (SAS-TOUP4); it varies hourly, so no value is shown.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80407,
+        "id": 92320,
         "tariff_id": 3028,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Demand Charge",
         "sub_component": null,
@@ -15150,7 +15150,7 @@
         "source_detail": "SAS tariff PDF page 8 (Price Schedule SAS-TOUP, cell SAS-TOUP5) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kW of Peak Metered Demand per day; the Peak Metered Demand is the highest metered demand in the billing period.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       }
     ]
   },
@@ -15335,7 +15335,7 @@
   {
     "id": 3024,
     "utility_id": 507,
-    "scrape_run_id": 46,
+    "scrape_run_id": 50,
     "name": "Residential Distribution and Transmission (DAS-R)",
     "tariff_code": "DAS-R",
     "utility_type": "electricity",
@@ -15362,9 +15362,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 80367,
+        "id": 92280,
         "tariff_id": 3024,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "distribution",
         "component_name": "Distribution Energy Charge",
         "sub_component": null,
@@ -15388,12 +15388,12 @@
         "source_detail": "DAS tariff PDF page 3 (Price Schedule DAS-R, cell DAS-R2) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kWh of energy at the meter.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80366,
+        "id": 92279,
         "tariff_id": 3024,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "fixed",
         "component_name": "Distribution Customer Charge",
         "sub_component": null,
@@ -15417,12 +15417,12 @@
         "source_detail": "DAS tariff PDF page 3 (Price Schedule DAS-R, cell DAS-R1) and page 25 (Table 1)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per site per day.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80369,
+        "id": 92282,
         "tariff_id": 3024,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider G - Balancing Pool Rider",
         "sub_component": null,
@@ -15446,12 +15446,12 @@
         "source_detail": "Rider G PDF page 1 (row SAS-R, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. Balancing Pool Rider, effective January 1, 2026 to December 31, 2026; Energy Charge column of the rider table for SAS-R. Based on proposed Rider F in AESO 2026 ISO Tariff Update Application Proceeding 30427. Rider G does not apply to Rider LAF and Rider J.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80370,
+        "id": 92283,
         "tariff_id": 3024,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider J - SAS True-Up Rider",
         "sub_component": null,
@@ -15475,12 +15475,12 @@
         "source_detail": "Rider J PDF page 1 (row SAS-R, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. SAS True-Up Rider, effective January 1, 2026 to December 31, 2026; Energy Charge column of the rider table for SAS-R. A negative value is a credit.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80371,
+        "id": 92284,
         "tariff_id": 3024,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "rider",
         "component_name": "Rider K - Transmission Charge Deferral Account True-Up Rider",
         "sub_component": null,
@@ -15504,12 +15504,12 @@
         "source_detail": "Rider K PDF page 1 (row SAS-R, Energy Charge)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. Transmission Charge Deferral Account True-Up Rider, effective October 1, 2026 (no end date printed); Energy Charge column of the rider table for SAS-R. Based on approved AESO 2026 ISO Tariff Update Application (Proceeding 30427).",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       },
       {
-        "id": 80368,
+        "id": 92281,
         "tariff_id": 3024,
-        "scrape_run_id": 46,
+        "scrape_run_id": 50,
         "component_type": "transmission",
         "component_name": "Transmission Energy Charge",
         "sub_component": null,
@@ -15533,7 +15533,7 @@
         "source_detail": "SAS tariff PDF page 3 (Price Schedule SAS-R, cell SAS-R1) and page 25 (Table 3)",
         "confidence": "medium",
         "notes": "Provenance: live_parsed. 2026 interim rate. Per kWh of energy.",
-        "created_at": "2026-11-20 20:25:59"
+        "created_at": "2026-12-11 16:30:53"
       }
     ]
   },
