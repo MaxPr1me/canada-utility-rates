@@ -640847,7 +640847,7 @@
   {
     "id": 7692,
     "utility_id": 2,
-    "scrape_run_id": 48,
+    "scrape_run_id": 52,
     "name": "Business — Rate D1",
     "tariff_code": "D1",
     "utility_type": "gas",
@@ -640867,16 +640867,16 @@
     "source_url": "https://energir.com/files/energir_common/import/Fichiers/Affaires/Tarif/CST-EN-1dec2026.pdf",
     "source_page": "Conditions of Service and Tariff as of December 1, 2026",
     "confidence": "high",
-    "notes": "Provenance: live_parsed. The same default Rate D1 schedule applies to residential and business customers. Prices are published in cents per m³ and stored as $/m³. Inventory-related adjustments, rate rebates, minimum annual obligations and taxes are not included. Regulated by the Régie de l'énergie. Gas supply is not included: the supply price history workbook has no December 2026 price; it is added once Énergir posts the month's price.",
+    "notes": "Provenance: live_parsed. The same default Rate D1 schedule applies to residential and business customers. Prices are published in cents per m³ and stored as $/m³. Inventory-related adjustments, rate rebates, minimum annual obligations and taxes are not included. Regulated by the Régie de l'énergie.",
     "created_at": "2026-12-02 05:25:30",
     "utility_name": "Energir",
     "province": "QC",
     "provenance": "live",
     "components": [
       {
-        "id": 92062,
+        "id": 92561,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "carbon",
         "component_name": "Cap-and-Trade Emission Allowances (CTEAS)",
         "sub_component": null,
@@ -640900,12 +640900,41 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 15.1.2.1 (adjusted quarterly; used because the cap-and-trade price history workbook has no December 2026 price)",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Quebec cap-and-trade allowance cost per m³ of traditional gas, adjusted quarterly; registered emitters are not billed this service.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92057,
+        "id": 92555,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
+        "component_type": "commodity",
+        "component_name": "Natural Gas Supply",
+        "sub_component": null,
+        "charge_value": 0.0951,
+        "charge_unit": "$/m³",
+        "charge_currency": "CAD",
+        "tier_number": null,
+        "tier_threshold": null,
+        "tier_unit": null,
+        "tou_period": null,
+        "tou_hours": null,
+        "season": null,
+        "season_months": null,
+        "demand_threshold_kw": null,
+        "demand_unit": null,
+        "market_reference": "Energir traditional natural gas supply",
+        "market_source_url": null,
+        "effective_date": "2026-12-01",
+        "end_date": "2026-12-31",
+        "source_url": "https://energir.com/en/business/natural-gas-supply-prices",
+        "source_detail": "Énergir natural gas supply prices page, price effective December 1, 2026: 2.51 $/GJ and 9.510 ¢/m³; matches the Conditions of Service and Tariff as of December 1, 2026, article 11.1.2.1 (the five-year supply price history workbook does not list December 2026 yet)",
+        "confidence": "high",
+        "notes": "Provenance: live_parsed. Distributor's traditional supply price for December 2026; Énergir adjusts it monthly (article 11.1.2.1). Customers may supply their own gas; fixed-price agreements and renewable-source gas are priced separately.",
+        "created_at": "2026-12-11 20:30:08"
+      },
+      {
+        "id": 92556,
+        "tariff_id": 7692,
+        "scrape_run_id": 52,
         "component_type": "commodity",
         "component_name": "Gas from Renewable Sources Supply",
         "sub_component": "conditional",
@@ -640929,12 +640958,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.1.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Optional replacement for traditional supply on the subscribed share, not an added charge. Written request at least 60 days ahead; availability and allocation apply (article 11.1.3.5).",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92048,
+        "id": 92546,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 1",
         "sub_component": null,
@@ -640958,12 +640987,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92049,
+        "id": 92547,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 2",
         "sub_component": null,
@@ -640987,12 +641016,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92050,
+        "id": 92548,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 3",
         "sub_component": null,
@@ -641016,12 +641045,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92051,
+        "id": 92549,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 4",
         "sub_component": null,
@@ -641045,12 +641074,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92052,
+        "id": 92550,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 5",
         "sub_component": null,
@@ -641074,12 +641103,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92053,
+        "id": 92551,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 6",
         "sub_component": null,
@@ -641103,12 +641132,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92054,
+        "id": 92552,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 7",
         "sub_component": null,
@@ -641132,12 +641161,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92055,
+        "id": 92553,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 8",
         "sub_component": null,
@@ -641161,12 +641190,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92056,
+        "id": 92554,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 9",
         "sub_component": null,
@@ -641190,12 +641219,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92041,
+        "id": 92539,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 1",
         "sub_component": null,
@@ -641219,12 +641248,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92042,
+        "id": 92540,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 2",
         "sub_component": null,
@@ -641248,12 +641277,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92043,
+        "id": 92541,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 3",
         "sub_component": null,
@@ -641277,12 +641306,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92044,
+        "id": 92542,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 4",
         "sub_component": null,
@@ -641306,12 +641335,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92045,
+        "id": 92543,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 5",
         "sub_component": null,
@@ -641335,12 +641364,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92046,
+        "id": 92544,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 6",
         "sub_component": null,
@@ -641364,12 +641393,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92047,
+        "id": 92545,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 7",
         "sub_component": null,
@@ -641393,12 +641422,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92059,
+        "id": 92558,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "other",
         "component_name": "Load Balancing",
         "sub_component": "conditional",
@@ -641422,12 +641451,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 13.1.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to customers whose annual volume is less than 75,000 m³; other customers pay a load-factor formula price.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92060,
+        "id": 92559,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "rider",
         "component_name": "Renewable Gas Socialization Cost",
         "sub_component": "conditional",
@@ -641451,12 +641480,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.4.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to traditional gas when renewable-gas purchases are below the prescribed 5%.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92061,
+        "id": 92560,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "rider",
         "component_name": "Renewable Gas Socialization Rider",
         "sub_component": "conditional",
@@ -641480,12 +641509,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.4.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to traditional gas when renewable-gas purchases were below 5% for the year ending September 30, 2026.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92058,
+        "id": 92557,
         "tariff_id": 7692,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "transmission",
         "component_name": "Transportation",
         "sub_component": null,
@@ -641509,7 +641538,7 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 12.1.2.1.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Distributor's transportation basis price; customer-provided transportation is priced separately.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       }
     ]
   },
@@ -643175,7 +643204,7 @@
   {
     "id": 7693,
     "utility_id": 2,
-    "scrape_run_id": 48,
+    "scrape_run_id": 52,
     "name": "Commercial — Rate D3",
     "tariff_code": "D3",
     "utility_type": "gas",
@@ -643195,16 +643224,16 @@
     "source_url": "https://energir.com/files/energir_common/import/Fichiers/Affaires/Tarif/CST-EN-1dec2026.pdf",
     "source_page": "Conditions of Service and Tariff as of December 1, 2026",
     "confidence": "high",
-    "notes": "Provenance: live_parsed. Rate D3 requires a written contract (subscribed volume, term of at least 12 months). Prices are published in cents and stored as dollars; subscribed volume stays in m³/day. Contract-term and additional reductions, minimum annual obligations, negotiated peak service, inventory adjustments and taxes are not included. Regulated by the Régie de l'énergie. Gas supply is not included: the supply price history workbook has no December 2026 price; it is added once Énergir posts the month's price.",
+    "notes": "Provenance: live_parsed. Rate D3 requires a written contract (subscribed volume, term of at least 12 months). Prices are published in cents and stored as dollars; subscribed volume stays in m³/day. Contract-term and additional reductions, minimum annual obligations, negotiated peak service, inventory adjustments and taxes are not included. Regulated by the Régie de l'énergie.",
     "created_at": "2026-12-02 05:25:30",
     "utility_name": "Energir",
     "province": "QC",
     "provenance": "live",
     "components": [
       {
-        "id": 92085,
+        "id": 92585,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "carbon",
         "component_name": "Cap-and-Trade Emission Allowances (CTEAS)",
         "sub_component": null,
@@ -643228,12 +643257,41 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 15.1.2.1 (adjusted quarterly; used because the cap-and-trade price history workbook has no December 2026 price)",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Quebec cap-and-trade allowance cost per m³ of traditional gas, adjusted quarterly; registered emitters are not billed this service.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92080,
+        "id": 92579,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
+        "component_type": "commodity",
+        "component_name": "Natural Gas Supply",
+        "sub_component": null,
+        "charge_value": 0.0951,
+        "charge_unit": "$/m³",
+        "charge_currency": "CAD",
+        "tier_number": null,
+        "tier_threshold": null,
+        "tier_unit": null,
+        "tou_period": null,
+        "tou_hours": null,
+        "season": null,
+        "season_months": null,
+        "demand_threshold_kw": null,
+        "demand_unit": null,
+        "market_reference": "Energir traditional natural gas supply",
+        "market_source_url": null,
+        "effective_date": "2026-12-01",
+        "end_date": "2026-12-31",
+        "source_url": "https://energir.com/en/business/natural-gas-supply-prices",
+        "source_detail": "Énergir natural gas supply prices page, price effective December 1, 2026: 2.51 $/GJ and 9.510 ¢/m³; matches the Conditions of Service and Tariff as of December 1, 2026, article 11.1.2.1 (the five-year supply price history workbook does not list December 2026 yet)",
+        "confidence": "high",
+        "notes": "Provenance: live_parsed. Distributor's traditional supply price for December 2026; Énergir adjusts it monthly (article 11.1.2.1). Customers may supply their own gas; fixed-price agreements and renewable-source gas are priced separately.",
+        "created_at": "2026-12-11 20:30:08"
+      },
+      {
+        "id": 92580,
+        "tariff_id": 7693,
+        "scrape_run_id": 52,
         "component_type": "commodity",
         "component_name": "Gas from Renewable Sources Supply",
         "sub_component": "conditional",
@@ -643257,12 +643315,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.1.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Optional replacement for traditional supply on the subscribed share, not an added charge. Written request at least 60 days ahead; availability and allocation apply (article 11.1.3.5).",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92072,
+        "id": 92571,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Volume Withdrawn up to Subscribed Volume",
         "sub_component": null,
@@ -643286,12 +643344,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to withdrawals up to the subscribed volume. The average of articles 14.3.2.1 and 14.3.2.2 may be reduced by contract term (up to 26%) or additional negotiated reductions; those are not applied here.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92073,
+        "id": 92572,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 1",
         "sub_component": "conditional",
@@ -643315,12 +643373,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92074,
+        "id": 92573,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 2",
         "sub_component": "conditional",
@@ -643344,12 +643402,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92075,
+        "id": 92574,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 3",
         "sub_component": "conditional",
@@ -643373,12 +643431,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92076,
+        "id": 92575,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 4",
         "sub_component": "conditional",
@@ -643402,12 +643460,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92077,
+        "id": 92576,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 5",
         "sub_component": "conditional",
@@ -643431,12 +643489,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92078,
+        "id": 92577,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 6",
         "sub_component": "conditional",
@@ -643460,12 +643518,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92079,
+        "id": 92578,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 7",
         "sub_component": "conditional",
@@ -643489,12 +643547,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92063,
+        "id": 92562,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 1",
         "sub_component": null,
@@ -643518,12 +643576,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92064,
+        "id": 92563,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 2",
         "sub_component": null,
@@ -643547,12 +643605,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92065,
+        "id": 92564,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 3",
         "sub_component": null,
@@ -643576,12 +643634,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92066,
+        "id": 92565,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 4",
         "sub_component": null,
@@ -643605,12 +643663,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92067,
+        "id": 92566,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 5",
         "sub_component": null,
@@ -643634,12 +643692,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92068,
+        "id": 92567,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 6",
         "sub_component": null,
@@ -643663,12 +643721,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92069,
+        "id": 92568,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 7",
         "sub_component": null,
@@ -643692,12 +643750,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92070,
+        "id": 92569,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 8",
         "sub_component": null,
@@ -643721,12 +643779,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92071,
+        "id": 92570,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 9",
         "sub_component": null,
@@ -643750,12 +643808,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92082,
+        "id": 92582,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "other",
         "component_name": "Load Balancing — Average Price",
         "sub_component": "conditional",
@@ -643779,12 +643837,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 13.1.2.3",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Rate D3 average load-balancing price; applies only when the firm or interruptible volume withdrawn from Oct 1, 2025 to Sep 30, 2026 is nil or does not represent 12 consecutive months. Otherwise the load-factor formula price (article 13.1.2.2, capped at 23.602 ¢/m³) applies and is not parsed as a fixed value.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92083,
+        "id": 92583,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "rider",
         "component_name": "Renewable Gas Socialization Cost",
         "sub_component": "conditional",
@@ -643808,12 +643866,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.4.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to traditional gas when renewable-gas purchases are below the prescribed 5%.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92084,
+        "id": 92584,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "rider",
         "component_name": "Renewable Gas Socialization Rider",
         "sub_component": "conditional",
@@ -643837,12 +643895,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.4.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to traditional gas when renewable-gas purchases were below 5% for the year ending September 30, 2026.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92081,
+        "id": 92581,
         "tariff_id": 7693,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "transmission",
         "component_name": "Transportation",
         "sub_component": null,
@@ -643866,7 +643924,7 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 12.1.2.1.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Distributor's transportation basis price; customer-provided transportation is priced separately.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       }
     ]
   },
@@ -645327,7 +645385,7 @@
   {
     "id": 7694,
     "utility_id": 2,
-    "scrape_run_id": 48,
+    "scrape_run_id": 52,
     "name": "Commercial — Rate D4",
     "tariff_code": "D4",
     "utility_type": "gas",
@@ -645347,16 +645405,16 @@
     "source_url": "https://energir.com/files/energir_common/import/Fichiers/Affaires/Tarif/CST-EN-1dec2026.pdf",
     "source_page": "Conditions of Service and Tariff as of December 1, 2026",
     "confidence": "high",
-    "notes": "Provenance: live_parsed. Rate D4 requires a written contract (subscribed volume, term of at least 12 months). Prices are published in cents and stored as dollars; subscribed volume stays in m³/day. Contract-term and additional reductions, minimum annual obligations, negotiated peak service, inventory adjustments and taxes are not included. Regulated by the Régie de l'énergie. Gas supply is not included: the supply price history workbook has no December 2026 price; it is added once Énergir posts the month's price.",
+    "notes": "Provenance: live_parsed. Rate D4 requires a written contract (subscribed volume, term of at least 12 months). Prices are published in cents and stored as dollars; subscribed volume stays in m³/day. Contract-term and additional reductions, minimum annual obligations, negotiated peak service, inventory adjustments and taxes are not included. Regulated by the Régie de l'énergie.",
     "created_at": "2026-12-02 05:25:30",
     "utility_name": "Energir",
     "province": "QC",
     "provenance": "live",
     "components": [
       {
-        "id": 92108,
+        "id": 92609,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "carbon",
         "component_name": "Cap-and-Trade Emission Allowances (CTEAS)",
         "sub_component": null,
@@ -645380,12 +645438,41 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 15.1.2.1 (adjusted quarterly; used because the cap-and-trade price history workbook has no December 2026 price)",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Quebec cap-and-trade allowance cost per m³ of traditional gas, adjusted quarterly; registered emitters are not billed this service.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92103,
+        "id": 92603,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
+        "component_type": "commodity",
+        "component_name": "Natural Gas Supply",
+        "sub_component": null,
+        "charge_value": 0.0951,
+        "charge_unit": "$/m³",
+        "charge_currency": "CAD",
+        "tier_number": null,
+        "tier_threshold": null,
+        "tier_unit": null,
+        "tou_period": null,
+        "tou_hours": null,
+        "season": null,
+        "season_months": null,
+        "demand_threshold_kw": null,
+        "demand_unit": null,
+        "market_reference": "Energir traditional natural gas supply",
+        "market_source_url": null,
+        "effective_date": "2026-12-01",
+        "end_date": "2026-12-31",
+        "source_url": "https://energir.com/en/business/natural-gas-supply-prices",
+        "source_detail": "Énergir natural gas supply prices page, price effective December 1, 2026: 2.51 $/GJ and 9.510 ¢/m³; matches the Conditions of Service and Tariff as of December 1, 2026, article 11.1.2.1 (the five-year supply price history workbook does not list December 2026 yet)",
+        "confidence": "high",
+        "notes": "Provenance: live_parsed. Distributor's traditional supply price for December 2026; Énergir adjusts it monthly (article 11.1.2.1). Customers may supply their own gas; fixed-price agreements and renewable-source gas are priced separately.",
+        "created_at": "2026-12-11 20:30:08"
+      },
+      {
+        "id": 92604,
+        "tariff_id": 7694,
+        "scrape_run_id": 52,
         "component_type": "commodity",
         "component_name": "Gas from Renewable Sources Supply",
         "sub_component": "conditional",
@@ -645409,12 +645496,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.1.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Optional replacement for traditional supply on the subscribed share, not an added charge. Written request at least 60 days ahead; availability and allocation apply (article 11.1.3.5).",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92095,
+        "id": 92595,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Volume Withdrawn up to Subscribed Volume",
         "sub_component": null,
@@ -645438,12 +645525,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to withdrawals up to the subscribed volume. The average of articles 14.3.2.1 and 14.3.2.2 may be reduced by contract term (up to 26%) or additional negotiated reductions; those are not applied here.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92096,
+        "id": 92596,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 1",
         "sub_component": "conditional",
@@ -645467,12 +645554,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92097,
+        "id": 92597,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 2",
         "sub_component": "conditional",
@@ -645496,12 +645583,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92098,
+        "id": 92598,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 3",
         "sub_component": "conditional",
@@ -645525,12 +645612,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92099,
+        "id": 92599,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 4",
         "sub_component": "conditional",
@@ -645554,12 +645641,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92100,
+        "id": 92600,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 5",
         "sub_component": "conditional",
@@ -645583,12 +645670,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92101,
+        "id": 92601,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 6",
         "sub_component": "conditional",
@@ -645612,12 +645699,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92102,
+        "id": 92602,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Withdrawal Above Subscribed Volume — Band 7",
         "sub_component": "conditional",
@@ -645641,12 +645728,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.5",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only to withdrawals above 100% of subscribed volume; the average rate is weighted from the band matching the subscribed volume (unit as printed, upper bound shown). Withdrawals above 150% from November 1 to March 31 are unauthorized (50 ¢/m³ penalty plus Iroquois price), not parsed as a charge.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92086,
+        "id": 92586,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 1",
         "sub_component": null,
@@ -645670,12 +645757,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92087,
+        "id": 92587,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 2",
         "sub_component": null,
@@ -645699,12 +645786,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92088,
+        "id": 92588,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 3",
         "sub_component": null,
@@ -645728,12 +645815,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92089,
+        "id": 92589,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 4",
         "sub_component": null,
@@ -645757,12 +645844,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92090,
+        "id": 92590,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 5",
         "sub_component": null,
@@ -645786,12 +645873,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92091,
+        "id": 92591,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 6",
         "sub_component": null,
@@ -645815,12 +645902,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92092,
+        "id": 92592,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 7",
         "sub_component": null,
@@ -645844,12 +645931,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92093,
+        "id": 92593,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 8",
         "sub_component": null,
@@ -645873,12 +645960,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92094,
+        "id": 92594,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "demand",
         "component_name": "Minimum Daily Obligation — Band 9",
         "sub_component": null,
@@ -645902,12 +645989,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.3.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Price per m³ of subscribed volume per day in the band (upper bound shown), multiplied by the days in the billing period.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92105,
+        "id": 92606,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "other",
         "component_name": "Load Balancing — Average Price",
         "sub_component": "conditional",
@@ -645931,12 +646018,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 13.1.2.3",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Rate D4 average load-balancing price; applies only when the firm or interruptible volume withdrawn from Oct 1, 2025 to Sep 30, 2026 is nil or does not represent 12 consecutive months. Otherwise the load-factor formula price (article 13.1.2.2, capped at 23.602 ¢/m³) applies and is not parsed as a fixed value.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92106,
+        "id": 92607,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "rider",
         "component_name": "Renewable Gas Socialization Cost",
         "sub_component": "conditional",
@@ -645960,12 +646047,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.4.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to traditional gas when renewable-gas purchases are below the prescribed 5%.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92107,
+        "id": 92608,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "rider",
         "component_name": "Renewable Gas Socialization Rider",
         "sub_component": "conditional",
@@ -645989,12 +646076,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.4.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to traditional gas when renewable-gas purchases were below 5% for the year ending September 30, 2026.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92104,
+        "id": 92605,
         "tariff_id": 7694,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "transmission",
         "component_name": "Transportation",
         "sub_component": null,
@@ -646018,7 +646105,7 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 12.1.2.1.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Distributor's transportation basis price; customer-provided transportation is priced separately.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       }
     ]
   },
@@ -646899,7 +646986,7 @@
   {
     "id": 7695,
     "utility_id": 2,
-    "scrape_run_id": 48,
+    "scrape_run_id": 52,
     "name": "Commercial — Rate D5",
     "tariff_code": "D5",
     "utility_type": "gas",
@@ -646919,16 +647006,16 @@
     "source_url": "https://energir.com/files/energir_common/import/Fichiers/Affaires/Tarif/CST-EN-1dec2026.pdf",
     "source_page": "Conditions of Service and Tariff as of December 1, 2026, articles 14.4.1–14.4.6 (PDF pages 62–65)",
     "confidence": "high",
-    "notes": "Provenance: live_parsed. Written contract; minimum annual obligation is adjusted for interruption days, not an added charge. Reductions depend on MAO and term. Notice at least 2 hours before interruption; maximum interruption days depend on volume and category. Unauthorized withdrawals have conditional penalties; unable-to-interrupt customers may face customer-specific make-up gas or supply and transportation pass-through prices. No negotiated amounts are assumed. Gas supply is not included: the supply price history workbook has no December 2026 price; it is added once Énergir posts the month's price.",
+    "notes": "Provenance: live_parsed. Written contract; minimum annual obligation is adjusted for interruption days, not an added charge. Reductions depend on MAO and term. Notice at least 2 hours before interruption; maximum interruption days depend on volume and category. Unauthorized withdrawals have conditional penalties; unable-to-interrupt customers may face customer-specific make-up gas or supply and transportation pass-through prices. No negotiated amounts are assumed.",
     "created_at": "2026-12-02 05:25:30",
     "utility_name": "Energir",
     "province": "QC",
     "provenance": "live",
     "components": [
       {
-        "id": 92119,
+        "id": 92621,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "carbon",
         "component_name": "Cap-and-Trade Emission Allowances (CTEAS)",
         "sub_component": null,
@@ -646952,12 +647039,41 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 15.1.2.1 (adjusted quarterly; used because the cap-and-trade price history workbook has no December 2026 price)",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Quebec cap-and-trade allowance cost per m³ of traditional gas, adjusted quarterly; registered emitters are not billed this service.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92115,
+        "id": 92616,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
+        "component_type": "commodity",
+        "component_name": "Natural Gas Supply",
+        "sub_component": null,
+        "charge_value": 0.0951,
+        "charge_unit": "$/m³",
+        "charge_currency": "CAD",
+        "tier_number": null,
+        "tier_threshold": null,
+        "tier_unit": null,
+        "tou_period": null,
+        "tou_hours": null,
+        "season": null,
+        "season_months": null,
+        "demand_threshold_kw": null,
+        "demand_unit": null,
+        "market_reference": "Energir traditional natural gas supply",
+        "market_source_url": null,
+        "effective_date": "2026-12-01",
+        "end_date": "2026-12-31",
+        "source_url": "https://energir.com/en/business/natural-gas-supply-prices",
+        "source_detail": "Énergir natural gas supply prices page, price effective December 1, 2026: 2.51 $/GJ and 9.510 ¢/m³; matches the Conditions of Service and Tariff as of December 1, 2026, article 11.1.2.1 (the five-year supply price history workbook does not list December 2026 yet)",
+        "confidence": "high",
+        "notes": "Provenance: live_parsed. Distributor's traditional supply price for December 2026; Énergir adjusts it monthly (article 11.1.2.1). Customers may supply their own gas; fixed-price agreements and renewable-source gas are priced separately.",
+        "created_at": "2026-12-11 20:30:08"
+      },
+      {
+        "id": 92617,
+        "tariff_id": 7695,
+        "scrape_run_id": 52,
         "component_type": "commodity",
         "component_name": "Gas from Renewable Sources Supply",
         "sub_component": "conditional",
@@ -646981,12 +647097,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.1.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Optional replacement for traditional supply on the subscribed share, not an added charge. Written request at least 60 days ahead; availability and allocation apply (article 11.1.3.5).",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92109,
+        "id": 92610,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Interruptible Distribution — Band 1",
         "sub_component": null,
@@ -647010,12 +647126,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.4.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Weighted average by combined firm subscribed and projected interruptible daily volume; the resulting price applies to each m³ withdrawn (not six additive rates).",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92110,
+        "id": 92611,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Interruptible Distribution — Band 2",
         "sub_component": null,
@@ -647039,12 +647155,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.4.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Weighted average by combined firm subscribed and projected interruptible daily volume; the resulting price applies to each m³ withdrawn (not six additive rates).",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92111,
+        "id": 92612,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Interruptible Distribution — Band 3",
         "sub_component": null,
@@ -647068,12 +647184,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.4.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Weighted average by combined firm subscribed and projected interruptible daily volume; the resulting price applies to each m³ withdrawn (not six additive rates).",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92112,
+        "id": 92613,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Interruptible Distribution — Band 4",
         "sub_component": null,
@@ -647097,12 +647213,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.4.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Weighted average by combined firm subscribed and projected interruptible daily volume; the resulting price applies to each m³ withdrawn (not six additive rates).",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92113,
+        "id": 92614,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Interruptible Distribution — Band 5",
         "sub_component": null,
@@ -647126,12 +647242,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.4.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Weighted average by combined firm subscribed and projected interruptible daily volume; the resulting price applies to each m³ withdrawn (not six additive rates).",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92114,
+        "id": 92615,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Interruptible Distribution — Band 6",
         "sub_component": null,
@@ -647155,12 +647271,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.4.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Weighted average by combined firm subscribed and projected interruptible daily volume; the resulting price applies to each m³ withdrawn (not six additive rates).",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92121,
+        "id": 92623,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "other",
         "component_name": "Load Balancing — Category B Average",
         "sub_component": "conditional",
@@ -647184,12 +647300,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 13.1.2.3",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only for D5 Category B with nil or fewer than 12 consecutive months' prior consumption; A and B are mutually exclusive. Otherwise article 13.1.2.2 uses the interruption-adjusted load-factor formula.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92120,
+        "id": 92622,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "rebate",
         "component_name": "Load Balancing — Category A Average",
         "sub_component": "conditional",
@@ -647213,12 +647329,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 13.1.2.3",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only for D5 Category A with nil or fewer than 12 consecutive months' prior consumption; A and B are mutually exclusive. Otherwise article 13.1.2.2 uses the interruption-adjusted load-factor formula.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92117,
+        "id": 92619,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "rider",
         "component_name": "Renewable Gas Socialization Cost",
         "sub_component": "conditional",
@@ -647242,12 +647358,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.4.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to traditional gas when renewable-gas purchases are below the prescribed 5%.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92118,
+        "id": 92620,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "rider",
         "component_name": "Renewable Gas Socialization Rider",
         "sub_component": "conditional",
@@ -647271,12 +647387,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.4.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to traditional gas when renewable-gas purchases were below 5% for the year ending September 30, 2026.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92116,
+        "id": 92618,
         "tariff_id": 7695,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "transmission",
         "component_name": "Transportation",
         "sub_component": null,
@@ -647300,7 +647416,7 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 12.1.2.1.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Distributor's transportation basis price; customer-provided transportation is priced separately.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       }
     ]
   },
@@ -648908,7 +649024,7 @@
   {
     "id": 7691,
     "utility_id": 2,
-    "scrape_run_id": 48,
+    "scrape_run_id": 52,
     "name": "Residential — Rate D1",
     "tariff_code": "D1",
     "utility_type": "gas",
@@ -648928,16 +649044,16 @@
     "source_url": "https://energir.com/files/energir_common/import/Fichiers/Affaires/Tarif/CST-EN-1dec2026.pdf",
     "source_page": "Conditions of Service and Tariff as of December 1, 2026",
     "confidence": "high",
-    "notes": "Provenance: live_parsed. The same default Rate D1 schedule applies to residential and business customers. Prices are published in cents per m³ and stored as $/m³. Inventory-related adjustments, rate rebates, minimum annual obligations and taxes are not included. Regulated by the Régie de l'énergie. Gas supply is not included: the supply price history workbook has no December 2026 price; it is added once Énergir posts the month's price.",
+    "notes": "Provenance: live_parsed. The same default Rate D1 schedule applies to residential and business customers. Prices are published in cents per m³ and stored as $/m³. Inventory-related adjustments, rate rebates, minimum annual obligations and taxes are not included. Regulated by the Régie de l'énergie.",
     "created_at": "2026-12-02 05:25:30",
     "utility_name": "Energir",
     "province": "QC",
     "provenance": "live",
     "components": [
       {
-        "id": 92040,
+        "id": 92538,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "carbon",
         "component_name": "Cap-and-Trade Emission Allowances (CTEAS)",
         "sub_component": null,
@@ -648961,12 +649077,41 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 15.1.2.1 (adjusted quarterly; used because the cap-and-trade price history workbook has no December 2026 price)",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Quebec cap-and-trade allowance cost per m³ of traditional gas, adjusted quarterly; registered emitters are not billed this service.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92035,
+        "id": 92532,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
+        "component_type": "commodity",
+        "component_name": "Natural Gas Supply",
+        "sub_component": null,
+        "charge_value": 0.0951,
+        "charge_unit": "$/m³",
+        "charge_currency": "CAD",
+        "tier_number": null,
+        "tier_threshold": null,
+        "tier_unit": null,
+        "tou_period": null,
+        "tou_hours": null,
+        "season": null,
+        "season_months": null,
+        "demand_threshold_kw": null,
+        "demand_unit": null,
+        "market_reference": "Energir traditional natural gas supply",
+        "market_source_url": null,
+        "effective_date": "2026-12-01",
+        "end_date": "2026-12-31",
+        "source_url": "https://energir.com/en/business/natural-gas-supply-prices",
+        "source_detail": "Énergir natural gas supply prices page, price effective December 1, 2026: 2.51 $/GJ and 9.510 ¢/m³; matches the Conditions of Service and Tariff as of December 1, 2026, article 11.1.2.1 (the five-year supply price history workbook does not list December 2026 yet)",
+        "confidence": "high",
+        "notes": "Provenance: live_parsed. Distributor's traditional supply price for December 2026; Énergir adjusts it monthly (article 11.1.2.1). Customers may supply their own gas; fixed-price agreements and renewable-source gas are priced separately.",
+        "created_at": "2026-12-11 20:30:08"
+      },
+      {
+        "id": 92533,
+        "tariff_id": 7691,
+        "scrape_run_id": 52,
         "component_type": "commodity",
         "component_name": "Gas from Renewable Sources Supply",
         "sub_component": "conditional",
@@ -648990,12 +649135,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.1.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Optional replacement for traditional supply on the subscribed share, not an added charge. Written request at least 60 days ahead; availability and allocation apply (article 11.1.3.5).",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92026,
+        "id": 92523,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 1",
         "sub_component": null,
@@ -649019,12 +649164,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92027,
+        "id": 92524,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 2",
         "sub_component": null,
@@ -649048,12 +649193,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92028,
+        "id": 92525,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 3",
         "sub_component": null,
@@ -649077,12 +649222,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92029,
+        "id": 92526,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 4",
         "sub_component": null,
@@ -649106,12 +649251,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92030,
+        "id": 92527,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 5",
         "sub_component": null,
@@ -649135,12 +649280,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92031,
+        "id": 92528,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 6",
         "sub_component": null,
@@ -649164,12 +649309,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92032,
+        "id": 92529,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 7",
         "sub_component": null,
@@ -649193,12 +649338,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92033,
+        "id": 92530,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 8",
         "sub_component": null,
@@ -649222,12 +649367,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92034,
+        "id": 92531,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "delivery",
         "component_name": "Distribution — Block 9",
         "sub_component": null,
@@ -649251,12 +649396,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Daily volume block (upper bound shown) multiplied by the days in the billing period",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92019,
+        "id": 92516,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 1",
         "sub_component": null,
@@ -649280,12 +649425,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92020,
+        "id": 92517,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 2",
         "sub_component": null,
@@ -649309,12 +649454,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92021,
+        "id": 92518,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 3",
         "sub_component": null,
@@ -649338,12 +649483,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92022,
+        "id": 92519,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 4",
         "sub_component": null,
@@ -649367,12 +649512,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92023,
+        "id": 92520,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 5",
         "sub_component": null,
@@ -649396,12 +649541,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92024,
+        "id": 92521,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 6",
         "sub_component": null,
@@ -649425,12 +649570,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92025,
+        "id": 92522,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "fixed",
         "component_name": "Basic Fee — Band 7",
         "sub_component": null,
@@ -649454,12 +649599,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 14.2.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. One band applies, selected by annual volume withdrawn (upper bound shown); multiplied by the days in the billing period. Additional meters at an address pay the minimum band.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92037,
+        "id": 92535,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "other",
         "component_name": "Load Balancing",
         "sub_component": "conditional",
@@ -649483,12 +649628,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 13.1.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to customers whose annual volume is less than 75,000 m³; other customers pay a load-factor formula price.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92038,
+        "id": 92536,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "rider",
         "component_name": "Renewable Gas Socialization Cost",
         "sub_component": "conditional",
@@ -649512,12 +649657,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.4.2.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to traditional gas when renewable-gas purchases are below the prescribed 5%.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92039,
+        "id": 92537,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "rider",
         "component_name": "Renewable Gas Socialization Rider",
         "sub_component": "conditional",
@@ -649541,12 +649686,12 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 11.4.2.2",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to traditional gas when renewable-gas purchases were below 5% for the year ending September 30, 2026.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       },
       {
-        "id": 92036,
+        "id": 92534,
         "tariff_id": 7691,
-        "scrape_run_id": 48,
+        "scrape_run_id": 52,
         "component_type": "transmission",
         "component_name": "Transportation",
         "sub_component": null,
@@ -649570,7 +649715,7 @@
         "source_detail": "Conditions of Service and Tariff as of December 1, 2026, article 12.1.2.1.1",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Distributor's transportation basis price; customer-provided transportation is priced separately.",
-        "created_at": "2026-12-04 16:42:45"
+        "created_at": "2026-12-11 20:30:08"
       }
     ]
   },
