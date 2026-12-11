@@ -1,6 +1,6 @@
 # Dn
 
-> 78 nodes
+> 80 nodes
 
 ## Key Concepts
 
@@ -29,20 +29,22 @@
 - **.drawGrid()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **Fn()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **Ge()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 53 more nodes in this community*
+- *... and 55 more nodes in this community*
 
 ## Relationships
 
-- [a](a.md) (19 shared connections)
-- [chart.umd.min.js](chart.umd.min.js.md) (17 shared connections)
-- [n](n.md) (12 shared connections)
-- [o](o.md) (8 shared connections)
-- [l](l.md) (6 shared connections)
-- [no](no.md) (6 shared connections)
-- [pa](pa.md) (3 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (16 shared connections)
+- [o](o.md) (15 shared connections)
+- [a](a.md) (9 shared connections)
+- [wa](wa.md) (7 shared connections)
+- [n](n.md) (6 shared connections)
+- [pa](pa.md) (6 shared connections)
+- [.notifyPlugins](notifyPlugins.md) (3 shared connections)
+- [l](l.md) (3 shared connections)
+- [s](s.md) (2 shared connections)
+- [.update](update.md) (2 shared connections)
+- [_o](_o.md) (2 shared connections)
 - [Cn](Cn.md) (1 shared connections)
-- [On](On.md) (1 shared connections)
-- [Yn](Yn.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 260 (100%)
+- EXTRACTED: 265 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

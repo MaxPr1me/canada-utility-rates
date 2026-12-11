@@ -15,9 +15,11 @@
 
 ## Relationships
 
-- [no](no.md) (3 shared connections)
-- [chart.umd.min.js](chart.umd.min.js.md) (3 shared connections)
+- [.update](update.md) (2 shared connections)
+- [s](s.md) (2 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (1 shared connections)
 - [l](l.md) (1 shared connections)
+- [.notifyPlugins](notifyPlugins.md) (1 shared connections)
 - [Dn](Dn.md) (1 shared connections)
 
 ## Source Files

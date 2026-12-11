@@ -1,6 +1,6 @@
 # build_ontario_market.py
 
-> 51 nodes
+> 49 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **assemble()** (8 connections) — `scripts/build_ontario_market.py`
 - **load_hoep_csv()** (8 connections) — `scripts/build_ontario_market.py`
 - **load_monthly()** (8 connections) — `scripts/build_ontario_market.py`
-- **load_ga()** (7 connections) — `scripts/build_ontario_market.py`
 - **_month_of()** (7 connections) — `scripts/build_ontario_market.py`
 - **_ym()** (7 connections) — `scripts/build_ontario_market.py`
 - **date** (7 connections)
@@ -29,22 +28,23 @@
 - **_shift()** (5 connections) — `scripts/build_ontario_market.py`
 - **.total_arithmetic()** (4 connections) — `scripts/build_ontario_market.py`
 - **_mean()** (4 connections) — `scripts/build_ontario_market.py`
-- *... and 26 more nodes in this community*
+- **describe_months()** (4 connections) — `scripts/build_ontario_market.py`
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [main](main.md) (12 shared connections)
-- [ga_adjustments_fr](ga_adjustments_fr.md) (9 shared connections)
-- [re](re.md) (6 shared connections)
-- [load_ga_reports](load_ga_reports.md) (3 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (3 shared connections)
+- [french.py](french.py.md) (20 shared connections)
+- [main](main.md) (18 shared connections)
+- [re](re.md) (3 shared connections)
 - [pathlib](pathlib.md) (3 shared connections)
-- [Any](Any.md) (2 shared connections)
-- [json](json.md) (2 shared connections)
 - [math](math.md) (1 shared connections)
-- [gas_runs](gas_runs.md) (1 shared connections)
 - [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
+- [json](json.md) (1 shared connections)
+- [os](os.md) (1 shared connections)
 - [parse_html](parse_html.md) (1 shared connections)
+- [io](io.md) (1 shared connections)
+- [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
+- [spark_gap.py](spark_gap.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 173 (98%)
+- EXTRACTED: 169 (98%)
 - INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 

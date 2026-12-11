@@ -10,7 +10,7 @@
 - [chart.umd.min.js](chart.umd.min.js.md) `EXTRACTED`
 
 ### inherits
-- wa `EXTRACTED`
+- [wa](wa.md) `EXTRACTED`
 - oa `EXTRACTED`
 - gn `EXTRACTED`
 - qo() `EXTRACTED`

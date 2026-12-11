@@ -33,10 +33,10 @@
 
 ## Relationships
 
-- [re](re.md) (25 shared connections)
-- [DocumentPage](DocumentPage.md) (24 shared connections)
-- [NBPowerScraper](NBPowerScraper.md) (17 shared connections)
-- [RateComponent](RateComponent.md) (8 shared connections)
+- [DocumentPage](DocumentPage.md) (29 shared connections)
+- [re](re.md) (24 shared connections)
+- [TariffRecord](TariffRecord.md) (20 shared connections)
+- [main](main.md) (1 shared connections)
 
 ## Source Files
 

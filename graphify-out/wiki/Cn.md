@@ -33,9 +33,8 @@
 
 ## Relationships
 
-- [chart.umd.min.js](chart.umd.min.js.md) (2 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (3 shared connections)
 - [Dn](Dn.md) (1 shared connections)
-- [fn](fn.md) (1 shared connections)
 - [o](o.md) (1 shared connections)
 
 ## Source Files

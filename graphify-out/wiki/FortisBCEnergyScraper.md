@@ -33,10 +33,9 @@
 
 ## Relationships
 
-- [RateComponent](RateComponent.md) (12 shared connections)
-- [NBPowerScraper](NBPowerScraper.md) (10 shared connections)
+- [TariffRecord](TariffRecord.md) (15 shared connections)
+- [DocumentPage](DocumentPage.md) (12 shared connections)
 - [re](re.md) (5 shared connections)
-- [.fetch_page](fetch_page.md) (5 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files

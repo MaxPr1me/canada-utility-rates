@@ -1,6 +1,6 @@
 # ReportSource
 
-> 20 nodes
+> 21 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **._cache_path()** (4 connections) — `scripts/generate_market_pricing.py`
 - **_best_versions()** (4 connections) — `scripts/generate_market_pricing.py`
 - **_parse_date()** (4 connections) — `scripts/generate_market_pricing.py`
+- **_text()** (4 connections) — `scripts/generate_market_pricing.py`
 - **_cache_folder()** (3 connections) — `scripts/generate_market_pricing.py`
 - **.__init__()** (3 connections) — `scripts/generate_market_pricing.py`
 - **Path** (3 connections)
@@ -27,13 +28,14 @@
 
 ## Relationships
 
-- [generate_market_pricing.py](generate_market_pricing.py.md) (22 shared connections)
-- [archive_ontario_price.py](archive_ontario_price.py.md) (6 shared connections)
-- [re](re.md) (2 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (17 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (7 shared connections)
+- [MarketDataError](MarketDataError.md) (5 shared connections)
+- [main](main.md) (3 shared connections)
 - [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
-- [SiteApiSource](SiteApiSource.md) (1 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
-- [json](json.md) (1 shared connections)
+- [parse_hoep_averages](parse_hoep_averages.md) (1 shared connections)
+- [re](re.md) (1 shared connections)
+- [os](os.md) (1 shared connections)
 
 ## Source Files
 
@@ -41,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 64 (93%)
+- EXTRACTED: 67 (93%)
 - INFERRED: 5 (7%)
 - AMBIGUOUS: 0 (0%)
 

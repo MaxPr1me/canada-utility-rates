@@ -1,54 +1,55 @@
 # main
 
-> 32 nodes
+> 20 nodes
 
 ## Key Concepts
 
-- **main()** (18 connections) — `pipeline/model_monitoring.py`
-- **semantic_models()** (11 connections) — `pipeline/model_monitoring.py`
-- **fingerprint()** (10 connections) — `pipeline/model_monitoring.py`
-- **write_json()** (10 connections) — `pipeline/model_monitoring.py`
-- **_normalize()** (8 connections) — `pipeline/model_monitoring.py`
-- **read_json()** (8 connections) — `pipeline/model_monitoring.py`
-- **generation_receipt()** (8 connections) — `pipeline/model_monitoring.py`
-- **_json()** (8 connections) — `pipeline/model_monitoring.py`
-- **Path** (8 connections)
-- **input_fingerprints()** (7 connections) — `pipeline/model_monitoring.py`
-- **observe_previous()** (7 connections) — `pipeline/model_monitoring.py`
-- **save_cost_quarterly()** (7 connections) — `pipeline/model_monitoring.py`
-- **Any** (7 connections)
-- **read_evidence_archive()** (6 connections) — `pipeline/model_monitoring.py`
-- **_replace_text()** (6 connections) — `pipeline/model_monitoring.py`
-- **_median()** (5 connections) — `pipeline/model_monitoring.py`
-- **run_identity()** (5 connections) — `pipeline/model_monitoring.py`
-- **save_generation_receipt()** (5 connections) — `pipeline/model_monitoring.py`
-- **_check_benchmark()** (3 connections) — `pipeline/model_monitoring.py`
-- **_model_view()** (3 connections) — `pipeline/model_monitoring.py`
-- **zipfile** (3 connections)
-- **reject_constant()** (1 connections) — `pipeline/model_monitoring.py`
-- **Read only named JSON receipts from a small Actions artifact; never extract…** (1 connections) — `pipeline/model_monitoring.py`
-- **Replace only a complete JSON document; retain earlier history on failure.** (1 connections) — `pipeline/model_monitoring.py`
-- **Replace only a complete file; retain the earlier file on failure.** (1 connections) — `pipeline/model_monitoring.py`
-- *... and 7 more nodes in this community*
+- **io** (43 connections)
+- **csv** (26 connections)
+- **main()** (10 connections) — `scripts/build_ontario_market.py`
+- **output_bytes()** (9 connections) — `scripts/build_alberta_market.py`
+- **render_document()** (6 connections) — `scripts/build_ontario_market.py`
+- **serialize_monthly()** (5 connections) — `scripts/build_ontario_market.py`
+- **write_outputs()** (5 connections) — `scripts/build_ontario_market.py`
+- **parse_args()** (4 connections) — `scripts/build_ontario_market.py`
+- **read_csv_rows()** (4 connections) — `scrapers/utils/parsing.py`
+- **csv_bytes()** (4 connections) — `scripts/build_alberta_market.py`
+- **serialize_hoep()** (4 connections) — `scripts/build_ontario_market.py`
+- **extract_pdf_tables()** (3 connections) — `scrapers/utils/parsing.py`
+- **_read()** (3 connections) — `scripts/build_ontario_market.py`
+- **Path** (3 connections)
+- **Namespace** (1 connections)
+- **Read an official UTF-8/UTF-8-BOM CSV into named rows.** (1 connections) — `scrapers/utils/parsing.py`
+- **Extract tables from a PDF using pdfplumber. Returns the same format as…** (1 connections) — `scrapers/utils/parsing.py`
+- **Every output's bytes, built only after the archived months passed review;…** (1 connections) — `scripts/build_alberta_market.py`
+- **The JSON bytes to write, or None when only generated_at would change.** (1 connections) — `scripts/build_ontario_market.py`
+- **Write every file to a temporary sibling first, then move them all into place.** (1 connections) — `scripts/build_ontario_market.py`
 
 ## Relationships
 
-- [model_monitoring.py](model_monitoring.py.md) (33 shared connections)
-- [json](json.md) (9 shared connections)
-- [run_scrape.py](run_scrape.py.md) (7 shared connections)
-- [market_pricing.py](market_pricing.py.md) (2 shared connections)
-- [os](os.md) (1 shared connections)
-- [pathlib](pathlib.md) (1 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (17 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (12 shared connections)
+- [re](re.md) (9 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (8 shared connections)
+- [io](io.md) (6 shared connections)
+- [export_packages.py](export_packages.py.md) (5 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (3 shared connections)
+- [json](json.md) (2 shared connections)
+- [math](math.md) (2 shared connections)
+- [ReportSource](ReportSource.md) (2 shared connections)
+- [enmax_power.py](enmax_power.py.md) (2 shared connections)
+- [lethbridge.py](lethbridge.py.md) (2 shared connections)
 
 ## Source Files
 
-- `pipeline/model_monitoring.py`
+- `scrapers/utils/parsing.py`
+- `scripts/build_alberta_market.py`
+- `scripts/build_ontario_market.py`
 
 ## Audit Trail
 
-- EXTRACTED: 107 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 109 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

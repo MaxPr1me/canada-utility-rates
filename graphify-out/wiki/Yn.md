@@ -1,15 +1,13 @@
 # Yn
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
 - **Yn** (20 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **b()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.destroy()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.clearCache()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.init()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._cachedScopes()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **._derivedOptions()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getOptionScopes()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.update()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.chartOptionScopes()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
@@ -26,11 +24,13 @@
 
 ## Relationships
 
-- [o](o.md) (3 shared connections)
-- [no](no.md) (2 shared connections)
-- [chart.umd.min.js](chart.umd.min.js.md) (2 shared connections)
-- [Dn](Dn.md) (1 shared connections)
-- [a](a.md) (1 shared connections)
+- [.update](update.md) (2 shared connections)
+- [o](o.md) (2 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (1 shared connections)
+- [wa](wa.md) (1 shared connections)
+- [.notifyPlugins](notifyPlugins.md) (1 shared connections)
+- [yt](yt.md) (1 shared connections)
+- [no](no.md) (1 shared connections)
 
 ## Source Files
 
@@ -38,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 26 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

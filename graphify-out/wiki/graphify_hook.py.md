@@ -1,6 +1,6 @@
 # graphify_hook.py
 
-> 72 nodes
+> 73 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **git()** (10 connections) — `scripts/graphify_hook.py`
 - **main()** (10 connections) — `scripts/graphify_hook.py`
 - **run_hook()** (10 connections) — `scripts/graphify_hook.py`
+- **subprocess** (10 connections)
 - **Repo** (9 connections) — `scripts/graphify_hook.py`
 - **export_views()** (9 connections) — `scripts/graphify_hook.py`
 - **require_pinned()** (9 connections) — `scripts/graphify_hook.py`
@@ -28,16 +29,17 @@
 - **working_changes()** (7 connections) — `scripts/graphify_hook.py`
 - **callflow_sections()** (6 connections) — `scripts/graphify_hook.py`
 - **existing_hook()** (6 connections) — `scripts/graphify_hook.py`
-- **graph_summary()** (6 connections) — `scripts/graphify_hook.py`
-- *... and 47 more nodes in this community*
+- *... and 48 more nodes in this community*
 
 ## Relationships
 
-- [os](os.md) (10 shared connections)
-- [json](json.md) (7 shared connections)
+- [os](os.md) (6 shared connections)
+- [json](json.md) (5 shared connections)
+- [check_db_history.py](check_db_history.py.md) (4 shared connections)
 - [re](re.md) (4 shared connections)
 - [pathlib](pathlib.md) (4 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (1 shared connections)
+- [resource_monitor.py](resource_monitor.py.md) (3 shared connections)
+- [export_packages.py](export_packages.py.md) (2 shared connections)
 
 ## Source Files
 
@@ -45,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 210 (99%)
+- EXTRACTED: 216 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
