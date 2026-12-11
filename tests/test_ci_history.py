@@ -436,8 +436,10 @@ def test_pull_fails_closed_on_release_problems(github, local_db, capsys, api_sta
 # -- workflows --------------------------------------------------------------------------------------
 
 def _steps(path):
-    """(name, text) per step; a step's text runs to the next step."""
-    chunks = re.split(r"(?m)^      - name: ", path.read_text(encoding="utf-8"))[1:]
+    """(name, text) per step of the main job; a step's text runs to the next step. scrape.yml's migrate job (owner
+    decision 194, 2026-12-11) comes after it and is left out: tests/test_migrate_history.py covers it."""
+    text = path.read_text(encoding="utf-8").split("\n  migrate:\n", 1)[0]
+    chunks = re.split(r"(?m)^      - name: ", text)[1:]
     return [(chunk.split("\n", 1)[0].strip(), chunk) for chunk in chunks]
 
 
@@ -692,12 +694,16 @@ def test_workflows_parse_as_yaml():
         data = yaml.safe_load(workflow.read_text(encoding="utf-8"))
         triggers = data.get("on", data.get(True))
         assert "workflow_dispatch" in triggers and "schedule" in triggers
-        (job,) = [job for job in data["jobs"].values() if "steps" in job]
+        with_steps = [name for name, job in data["jobs"].items() if "steps" in job]
+        # scrape.yml also has the migrate job (owner decision 194, 2026-12-11); its own tests cover it.
+        assert with_steps == (["scrape", "migrate"] if workflow == SCRAPE_WORKFLOW else with_steps[:1])
+        job = data["jobs"][with_steps[0]]
         assert [step["name"] for step in job["steps"]] == [name for name, _ in _steps(workflow)]
         for step in job["steps"]:
             assert "${{" not in step.get("run", "")
     scrape = yaml.safe_load(SCRAPE_WORKFLOW.read_text(encoding="utf-8"))
-    assert set(scrape.get("on", scrape.get(True))["workflow_dispatch"]["inputs"]) == {"utility", "province"}
+    assert set(scrape.get("on", scrape.get(True))["workflow_dispatch"]["inputs"]) == {
+        "utility", "province", "migrate_from", "expected_sha256", "cutoff_scrape_run"}
     steps = {step["name"]: step for step in scrape["jobs"]["scrape"]["steps"]}
     assert steps["Restore database history"]["id"] == "restore"
     assert steps["Initialize database (first run only)"]["if"] == "steps.restore.outputs.history == 'new'"

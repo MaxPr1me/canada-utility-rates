@@ -273,6 +273,7 @@ The comparison policy is in the
 | `scripts/check_db_history.py` | The Monthly Scrape's safety check: the database is not damaged, and nothing old was lost or changed. |
 | `scripts/coverage_gate.py`, `data/sources/coverage_ledger.json` | The coverage gate (see the glossary) and the audit ledger it reads: audit dates, exclusions, deferred and monitored items, manual-update decisions, and the "not updated in a year" exemptions and review notes for each utility. The ledger records decisions; it never changes a rate. |
 | `scripts/pull_history_db.py` | Downloads the newest database to your computer, checks it, and keeps your old copy. It never uploads anything. It reads the release of the repository your copy came from (or the one named with `--repository`), never a fixed one, so a copy of the project on another GitHub account works unchanged. |
+| `scripts/migrate_history.py` | The Monthly Scrape's migration mode (since December 11, 2026): copies the database and its backups from another repository's `data-history` release into this one, checking every fingerprint, for the move to a new repository. It refuses to overwrite a different database and scrapes nothing (see "How the Monthly Updates Work"). |
 | `pipeline/repository.py` | Tells which GitHub repository the project is running in (a `--repository` option, the `CUC_REPOSITORY` setting, GitHub's own setting, then your copy's `origin`), for the database download, the scrapers' polite self-introduction and the links to the simulated buildings. It stops rather than guess. |
 | `scripts/fetch_heating_oil.py` | Downloads Statistics Canada's monthly heating-oil prices for the spark gap into `data/fuel/heating_oil_prices.json` (run by the Monthly Scrape before the export; `--dry-run` writes nothing). A failed download keeps the last file. |
 | `scripts/resource_monitor.py` | Optional, for people (or AI assistants) running heavy jobs on their own computer: starts a job such as the full test suite only when the computer has spare CPU and memory, reserves the memory it needs, and has a manual "pause new work" switch (for example during a call). It controls only the job it started. The website and GitHub never use it. |
@@ -421,7 +422,17 @@ automatic trigger (`workflow_run`) only fires from the default branch.
    entry stops the run within seconds, before anything is installed, scraped or saved, and the red
    error says what to type instead: the utility box for a utility name typed in the province box,
    or the closest registry names for a name it does not know (Eastward Energy is registered as
-   `Heritage Gas`). Such a stopped run does not open a monitoring issue.
+   `Heritage Gas`). Such a stopped run does not open a monitoring issue. Leave the three **Migration
+   only** boxes empty: they are for the one-time move of the database to a new repository (below).
+
+**Moving the database to another repository (migration mode; owner decision 194, December 11, 2026).** For
+the Canmet handover (planned January 25, 2027), the new repository's own Monthly Scrape copies the database
+and its dated backups from this repository's `data-history` release, started by hand with the **migrate_from**
+box (this repository's `OWNER/NAME`), the **expected_sha256** box (the fingerprint GitHub shows for `rates.db`
+on this repository's `data-history` release page) and the **cutoff_scrape_run** box (the number of the last
+scrape run here, after which this repository's data workflows are switched off). It scrapes nothing, checks
+every fingerprint and the database itself, never overwrites a different database, and can simply be started
+again if it stops halfway. Every step of the move waits for the owner's go.
 
 The **Ontario Price Archive** workflow can be started the same way. The owner's computer has no
 GitHub command-line tool, so start workflows from the website. **Deploy Site** can also be run by

@@ -21,6 +21,10 @@
 #      and only then uploads it with a dated backup
 #   6. Runs a diff report and commits updated data files (deploy.yml follows this workflow)
 #   7. Creates a GitHub Issue if any step fails
+#
+# Migration mode (owner decision 194, 2026-12-11): a manual run with migrate_from, expected_sha256 and
+# cutoff_scrape_run runs only the migrate job, which copies another repository's history database into this
+# repository's data-history release (scripts/migrate_history.py) and scrapes nothing.
 
 name: Monthly Scrape
 
@@ -44,6 +48,20 @@ on:
         description: "Scrape all utilities in one province, e.g. ON (leave blank for all; not together with utility)"
         required: false
         default: ""
+      # Migration mode (owner decision 194, 2026-12-11): copies the history database from another repository's
+      # data-history release instead of scraping (scripts/migrate_history.py). Leave all three blank for a scrape.
+      migrate_from:
+        description: "Migration only: OWNER/NAME to copy the history database from (leave blank to scrape)"
+        required: false
+        default: ""
+      expected_sha256:
+        description: "Migration only: the SHA-256 of the source rates.db shown on its data-history release"
+        required: false
+        default: ""
+      cutoff_scrape_run:
+        description: "Migration only: the newest scrape run number in the source database"
+        required: false
+        default: ""
 
 # Serialize shared data publication with both market workflows.
 concurrency:
@@ -62,6 +80,8 @@ defaults:
 
 jobs:
   scrape:
+    # A migration run (migrate_from set) scrapes nothing: the migrate job below runs instead.
+    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.migrate_from == '' }}
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
@@ -315,7 +335,31 @@ jobs:
             model-monitor-prepublication.json
           if-no-files-found: warn
 
+  # Migration mode (owner decision 194, 2026-12-11): started by hand with migrate_from, it copies the canonical history
+  # database from that repository's data-history release into this repository's and runs no scrape. It fails closed on
+  # any mismatch, never overwrites a different history and resumes an interrupted copy (scripts/migrate_history.py).
+  migrate:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.migrate_from != '' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Copy the history database from the source repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MIGRATE_FROM: ${{ github.event.inputs.migrate_from }}
+          EXPECTED_SHA256: ${{ github.event.inputs.expected_sha256 }}
+          CUTOFF_SCRAPE_RUN: ${{ github.event.inputs.cutoff_scrape_run }}
+          UTILITY: ${{ github.event.inputs.utility }}
+          PROVINCE: ${{ github.event.inputs.province }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 scripts/migrate_history.py --source "$MIGRATE_FROM" --target "$GITHUB_REPOSITORY" \
+            --expected-sha256 "$EXPECTED_SHA256" --cutoff-run "$CUTOFF_SCRAPE_RUN" --run-url "$RUN_URL" \
+            --utility "$UTILITY" --province "$PROVINCE" --workdir "$RUNNER_TEMP/migration"
+
   monitor:
     needs: scrape
-    if: ${{ always() && !cancelled() }}
+    if: ${{ always() && !cancelled() && (github.event_name != 'workflow_dispatch' || github.event.inputs.migrate_from == '') }}
     uses: ./.github/workflows/model-monitoring.yml

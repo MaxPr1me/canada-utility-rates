@@ -1,6 +1,6 @@
 ---
-description: "Use when changing GitHub Actions workflows, the scrape pipeline or the database tooling: .github/workflows/ (scrape.yml, source-health.yml, deploy.yml), pipeline/run_scrape.py, pipeline/export_json.py, pipeline/validate.py, pipeline/diff_report.py, scripts/check_db_history.py, scripts/pull_history_db.py, scripts/coverage_gate.py, data/sources/coverage_ledger.json and schema/. Covers the single-writer SQLite history in the data-history release, restore and SHA-256 digest checks, history verification, upload order and backups, dispatch inputs, pipefail and runner pins, the public provenance notice, the coverage gate and its ledger, upserts and workflow_run deployment chaining."
-applyTo: ".github/workflows/**, scripts/check_db_history.py, scripts/pull_history_db.py, pipeline/repository.py, scripts/coverage_gate.py, scripts/model_monitoring_issue.js, pipeline/model_monitoring.py, tests/test_model_monitoring.py, data/sources/coverage_ledger.json, pipeline/run_scrape.py, pipeline/export_json.py, pipeline/export_packages.py, tests/test_export_packages.py, pipeline/validate.py, pipeline/diff_report.py, schema/**"
+description: "Use when changing GitHub Actions workflows, the scrape pipeline or the database tooling: .github/workflows/ (scrape.yml, source-health.yml, deploy.yml), pipeline/run_scrape.py, pipeline/export_json.py, pipeline/validate.py, pipeline/diff_report.py, scripts/check_db_history.py, scripts/pull_history_db.py, scripts/migrate_history.py, scripts/describe_downloads.py, scripts/coverage_gate.py, data/sources/coverage_ledger.json and schema/. Covers the single-writer SQLite history in the data-history release, restore and SHA-256 digest checks, history verification, upload order and backups, dispatch inputs, the migration mode, pipefail and runner pins, the public provenance notice, the coverage gate and its ledger, upserts and workflow_run deployment chaining."
+applyTo: ".github/workflows/**, scripts/check_db_history.py, scripts/pull_history_db.py, scripts/migrate_history.py, tests/test_migrate_history.py, scripts/describe_downloads.py, tests/test_describe_downloads.py, pipeline/repository.py, scripts/coverage_gate.py, scripts/model_monitoring_issue.js, pipeline/model_monitoring.py, tests/test_model_monitoring.py, data/sources/coverage_ledger.json, pipeline/run_scrape.py, pipeline/export_json.py, pipeline/export_packages.py, tests/test_export_packages.py, pipeline/validate.py, pipeline/diff_report.py, schema/**"
 ---
 # CI, database history and the coverage gate
 
@@ -69,6 +69,18 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   returned nothing is named by the run's provenance notice.
 - A failure after the input check opens an issue that includes a Database History section.
   Deployment is separate.
+- **Migration mode (owner decision 194, 2026-12-11; the Canmet handover):** a manual run with `migrate_from`
+  (OWNER/NAME), `expected_sha256` (the source rates.db digest shown on its data-history release) and
+  `cutoff_scrape_run` (the source's newest scrape run) skips the scrape and monitor jobs and runs only the
+  `migrate` job: `scripts/migrate_history.py` (standard library, reusing `check_db_history.read_stats`). It reads
+  the source release without changing it; requires one uploaded rates.db whose digest equals `expected_sha256`
+  and a digest on every dated backup; checks each download's size and SHA-256, the database's integrity and that
+  its newest scrape run equals the cutoff; refuses a destination release whose rates.db or a backup differs (an
+  existing history is never overwritten); skips identical assets, so an interrupted copy resumes and a finished
+  one re-runs as a no-op; and uploads the backups, then rates.db, then `migration-manifest.json` (source,
+  destination, cutoff, digests, counts, run address). A release without rates.db makes the next restore fail,
+  never start an empty database. `utility` and `province` must stay empty. Each migration run needs the owner's
+  go at the time (decision 193). `tests/test_migrate_history.py` covers it on synthetic databases.
 
 ## All workflows
 
