@@ -1,0 +1,41 @@
+# .getDatasetMeta
+
+> 11 nodes
+
+## Key Concepts
+
+- **.getDatasetMeta()** (14 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._handleEvent()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._deactivateHidden()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._updateHoverStyles()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._activeFilter()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.setActiveElements()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._filterActive()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.isDatasetVisible()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **C()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._deactivateDatasetElements()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.updateHoverStyle()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
+
+## Relationships
+
+- [no](no.md) (14 shared connections)
+- [.update](update.md) (6 shared connections)
+- [Cr](Cr.md) (3 shared connections)
+- [o](o.md) (2 shared connections)
+- [.buildOrUpdateControllers](buildOrUpdateControllers.md) (2 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (1 shared connections)
+- [Dn](Dn.md) (1 shared connections)
+
+## Source Files
+
+- `site/vendor/chart.js/chart.umd.min.js`
+
+## Audit Trail
+
+- EXTRACTED: 45 (100%)
+- INFERRED: 0 (0%)
+- AMBIGUOUS: 0 (0%)
+
+---
+
+*Part of the graphify knowledge wiki. See [index](index.md) to navigate.*

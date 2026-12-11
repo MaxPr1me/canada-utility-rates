@@ -1,9 +1,10 @@
 # nl_hydro.py
 
-> 48 nodes
+> 64 nodes
 
 ## Key Concepts
 
+- **DocumentPage** (241 connections) — `scrapers/utils/parsing.py`
 - **nl_hydro.py** (39 connections) — `scrapers/utilities/nl_hydro.py`
 - **NLHydroScraper** (22 connections) — `scrapers/utilities/nl_hydro.py`
 - **_Reject** (21 connections) — `scrapers/utilities/nl_hydro.py`
@@ -12,6 +13,7 @@
 - **_flat()** (12 connections) — `scrapers/utilities/nl_hydro.py`
 - **.parse_schedule_pages()** (11 connections) — `scrapers/utilities/nl_hydro.py`
 - **._published_sections()** (11 connections) — `scrapers/utilities/nl_hydro.py`
+- **._try_live_scrape()** (11 connections) — `scrapers/utilities/nl_hydro.py`
 - **._parse_island_industrial()** (10 connections) — `scrapers/utilities/nl_hydro.py`
 - **._parse_island_nonfirm()** (10 connections) — `scrapers/utilities/nl_hydro.py`
 - **_energy_components()** (10 connections) — `scrapers/utilities/nl_hydro.py`
@@ -27,27 +29,35 @@
 - **_billing_conditions()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **._audit_island_industrial_other()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **_option_components()** (7 connections) — `scrapers/utilities/nl_hydro.py`
-- **_verify_nonfirm_formula()** (7 connections) — `scrapers/utilities/nl_hydro.py`
-- **_energy_rows()** (6 connections) — `scrapers/utilities/nl_hydro.py`
-- *... and 23 more nodes in this community*
+- *... and 39 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (27 shared connections)
-- [ntpc.py](ntpc.py.md) (15 shared connections)
-- [DocumentPage](DocumentPage.md) (13 shared connections)
-- [BaseScraper](BaseScraper.md) (10 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (8 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (53 shared connections)
+- [re](re.md) (36 shared connections)
+- [extract_effective_date](extract_effective_date.md) (20 shared connections)
+- [fortisbc_electric.py](fortisbc_electric.py.md) (20 shared connections)
+- [DocumentPage](DocumentPage.md) (19 shared connections)
+- [._try_live_scrape](_try_live_scrape.md) (16 shared connections)
+- [TariffRecord](TariffRecord.md) (15 shared connections)
+- [enmax_power.py](enmax_power.py.md) (15 shared connections)
+- [epcor_distribution.py](epcor_distribution.py.md) (15 shared connections)
+- [.fetch_bytes](fetch_bytes.md) (11 shared connections)
+- [NewfoundlandPowerScraper](NewfoundlandPowerScraper.md) (11 shared connections)
+- [naka_power.py](naka_power.py.md) (7 shared connections)
 
 ## Source Files
 
+- `scrapers/utilities/atco_gas.py`
+- `scrapers/utilities/enmax_energy.py`
 - `scrapers/utilities/nl_hydro.py`
+- `scrapers/utils/oeb_tariff.py`
+- `scrapers/utils/parsing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 206 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 357 (76%)
+- INFERRED: 112 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

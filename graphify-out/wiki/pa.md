@@ -6,7 +6,6 @@
 
 - **pa** (22 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **ha()** (10 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.getContext()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.drawGrid()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **Z()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getDistanceFromCenterForValue()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
@@ -26,6 +25,7 @@
 - **za()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **la()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.computeTickLimit()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.getValueForDistanceFromCenter()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.setCenterPoint()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.setDimensions()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **ua()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
@@ -34,14 +34,13 @@
 ## Relationships
 
 - [chart.umd.min.js](chart.umd.min.js.md) (12 shared connections)
-- [Cr](Cr.md) (5 shared connections)
 - [Dn](Dn.md) (5 shared connections)
+- [Cr](Cr.md) (4 shared connections)
 - [a](a.md) (3 shared connections)
-- [s](s.md) (2 shared connections)
 - [o](o.md) (2 shared connections)
+- [s](s.md) (2 shared connections)
 - [wa](wa.md) (1 shared connections)
 - [l](l.md) (1 shared connections)
-- [fn](fn.md) (1 shared connections)
 - [_o](_o.md) (1 shared connections)
 
 ## Source Files
@@ -50,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 80 (99%)
+- EXTRACTED: 76 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

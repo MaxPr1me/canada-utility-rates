@@ -2,12 +2,12 @@
 
 > God node · 241 connections · `scrapers/utils/parsing.py`
 
-**Community:** [DocumentPage](DocumentPage.md)
+**Community:** [nl_hydro.py](nl_hydro.py.md)
 
 ## Connections by Relation
 
 ### calls
-- [extract_pdf_pages()](extract_pdf_pages_2.md) `EXTRACTED`
+- [extract_pdf_pages()](extract_pdf_pages.md) `EXTRACTED`
 - extract_schedule_pages() `EXTRACTED`
 - extract_handbook_pages() `EXTRACTED`
 - extract_schedule_pages() `EXTRACTED`
@@ -19,7 +19,7 @@
 - parsing.py `EXTRACTED`
 
 ### imports
-- [oeb_tariff.py](oeb_tariff.py.md) `EXTRACTED`
+- oeb_tariff.py `EXTRACTED`
 - [enmax_power.py](enmax_power.py.md) `EXTRACTED`
 - [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
 - [fortisbc_electric.py](fortisbc_electric.py.md) `EXTRACTED`

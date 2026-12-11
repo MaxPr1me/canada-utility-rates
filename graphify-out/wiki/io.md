@@ -21,18 +21,18 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (4 shared connections)
-- [main](main.md) (3 shared connections)
-- [pathlib](pathlib.md) (3 shared connections)
-- [graphify_hook.py](graphify_hook.py.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (5 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
+- [os](os.md) (3 shared connections)
 - [json](json.md) (2 shared connections)
+- [check_db_history.py](check_db_history.py.md) (2 shared connections)
+- [sys](sys.md) (1 shared connections)
 - [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
-- [os](os.md) (1 shared connections)
 - [export_packages.py](export_packages.py.md) (1 shared connections)
-- [build_models](build_models.md) (1 shared connections)
+- [_build_model](_build_model.md) (1 shared connections)
 - [spark_gap.py](spark_gap.py.md) (1 shared connections)
 - [enmax_power.py](enmax_power.py.md) (1 shared connections)
-- [oeb_tariff.py](oeb_tariff.py.md) (1 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (1 shared connections)
 
 ## Source Files
 

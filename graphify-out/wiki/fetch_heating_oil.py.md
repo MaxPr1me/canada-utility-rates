@@ -1,9 +1,10 @@
 # fetch_heating_oil.py
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
+- **os** (36 connections)
 - **fetch_heating_oil.py** (24 connections) — `scripts/fetch_heating_oil.py`
 - **refresh()** (11 connections) — `scripts/fetch_heating_oil.py`
 - **merge()** (6 connections) — `scripts/fetch_heating_oil.py`
@@ -25,13 +26,18 @@
 
 ## Relationships
 
-- [os](os.md) (7 shared connections)
+- [json](json.md) (9 shared connections)
+- [os](os.md) (9 shared connections)
 - [BaseScraper](BaseScraper.md) (4 shared connections)
-- [json](json.md) (4 shared connections)
-- [pathlib](pathlib.md) (3 shared connections)
+- [resource_monitor.py](resource_monitor.py.md) (3 shared connections)
+- [check_db_history.py](check_db_history.py.md) (3 shared connections)
 - [market_pricing.py](market_pricing.py.md) (3 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
-- [ntpc.py](ntpc.py.md) (2 shared connections)
+- [re](re.md) (2 shared connections)
+- [export_json.py](export_json.py.md) (2 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (2 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (2 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (2 shared connections)
 
 ## Source Files
 
@@ -39,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (100%)
+- EXTRACTED: 86 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

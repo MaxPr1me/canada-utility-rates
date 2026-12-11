@@ -20,9 +20,9 @@
 
 - [build_ontario_market.py](build_ontario_market.py.md) (5 shared connections)
 - [build](build.md) (4 shared connections)
-- [_method_text](_method_text.md) (2 shared connections)
-- [.price_fuel](price_fuel.md) (2 shared connections)
+- [_EnFr](_EnFr.md) (3 shared connections)
 - [spark_gap.py](spark_gap.py.md) (1 shared connections)
+- [Any](Any.md) (1 shared connections)
 
 ## Source Files
 

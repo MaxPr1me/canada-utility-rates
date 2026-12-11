@@ -2,7 +2,7 @@
 
 > God node · 288 connections · `scrapers/base.py`
 
-**Community:** [TariffRecord](TariffRecord.md)
+**Community:** [BaseScraper](BaseScraper.md)
 
 ## Connections by Relation
 
@@ -33,12 +33,12 @@
 - base.py `EXTRACTED`
 
 ### imports
-- [oeb_tariff.py](oeb_tariff.py.md) `EXTRACTED`
+- oeb_tariff.py `EXTRACTED`
 - [enmax_power.py](enmax_power.py.md) `EXTRACTED`
 - [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
 - [fortisbc_electric.py](fortisbc_electric.py.md) `EXTRACTED`
 - [ntpc.py](ntpc.py.md) `EXTRACTED`
-- [ontario_ldc.py](ontario_ldc.py.md) `EXTRACTED`
+- ontario_ldc.py `EXTRACTED`
 - [fortisalberta.py](fortisalberta.py.md) `EXTRACTED`
 - epcor_gas_ontario.py `EXTRACTED`
 - [nl_hydro.py](nl_hydro.py.md) `EXTRACTED`

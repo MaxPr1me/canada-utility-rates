@@ -1,9 +1,10 @@
 # check_db_history.py
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
+- **argparse** (48 connections)
 - **check_db_history.py** (28 connections) — `scripts/check_db_history.py`
 - **read_stats()** (12 connections) — `scripts/check_db_history.py`
 - **main()** (10 connections) — `scripts/check_db_history.py`
@@ -28,17 +29,22 @@
 - **Check that the SQLite history database only grows before CI uploads it. The…** (1 connections) — `scripts/check_db_history.py`
 - **Current statistics (digest over the earlier id range) and the list of failed…** (1 connections) — `scripts/check_db_history.py`
 - **One line: counts with their growth, the file size and SHA-256.** (1 connections) — `scripts/check_db_history.py`
-- **The database, or the statistics recorded before the run, fail a check.** (1 connections) — `scripts/check_db_history.py`
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [pathlib](pathlib.md) (6 shared connections)
-- [json](json.md) (4 shared connections)
-- [graphify_hook.py](graphify_hook.py.md) (3 shared connections)
-- [migrate_history.py](migrate_history.py.md) (2 shared connections)
-- [os](os.md) (2 shared connections)
-- [BaseScraper](BaseScraper.md) (1 shared connections)
+- [json](json.md) (9 shared connections)
+- [os](os.md) (6 shared connections)
+- [sys](sys.md) (5 shared connections)
+- [run_scrape.py](run_scrape.py.md) (4 shared connections)
+- [migrate_history.py](migrate_history.py.md) (4 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (3 shared connections)
+- [export_json.py](export_json.py.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (2 shared connections)
+- [export_packages.py](export_packages.py.md) (2 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
+- [registry.py](registry.py.md) (2 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (2 shared connections)
 
 ## Source Files
 
@@ -46,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 74 (97%)
-- INFERRED: 2 (3%)
+- EXTRACTED: 120 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

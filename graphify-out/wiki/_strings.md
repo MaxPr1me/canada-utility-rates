@@ -13,7 +13,7 @@
 ## Relationships
 
 - [BaseScraper](BaseScraper.md) (2 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (1 shared connections)
+- [.fetch_bytes](fetch_bytes.md) (1 shared connections)
 
 ## Source Files
 

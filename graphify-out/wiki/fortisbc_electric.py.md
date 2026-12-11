@@ -33,11 +33,12 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (25 shared connections)
-- [DocumentPage](DocumentPage.md) (20 shared connections)
-- [ntpc.py](ntpc.py.md) (17 shared connections)
-- [BaseScraper](BaseScraper.md) (8 shared connections)
-- [FortisBCElectricScraper](FortisBCElectricScraper.md) (4 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (20 shared connections)
+- [TariffRecord](TariffRecord.md) (17 shared connections)
+- [re](re.md) (16 shared connections)
+- [BaseScraper](BaseScraper.md) (16 shared connections)
+- [.fetch_bytes](fetch_bytes.md) (3 shared connections)
+- [extract_schedule_pages](extract_schedule_pages.md) (2 shared connections)
 
 ## Source Files
 

@@ -1,6 +1,6 @@
 # n
 
-> 30 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -12,7 +12,6 @@
 - **.drawTitle()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._fitRows()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.isHorizontal()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **sr()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **ar()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.draw()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.update()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
@@ -29,17 +28,18 @@
 - **.setDimensions()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **start()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **er()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 5 more nodes in this community*
+- **ir()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [chart.umd.min.js](chart.umd.min.js.md) (11 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (10 shared connections)
 - [o](o.md) (7 shared connections)
 - [Dn](Dn.md) (6 shared connections)
 - [Cr](Cr.md) (4 shared connections)
-- [a](a.md) (4 shared connections)
 - [_o](_o.md) (2 shared connections)
-- [no](no.md) (1 shared connections)
+- [a](a.md) (2 shared connections)
+- [yt](yt.md) (1 shared connections)
 - [wa](wa.md) (1 shared connections)
 
 ## Source Files
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 80 (94%)
-- INFERRED: 5 (6%)
+- EXTRACTED: 79 (98%)
+- INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -35,16 +35,16 @@
 
 - [MarketDataError](MarketDataError.md) (41 shared connections)
 - [ReportSource](ReportSource.md) (9 shared connections)
-- [main](main.md) (6 shared connections)
+- [main](main.md) (5 shared connections)
 - [parse_hoep_averages](parse_hoep_averages.md) (5 shared connections)
 - [market_pricing.py](market_pricing.py.md) (4 shared connections)
 - [BaseScraper](BaseScraper.md) (4 shared connections)
-- [os](os.md) (3 shared connections)
-- [pathlib](pathlib.md) (2 shared connections)
+- [os](os.md) (2 shared connections)
+- [check_db_history.py](check_db_history.py.md) (1 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
 - [json](json.md) (1 shared connections)
-- [ntpc.py](ntpc.py.md) (1 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (1 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (1 shared connections)
+- [re](re.md) (1 shared connections)
 
 ## Source Files
 

@@ -33,13 +33,15 @@
 
 ## Relationships
 
-- [pathlib](pathlib.md) (4 shared connections)
-- [os](os.md) (3 shared connections)
 - [graphify_hook.py](graphify_hook.py.md) (3 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (3 shared connections)
 - [BaseScraper](BaseScraper.md) (3 shared connections)
+- [os](os.md) (2 shared connections)
 - [archive_ontario_price.py](archive_ontario_price.py.md) (2 shared connections)
+- [check_db_history.py](check_db_history.py.md) (2 shared connections)
 - [json](json.md) (2 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
+- [export_json.py](export_json.py.md) (1 shared connections)
+- [sys](sys.md) (1 shared connections)
 - [io](io.md) (1 shared connections)
 - [main](main.md) (1 shared connections)
 - [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)

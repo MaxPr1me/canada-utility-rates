@@ -1,42 +1,50 @@
 # build_ontario_market.py
 
-> 18 nodes
+> 31 nodes
 
 ## Key Concepts
 
 - **build_ontario_market.py** (69 connections) — `scripts/build_ontario_market.py`
-- **Month** (11 connections) — `scripts/build_ontario_market.py`
-- **load_monthly()** (8 connections) — `scripts/build_ontario_market.py`
-- **quarterly_document()** (6 connections) — `scripts/build_ontario_market.py`
+- **main()** (10 connections) — `scripts/build_ontario_market.py`
+- **render_document()** (6 connections) — `scripts/build_ontario_market.py`
 - **Decimal** (6 connections)
-- **monthly_record()** (5 connections) — `scripts/build_ontario_market.py`
-- **.total_arithmetic()** (4 connections) — `scripts/build_ontario_market.py`
+- **serialize_monthly()** (5 connections) — `scripts/build_ontario_market.py`
+- **write_outputs()** (5 connections) — `scripts/build_ontario_market.py`
 - **_mean()** (4 connections) — `scripts/build_ontario_market.py`
+- **parse_args()** (4 connections) — `scripts/build_ontario_market.py`
+- **load_ga_reports()** (4 connections) — `scripts/build_ontario_market.py`
+- **_notes_fr()** (4 connections) — `scripts/build_ontario_market.py`
+- **serialize_hoep()** (4 connections) — `scripts/build_ontario_market.py`
 - **summary_lines()** (4 connections) — `scripts/build_ontario_market.py`
 - **Build** (3 connections) — `scripts/build_ontario_market.py`
 - **coverage()** (3 connections) — `scripts/build_ontario_market.py`
-- **_era()** (3 connections) — `scripts/build_ontario_market.py`
+- **oemp_energy()** (3 connections) — `scripts/build_ontario_market.py`
+- **parse_ga_report()** (3 connections) — `scripts/build_ontario_market.py`
 - **_per_kwh()** (3 connections) — `scripts/build_ontario_market.py`
+- **_read()** (3 connections) — `scripts/build_ontario_market.py`
+- **datetime** (3 connections)
+- **Path** (3 connections)
 - **_limits()** (2 connections) — `scripts/build_ontario_market.py`
 - **_load()** (2 connections) — `scripts/build_ontario_market.py`
+- **Namespace** (1 connections)
 - **Build the rolling 5-year Ontario market history for the Market Pricing page…** (1 connections) — `scripts/build_ontario_market.py`
-- **A sibling script loaded once and shared, like archive_ontario_price.py loads…** (1 connections) — `scripts/build_ontario_market.py`
-- **Every complete calendar quarter of the permanent monthly history, in $/kWh…** (1 connections) — `scripts/build_ontario_market.py`
+- **The JSON bytes to write, or None when only generated_at would change.** (1 connections) — `scripts/build_ontario_market.py`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [build](build.md) (19 shared connections)
-- [main](main.md) (13 shared connections)
-- [_month_end](_month_end.md) (10 shared connections)
-- [hoep_energy](hoep_energy.md) (10 shared connections)
+- [build](build.md) (40 shared connections)
 - [ga_adjustments_fr](ga_adjustments_fr.md) (5 shared connections)
-- [BaseScraper](BaseScraper.md) (3 shared connections)
-- [ntpc.py](ntpc.py.md) (2 shared connections)
-- [pathlib](pathlib.md) (2 shared connections)
-- [os](os.md) (2 shared connections)
-- [load_ga_reports](load_ga_reports.md) (2 shared connections)
-- [math](math.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (4 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (3 shared connections)
+- [check_db_history.py](check_db_history.py.md) (2 shared connections)
+- [json](json.md) (2 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
+- [Any](Any.md) (1 shared connections)
 - [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
+- [re](re.md) (1 shared connections)
+- [sys](sys.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 103 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 116 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

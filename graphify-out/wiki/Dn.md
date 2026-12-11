@@ -1,6 +1,6 @@
 # Dn
 
-> 74 nodes
+> 72 nodes
 
 ## Key Concepts
 
@@ -15,12 +15,10 @@
 - **.getContext()** (10 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.calculateLabelRotation()** (9 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._layers()** (9 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **._computeGridLineItems()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.draw()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.drawLabels()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._getLabelSizes()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._callHooks()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **._computeLabelSizes()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._isVisible()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._resolveTickFontOptions()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._convertTicksToLabels()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
@@ -29,22 +27,24 @@
 - **.drawGrid()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._getLabelSize()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **wn()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 49 more nodes in this community*
+- **._calculatePadding()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.getMatchingVisibleMetas()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- *... and 47 more nodes in this community*
 
 ## Relationships
 
-- [o](o.md) (16 shared connections)
+- [o](o.md) (20 shared connections)
 - [chart.umd.min.js](chart.umd.min.js.md) (12 shared connections)
-- [a](a.md) (9 shared connections)
+- [a](a.md) (11 shared connections)
 - [wa](wa.md) (9 shared connections)
 - [n](n.md) (6 shared connections)
 - [pa](pa.md) (5 shared connections)
-- [s](s.md) (4 shared connections)
 - [_o](_o.md) (3 shared connections)
-- [no](no.md) (3 shared connections)
-- [l](l.md) (3 shared connections)
+- [s](s.md) (2 shared connections)
+- [l](l.md) (2 shared connections)
 - [Cn](Cn.md) (1 shared connections)
-- [Cr](Cr.md) (1 shared connections)
+- [.getDatasetMeta](getDatasetMeta.md) (1 shared connections)
+- [.update](update.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 253 (100%)
+- EXTRACTED: 247 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
