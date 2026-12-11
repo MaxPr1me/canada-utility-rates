@@ -649577,14 +649577,14 @@
   {
     "id": 1661,
     "utility_id": 19,
-    "scrape_run_id": 34,
+    "scrape_run_id": 51,
     "name": "Demand Response - Commitment Option (Business)",
     "tariff_code": "DR_COMMITMENT_BUSINESS",
     "utility_type": "electricity",
     "customer_class": "commercial",
     "sub_class": "conditional adjustment to eligible base tariff",
     "description": null,
-    "eligibility": "Only accepted Rate G, M, L or LG contracts with a load factor above 60% over the prior 12 consumption periods; interruptible power at least 10 kW and not above maximum contract/available power; not under a special interruptible contract or sections 7-8 (running in/testing equipment); no simultaneous Leeway Option. Hydro-Quebec may limit or prorate total interruptible power.",
+    "eligibility": "Only accepted Rate G, M, L or LG contracts with a load factor above 60% over the prior 12 consumption periods; interruptible power at least 10 kW and not above maximum contract/available power; not under a special interruptible contract or sections 7-8 (running in/testing equipment); no simultaneous Leeway Option, Net Metering Option I, Winter Credit Option or Rate Flex G, M or G9 on the same contract. Hydro-Quebec may limit or prorate total interruptible power.",
     "demand_min_kw": null,
     "demand_max_kw": null,
     "usage_min": null,
@@ -649597,16 +649597,16 @@
     "source_url": "https://www.hydroquebec.com/data/documents-donnees/pdf/electricity-rates.pdf",
     "source_page": "Electricity Rates Demand Response - Commitment Option; PDF pages 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93",
     "confidence": "high",
-    "notes": "Provenance: live_parsed. Base-rate energy and demand charges remain separate; credits are conditional adjustments, not replacement prices. Sign-up before September 30 with a 30-day review; commitment runs December 1 for the winter period (up to three consecutive winters) and the sub-option cannot change. Article 6.19 sub-options set 1-2 events/day, 4- or 12-hour minimum intervals, 5-25 events and 20-100 planned hours per winter, with weekend inclusion by sub-option; Hydro-Quebec may exceed planned hours by up to 4 hours. Notices by 15:00 the prior business day for events before 16:00 or two same-day events, by noon same day for events at 16:00 or later; two November test notices earn no credit. Rate L recovery-period consumption is billed at Rate L energy up to the credited kWh, then at the Article 6.52 additional-electricity price. Hydro-Quebec may terminate after overruns in 4 or more events. The Additional Interruptible Load Trial (Articles 6.27-6.36; at least 1,000 kW prior maximum demand and 500 kW added load) uses the same sub-option credits, requires at least one compliant event, and has no fixed-credit deductions. No bill total or automatic credit is calculated. Electricity Rates Demand Response - Commitment Option; PDF pages 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93",
+    "notes": "Provenance: live_parsed. Base-rate energy and demand charges remain separate; credits are conditional adjustments, not replacement prices. Sign-up before September 30 with a 30-day review; commitment runs December 1 for the winter period (up to three consecutive winters) and the sub-option cannot change. Article 6.19 sub-options set 1-2 events/day, 4- or 12-hour minimum intervals, 5-25 events and 20-100 planned hours per winter, with weekend inclusion by sub-option; Hydro-Quebec may exceed planned hours by up to 4 hours. Notices by 15:00 the day before for an event before noon or for two events the same day, and by noon and at least 4 hours ahead for an event after noon; two test notices in November earn no credit. Rate L recovery-period consumption is billed at Rate L energy up to the credited kWh, then at the Article 6.52 additional-electricity price. Hydro-Quebec may terminate after overruns in 4 or more events. The Additional Interruptible Load Trial (Articles 6.27-6.36; at least 1,000 kW prior maximum demand and 500 kW added load) uses the same sub-option credits, requires at least one compliant event, and has no fixed-credit deductions. No bill total or automatic credit is calculated. Electricity Rates Demand Response - Commitment Option; PDF pages 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93",
     "created_at": "2026-10-07 14:45:18",
     "utility_name": "Hydro-Québec",
     "province": "QC",
     "provenance": "live",
     "components": [
       {
-        "id": 59051,
+        "id": 92501,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "adjustment",
         "component_name": "Conditional Multi-Year Commitment Credit (2 consecutive winters)",
         "sub_component": "conditional",
@@ -649630,12 +649630,12 @@
         "source_detail": "Article 6.22 c); PDF page(s) 89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Added to the effective fixed credit only for an accepted multi-year commitment; early termination deducts 50% of the year's fixed credits per remaining year. Hydro-Quebec may cancel after any winter period.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59052,
+        "id": 92502,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "adjustment",
         "component_name": "Conditional Multi-Year Commitment Credit (3 consecutive winters)",
         "sub_component": "conditional",
@@ -649659,12 +649659,12 @@
         "source_detail": "Article 6.22 c); PDF page(s) 89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Added to the effective fixed credit only for an accepted multi-year commitment; early termination deducts 50% of the year's fixed credits per remaining year. Hydro-Quebec may cancel after any winter period.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59054,
+        "id": 92504,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "adjustment",
         "component_name": "Conditional Overrun Deduction (first non-complied event)",
         "sub_component": "conditional",
@@ -649688,12 +649688,12 @@
         "source_detail": "Article 6.25 a); PDF page(s) 91",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only for overruns above base power plus 5% of interruptible power during a non-complied event; per-event deduction capped at interruptible power x contribution coefficient x $6.281/kW; total winter deductions capped at 150% of fixed credits.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59055,
+        "id": 92505,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "adjustment",
         "component_name": "Conditional Overrun Deduction (subsequent non-complied events)",
         "sub_component": "conditional",
@@ -649717,12 +649717,12 @@
         "source_detail": "Article 6.25 a); PDF page(s) 91",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only for overruns above base power plus 5% of interruptible power during a non-complied event; per-event deduction capped at interruptible power x contribution coefficient x $17.897/kW; total winter deductions capped at 150% of fixed credits.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59011,
+        "id": 92461,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option I)",
         "sub_component": "conditional",
@@ -649746,12 +649746,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59012,
+        "id": 92462,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option I)",
         "sub_component": "conditional",
@@ -649775,12 +649775,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59013,
+        "id": 92463,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option II)",
         "sub_component": "conditional",
@@ -649804,12 +649804,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59014,
+        "id": 92464,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option II)",
         "sub_component": "conditional",
@@ -649833,12 +649833,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59015,
+        "id": 92465,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option III)",
         "sub_component": "conditional",
@@ -649862,12 +649862,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59016,
+        "id": 92466,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option III)",
         "sub_component": "conditional",
@@ -649891,12 +649891,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59017,
+        "id": 92467,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option IV)",
         "sub_component": "conditional",
@@ -649920,12 +649920,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59018,
+        "id": 92468,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option IV)",
         "sub_component": "conditional",
@@ -649949,12 +649949,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59019,
+        "id": 92469,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option V)",
         "sub_component": "conditional",
@@ -649978,12 +649978,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59020,
+        "id": 92470,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option V)",
         "sub_component": "conditional",
@@ -650007,12 +650007,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59021,
+        "id": 92471,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option VI)",
         "sub_component": "conditional",
@@ -650036,12 +650036,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59022,
+        "id": 92472,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option VI)",
         "sub_component": "conditional",
@@ -650065,12 +650065,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59023,
+        "id": 92473,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option VII)",
         "sub_component": "conditional",
@@ -650094,12 +650094,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59024,
+        "id": 92474,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option VII)",
         "sub_component": "conditional",
@@ -650123,12 +650123,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59025,
+        "id": 92475,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option VIII)",
         "sub_component": "conditional",
@@ -650152,12 +650152,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59026,
+        "id": 92476,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option VIII)",
         "sub_component": "conditional",
@@ -650181,12 +650181,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59027,
+        "id": 92477,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option IX)",
         "sub_component": "conditional",
@@ -650210,12 +650210,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59028,
+        "id": 92478,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option IX)",
         "sub_component": "conditional",
@@ -650239,12 +650239,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59029,
+        "id": 92479,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option X)",
         "sub_component": "conditional",
@@ -650268,12 +650268,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59030,
+        "id": 92480,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option X)",
         "sub_component": "conditional",
@@ -650297,12 +650297,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59031,
+        "id": 92481,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option XI)",
         "sub_component": "conditional",
@@ -650326,12 +650326,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59032,
+        "id": 92482,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option XI)",
         "sub_component": "conditional",
@@ -650355,12 +650355,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59033,
+        "id": 92483,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option XII)",
         "sub_component": "conditional",
@@ -650384,12 +650384,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59034,
+        "id": 92484,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option XII)",
         "sub_component": "conditional",
@@ -650413,12 +650413,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59035,
+        "id": 92485,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option XIII)",
         "sub_component": "conditional",
@@ -650442,12 +650442,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59036,
+        "id": 92486,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option XIII)",
         "sub_component": "conditional",
@@ -650471,12 +650471,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59037,
+        "id": 92487,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option XIV)",
         "sub_component": "conditional",
@@ -650500,12 +650500,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59038,
+        "id": 92488,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option XIV)",
         "sub_component": "conditional",
@@ -650529,12 +650529,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59039,
+        "id": 92489,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option XV)",
         "sub_component": "conditional",
@@ -650558,12 +650558,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59040,
+        "id": 92490,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option XV)",
         "sub_component": "conditional",
@@ -650587,12 +650587,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59041,
+        "id": 92491,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option XVI)",
         "sub_component": "conditional",
@@ -650616,12 +650616,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59042,
+        "id": 92492,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option XVI)",
         "sub_component": "conditional",
@@ -650645,12 +650645,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59043,
+        "id": 92493,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option XVII)",
         "sub_component": "conditional",
@@ -650674,12 +650674,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59044,
+        "id": 92494,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option XVII)",
         "sub_component": "conditional",
@@ -650703,12 +650703,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59045,
+        "id": 92495,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option XVIII)",
         "sub_component": "conditional",
@@ -650732,12 +650732,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59046,
+        "id": 92496,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option XVIII)",
         "sub_component": "conditional",
@@ -650761,12 +650761,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59047,
+        "id": 92497,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option XIX)",
         "sub_component": "conditional",
@@ -650790,12 +650790,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59048,
+        "id": 92498,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option XIX)",
         "sub_component": "conditional",
@@ -650819,12 +650819,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59049,
+        "id": 92499,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Fixed Credit (Sub-option XX)",
         "sub_component": "conditional",
@@ -650848,12 +650848,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Prorated by consumption-period hours over winter-period hours (Article 6.22 a); effective interruptible power = interruptible power x contribution coefficient.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59050,
+        "id": 92500,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Variable Credit (Sub-option XX)",
         "sub_component": "conditional",
@@ -650877,12 +650877,12 @@
         "source_detail": "Article 6.21; PDF page(s) 88-89",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive sub-options; only the accepted sub-option's fixed and variable credits apply. Requires an accepted winter commitment of at least 10 kW interruptible power. Applies only to peak demand event hours (Article 6.22 b); no variable credit for an hour subject to a deduction.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 59053,
+        "id": 92503,
         "tariff_id": 1661,
-        "scrape_run_id": 34,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Shorter-Notice Credit",
         "sub_component": "conditional",
@@ -650906,14 +650906,14 @@
         "source_detail": "Article 6.22 d); PDF page(s) 90",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only for event hours after an exceptional notice shorter than Article 6.20 (minimum 2 hours); non-performance triggers Article 6.25 deductions.",
-        "created_at": "2026-11-18 18:22:04"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1567,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Demand Response - Leeway Option (Business)",
     "tariff_code": "DR_LEEWAY_BUSINESS",
     "utility_type": "electricity",
@@ -650940,9 +650940,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 82013,
+        "id": 92454,
         "tariff_id": 1567,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Weekday Curtailment Credit (Sub-option I)",
         "sub_component": "conditional",
@@ -650966,12 +650966,12 @@
         "source_detail": "Article 6.44; PDF page 97",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive weekday sub-options; requires accepted enrollment and at least 10 kW of actual effective interruption during notified winter events. No credit is assumed for an unenrolled customer.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82014,
+        "id": 92455,
         "tariff_id": 1567,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Weekday Curtailment Credit (Sub-option II)",
         "sub_component": "conditional",
@@ -650995,12 +650995,12 @@
         "source_detail": "Article 6.44; PDF page 97",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive weekday sub-options; requires accepted enrollment and at least 10 kW of actual effective interruption during notified winter events. No credit is assumed for an unenrolled customer.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82015,
+        "id": 92456,
         "tariff_id": 1567,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Weekday Curtailment Credit (Sub-option III)",
         "sub_component": "conditional",
@@ -651024,12 +651024,12 @@
         "source_detail": "Article 6.44; PDF page 97",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive weekday sub-options; requires accepted enrollment and at least 10 kW of actual effective interruption during notified winter events. No credit is assumed for an unenrolled customer.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82016,
+        "id": 92457,
         "tariff_id": 1567,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Weekday Curtailment Credit (Sub-option IV)",
         "sub_component": "conditional",
@@ -651053,12 +651053,12 @@
         "source_detail": "Article 6.44; PDF page 97",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive weekday sub-options; requires accepted enrollment and at least 10 kW of actual effective interruption during notified winter events. No credit is assumed for an unenrolled customer.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82017,
+        "id": 92458,
         "tariff_id": 1567,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Weekday Curtailment Credit (Sub-option V)",
         "sub_component": "conditional",
@@ -651082,12 +651082,12 @@
         "source_detail": "Article 6.44; PDF page 97",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Mutually exclusive weekday sub-options; requires accepted enrollment and at least 10 kW of actual effective interruption during notified winter events. No credit is assumed for an unenrolled customer.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82018,
+        "id": 92459,
         "tariff_id": 1567,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Weekend Curtailment Credit (3-hour event)",
         "sub_component": "conditional",
@@ -651111,12 +651111,12 @@
         "source_detail": "Article 6.44; PDF page 97",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Optional Sub-option WE requires a weekday sub-option and actual weekend power reduction during a notified event.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82019,
+        "id": 92460,
         "tariff_id": 1567,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Weekend Curtailment Credit (4-hour event)",
         "sub_component": "conditional",
@@ -651140,14 +651140,14 @@
         "source_detail": "Article 6.44; PDF page 97",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Optional Sub-option WE requires a weekday sub-option and actual weekend power reduction during a notified event.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1381,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Medium-Power Dual-Energy Rate (Space Heating)",
     "tariff_code": "DUAL_ENERGY_MEDIUM",
     "utility_type": "electricity",
@@ -651174,9 +651174,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81965,
+        "id": 92406,
         "tariff_id": 1381,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Non-Heating Season Demand Charge",
         "sub_component": null,
@@ -651200,12 +651200,12 @@
         "source_detail": "Electricity Rates Dual-Energy medium; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Per kilowatt of billing demand.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81963,
+        "id": 92404,
         "tariff_id": 1381,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Heating Season Electric Mode Energy (at or above switching temperature)",
         "sub_component": null,
@@ -651229,12 +651229,12 @@
         "source_detail": "Electricity Rates Dual-Energy medium; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Climate zone is not assumed. Temperature-based, not clock-based.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81964,
+        "id": 92405,
         "tariff_id": 1381,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Heating Season Fuel Mode Energy (below switching temperature)",
         "sub_component": null,
@@ -651258,12 +651258,12 @@
         "source_detail": "Electricity Rates Dual-Energy medium; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Energy consumed when the outdoor temperature is below the zone threshold.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81966,
+        "id": 92407,
         "tariff_id": 1381,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Non-Heating Season First-Tier Energy",
         "sub_component": null,
@@ -651287,12 +651287,12 @@
         "source_detail": "Electricity Rates Dual-Energy medium; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81967,
+        "id": 92408,
         "tariff_id": 1381,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Non-Heating Season Remaining Energy",
         "sub_component": null,
@@ -651316,12 +651316,12 @@
         "source_detail": "Electricity Rates Dual-Energy medium; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81968,
+        "id": 92409,
         "tariff_id": 1381,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (5 to under 15 kV)",
         "sub_component": "conditional",
@@ -651345,12 +651345,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81969,
+        "id": 92410,
         "tariff_id": 1381,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (15 to under 50 kV)",
         "sub_component": "conditional",
@@ -651374,12 +651374,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81970,
+        "id": 92411,
         "tariff_id": 1381,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (50 to under 80 kV)",
         "sub_component": "conditional",
@@ -651403,12 +651403,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81971,
+        "id": 92412,
         "tariff_id": 1381,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (80 to under 170 kV)",
         "sub_component": "conditional",
@@ -651432,12 +651432,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81972,
+        "id": 92413,
         "tariff_id": 1381,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (170 kV or more)",
         "sub_component": "conditional",
@@ -651461,14 +651461,14 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1382,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Medium-Power Dual-Energy Rate - Low Load Factor (Space Heating)",
     "tariff_code": "DUAL_ENERGY_MEDIUM_LLF",
     "utility_type": "electricity",
@@ -651495,9 +651495,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81975,
+        "id": 92416,
         "tariff_id": 1382,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Non-Heating Season Demand Charge",
         "sub_component": null,
@@ -651521,12 +651521,12 @@
         "source_detail": "Electricity Rates Dual-Energy low; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. The billing demand for a consumption period that falls within the non-heating season is equal to the maximum power demand during the consumption period in question. During the heating season, no billing demand applies.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81977,
+        "id": 92418,
         "tariff_id": 1382,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Excess of Apparent over Real Power Demand (non-heating)",
         "sub_component": "conditional",
@@ -651550,12 +651550,12 @@
         "source_detail": "Electricity Rates Dual-Energy low; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only when the kVA demand exceeds the highest real power demand in a period touching the non-heating season.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81976,
+        "id": 92417,
         "tariff_id": 1382,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Non-Heating Season Energy",
         "sub_component": null,
@@ -651579,12 +651579,12 @@
         "source_detail": "Electricity Rates Dual-Energy low; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81973,
+        "id": 92414,
         "tariff_id": 1382,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Heating Season Electric Mode Energy (at or above switching temperature)",
         "sub_component": null,
@@ -651608,12 +651608,12 @@
         "source_detail": "Electricity Rates Dual-Energy low; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Climate zone is not assumed. Temperature-based, not clock-based.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81974,
+        "id": 92415,
         "tariff_id": 1382,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Heating Season Fuel Mode Energy (below switching temperature)",
         "sub_component": null,
@@ -651637,12 +651637,12 @@
         "source_detail": "Electricity Rates Dual-Energy low; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Energy consumed when the outdoor temperature is below the zone threshold.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81978,
+        "id": 92419,
         "tariff_id": 1382,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (5 to under 15 kV)",
         "sub_component": "conditional",
@@ -651666,12 +651666,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81979,
+        "id": 92420,
         "tariff_id": 1382,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (15 to under 50 kV)",
         "sub_component": "conditional",
@@ -651695,12 +651695,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81980,
+        "id": 92421,
         "tariff_id": 1382,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (50 to under 80 kV)",
         "sub_component": "conditional",
@@ -651724,12 +651724,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81981,
+        "id": 92422,
         "tariff_id": 1382,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (80 to under 170 kV)",
         "sub_component": "conditional",
@@ -651753,12 +651753,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81982,
+        "id": 92423,
         "tariff_id": 1382,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (170 kV or more)",
         "sub_component": "conditional",
@@ -651782,14 +651782,14 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1460,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Net Metering Option I - Rate M Customer-Generators",
     "tariff_code": "NET_METERING_I_M",
     "utility_type": "electricity",
@@ -651816,9 +651816,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81985,
+        "id": 92426,
         "tariff_id": 1460,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Surplus Bank Reset Credit (average cost of supply)",
         "sub_component": "conditional",
@@ -651842,14 +651842,14 @@
         "source_detail": "Electricity Rates Net Metering Option I (Rate M); PDF pages 25, 26, 27, 56",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Credited only when the surplus bank is reset to zero or the option ends. The surplus bank is reset to 0 either: a) on March 31 of each even year; b) at the start of the consumption period beginning after a date selected by the customer that falls within the 24 months following the sign-up date established in accordance with Article 2.49 and every 24 months thereafter; c) when this option ceases to apply. When the surplus bank is reset to 0, the customer is credited the balance at the price of the average cost of electricity supply, i.e., 4.730¢ per kilowatthour. The balance in the surplus bank may not be applied to a different contract.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1377,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate Flex G - Small Power Peak Events",
     "tariff_code": "FLEX_G",
     "utility_type": "electricity",
@@ -651876,9 +651876,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81932,
+        "id": 92373,
         "tariff_id": 1377,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Summer Energy",
         "sub_component": null,
@@ -651902,12 +651902,12 @@
         "source_detail": "Electricity Rates Flex G; PDF pages 43, 44, 45",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81930,
+        "id": 92371,
         "tariff_id": 1377,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Winter Energy Outside Peak Demand Events",
         "sub_component": null,
@@ -651931,12 +651931,12 @@
         "source_detail": "Electricity Rates Flex G; PDF pages 43, 44, 45",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only after enrolment is accepted. Winter rates apply only in the winter period; the event price applies only to peak demand events notified before 15:00 on the preceding day.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81931,
+        "id": 92372,
         "tariff_id": 1377,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Winter Peak Demand Event Energy",
         "sub_component": null,
@@ -651960,12 +651960,12 @@
         "source_detail": "Electricity Rates Flex G; PDF pages 43, 44, 45",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Events may occur only in peak hours 06:00-10:00,16:00-20:00, excluding December 24, 25, 26 and 31, January 1 and 2, as well as Good Friday and Easter Monday; at most 2 per day, 6 h apart, 4 h each and 120 h per winter. Applies only after enrolment is accepted. Winter rates apply only in the winter period; the event price applies only to peak demand events notified before 15:00 on the preceding day.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81929,
+        "id": 92370,
         "tariff_id": 1377,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "fixed",
         "component_name": "Monthly System Access",
         "sub_component": null,
@@ -651989,14 +651989,14 @@
         "source_detail": "Electricity Rates Flex G; PDF pages 43, 44, 45",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Monthly system access charge; no multiplier applies.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1379,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate Flex G9 - Limited Demand Peak Events",
     "tariff_code": "FLEX_G9",
     "utility_type": "electricity",
@@ -652023,9 +652023,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81943,
+        "id": 92384,
         "tariff_id": 1379,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Demand Charge",
         "sub_component": null,
@@ -652049,12 +652049,12 @@
         "source_detail": "Electricity Rates Flex G9; PDF pages 60, 61, 62",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Per kilowatt of billing demand; billing demand is never less than the minimum billing demand (75% winter ratchet).",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81944,
+        "id": 92385,
         "tariff_id": 1379,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Excess of Maximum Power Demand over Real Power",
         "sub_component": "conditional",
@@ -652078,12 +652078,12 @@
         "source_detail": "Electricity Rates Flex G9; PDF pages 60, 61, 62",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only when the maximum power demand exceeds the real power during a consumption period; charged on the excess.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81947,
+        "id": 92388,
         "tariff_id": 1379,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Summer Energy",
         "sub_component": null,
@@ -652107,12 +652107,12 @@
         "source_detail": "Electricity Rates Flex G9; PDF pages 60, 61, 62",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81945,
+        "id": 92386,
         "tariff_id": 1379,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Winter Energy Outside Peak Demand Events",
         "sub_component": null,
@@ -652136,12 +652136,12 @@
         "source_detail": "Electricity Rates Flex G9; PDF pages 60, 61, 62",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only after enrolment is accepted. Winter rates apply only in the winter period; the event price applies only to peak demand events notified before 17:00 on the preceding day.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81946,
+        "id": 92387,
         "tariff_id": 1379,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Winter Peak Demand Event Energy",
         "sub_component": null,
@@ -652165,12 +652165,12 @@
         "source_detail": "Electricity Rates Flex G9; PDF pages 60, 61, 62",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Events may occur only in peak hours 06:00-09:00,16:00-20:00, excluding a) Saturdays and Sundays; b) December 24, 25, 26 and 31, January 1 and 2, as well as Good Friday and Easter Monday; at most 2 per day, 7 h apart, 3 or 4 h each and 100 h per winter. Applies only after enrolment is accepted. Winter rates apply only in the winter period; the event price applies only to peak demand events notified before 17:00 on the preceding day.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81948,
+        "id": 92389,
         "tariff_id": 1379,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (5 to under 15 kV)",
         "sub_component": "conditional",
@@ -652194,12 +652194,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81949,
+        "id": 92390,
         "tariff_id": 1379,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (15 to under 50 kV)",
         "sub_component": "conditional",
@@ -652223,12 +652223,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81950,
+        "id": 92391,
         "tariff_id": 1379,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (50 to under 80 kV)",
         "sub_component": "conditional",
@@ -652252,12 +652252,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81951,
+        "id": 92392,
         "tariff_id": 1379,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (80 to under 170 kV)",
         "sub_component": "conditional",
@@ -652281,12 +652281,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81952,
+        "id": 92393,
         "tariff_id": 1379,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (170 kV or more)",
         "sub_component": "conditional",
@@ -652310,14 +652310,14 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1378,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate Flex M - Medium Power Peak Events",
     "tariff_code": "FLEX_M",
     "utility_type": "electricity",
@@ -652344,9 +652344,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81933,
+        "id": 92374,
         "tariff_id": 1378,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Demand Charge",
         "sub_component": null,
@@ -652370,12 +652370,12 @@
         "source_detail": "Electricity Rates Flex M; PDF pages 57, 58, 59",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Per kilowatt of billing demand; never less than the minimum billing demand (65% winter ratchet).",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81934,
+        "id": 92375,
         "tariff_id": 1378,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Winter Energy Outside Peak Demand Events",
         "sub_component": null,
@@ -652399,12 +652399,12 @@
         "source_detail": "Electricity Rates Flex M; PDF pages 57, 58, 59",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only after enrolment is accepted. Winter rates apply only in the winter period; the event price applies only to peak demand events notified before 17:00 on the preceding day.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81935,
+        "id": 92376,
         "tariff_id": 1378,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Winter Peak Demand Event Energy",
         "sub_component": null,
@@ -652428,12 +652428,12 @@
         "source_detail": "Electricity Rates Flex M; PDF pages 57, 58, 59",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Events may occur only in peak hours 06:00-09:00,16:00-20:00, excluding a) Saturdays and Sundays; b) December 24, 25, 26 and 31, January 1 and 2, as well as Good Friday and Easter Monday; at most 2 per day, 7 h apart, 3 or 4 h each and 100 h per winter. Applies only after enrolment is accepted. Winter rates apply only in the winter period; the event price applies only to peak demand events notified before 17:00 on the preceding day.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81936,
+        "id": 92377,
         "tariff_id": 1378,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Summer First-Tier Energy",
         "sub_component": null,
@@ -652457,12 +652457,12 @@
         "source_detail": "Electricity Rates Flex M; PDF pages 57, 58, 59",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81937,
+        "id": 92378,
         "tariff_id": 1378,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Summer Remaining Energy",
         "sub_component": null,
@@ -652486,12 +652486,12 @@
         "source_detail": "Electricity Rates Flex M; PDF pages 57, 58, 59",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81938,
+        "id": 92379,
         "tariff_id": 1378,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (5 to under 15 kV)",
         "sub_component": "conditional",
@@ -652515,12 +652515,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81939,
+        "id": 92380,
         "tariff_id": 1378,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (15 to under 50 kV)",
         "sub_component": "conditional",
@@ -652544,12 +652544,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81940,
+        "id": 92381,
         "tariff_id": 1378,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (50 to under 80 kV)",
         "sub_component": "conditional",
@@ -652573,12 +652573,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81941,
+        "id": 92382,
         "tariff_id": 1378,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (80 to under 170 kV)",
         "sub_component": "conditional",
@@ -652602,12 +652602,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81942,
+        "id": 92383,
         "tariff_id": 1378,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (170 kV or more)",
         "sub_component": "conditional",
@@ -652631,14 +652631,14 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 20,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate G — General",
     "tariff_code": "G",
     "utility_type": "electricity",
@@ -652665,9 +652665,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 82026,
+        "id": 92512,
         "tariff_id": 20,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Demand Charge (above 50 kW)",
         "sub_component": null,
@@ -652691,12 +652691,12 @@
         "source_detail": "Official electricity-rates PDF",
         "confidence": "high",
         "notes": "Provenance: live_parsed. No demand charge for first 50 kW",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82024,
+        "id": 92510,
         "tariff_id": 20,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "First 15,090 kWh",
         "sub_component": null,
@@ -652720,12 +652720,12 @@
         "source_detail": "Official electricity-rates PDF",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82025,
+        "id": 92511,
         "tariff_id": 20,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Remaining kWh",
         "sub_component": null,
@@ -652749,12 +652749,12 @@
         "source_detail": "Official electricity-rates PDF",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82023,
+        "id": 92509,
         "tariff_id": 20,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "fixed",
         "component_name": "Monthly Fixed Charge",
         "sub_component": null,
@@ -652778,14 +652778,14 @@
         "source_detail": "Official electricity-rates PDF",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1376,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate G9 - General Limited Demand Use",
     "tariff_code": "G9",
     "utility_type": "electricity",
@@ -652812,9 +652812,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81920,
+        "id": 92361,
         "tariff_id": 1376,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Demand Charge",
         "sub_component": null,
@@ -652838,12 +652838,12 @@
         "source_detail": "Electricity Rates G9; PDF pages 49, 50",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Per kilowatt of billing demand; billing demand is never less than the minimum billing demand (75% winter ratchet).",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81922,
+        "id": 92363,
         "tariff_id": 1376,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Excess of Maximum Power Demand over Real Power",
         "sub_component": "conditional",
@@ -652867,12 +652867,12 @@
         "source_detail": "Electricity Rates G9; PDF pages 49, 50",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only when the maximum power demand exceeds the real power during a consumption period; charged on the excess.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81928,
+        "id": 92369,
         "tariff_id": 1376,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Short-Term Contract Winter Demand Surcharge",
         "sub_component": "conditional",
@@ -652896,12 +652896,12 @@
         "source_detail": "Electricity Rates G9; PDF pages 49, 50",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Increase to the monthly demand charge in the winter period for a short-term contract (term under 12 monthly periods, at least 1 monthly period); prorated when a period overlaps the season boundary. A short-term contract for general use of medium power, where the electricity delivered is metered and the contract has a duration of at least 1 monthly period, is eligible for Rate G9, but the minimum monthly bill is increased by $15.426. In the winter period, the monthly demand charge is increased by $7.542. When a consumption period to which the increased demand charge applies overlaps with the beginning or the end of the winter period, this increase is prorated to the number of days in the consumption period that fall within the winter period. When a customer terminates a short-term contract and signs another for the delivery of electricity at the same location and for similar purposes within the following 12 consecutive monthly periods, these two contracts are considered to be a single contract for calculation of the minimum billing demand.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81921,
+        "id": 92362,
         "tariff_id": 1376,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Energy",
         "sub_component": null,
@@ -652925,12 +652925,12 @@
         "source_detail": "Electricity Rates G9; PDF pages 49, 50",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Single-price energy charge.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81923,
+        "id": 92364,
         "tariff_id": 1376,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (5 to under 15 kV)",
         "sub_component": "conditional",
@@ -652954,12 +652954,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81924,
+        "id": 92365,
         "tariff_id": 1376,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (15 to under 50 kV)",
         "sub_component": "conditional",
@@ -652983,12 +652983,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81925,
+        "id": 92366,
         "tariff_id": 1376,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (50 to under 80 kV)",
         "sub_component": "conditional",
@@ -653012,12 +653012,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81926,
+        "id": 92367,
         "tariff_id": 1376,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (80 to under 170 kV)",
         "sub_component": "conditional",
@@ -653041,12 +653041,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81927,
+        "id": 92368,
         "tariff_id": 1376,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (170 kV or more)",
         "sub_component": "conditional",
@@ -653070,14 +653070,14 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1566,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate H - Large Power",
     "tariff_code": "H",
     "utility_type": "electricity",
@@ -653104,9 +653104,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 82005,
+        "id": 92446,
         "tariff_id": 1566,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Billing Demand",
         "sub_component": null,
@@ -653130,12 +653130,12 @@
         "source_detail": "Electricity Rates Rate H; PDF pages 71",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82006,
+        "id": 92447,
         "tariff_id": 1566,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Energy Outside Winter Weekdays",
         "sub_component": null,
@@ -653159,12 +653159,12 @@
         "source_detail": "Electricity Rates Rate H; PDF pages 71",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82007,
+        "id": 92448,
         "tariff_id": 1566,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Winter Weekday Energy",
         "sub_component": null,
@@ -653188,12 +653188,12 @@
         "source_detail": "Electricity Rates Rate H; PDF pages 71",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Business days only, excluding the published holidays; Hydro-Quebec may add winter weekends by verbal notice.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82008,
+        "id": 92449,
         "tariff_id": 1566,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (5 to under 15 kV)",
         "sub_component": "conditional",
@@ -653217,12 +653217,12 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82009,
+        "id": 92450,
         "tariff_id": 1566,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (15 to under 50 kV)",
         "sub_component": "conditional",
@@ -653246,12 +653246,12 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82010,
+        "id": 92451,
         "tariff_id": 1566,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (50 to under 80 kV)",
         "sub_component": "conditional",
@@ -653275,12 +653275,12 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82011,
+        "id": 92452,
         "tariff_id": 1566,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (80 to under 170 kV)",
         "sub_component": "conditional",
@@ -653304,12 +653304,12 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82012,
+        "id": 92453,
         "tariff_id": 1566,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (170 kV or more)",
         "sub_component": "conditional",
@@ -653333,14 +653333,14 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1565,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate LG - Large Power",
     "tariff_code": "LG",
     "utility_type": "electricity",
@@ -653367,9 +653367,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81997,
+        "id": 92438,
         "tariff_id": 1565,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Billing Demand",
         "sub_component": null,
@@ -653393,12 +653393,12 @@
         "source_detail": "Electricity Rates Rate LG; PDF pages 67, 68, 69",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81999,
+        "id": 92440,
         "tariff_id": 1565,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Conditional Unused Available Power",
         "sub_component": "conditional",
@@ -653422,12 +653422,12 @@
         "source_detail": "Article 5.20; PDF page 68",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only if the highest real demand in the last 12 periods is below 60% of available power; charged on the shortfall, not on all demand.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81998,
+        "id": 92439,
         "tariff_id": 1565,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Energy",
         "sub_component": null,
@@ -653451,12 +653451,12 @@
         "source_detail": "Electricity Rates Rate LG; PDF pages 67, 68, 69",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82000,
+        "id": 92441,
         "tariff_id": 1565,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (5 to under 15 kV)",
         "sub_component": "conditional",
@@ -653480,12 +653480,12 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82001,
+        "id": 92442,
         "tariff_id": 1565,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (15 to under 50 kV)",
         "sub_component": "conditional",
@@ -653509,12 +653509,12 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82002,
+        "id": 92443,
         "tariff_id": 1565,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (50 to under 80 kV)",
         "sub_component": "conditional",
@@ -653538,12 +653538,12 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82003,
+        "id": 92444,
         "tariff_id": 1565,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (80 to under 170 kV)",
         "sub_component": "conditional",
@@ -653567,12 +653567,12 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82004,
+        "id": 92445,
         "tariff_id": 1565,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (170 kV or more)",
         "sub_component": "conditional",
@@ -653596,14 +653596,14 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 21,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate M — Medium Power",
     "tariff_code": "M",
     "utility_type": "electricity",
@@ -653630,9 +653630,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 82027,
+        "id": 92513,
         "tariff_id": 21,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Demand Charge",
         "sub_component": null,
@@ -653656,12 +653656,12 @@
         "source_detail": "Official electricity-rates PDF",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Per kW of billing demand",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82028,
+        "id": 92514,
         "tariff_id": 21,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "First 210,000 kWh",
         "sub_component": null,
@@ -653685,12 +653685,12 @@
         "source_detail": "Official electricity-rates PDF",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82029,
+        "id": 92515,
         "tariff_id": 21,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Remaining kWh",
         "sub_component": null,
@@ -653714,14 +653714,14 @@
         "source_detail": "Official electricity-rates PDF",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1380,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Small-Power Dual-Energy Rate (Space Heating)",
     "tariff_code": "DUAL_ENERGY_SMALL",
     "utility_type": "electricity",
@@ -653748,9 +653748,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81955,
+        "id": 92396,
         "tariff_id": 1380,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Non-Heating Season Demand Charge",
         "sub_component": null,
@@ -653774,12 +653774,12 @@
         "source_detail": "Electricity Rates Dual-Energy small; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Per kilowatt of billing demand in excess of 50 kW.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81953,
+        "id": 92394,
         "tariff_id": 1380,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Heating Season Electric Mode Energy (at or above switching temperature)",
         "sub_component": null,
@@ -653803,12 +653803,12 @@
         "source_detail": "Electricity Rates Dual-Energy small; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Climate zone is not assumed. Temperature-based, not clock-based.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81954,
+        "id": 92395,
         "tariff_id": 1380,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Heating Season Fuel Mode Energy (below switching temperature)",
         "sub_component": null,
@@ -653832,12 +653832,12 @@
         "source_detail": "Electricity Rates Dual-Energy small; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Energy consumed when the outdoor temperature is below the zone threshold.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81956,
+        "id": 92397,
         "tariff_id": 1380,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Non-Heating Season First-Tier Energy",
         "sub_component": null,
@@ -653861,12 +653861,12 @@
         "source_detail": "Electricity Rates Dual-Energy small; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81957,
+        "id": 92398,
         "tariff_id": 1380,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Non-Heating Season Remaining Energy",
         "sub_component": null,
@@ -653890,12 +653890,12 @@
         "source_detail": "Electricity Rates Dual-Energy small; PDF pages 123, 124, 125, 126",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81958,
+        "id": 92399,
         "tariff_id": 1380,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (5 to under 15 kV)",
         "sub_component": "conditional",
@@ -653919,12 +653919,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81959,
+        "id": 92400,
         "tariff_id": 1380,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (15 to under 50 kV)",
         "sub_component": "conditional",
@@ -653948,12 +653948,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81960,
+        "id": 92401,
         "tariff_id": 1380,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (50 to under 80 kV)",
         "sub_component": "conditional",
@@ -653977,12 +653977,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81961,
+        "id": 92402,
         "tariff_id": 1380,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (80 to under 170 kV)",
         "sub_component": "conditional",
@@ -654006,12 +654006,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81962,
+        "id": 92403,
         "tariff_id": 1380,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (170 kV or more)",
         "sub_component": "conditional",
@@ -654035,14 +654035,14 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform it at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days or on the minimum monthly amount. See Article 12.2.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1383,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Winter Credit Option - Rate G",
     "tariff_code": "WINTER_CREDIT_G",
     "utility_type": "electricity",
@@ -654069,9 +654069,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81983,
+        "id": 92424,
         "tariff_id": 1383,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Winter Credit per kWh Curtailed",
         "sub_component": "conditional",
@@ -654095,14 +654095,14 @@
         "source_detail": "Electricity Rates Winter Credit Option (Rate G); PDF pages 40, 41, 42",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Credit applies only to energy curtailed during notified peak demand events (peak hours 06:00-10:00,16:00-20:00, excluding December 24, 25, 26 and 31, January 1 and 2, as well as Good Friday and Easter Monday). No credit is given for a peak demand event if the value of the energy curtailed is less than 1.00¢.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1564,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate L - Large Power",
     "tariff_code": "L",
     "utility_type": "electricity",
@@ -654129,9 +654129,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81989,
+        "id": 92430,
         "tariff_id": 1564,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Billing Demand",
         "sub_component": null,
@@ -654155,12 +654155,12 @@
         "source_detail": "Electricity Rates Rate L; PDF pages 63, 64, 65, 66",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81991,
+        "id": 92432,
         "tariff_id": 1564,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Conditional Winter Daily Optimization Overrun",
         "sub_component": "conditional",
@@ -654184,12 +654184,12 @@
         "source_detail": "Article 5.6; PDF page 64",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only daily power exceeding 110% of contract power; total overrun amount capped at the published monthly optimization charge of $26.42/kW.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81990,
+        "id": 92431,
         "tariff_id": 1564,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Energy",
         "sub_component": null,
@@ -654213,12 +654213,12 @@
         "source_detail": "Electricity Rates Rate L; PDF pages 63, 64, 65, 66",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81992,
+        "id": 92433,
         "tariff_id": 1564,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (5 to under 15 kV)",
         "sub_component": "conditional",
@@ -654242,12 +654242,12 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81993,
+        "id": 92434,
         "tariff_id": 1564,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (15 to under 50 kV)",
         "sub_component": "conditional",
@@ -654271,12 +654271,12 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81994,
+        "id": 92435,
         "tariff_id": 1564,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (50 to under 80 kV)",
         "sub_component": "conditional",
@@ -654300,12 +654300,12 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81995,
+        "id": 92436,
         "tariff_id": 1564,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (80 to under 170 kV)",
         "sub_component": "conditional",
@@ -654329,12 +654329,12 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81996,
+        "id": 92437,
         "tariff_id": 1564,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (170 kV or more)",
         "sub_component": "conditional",
@@ -654358,14 +654358,14 @@
         "source_detail": "Article 12.2; PDF page 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band; customer must use supplied voltage or transform it at no cost to Hydro-Quebec. No credit for contracts under 30 days.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1384,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Net Metering Option I - Customer-Generators",
     "tariff_code": "NET_METERING_I",
     "utility_type": "electricity",
@@ -654392,9 +654392,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81984,
+        "id": 92425,
         "tariff_id": 1384,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Surplus Bank Reset Credit (average cost of supply)",
         "sub_component": "conditional",
@@ -654418,14 +654418,14 @@
         "source_detail": "Electricity Rates Net Metering Option I; PDF pages 25, 26, 27, 39",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Credited only when the surplus bank is reset to zero or the option ends. The surplus bank is reset to 0 either: a) on March 31 of each even year; b) at the start of the consumption period beginning after a date selected by the customer that falls within the 24 months following the sign-up date established in accordance with Article 2.49 and every 24 months thereafter; c) when this option ceases to apply. When the surplus bank is reset to 0, the customer is credited the balance at the price of the average cost of electricity supply, i.e., 4.730¢ per kilowatthour. The balance in the surplus bank may not be applied to a different contract.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1385,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Net Metering Option III - Off-Grid Customer-Generators",
     "tariff_code": "NET_METERING_III",
     "utility_type": "electricity",
@@ -654452,9 +654452,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81986,
+        "id": 92427,
         "tariff_id": 1385,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Injected Energy Credit (heavy diesel plant)",
         "sub_component": "conditional",
@@ -654478,12 +654478,12 @@
         "source_detail": "Electricity Rates Net Metering Option III; PDF pages 131, 132, 133",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Credited to the surplus bank per kWh injected; the rate depends on the type of power plant producing the off-grid electricity. The surplus bank is reset to 0: a) at the start of the consumption period beginning on or after March 31 following the sign-up date established in accordance with Article 9.16 and every 24 months thereafter; or b) at the start of the consumption period beginning after a date selected by the customer that falls within the 24 months following the sign-up date established in accordance with Article 9.16 and every 24 months thereafter; or c) upon termination of this option. The balance in the surplus bank may not be applied to a different contract.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81987,
+        "id": 92428,
         "tariff_id": 1385,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Injected Energy Credit (light diesel plant)",
         "sub_component": "conditional",
@@ -654507,12 +654507,12 @@
         "source_detail": "Electricity Rates Net Metering Option III; PDF pages 131, 132, 133",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Credited to the surplus bank per kWh injected; the rate depends on the type of power plant producing the off-grid electricity. The surplus bank is reset to 0: a) at the start of the consumption period beginning on or after March 31 following the sign-up date established in accordance with Article 9.16 and every 24 months thereafter; or b) at the start of the consumption period beginning after a date selected by the customer that falls within the 24 months following the sign-up date established in accordance with Article 9.16 and every 24 months thereafter; or c) upon termination of this option. The balance in the surplus bank may not be applied to a different contract.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81988,
+        "id": 92429,
         "tariff_id": 1385,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Injected Energy Credit (arctic diesel plant)",
         "sub_component": "conditional",
@@ -654536,14 +654536,14 @@
         "source_detail": "Electricity Rates Net Metering Option III; PDF pages 131, 132, 133",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Credited to the surplus bank per kWh injected; the rate depends on the type of power plant producing the off-grid electricity. The surplus bank is reset to 0: a) at the start of the consumption period beginning on or after March 31 following the sign-up date established in accordance with Article 9.16 and every 24 months thereafter; or b) at the start of the consumption period beginning after a date selected by the customer that falls within the 24 months following the sign-up date established in accordance with Article 9.16 and every 24 months thereafter; or c) upon termination of this option. The balance in the surplus bank may not be applied to a different contract.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 19,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate D — Domestic",
     "tariff_code": "D",
     "utility_type": "electricity",
@@ -654570,9 +654570,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 82021,
+        "id": 92507,
         "tariff_id": 19,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "First 40 kWh/day",
         "sub_component": null,
@@ -654596,12 +654596,12 @@
         "source_detail": "Official electricity-rates PDF",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to first 40 kWh per day of the billing period",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82022,
+        "id": 92508,
         "tariff_id": 19,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Remaining consumption",
         "sub_component": null,
@@ -654625,12 +654625,12 @@
         "source_detail": "Official electricity-rates PDF",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to all kWh beyond 40/day",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 82020,
+        "id": 92506,
         "tariff_id": 19,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "fixed",
         "component_name": "Daily Fixed Charge",
         "sub_component": null,
@@ -654654,14 +654654,14 @@
         "source_detail": "Official electricity-rates PDF",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1199,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate DM - Grandfathered Bulk Domestic",
     "tariff_code": "DM",
     "utility_type": "electricity",
@@ -654688,9 +654688,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81893,
+        "id": 92334,
         "tariff_id": 1199,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Demand Charge above Base Billing Demand",
         "sub_component": null,
@@ -654714,12 +654714,12 @@
         "source_detail": "Electricity Rates DM; PDF pages 19, 20",
         "confidence": "high",
         "notes": "Provenance: live_parsed. The base billing demand is the higher of the following values: a) 50 kilowatts or b) 4 kilowatts times the multiplier. Apply to billing demand above this computed allowance, not a fixed 50-kW threshold.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81895,
+        "id": 92336,
         "tariff_id": 1199,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "First-Tier Energy",
         "sub_component": null,
@@ -654743,12 +654743,12 @@
         "source_detail": "Electricity Rates DM; PDF pages 19, 20",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Multiply allowance by the number of billing days and the approved tariff multiplier. Eligibility is grandfathered.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81896,
+        "id": 92337,
         "tariff_id": 1199,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Remaining Energy",
         "sub_component": null,
@@ -654772,12 +654772,12 @@
         "source_detail": "Electricity Rates DM; PDF pages 19, 20",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Multiply allowance by the number of billing days and the approved tariff multiplier. Eligibility is grandfathered.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81892,
+        "id": 92333,
         "tariff_id": 1199,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "fixed",
         "component_name": "Daily System Access per Multiplier",
         "sub_component": null,
@@ -654801,12 +654801,12 @@
         "source_detail": "Electricity Rates DM; PDF pages 19, 20",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Multiply by billing days and the approved tariff multiplier; not a flat per-account daily charge.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81894,
+        "id": 92335,
         "tariff_id": 1199,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Domestic Supply Voltage Credit",
         "sub_component": "conditional",
@@ -654830,14 +654830,14 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. When Hydro-Québec supplies electricity at a nominal voltage between phases equal to or greater than 5 k V for a contract at Rate D, Rate D M, Rate D T or Rate Flex D and the customer uses it at this voltage or transforms it themselves at no cost to Hydro-Québec, this customer is entitled, for this contract, to a credit of 0.2818¢ per kilowatthour on the price of all energy billed. Only when these voltage and ownership conditions are met; not an automatic credit.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1205,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate DN - Northern Off-Grid Domestic",
     "tariff_code": "DN",
     "utility_type": "electricity",
@@ -654864,9 +654864,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81898,
+        "id": 92339,
         "tariff_id": 1205,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Demand Charge above Base Billing Demand",
         "sub_component": null,
@@ -654890,12 +654890,12 @@
         "source_detail": "Electricity Rates DN; PDF pages 127, 128",
         "confidence": "high",
         "notes": "Provenance: live_parsed. The base billing demand is the higher of the following values: a) 50 kilowatts, or b) 4 kilowatts times the multiplier. Apply to billing demand above this computed allowance, not a fixed 50-kW threshold.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81900,
+        "id": 92341,
         "tariff_id": 1205,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "First-Tier Energy",
         "sub_component": null,
@@ -654919,12 +654919,12 @@
         "source_detail": "Electricity Rates DN; PDF pages 127, 128",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Multiply allowance by the number of billing days and the approved tariff multiplier. DN defaults to multiplier 1 unless the exception in Article 9.3 applies.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81901,
+        "id": 92342,
         "tariff_id": 1205,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Remaining Energy",
         "sub_component": null,
@@ -654948,12 +654948,12 @@
         "source_detail": "Electricity Rates DN; PDF pages 127, 128",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Multiply allowance by the number of billing days and the approved tariff multiplier. DN defaults to multiplier 1 unless the exception in Article 9.3 applies.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81897,
+        "id": 92338,
         "tariff_id": 1205,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "fixed",
         "component_name": "Daily System Access per Multiplier",
         "sub_component": null,
@@ -654977,12 +654977,12 @@
         "source_detail": "Electricity Rates DN; PDF pages 127, 128",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Multiply by billing days and the approved tariff multiplier; not a flat per-account daily charge.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81899,
+        "id": 92340,
         "tariff_id": 1205,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Domestic Supply Voltage Credit",
         "sub_component": "conditional",
@@ -655006,14 +655006,14 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. DN incorporates this conditional credit through Articles 9.2 and 12.3. When Hydro-Québec supplies electricity at a nominal voltage between phases equal to or greater than 5 k V for a contract at Rate D, Rate D M, Rate D T or Rate Flex D and the customer uses it at this voltage or transforms it themselves at no cost to Hydro-Québec, this customer is entitled, for this contract, to a credit of 0.2818¢ per kilowatthour on the price of all energy billed. Only when these voltage and ownership conditions are met; not an automatic credit.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1375,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate DN Dual-Energy - Inukjuak System",
     "tariff_code": "DN_INUKJUAK",
     "utility_type": "electricity",
@@ -655040,9 +655040,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81918,
+        "id": 92359,
         "tariff_id": 1375,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Demand Charge above Base Billing Demand",
         "sub_component": null,
@@ -655066,12 +655066,12 @@
         "source_detail": "Electricity Rates DN Inukjuak dual-energy; PDF pages 139, 140, 141",
         "confidence": "high",
         "notes": "Provenance: live_parsed. The base billing demand is the higher of the following values: a) 50 kilowatts, or b) 4 kilowatts times the multiplier. Apply to billing demand above this computed allowance, not a fixed 50-kW threshold.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81916,
+        "id": 92357,
         "tariff_id": 1375,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "First-Tier Energy",
         "sub_component": null,
@@ -655095,12 +655095,12 @@
         "source_detail": "Electricity Rates DN Inukjuak dual-energy; PDF pages 139, 140, 141",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Multiply the allowance by billing days and the approved multiplier (1 unless the Rate DM exception applies). Equal to Rate DN's first-tier price.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81917,
+        "id": 92358,
         "tariff_id": 1375,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Remaining Energy (indexed fuel-mode price)",
         "sub_component": null,
@@ -655124,12 +655124,12 @@
         "source_detail": "Electricity Rates DN Inukjuak dual-energy; PDF pages 139, 140, 141",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Multiply the allowance by billing days and the approved multiplier (1 unless the Rate DM exception applies). Second-tier price set from an oil-price formula and annual CPI index (Article 9.46); published value used. The system access charge, first-tier energy price and demand charge at this rate are respectively equal to the system access charge, first-tier energy price and demand charge at Rate DN specified in Article 9.2. The second-tier energy price is determined as follows: P = A + B x C 2e 2 D x E where P = the second-tier energy price in effect as of December 1, 2022; 2e A = the average price of oil in Nunavik for the 2021–2022 season published by the Régie de l’énergie in the Relevé hebdomadaire des prix du mazout léger on the first week of March 2022. This price is expressed in cents per litre and excludes federal and provincial sales taxes (G S T and Q S T); B = the average price of oil in Nunavik for the 2021–2022 season published by the Régie de l’énergie in the Relevé hebdomadaire des prix du mazout léger on the first week of March 2022. This price is expressed in cents per litre and excludes federal and provincial sales taxes (G S T and Q S T); C = the calorific value of electricity, i.e., 3.6 megajoules per kilowatthour; D = the calorific value of oil, i.e., 37.5 megajoules per litre; E = the efficiency rate of the dual-energy system in fuel mode, which is equal to 75%. The result is multiplied by a reference index, which is established as follows: – the reference index is set at 1.0 on December 1, 2022; – it is increased on April 1 of each year, according to the average year-over-year variation of the Consumer Price Index in Québec, on a calendar year basis. These increases are cumulative.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81915,
+        "id": 92356,
         "tariff_id": 1375,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "fixed",
         "component_name": "Daily System Access per Multiplier",
         "sub_component": null,
@@ -655153,12 +655153,12 @@
         "source_detail": "Electricity Rates DN Inukjuak dual-energy; PDF pages 139, 140, 141",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Equal to Rate DN's charge (Article 9.46). Multiply by billing days and the multiplier.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81919,
+        "id": 92360,
         "tariff_id": 1375,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Domestic Supply Voltage Credit",
         "sub_component": "conditional",
@@ -655182,14 +655182,14 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. When Hydro-Québec supplies electricity at a nominal voltage between phases equal to or greater than 5 k V for a contract at Rate D, Rate D M, Rate D T or Rate Flex D and the customer uses it at this voltage or transforms it themselves at no cost to Hydro-Québec, this customer is entitled, for this contract, to a credit of 0.2818¢ per kilowatthour on the price of all energy billed. Only when these voltage and ownership conditions are met; not an automatic credit.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1198,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate DP - Domestic Demand",
     "tariff_code": "DP",
     "utility_type": "electricity",
@@ -655216,9 +655216,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81883,
+        "id": 92324,
         "tariff_id": 1198,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Summer Demand Charge",
         "sub_component": null,
@@ -655242,12 +655242,12 @@
         "source_detail": "Electricity Rates DP; PDF pages 17, 18",
         "confidence": "high",
         "notes": "Provenance: live_parsed. The period from April 1 through November 30, inclusive. Applies above the demand allowance; crossing periods are prorated by days. Monthly means 30 days; other billing durations are prorated under Article 12.11.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81884,
+        "id": 92325,
         "tariff_id": 1198,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Winter Demand Charge",
         "sub_component": null,
@@ -655271,12 +655271,12 @@
         "source_detail": "Electricity Rates DP; PDF pages 17, 18",
         "confidence": "high",
         "notes": "Provenance: live_parsed. The period from December 1 of one year through March 31 of the next year, inclusive. Applies above the demand allowance; crossing periods are prorated by days. Monthly means 30 days; other billing durations are prorated under Article 12.11.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81890,
+        "id": 92331,
         "tariff_id": 1198,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "First-Tier Energy",
         "sub_component": null,
@@ -655300,12 +655300,12 @@
         "source_detail": "Electricity Rates DP; PDF pages 17, 18",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Per monthly period as defined by the tariff; do not reuse Rate D's daily allowance.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81891,
+        "id": 92332,
         "tariff_id": 1198,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Remaining Energy",
         "sub_component": null,
@@ -655329,12 +655329,12 @@
         "source_detail": "Electricity Rates DP; PDF pages 17, 18",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Per monthly period as defined by the tariff; do not reuse Rate D's daily allowance.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81885,
+        "id": 92326,
         "tariff_id": 1198,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (5 to under 15 kV)",
         "sub_component": "conditional",
@@ -655358,12 +655358,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days. See Article 12.2; not a universal residential discount.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81886,
+        "id": 92327,
         "tariff_id": 1198,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (15 to under 50 kV)",
         "sub_component": "conditional",
@@ -655387,12 +655387,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days. See Article 12.2; not a universal residential discount.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81887,
+        "id": 92328,
         "tariff_id": 1198,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (50 to under 80 kV)",
         "sub_component": "conditional",
@@ -655416,12 +655416,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days. See Article 12.2; not a universal residential discount.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81888,
+        "id": 92329,
         "tariff_id": 1198,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (80 to under 170 kV)",
         "sub_component": "conditional",
@@ -655445,12 +655445,12 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days. See Article 12.2; not a universal residential discount.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81889,
+        "id": 92330,
         "tariff_id": 1198,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Supply Voltage Credit (170 kV or more)",
         "sub_component": "conditional",
@@ -655474,14 +655474,14 @@
         "source_detail": "Conditional credits, Articles 12.2-12.4; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Only the applicable voltage band is used, not all listed credits. Customer must use the supplied voltage or transform at no cost to Hydro-Quebec. No credit for short-term contracts under 30 days. See Article 12.2; not a universal residential discount.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1212,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate DT - Domestic Dual-Energy",
     "tariff_code": "DT",
     "utility_type": "electricity",
@@ -655508,9 +655508,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81905,
+        "id": 92346,
         "tariff_id": 1212,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "demand",
         "component_name": "Demand Charge above Base Billing Demand",
         "sub_component": null,
@@ -655534,12 +655534,12 @@
         "source_detail": "Electricity Rates DT; PDF pages 21, 22, 23, 24",
         "confidence": "high",
         "notes": "Provenance: live_parsed. The base billing demand is the higher of the following values: a) 50 kilowatts or b) 4 kilowatts times the multiplier. Apply to billing demand above this computed allowance, not a fixed 50-kW threshold.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81903,
+        "id": 92344,
         "tariff_id": 1212,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Electric Mode Energy (at or above switching temperature)",
         "sub_component": null,
@@ -655563,12 +655563,12 @@
         "source_detail": "Electricity Rates DT; PDF pages 21, 22, 23, 24",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Switching temperature depends on the customer's Hydro-Quebec climate zone; the zone is not assumed. Temperature-based, not clock-based.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81904,
+        "id": 92345,
         "tariff_id": 1212,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Fuel Mode Energy (below switching temperature)",
         "sub_component": null,
@@ -655592,12 +655592,12 @@
         "source_detail": "Electricity Rates DT; PDF pages 21, 22, 23, 24",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies to energy consumed when the outdoor temperature is below the zone threshold, while the dual-energy system is expected to use its fuel source.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81902,
+        "id": 92343,
         "tariff_id": 1212,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "fixed",
         "component_name": "Daily System Access per Multiplier",
         "sub_component": null,
@@ -655621,12 +655621,12 @@
         "source_detail": "Electricity Rates DT; PDF pages 21, 22, 23, 24",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Multiply by billing days and the approved tariff multiplier (1 unless the bulk-metering exception applies).",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81906,
+        "id": 92347,
         "tariff_id": 1212,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Domestic Supply Voltage Credit",
         "sub_component": "conditional",
@@ -655650,14 +655650,14 @@
         "source_detail": "Conditional credit, Article 12.3; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. When Hydro-Québec supplies electricity at a nominal voltage between phases equal to or greater than 5 k V for a contract at Rate D, Rate DM, Rate DT or Rate Flex D and the customer uses it at this voltage or transforms it themselves at no cost to Hydro-Québec, this customer is entitled, for this contract, to a credit of 0.2818¢ per kilowatthour on the price of all energy billed. Only when these voltage and ownership conditions are met; not an automatic credit.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1213,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Rate Flex D - Domestic Peak Events",
     "tariff_code": "FLEX_D",
     "utility_type": "electricity",
@@ -655684,9 +655684,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81910,
+        "id": 92351,
         "tariff_id": 1213,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Winter Peak Demand Event Energy",
         "sub_component": null,
@@ -655710,12 +655710,12 @@
         "source_detail": "Electricity Rates Flex D; PDF pages 32, 33, 34",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Events may occur only in peak hours 06:00-10:00,16:00-20:00, excluding December 24, 25, 26 and 31, January 1 and 2, as well as Good Friday and Easter Monday; at most 2 per day, 6 h apart, 4 h each and 120 h per winter. Applies only after Hydro-Quebec accepts the request, from the following day. Winter rates apply only in the winter period; the event price applies only to peak demand events notified before 15:00 on the preceding day.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81911,
+        "id": 92352,
         "tariff_id": 1213,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Summer First-Tier Energy",
         "sub_component": null,
@@ -655739,12 +655739,12 @@
         "source_detail": "Electricity Rates Flex D; PDF pages 32, 33, 34",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81908,
+        "id": 92349,
         "tariff_id": 1213,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Winter First-Tier Energy Outside Peak Demand Events",
         "sub_component": null,
@@ -655768,12 +655768,12 @@
         "source_detail": "Electricity Rates Flex D; PDF pages 32, 33, 34",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only after Hydro-Quebec accepts the request, from the following day. Winter rates apply only in the winter period; the event price applies only to peak demand events notified before 15:00 on the preceding day.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81912,
+        "id": 92353,
         "tariff_id": 1213,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Summer Remaining Energy",
         "sub_component": null,
@@ -655797,12 +655797,12 @@
         "source_detail": "Electricity Rates Flex D; PDF pages 32, 33, 34",
         "confidence": "high",
         "notes": "Provenance: live_parsed. ",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81909,
+        "id": 92350,
         "tariff_id": 1213,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "energy",
         "component_name": "Winter Remaining Energy Outside Peak Demand Events",
         "sub_component": null,
@@ -655826,12 +655826,12 @@
         "source_detail": "Electricity Rates Flex D; PDF pages 32, 33, 34",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Applies only after Hydro-Quebec accepts the request, from the following day. Winter rates apply only in the winter period; the event price applies only to peak demand events notified before 15:00 on the preceding day.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81907,
+        "id": 92348,
         "tariff_id": 1213,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "fixed",
         "component_name": "Daily System Access",
         "sub_component": null,
@@ -655855,12 +655855,12 @@
         "source_detail": "Electricity Rates Flex D; PDF pages 32, 33, 34",
         "confidence": "high",
         "notes": "Provenance: live_parsed. No multiplier applies to Rate Flex D.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       },
       {
-        "id": 81913,
+        "id": 92354,
         "tariff_id": 1213,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Conditional Domestic Supply Voltage Credit",
         "sub_component": "conditional",
@@ -655884,14 +655884,14 @@
         "source_detail": "Conditional credit, Article 12.3; PDF pages 152",
         "confidence": "high",
         "notes": "Provenance: live_parsed. When Hydro-Québec supplies electricity at a nominal voltage between phases equal to or greater than 5 k V for a contract at Rate D, Rate DM, Rate DT or Rate Flex D and the customer uses it at this voltage or transforms it themselves at no cost to Hydro-Québec, this customer is entitled, for this contract, to a credit of 0.2818¢ per kilowatthour on the price of all energy billed. Only when these voltage and ownership conditions are met; not an automatic credit.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
   {
     "id": 1214,
     "utility_id": 19,
-    "scrape_run_id": 47,
+    "scrape_run_id": 51,
     "name": "Winter Credit Option - Rate D",
     "tariff_code": "WINTER_CREDIT_D",
     "utility_type": "electricity",
@@ -655918,9 +655918,9 @@
     "provenance": "live",
     "components": [
       {
-        "id": 81914,
+        "id": 92355,
         "tariff_id": 1214,
-        "scrape_run_id": 47,
+        "scrape_run_id": 51,
         "component_type": "rebate",
         "component_name": "Winter Credit per kWh Curtailed",
         "sub_component": "conditional",
@@ -655944,7 +655944,7 @@
         "source_detail": "Electricity Rates Winter Credit Option (Rate D); PDF pages 29, 30, 31",
         "confidence": "high",
         "notes": "Provenance: live_parsed. Credit applies only to energy curtailed during notified peak demand events (peak hours 06:00-10:00,16:00-20:00, excluding December 24, 25, 26 and 31, January 1 and 2, as well as Good Friday and Easter Monday). No credit is given for a peak demand event if the value of the energy curtailed is less than 1.000¢.",
-        "created_at": "2026-12-02 05:25:30"
+        "created_at": "2026-12-11 16:39:04"
       }
     ]
   },
