@@ -22,10 +22,10 @@
 
 ## Relationships
 
-- [re](re.md) (6 shared connections)
-- [TariffRecord](TariffRecord.md) (6 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (6 shared connections)
+- [re](re.md) (4 shared connections)
+- [RateComponent](RateComponent.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [RateComponent](RateComponent.md) (1 shared connections)
 - [.fetch_page](fetch_page.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 

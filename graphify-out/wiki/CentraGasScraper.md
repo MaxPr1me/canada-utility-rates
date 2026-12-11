@@ -33,12 +33,11 @@
 
 ## Relationships
 
-- [re](re.md) (9 shared connections)
-- [TariffRecord](TariffRecord.md) (8 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (8 shared connections)
+- [re](re.md) (6 shared connections)
+- [RateComponent](RateComponent.md) (4 shared connections)
+- [.fetch_page](fetch_page.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [RateComponent](RateComponent.md) (1 shared connections)
-- [.fetch_page](fetch_page.md) (1 shared connections)
-- [FortisAlbertaScraper](FortisAlbertaScraper.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files

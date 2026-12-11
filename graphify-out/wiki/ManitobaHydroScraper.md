@@ -1,10 +1,11 @@
 # ManitobaHydroScraper
 
-> 35 nodes
+> 37 nodes
 
 ## Key Concepts
 
 - **ManitobaHydroScraper** (15 connections) — `scrapers/utilities/manitoba_hydro.py`
+- **._try_live_scrape()** (15 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **._parse_commercial()** (11 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **._parse_lubd()** (9 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **._parse_residential()** (8 connections) — `scrapers/utilities/manitoba_hydro.py`
@@ -28,16 +29,17 @@
 - **Build a RateComponent from a label line and the value line that follows it.** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **Turn the parsed energy block rows into 1..n tiers with cumulative upper bounds…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **Pair the zero-priced first kVA block with its balance row (both carry the same…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
-- **First 'Rates effective <date>' line ahead of the electricity tables -> (iso,…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
-- *... and 10 more nodes in this community*
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (31 shared connections)
-- [TariffRecord](TariffRecord.md) (9 shared connections)
+- [re](re.md) (25 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (10 shared connections)
+- [RateComponent](RateComponent.md) (9 shared connections)
 - [DocumentPage](DocumentPage.md) (3 shared connections)
+- [.fetch_page](fetch_page.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [RateComponent](RateComponent.md) (1 shared connections)
+- [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (92%)
-- INFERRED: 7 (8%)
+- EXTRACTED: 94 (93%)
+- INFERRED: 7 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

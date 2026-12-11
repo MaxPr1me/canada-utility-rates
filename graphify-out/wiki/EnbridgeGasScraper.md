@@ -1,10 +1,9 @@
 # EnbridgeGasScraper
 
-> 60 nodes
+> 51 nodes
 
 ## Key Concepts
 
-- **enbridge_gas.py** (37 connections) — `scrapers/utilities/enbridge_gas.py`
 - **EnbridgeGasScraper** (36 connections) — `scrapers/utilities/enbridge_gas.py`
 - **Schedule** (21 connections) — `scrapers/utilities/enbridge_gas.py`
 - **._build_egd_contract()** (18 connections) — `scrapers/utilities/enbridge_gas.py`
@@ -29,15 +28,16 @@
 - **Edition** (8 connections) — `scrapers/utilities/enbridge_gas.py`
 - **._value()** (8 connections) — `scrapers/utilities/enbridge_gas.py`
 - **check_complete()** (8 connections) — `scrapers/utilities/enbridge_gas.py`
-- *... and 35 more nodes in this community*
+- **._blocks()** (8 connections) — `scrapers/utilities/enbridge_gas.py`
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (23 shared connections)
-- [TariffRecord](TariffRecord.md) (12 shared connections)
-- [DocumentPage](DocumentPage.md) (10 shared connections)
-- [.fetch_page](fetch_page.md) (4 shared connections)
-- [io](io.md) (2 shared connections)
+- [re](re.md) (22 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (9 shared connections)
+- [RateComponent](RateComponent.md) (7 shared connections)
+- [DocumentPage](DocumentPage.md) (6 shared connections)
+- [.fetch_page](fetch_page.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
@@ -46,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 272 (97%)
-- INFERRED: 8 (3%)
+- EXTRACTED: 241 (98%)
+- INFERRED: 6 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

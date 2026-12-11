@@ -60,7 +60,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 <div class="container">
 
 <h1>canada-utility-costs — Complete Call Flow &amp; Architecture Documentation</h1>
-<p class="subtitle">Generated from graphify knowledge graph: 3882 nodes, 11570 edges, 135 communities. Commit: 513b82d</p>
+<p class="subtitle">Generated from graphify knowledge graph: 3885 nodes, 11576 edges, 115 communities. Commit: 20844a8</p>
 
 <div class="nav">
     <a href="#overview">Architecture Overview</a>
@@ -79,30 +79,30 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    UTILITY_SCRAPERS_C4265F53("Utility scrapers<br/><small>1603 nodes</small>")
+    UTILITY_SCRAPERS_C4265F53("Utility scrapers<br/><small>1807 nodes</small>")
     class UTILITY_SCRAPERS_C4265F53 module;
-    SCRAPER_FRAMEWORK_6AAA5E7A("Scraper framework and parsing helpers<br/><small>370 nodes</small>")
+    SCRAPER_FRAMEWORK_6AAA5E7A("Scraper framework and parsing helpers<br/><small>129 nodes</small>")
     class SCRAPER_FRAMEWORK_6AAA5E7A module;
-    PIPELINE_992B5D66("Pipeline: scrape, validate, export and models<br/><small>726 nodes</small>")
+    PIPELINE_992B5D66("Pipeline: scrape, validate, export and models<br/><small>786 nodes</small>")
     class PIPELINE_992B5D66 module;
-    SCRIPTS_16728D18("Market data and maintenance scripts<br/><small>648 nodes</small>")
+    SCRIPTS_16728D18("Market data and maintenance scripts<br/><small>628 nodes</small>")
     class SCRIPTS_16728D18 module;
     WEBSITE_3AB3E0B0("Website<br/><small>532 nodes</small>")
     class WEBSITE_3AB3E0B0 module;
     OTHER_D0941E68("Other<br/><small>3 nodes</small>")
     class OTHER_D0941E68 module;
-    UTILITY_SCRAPERS_C4265F53 -->|calls x589| SCRAPER_FRAMEWORK_6AAA5E7A
-    SCRAPER_FRAMEWORK_6AAA5E7A -->|contains x255| UTILITY_SCRAPERS_C4265F53
-    SCRIPTS_16728D18 -->|imports x98| PIPELINE_992B5D66
-    PIPELINE_992B5D66 -->|calls x83| SCRAPER_FRAMEWORK_6AAA5E7A
-    SCRIPTS_16728D18 -->|imports x61| SCRAPER_FRAMEWORK_6AAA5E7A
-    PIPELINE_992B5D66 -->|calls x52| SCRIPTS_16728D18
-    SCRIPTS_16728D18 -->|calls x41| UTILITY_SCRAPERS_C4265F53
-    PIPELINE_992B5D66 -->|calls x35| UTILITY_SCRAPERS_C4265F53
-    SCRAPER_FRAMEWORK_6AAA5E7A -->|imports x28| PIPELINE_992B5D66
-    SCRAPER_FRAMEWORK_6AAA5E7A -->|imports x24| SCRIPTS_16728D18
-    UTILITY_SCRAPERS_C4265F53 -->|imports x16| SCRIPTS_16728D18
-    UTILITY_SCRAPERS_C4265F53 -->|imports x7| PIPELINE_992B5D66
+    SCRIPTS_16728D18 -->|imports x124| PIPELINE_992B5D66
+    SCRIPTS_16728D18 -->|calls x81| UTILITY_SCRAPERS_C4265F53
+    PIPELINE_992B5D66 -->|calls x76| UTILITY_SCRAPERS_C4265F53
+    PIPELINE_992B5D66 -->|calls x43| SCRIPTS_16728D18
+    PIPELINE_992B5D66 -->|calls x39| SCRAPER_FRAMEWORK_6AAA5E7A
+    SCRAPER_FRAMEWORK_6AAA5E7A -->|imports x30| UTILITY_SCRAPERS_C4265F53
+    UTILITY_SCRAPERS_C4265F53 -->|imports x18| PIPELINE_992B5D66
+    UTILITY_SCRAPERS_C4265F53 -->|calls x17| SCRAPER_FRAMEWORK_6AAA5E7A
+    UTILITY_SCRAPERS_C4265F53 -->|imports x17| SCRIPTS_16728D18
+    SCRIPTS_16728D18 -->|calls x12| SCRAPER_FRAMEWORK_6AAA5E7A
+    SCRAPER_FRAMEWORK_6AAA5E7A -->|calls x4| PIPELINE_992B5D66
+    SCRAPER_FRAMEWORK_6AAA5E7A -->|imports| SCRIPTS_16728D18
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -119,19 +119,19 @@ flowchart LR
     <h4>Architecture Layers</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>Layer</th><th>Nodes</th><th>Communities</th></tr>
-      <tr><td>Utility scrapers</td><td>1603</td><td><code>2, 6, 10, 11, 13, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 41, 44, 45, 47, 48, 49, 51, 54, 55, 62, 68, 73, 78, 79, 82, 86, 87, 94, 95, 96, 98, 100, 107, 109, 112, 113, 116, 120, 125, 126, 127, 128, 129, 130</code></td></tr><tr><td>Scraper framework and parsing helpers</td><td>370</td><td><code>0, 8, 38, 46, 74, 77, 88, 89, 117, 131, 132</code></td></tr><tr><td>Pipeline: scrape, validate, export and models</td><td>726</td><td><code>1, 9, 26, 29, 35, 36, 39, 40, 59, 60, 63, 65, 67, 76, 90, 92, 93, 99, 101, 115, 119, 133</code></td></tr><tr><td>Market data and maintenance scripts</td><td>648</td><td><code>5, 7, 22, 31, 32, 34, 42, 43, 50, 58, 66, 69, 70, 84, 103, 104, 105, 106, 108, 111, 114, 121, 122, 124, 134</code></td></tr><tr><td>Website</td><td>532</td><td><code>3, 4, 12, 14, 28, 30, 33, 37, 52, 53, 56, 57, 61, 64, 71, 72, 80, 81, 83, 85, 91, 97, 102, 110, 118, 123</code></td></tr><tr><td>Other</td><td>3</td><td><code>75</code></td></tr>
+      <tr><td>Utility scrapers</td><td>1807</td><td><code>0, 2, 8, 9, 10, 11, 13, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 41, 44, 45, 47, 48, 49, 54, 55, 62, 68, 78, 79, 82, 86, 87, 94, 95, 96, 98, 100, 107, 109, 112, 113, 129</code></td></tr><tr><td>Scraper framework and parsing helpers</td><td>129</td><td><code>35, 36, 38, 46, 74, 77, 88, 117, 131</code></td></tr><tr><td>Pipeline: scrape, validate, export and models</td><td>786</td><td><code>1, 26, 29, 39, 40, 59, 63, 65, 67, 76, 89, 92, 93, 115</code></td></tr><tr><td>Market data and maintenance scripts</td><td>628</td><td><code>5, 6, 7, 22, 31, 32, 34, 42, 43, 50, 58, 66, 69, 70, 84, 103, 105, 106, 111, 114, 121, 122</code></td></tr><tr><td>Website</td><td>532</td><td><code>3, 4, 12, 14, 28, 30, 33, 37, 52, 53, 56, 57, 61, 64, 71, 72, 80, 81, 83, 85, 91, 97, 102, 110, 118, 123</code></td></tr><tr><td>Other</td><td>3</td><td><code>75</code></td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Core Flow</h4>
-    <div class="arrow-chain">Website -&gt; Utility scrapers -&gt; Scraper framework and parsing helpers -&gt; Pipeline: scrape, validate, export and models -&gt; Market data and maintenance scripts -&gt; Other</div>
+    <div class="arrow-chain">Website -&gt; Utility scrapers -&gt; Pipeline: scrape, validate, export and models -&gt; Market data and maintenance scripts -&gt; Scraper framework and parsing helpers -&gt; Other</div>
   </div>
 </div>
 <div class="grid">
   <div class="card">
     <h4>Graph Report Highlights</h4>
     <ul>
-      <li>3882 nodes · 11570 edges · 135 communities (106 shown, 29 thin omitted)</li>
+      <li>3885 nodes · 11576 edges · 115 communities (91 shown, 24 thin omitted)</li>
       <li>Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 386 edges (avg confidence: 0.91)</li>
       <li>Token cost: 0 input · 0 output</li>
       <li>1. `TariffRecord` - 425 edges</li>
@@ -143,423 +143,68 @@ flowchart LR
 <hr>
 <!-- ====== 2. Utility scrapers ====== -->
 <h2 id="utility-scrapers">2. Utility scrapers</h2>
-<p>Utility scrapers groups implementation around scrapers, utilities, powerpy, parse, mostly in scrapers/utilities/ontario_ldc.py, scrapers/utilities/nova_scotia_power.py, scrapers/utilities/enbridge_gas.py. This section covers 1603 nodes and 4206 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Utility scrapers groups implementation around scrapers, utilities, powerpy, parse, mostly in scrapers/utilities/ontario_ldc.py, scrapers/utilities/nova_scotia_power.py, scrapers/utilities/enbridge_gas.py. This section covers 1807 nodes and 5671 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Utility scrapers (1603 nodes, 4206 edges)
-    subgraph utility_scrapers_scrapers_utilities_ontario_ldc_e55fd2e9["scrapers/utilities/ontario_ldc.py"]
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b("OntarioLDCScraper<br/><small>scrapers/utilities/ontario_ldc.py</small>")
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_91238454("__init__()<br/><small>scrapers/utilities/ontario_ldc.py</small>")
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_ab0af0ab("set_demand_records()<br/><small>scrapers/utilities/ontario_ldc.py</small>")
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_d350e447("_external_demand_records()<br/><small>scrapers/utilities/ontario_ldc.py</small>")
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_444d011b("scrape()<br/><small>scrapers/utilities/ontario_ldc.py</small>")
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_735a603e("_class_rejected()<br/><small>scrapers/utilities/ontario_ldc.py</small>")
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_cef8de3c("_fetch_oeb()<br/><small>scrapers/utilities/ontario_ldc.py</small>")
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_c188a11b("_try_live_scrape()<br/><small>scrapers/utilities/ontario_ldc.py</small>")
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_f62a0b7c("_record_absent_classes()<br/><small>scrapers/utilities/ontario_ldc.py</small>")
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_2500b714("_fetch_tariff_pages()<br/><small>scrapers/utilities/ontario_ldc.py</small>")
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_98c48b6a("_load_sheets()<br/><small>scrapers/utilities/ontario_ldc.py</small>")
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_ac806eb4("_newest_per_zone()<br/><small>scrapers/utilities/ontario_ldc.py</small>")
-        scrapers_utilities_ontario_ldc_ontarioldcscraper_b0c0e79f("_dropped_class_records()<br/><small>scrapers/utilities/ontario_ldc.py</small>")
+    %% Section: Utility scrapers (1807 nodes, 5671 edges)
+    subgraph utility_scrapers_scrapers_base_py_c99a276e["scrapers/base.py"]
+        scrapers_base_basescraper_5e0510eb("BaseScraper<br/><small>scrapers/base.py</small>")
+        scrapers_base_basescraper_init_8d38cc99("__init__()<br/><small>scrapers/base.py</small>")
+        scrapers_base_basescraper_fetch_page_dfc3e8ab("fetch_page()<br/><small>scrapers/base.py</small>")
+        scrapers_base_basescraper_fetch_bytes_0ca141c7("fetch_bytes()<br/><small>scrapers/base.py</small>")
+        scrapers_base_basescraper_log_response_928f4f81("_log_response()<br/><small>scrapers/base.py</small>")
+        scrapers_base_basescraper_fetch_rendered_page_9c43700c("fetch_rendered_page()<br/><small>scrapers/base.py</small>")
+        scrapers_base_basescraper_content_hash_a267a99f("content_hash()<br/><small>scrapers/base.py</small>")
+        scrapers_base_basescraper_scrape_9b2557b1("scrape()<br/><small>scrapers/base.py</small>")
+        scrapers_base_basescraper_now_iso_04701cc4("now_iso()<br/><small>scrapers/base.py</small>")
+        scrapers_base_basescraper_mark_fallback_4c7fd666("mark_fallback()<br/><small>scrapers/base.py</small>")
+        scrapers_base_basescraper_mark_live_parsed_dc8ee8a8("mark_live_parsed()<br/><small>scrapers/base.py</small>")
+        scrapers_base_basescraper_verify_official_record_3d32643a("verify_official_records()<br/><small>scrapers/base.py</small>")
     end
     scrapers_utilities_centra_gas_centragasscraper_14338540("CentraGasScraper<br/><small>scrapers/utilities/centra_gas.py</small>")
     scrapers_utilities_enbridge_gas_enbridgegasscrap_965da449("EnbridgeGasScraper<br/><small>scrapers/utilities/enbridge_gas.py</small>")
-    scrapers_utilities_energir_energirscraper_72d72e21("EnergirScraper<br/><small>scrapers/utilities/energir.py</small>")
-    scrapers_utilities_fortisbc_energy_fortisbcenerg_ef5be8e0("FortisBCEnergyScraper<br/><small>scrapers/utilities/fortisbc_energy.py</small>")
-    scrapers_utilities_nova_scotia_power_novascotiap_5177a948("NovaScotiaPowerScraper<br/><small>scrapers/utilities/nova_scotia_power.py</small>")
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b -->|method| scrapers_utilities_ontario_ldc_ontarioldcscraper_91238454
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b -->|method| scrapers_utilities_ontario_ldc_ontarioldcscraper_ab0af0ab
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b -->|method| scrapers_utilities_ontario_ldc_ontarioldcscraper_d350e447
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b -->|method| scrapers_utilities_ontario_ldc_ontarioldcscraper_444d011b
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b -->|method| scrapers_utilities_ontario_ldc_ontarioldcscraper_735a603e
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b -->|method| scrapers_utilities_ontario_ldc_ontarioldcscraper_cef8de3c
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b -->|method| scrapers_utilities_ontario_ldc_ontarioldcscraper_c188a11b
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b -->|method| scrapers_utilities_ontario_ldc_ontarioldcscraper_f62a0b7c
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b -->|method| scrapers_utilities_ontario_ldc_ontarioldcscraper_2500b714
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b -->|method| scrapers_utilities_ontario_ldc_ontarioldcscraper_98c48b6a
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b -->|method| scrapers_utilities_ontario_ldc_ontarioldcscraper_ac806eb4
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b -->|method| scrapers_utilities_ontario_ldc_ontarioldcscraper_b0c0e79f
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_2500b714 -->|calls| scrapers_utilities_ontario_ldc_ontarioldcscraper_cef8de3c
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_98c48b6a -->|calls| scrapers_utilities_ontario_ldc_ontarioldcscraper_2500b714
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_444d011b -->|calls| scrapers_utilities_ontario_ldc_ontarioldcscraper_c188a11b
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_444d011b -->|calls| scrapers_utilities_ontario_ldc_ontarioldcscraper_d350e447
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_444d011b -->|calls| scrapers_utilities_ontario_ldc_ontarioldcscraper_735a603e
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_c188a11b -->|calls| scrapers_utilities_ontario_ldc_ontarioldcscraper_98c48b6a
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_c188a11b -->|calls| scrapers_utilities_ontario_ldc_ontarioldcscraper_ac806eb4
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_c188a11b -->|calls| scrapers_utilities_ontario_ldc_ontarioldcscraper_f62a0b7c
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_c188a11b -->|calls| scrapers_utilities_ontario_ldc_ontarioldcscraper_cef8de3c
-    scrapers_utilities_ontario_ldc_ontarioldcscraper_c188a11b -->|calls| scrapers_utilities_ontario_ldc_ontarioldcscraper_b0c0e79f
-    %% Omitted for readability: 1585 nodes, 0 edges
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b klass;
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_91238454 function;
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_ab0af0ab function;
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_d350e447 function;
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_444d011b function;
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_735a603e function;
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_cef8de3c function;
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_c188a11b function;
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_f62a0b7c async;
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_2500b714 function;
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_98c48b6a function;
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_ac806eb4 function;
-    class scrapers_utilities_ontario_ldc_ontarioldcscraper_b0c0e79f function;
-    class scrapers_utilities_centra_gas_centragasscraper_14338540 klass;
-    class scrapers_utilities_enbridge_gas_enbridgegasscrap_965da449 klass;
-    class scrapers_utilities_energir_energirscraper_72d72e21 klass;
-    class scrapers_utilities_fortisbc_energy_fortisbcenerg_ef5be8e0 klass;
-    class scrapers_utilities_nova_scotia_power_novascotiap_5177a948 klass;
-    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
-    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
-    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
-    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
-    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
-    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
-    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
-    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
-    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
-</div>
-
-<h3>Call Details</h3>
-<table class="call-table">
-<tr>
-  <th style="width:5%">#</th>
-  <th style="width:28%">Node</th>
-  <th style="width:10%">Type</th>
-  <th style="width:17%">Caller</th>
-  <th style="width:20%">Callees</th>
-  <th style="width:20%">Description</th>
-</tr>
-<tr>
-  <td>1</td>
-  <td><code>_ClassSpec</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>_ClassSpec node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>2</td>
-  <td><code>_Reject</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_class_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_class_values()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br>+10 more</td>
-  <td>No direct outbound edge</td>
-  <td>_Reject node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>3</td>
-  <td><code>_Rider</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_parse_bpa()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_deferral()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_quarterly()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>_Rider node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>4</td>
-  <td><code>_Riders</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_parse_riders()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>_Riders node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>5</td>
-  <td><code>_rider_page()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_parse_bpa()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_deferral()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_quarterly()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_flat()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_Reject</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_split_footer()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br>+2 more</td>
-  <td>Organizes documentation pages, navigation, or content lookup.</td>
-</tr>
-<tr>
-  <td>6</td>
-  <td><code>_component()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-hook">UI</span></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>RateComponent</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
-  <td>_component() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>7</td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>parse_schedule_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_class_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_component()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_date()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br>+13 more</td>
-  <td>_build_record() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>8</td>
-  <td><code>_cells()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>render_page_words()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>_cells() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>9</td>
-  <td><code>_class_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_Reject</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_schedule_start()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>DocumentPage</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small><br>+1 more</td>
-  <td>Organizes documentation pages, navigation, or content lookup.</td>
-</tr>
-<tr>
-  <td>10</td>
-  <td><code>_class_values()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_parse_deferral()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_quarterly()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_money()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_Reject</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>re</code></td>
-  <td>_class_values() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>11</td>
-  <td><code>_date()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_bpa()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_deferral()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br>+3 more</td>
-  <td><code>re</code></td>
-  <td>_date() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>12</td>
-  <td><code>extract_schedule_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_within()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>DocumentPage</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small><br><code>io</code><br>+2 more</td>
-  <td>Organizes documentation pages, navigation, or content lookup.</td>
-</tr>
-<tr>
-  <td>13</td>
-  <td><code>_flat()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_log_exclusions()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_page_with()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br>+7 more</td>
-  <td><code>re</code></td>
-  <td>_flat() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>14</td>
-  <td><code>_log_exclusions()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>parse_schedule_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_flat()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>DocumentPage</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small><br><code>re</code></td>
-  <td>_log_exclusions() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>15</td>
-  <td><code>_long()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_bpa()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_deferral()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br>+1 more</td>
-  <td>No direct outbound edge</td>
-  <td>_long() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>16</td>
-  <td><code>_money()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_class_values()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_bpa()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_section_charges()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>re</code></td>
-  <td>_money() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>17</td>
-  <td><code>_page_ranges()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>Organizes documentation pages, navigation, or content lookup.</td>
-</tr>
-<tr>
-  <td>18</td>
-  <td><code>_page_with()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_flat()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_Reject</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>DocumentPage</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
-  <td>Organizes documentation pages, navigation, or content lookup.</td>
-</tr>
-<tr>
-  <td>19</td>
-  <td><code>_parse_bpa()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_parse_riders()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_date()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_flat()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_long()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br>+7 more</td>
-  <td>_parse_bpa() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>20</td>
-  <td><code>_parse_deferral()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_parse_riders()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_class_values()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_date()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_flat()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br>+7 more</td>
-  <td>_parse_deferral() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>21</td>
-  <td><code>_parse_quarterly()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_parse_riders()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_class_values()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_date()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_flat()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br>+7 more</td>
-  <td>_parse_quarterly() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>22</td>
-  <td><code>_parse_riders()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>parse_schedule_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_parse_bpa()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_deferral()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_quarterly()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br>+2 more</td>
-  <td>_parse_riders() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>23</td>
-  <td><code>parse_schedule_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_date()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_flat()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br>+6 more</td>
-  <td>Organizes documentation pages, navigation, or content lookup.</td>
-</tr>
-<tr>
-  <td>24</td>
-  <td><code>render_page_words()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>extract_schedule_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_cells()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td>Organizes documentation pages, navigation, or content lookup.</td>
-</tr>
-<tr>
-  <td>25</td>
-  <td><code>_require()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_Reject</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td>_require() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>26</td>
-  <td><code>_ruled_rows()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_parse_deferral()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_quarterly()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>_ruled_rows() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>27</td>
-  <td><code>_schedule_start()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_class_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>DocumentPage</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small><br><code>re</code></td>
-  <td>_schedule_start() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>28</td>
-  <td><code>_section_charges()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_money()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_Reject</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_tokens()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br>+1 more</td>
-  <td>_section_charges() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>29</td>
-  <td><code>_split_footer()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_rider_page()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_Reject</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>DocumentPage</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
-  <td>_split_footer() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-<tr>
-  <td>30</td>
-  <td><code>_table_rows()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_build_record()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_parse_bpa()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td><code>_flat()</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small><br><code>_Reject</code><br><small style="color:var(--muted)">scrapers/utilities/enmax_power.py</small></td>
-  <td>_table_rows() node in scrapers/utilities/enmax_power.py.</td>
-</tr>
-</table>
-
-<div class="grid">
-  <div class="card">
-    <h4>Key Files</h4>
-    <table style="width:100%;font-size:0.85rem;">
-      <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>scrapers/utilities/ontario_ldc.py</code></td><td>83 nodes</td></tr>
-<tr><td><code>scrapers/utilities/nova_scotia_power.py</code></td><td>79 nodes</td></tr>
-<tr><td><code>scrapers/utilities/enbridge_gas.py</code></td><td>64 nodes</td></tr>
-<tr><td><code>scrapers/utilities/enmax_power.py</code></td><td>60 nodes</td></tr>
-<tr><td><code>scrapers/utilities/epcor_gas_ontario.py</code></td><td>60 nodes</td></tr>
-<tr><td><code>scrapers/utilities/centra_gas.py</code></td><td>56 nodes</td></tr>
-<tr><td><code>scrapers/utilities/epcor_distribution.py</code></td><td>56 nodes</td></tr>
-<tr><td><code>scrapers/utilities/ntpc.py</code></td><td>56 nodes</td></tr>
-    </table>
-  </div>
-  <div class="card">
-    <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: calls x1862, references x683, method x505, explains x462. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
-  </div>
-</div>
-<hr>
-
-<!-- ====== 3. Scraper framework and parsing helpers ====== -->
-<h2 id="scraper-framework">3. Scraper framework and parsing helpers</h2>
-<p>Scraper framework and parsing helpers groups implementation around scrapers, utils, oeb, tariffpy, mostly in scrapers/utils/oeb_tariff.py, scrapers/utils/alberta_rolr.py, pipeline/run_scrape.py. This section covers 370 nodes and 976 internal edges; the diagram shows only representative relationships to stay readable.</p>
-
-<div class="mermaid">
-%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
-flowchart LR
-    %% Section: Scraper framework and parsing helpers (370 nodes, 976 edges)
-    subgraph scraper_framework_scrapers_utils_alberta_rolr_py_285ea236["scrapers/utils/alberta_rolr.py"]
-        scrapers_utils_alberta_rolr_rolrperiod_bcdcab1c("RolrPeriod<br/><small>scrapers/utils/alberta_rolr.py</small>")
-        scrapers_utils_alberta_rolr_rolrperiod_covers_af272ba9("covers()<br/><small>scrapers/utils/alberta_rolr.py</small>")
-        scrapers_utils_alberta_rolr_rolrperiod_label_bc0601c6("label()<br/><small>scrapers/utils/alberta_rolr.py</small>")
-        scrapers_utils_alberta_rolr_ucarolrtable_7fc426bd("UcaRolrTable<br/><small>scrapers/utils/alberta_rolr.py</small>")
-        scrapers_utils_alberta_rolr_ucarolrtable_entry_8cecfe04("entry()<br/><small>scrapers/utils/alberta_rolr.py</small>")
-    end
-    subgraph scraper_framework_scrapers_utils_oeb_tariff_py_ba3a2621["scrapers/utils/oeb_tariff.py"]
-        scrapers_utils_oeb_tariff_build_demand_records_eb170cbd("build_demand_records()<br/><small>scrapers/utils/oeb_tariff.py</small>")
-        scrapers_utils_oeb_tariff_classification_aeaf2b5e("Classification<br/><small>scrapers/utils/oeb_tariff.py</small>")
-        scrapers_utils_oeb_tariff_classification_find_afeadd73("find()<br/><small>scrapers/utils/oeb_tariff.py</small>")
-        scrapers_utils_oeb_tariff_tariffsheet_3f241f72("TariffSheet<br/><small>scrapers/utils/oeb_tariff.py</small>")
-        scrapers_utils_oeb_tariff_tariffsheet_classifica_86e014c8("classification()<br/><small>scrapers/utils/oeb_tariff.py</small>")
-    end
-    subgraph scraper_framework_scrapers_base_py_2bf724f7["scrapers/base.py"]
-        scrapers_base_basescraper_5e0510eb("BaseScraper<br/><small>scrapers/base.py</small>")
-        scrapers_base_basescraper_content_hash_a267a99f("content_hash()<br/><small>scrapers/base.py</small>")
-        scrapers_base_basescraper_verify_official_record_3d32643a("verify_official_records()<br/><small>scrapers/base.py</small>")
-    end
-    pipeline_run_scrape_b852df2d("run_scrape.py")
-    scrapers_utilities_direct_energy_regulated_a6bfb5e9("direct_energy_regulated.py")
     scrapers_utilities_enmax_energy_929717e0("enmax_energy.py")
     scrapers_utilities_epcor_energy_alberta_5eb72568("epcor_energy_alberta.py")
-    scrapers_utilities_hydro_quebec_53c2f6db("hydro_quebec.py")
+    scrapers_utilities_nova_scotia_power_novascotiap_5177a948("NovaScotiaPowerScraper<br/><small>scrapers/utilities/nova_scotia_power.py</small>")
+    scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b("OntarioLDCScraper<br/><small>scrapers/utilities/ontario_ldc.py</small>")
+    scrapers_base_basescraper_5e0510eb -->|method| scrapers_base_basescraper_init_8d38cc99
+    scrapers_base_basescraper_5e0510eb -->|method| scrapers_base_basescraper_fetch_page_dfc3e8ab
+    scrapers_base_basescraper_5e0510eb -->|method| scrapers_base_basescraper_fetch_bytes_0ca141c7
+    scrapers_base_basescraper_5e0510eb -->|method| scrapers_base_basescraper_log_response_928f4f81
+    scrapers_base_basescraper_5e0510eb -->|method| scrapers_base_basescraper_fetch_rendered_page_9c43700c
     scrapers_base_basescraper_5e0510eb -->|method| scrapers_base_basescraper_content_hash_a267a99f
+    scrapers_base_basescraper_5e0510eb -->|method| scrapers_base_basescraper_scrape_9b2557b1
+    scrapers_base_basescraper_5e0510eb -->|method| scrapers_base_basescraper_now_iso_04701cc4
+    scrapers_base_basescraper_5e0510eb -->|method| scrapers_base_basescraper_mark_fallback_4c7fd666
+    scrapers_base_basescraper_5e0510eb -->|method| scrapers_base_basescraper_mark_live_parsed_dc8ee8a8
     scrapers_base_basescraper_5e0510eb -->|method| scrapers_base_basescraper_verify_official_record_3d32643a
-    scrapers_utils_oeb_tariff_classification_aeaf2b5e -->|method| scrapers_utils_oeb_tariff_classification_find_afeadd73
-    scrapers_utils_oeb_tariff_tariffsheet_3f241f72 -->|method| scrapers_utils_oeb_tariff_tariffsheet_classifica_86e014c8
-    scrapers_utils_alberta_rolr_rolrperiod_bcdcab1c -->|method| scrapers_utils_alberta_rolr_rolrperiod_covers_af272ba9
-    scrapers_utils_alberta_rolr_rolrperiod_bcdcab1c -->|method| scrapers_utils_alberta_rolr_rolrperiod_label_bc0601c6
-    scrapers_utils_alberta_rolr_ucarolrtable_7fc426bd -->|method| scrapers_utils_alberta_rolr_ucarolrtable_entry_8cecfe04
-    scrapers_utilities_hydro_quebec_53c2f6db -->|imports| scrapers_base_basescraper_5e0510eb
-    scrapers_utilities_direct_energy_regulated_a6bfb5e9 -->|imports| scrapers_base_basescraper_5e0510eb
+    scrapers_base_basescraper_verify_official_record_3d32643a -->|calls| scrapers_base_basescraper_fetch_page_dfc3e8ab
+    scrapers_base_basescraper_verify_official_record_3d32643a -->|calls| scrapers_base_basescraper_fetch_bytes_0ca141c7
+    scrapers_base_basescraper_fetch_bytes_0ca141c7 -->|calls| scrapers_base_basescraper_log_response_928f4f81
+    scrapers_base_basescraper_fetch_page_dfc3e8ab -->|calls| scrapers_base_basescraper_log_response_928f4f81
     scrapers_utilities_enmax_energy_929717e0 -->|imports| scrapers_base_basescraper_5e0510eb
-    scrapers_utilities_enmax_energy_929717e0 -->|imports| scrapers_utils_alberta_rolr_rolrperiod_bcdcab1c
     scrapers_utilities_epcor_energy_alberta_5eb72568 -->|imports| scrapers_base_basescraper_5e0510eb
-    scrapers_utilities_epcor_energy_alberta_5eb72568 -->|imports| scrapers_utils_alberta_rolr_rolrperiod_bcdcab1c
-    pipeline_run_scrape_b852df2d -->|imports| scrapers_base_basescraper_5e0510eb
-    %% Omitted for readability: 352 nodes, 0 edges
-    class scrapers_utils_alberta_rolr_rolrperiod_bcdcab1c klass;
-    class scrapers_utils_alberta_rolr_rolrperiod_covers_af272ba9 function;
-    class scrapers_utils_alberta_rolr_rolrperiod_label_bc0601c6 function;
-    class scrapers_utils_alberta_rolr_ucarolrtable_7fc426bd klass;
-    class scrapers_utils_alberta_rolr_ucarolrtable_entry_8cecfe04 function;
-    class scrapers_utils_oeb_tariff_build_demand_records_eb170cbd function;
-    class scrapers_utils_oeb_tariff_classification_aeaf2b5e klass;
-    class scrapers_utils_oeb_tariff_classification_find_afeadd73 function;
-    class scrapers_utils_oeb_tariff_tariffsheet_3f241f72 klass;
-    class scrapers_utils_oeb_tariff_tariffsheet_classifica_86e014c8 function;
+    %% Omitted for readability: 1789 nodes, 0 edges
     class scrapers_base_basescraper_5e0510eb klass;
+    class scrapers_base_basescraper_init_8d38cc99 function;
+    class scrapers_base_basescraper_fetch_page_dfc3e8ab function;
+    class scrapers_base_basescraper_fetch_bytes_0ca141c7 function;
+    class scrapers_base_basescraper_log_response_928f4f81 function;
+    class scrapers_base_basescraper_fetch_rendered_page_9c43700c function;
     class scrapers_base_basescraper_content_hash_a267a99f function;
+    class scrapers_base_basescraper_scrape_9b2557b1 function;
+    class scrapers_base_basescraper_now_iso_04701cc4 function;
+    class scrapers_base_basescraper_mark_fallback_4c7fd666 function;
+    class scrapers_base_basescraper_mark_live_parsed_dc8ee8a8 function;
     class scrapers_base_basescraper_verify_official_record_3d32643a function;
-    class pipeline_run_scrape_b852df2d module;
-    class scrapers_utilities_direct_energy_regulated_a6bfb5e9 module;
+    class scrapers_utilities_centra_gas_centragasscraper_14338540 klass;
+    class scrapers_utilities_enbridge_gas_enbridgegasscrap_965da449 klass;
     class scrapers_utilities_enmax_energy_929717e0 module;
     class scrapers_utilities_epcor_energy_alberta_5eb72568 module;
-    class scrapers_utilities_hydro_quebec_53c2f6db module;
+    class scrapers_utilities_nova_scotia_power_novascotiap_5177a948 klass;
+    class scrapers_utilities_ontario_ldc_ontarioldcscraper_11685b6b klass;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -591,11 +236,11 @@ flowchart LR
 </tr>
 <tr>
   <td>2</td>
-  <td><code>RateComponent</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
-  <td><span class="tag tag-hook">UI</span></td>
-  <td><code>_adopted_customer_charge()</code><br><small style="color:var(--muted)">scrapers/utilities/fortisbc_electric.py</small><br><code>_balancing_pool_rider()</code><br><small style="color:var(--muted)">scrapers/utilities/fortisalberta.py</small><br><code>_base_components()</code><br><small style="color:var(--muted)">scrapers/utilities/naka_power.py</small><br>+265 more</td>
+  <td><code>_Class</code><br><small style="color:var(--muted)">scrapers/utilities/saint_john_energy.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>RateComponent node in scrapers/base.py.</td>
+  <td>_Class node in scrapers/utilities/saint_john_energy.py.</td>
 </tr>
 <tr>
   <td>3</td>
@@ -615,14 +260,6 @@ flowchart LR
 </tr>
 <tr>
   <td>5</td>
-  <td><code>ValidationResult</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td><code>validate_tariff()</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>ValidationResult node in scrapers/utils/validation.py.</td>
-</tr>
-<tr>
-  <td>6</td>
   <td><code>parse_html()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_carbon()</code><br><small style="color:var(--muted)">scrapers/utilities/atco_gas.py</small><br><code>_commodity()</code><br><small style="color:var(--muted)">scrapers/utilities/atco_gas.py</small><br><code>_discover_documents()</code><br><small style="color:var(--muted)">scrapers/utilities/fortisbc_energy.py</small><br>+94 more</td>
@@ -630,15 +267,7 @@ flowchart LR
   <td>Exports documentation data to a target format.</td>
 </tr>
 <tr>
-  <td>7</td>
-  <td><code>validate_tariff()</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>validate_batch()</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
-  <td><code>_validate_charge_value()</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small><br><code>TariffRecord</code><br><small style="color:var(--muted)">scrapers/base.py</small><br><code>ValidationResult</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
-  <td>validate_tariff() node in scrapers/utils/validation.py.</td>
-</tr>
-<tr>
-  <td>8</td>
+  <td>6</td>
   <td><code>.content_hash()</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>BaseScraper</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
@@ -646,7 +275,7 @@ flowchart LR
   <td>Caches analysis results or computes cache keys.</td>
 </tr>
 <tr>
-  <td>9</td>
+  <td>7</td>
   <td><code>.verify_official_records()</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/epcor_gas.py</small><br><code>BaseScraper</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
@@ -654,15 +283,39 @@ flowchart LR
   <td>.verify_official_records() node in scrapers/base.py.</td>
 </tr>
 <tr>
-  <td>10</td>
-  <td><code>._try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/manitoba_hydro.py</small></td>
+  <td>8</td>
+  <td><code>blank_overlap_indexes()</code><br><small style="color:var(--muted)">scrapers/utilities/enbridge_gas.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td><code>ManitobaHydroScraper</code><br><small style="color:var(--muted)">scrapers/utilities/manitoba_hydro.py</small><br><code>scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/manitoba_hydro.py</small></td>
-  <td><code>_parse_lubd()</code><br><small style="color:var(--muted)">scrapers/utilities/manitoba_hydro.py</small><br><code>_seed_data()</code><br><small style="color:var(--muted)">scrapers/utilities/manitoba_hydro.py</small><br><code>compare_to_seed()</code><br><small style="color:var(--muted)">scrapers/utils/change_detection.py</small><br>+8 more</td>
-  <td>._try_live_scrape() node in scrapers/utilities/manitoba_hydro.py.</td>
+  <td><code>extract_handbook_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/enbridge_gas.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>blank_overlap_indexes() node in scrapers/utilities/enbridge_gas.py.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>extract_handbook_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/enbridge_gas.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/enbridge_gas.py</small></td>
+  <td><code>blank_overlap_indexes()</code><br><small style="color:var(--muted)">scrapers/utilities/enbridge_gas.py</small><br><code>DocumentPage</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small><br><code>io</code><br>+1 more</td>
+  <td>Organizes documentation pages, navigation, or content lookup.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>._try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/energir.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>EnergirScraper</code><br><small style="color:var(--muted)">scrapers/utilities/energir.py</small><br><code>scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/energir.py</small></td>
+  <td><code>extract_pdf_pages()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small><br><code>fetch_bytes()</code><br><small style="color:var(--muted)">scrapers/base.py</small><br><code>fetch_page()</code><br><small style="color:var(--muted)">scrapers/base.py</small><br>+4 more</td>
+  <td>._try_live_scrape() node in scrapers/utilities/energir.py.</td>
 </tr>
 <tr>
   <td>11</td>
+  <td><code>find_bylaw_url()</code><br><small style="color:var(--muted)">scrapers/utilities/penticton.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_discover()</code><br><small style="color:var(--muted)">scrapers/utilities/penticton.py</small></td>
+  <td><code>parse_html()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small><br><code>re</code></td>
+  <td>find_bylaw_url() node in scrapers/utilities/penticton.py.</td>
+</tr>
+<tr>
+  <td>12</td>
   <td><code>find_manual_url()</code><br><small style="color:var(--muted)">scrapers/utilities/summerside_electric.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_discover()</code><br><small style="color:var(--muted)">scrapers/utilities/summerside_electric.py</small></td>
@@ -670,7 +323,7 @@ flowchart LR
   <td>find_manual_url() node in scrapers/utilities/summerside_electric.py.</td>
 </tr>
 <tr>
-  <td>12</td>
+  <td>13</td>
   <td><code>_classify_severity()</code><br><small style="color:var(--muted)">scrapers/utils/change_detection.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_compare_components()</code><br><small style="color:var(--muted)">scrapers/utils/change_detection.py</small></td>
@@ -678,7 +331,7 @@ flowchart LR
   <td>_classify_severity() node in scrapers/utils/change_detection.py.</td>
 </tr>
 <tr>
-  <td>13</td>
+  <td>14</td>
   <td><code>_compare_components()</code><br><small style="color:var(--muted)">scrapers/utils/change_detection.py</small></td>
   <td><span class="tag tag-hook">UI</span></td>
   <td><code>compare_to_seed()</code><br><small style="color:var(--muted)">scrapers/utils/change_detection.py</small></td>
@@ -686,7 +339,7 @@ flowchart LR
   <td>_compare_components() node in scrapers/utils/change_detection.py.</td>
 </tr>
 <tr>
-  <td>14</td>
+  <td>15</td>
   <td><code>compare_to_seed()</code><br><small style="color:var(--muted)">scrapers/utils/change_detection.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/hydro_quebec.py</small><br><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/manitoba_hydro.py</small><br><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/bc_hydro.py</small><br>+5 more</td>
@@ -694,7 +347,7 @@ flowchart LR
   <td>compare_to_seed() node in scrapers/utils/change_detection.py.</td>
 </tr>
 <tr>
-  <td>15</td>
+  <td>16</td>
   <td><code>has_critical_alerts()</code><br><small style="color:var(--muted)">scrapers/utils/change_detection.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/hydro_quebec.py</small><br><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/manitoba_hydro.py</small><br><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/bc_hydro.py</small><br>+5 more</td>
@@ -702,7 +355,7 @@ flowchart LR
   <td>has_critical_alerts() node in scrapers/utils/change_detection.py.</td>
 </tr>
 <tr>
-  <td>16</td>
+  <td>17</td>
   <td><code>log_change_alerts()</code><br><small style="color:var(--muted)">scrapers/utils/change_detection.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/hydro_quebec.py</small><br><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/manitoba_hydro.py</small><br><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/bc_hydro.py</small><br>+5 more</td>
@@ -710,7 +363,7 @@ flowchart LR
   <td>log_change_alerts() node in scrapers/utils/change_detection.py.</td>
 </tr>
 <tr>
-  <td>17</td>
+  <td>18</td>
   <td><code>_match_key()</code><br><small style="color:var(--muted)">scrapers/utils/change_detection.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_pair_records()</code><br><small style="color:var(--muted)">scrapers/utils/change_detection.py</small></td>
@@ -718,7 +371,7 @@ flowchart LR
   <td>_match_key() node in scrapers/utils/change_detection.py.</td>
 </tr>
 <tr>
-  <td>18</td>
+  <td>19</td>
   <td><code>_pair_records()</code><br><small style="color:var(--muted)">scrapers/utils/change_detection.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>compare_to_seed()</code><br><small style="color:var(--muted)">scrapers/utils/change_detection.py</small></td>
@@ -726,7 +379,7 @@ flowchart LR
   <td>_pair_records() node in scrapers/utils/change_detection.py.</td>
 </tr>
 <tr>
-  <td>19</td>
+  <td>20</td>
   <td><code>detect_js_rendered()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/hydro_quebec.py</small><br><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/manitoba_hydro.py</small><br><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/saskpower.py</small><br>+7 more</td>
@@ -734,7 +387,7 @@ flowchart LR
   <td>detect_js_rendered() node in scrapers/utils/parsing.py.</td>
 </tr>
 <tr>
-  <td>20</td>
+  <td>21</td>
   <td><code>extract_pdf_pages()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_fetch_pdf_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/epcor_distribution.py</small><br><code>_fetch_tariff_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/ontario_ldc.py</small><br><code>_interruptible()</code><br><small style="color:var(--muted)">scrapers/utilities/ntpc.py</small><br>+60 more</td>
@@ -742,7 +395,15 @@ flowchart LR
   <td>Organizes documentation pages, navigation, or content lookup.</td>
 </tr>
 <tr>
-  <td>21</td>
+  <td>22</td>
+  <td><code>extract_pdf_tables()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>io</code></td>
+  <td>extract_pdf_tables() node in scrapers/utils/parsing.py.</td>
+</tr>
+<tr>
+  <td>23</td>
   <td><code>extract_pdf_text()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/newfoundland_power.py</small><br><code>hydro_quebec.py</code><br><small style="color:var(--muted)">scrapers/utilities/hydro_quebec.py</small><br><code>newfoundland_power.py</code><br><small style="color:var(--muted)">scrapers/utilities/newfoundland_power.py</small></td>
@@ -750,15 +411,15 @@ flowchart LR
   <td>extract_pdf_text() node in scrapers/utils/parsing.py.</td>
 </tr>
 <tr>
-  <td>22</td>
-  <td><code>extract_rate_from_text()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
+  <td>24</td>
+  <td><code>extract_tables()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td><code>_extract_basic_charge()</code><br><small style="color:var(--muted)">scrapers/utilities/nova_scotia_power.py</small><br><code>_extract_energy_rate()</code><br><small style="color:var(--muted)">scrapers/utilities/nova_scotia_power.py</small><br><code>nova_scotia_power.py</code><br><small style="color:var(--muted)">scrapers/utilities/nova_scotia_power.py</small></td>
-  <td><code>re</code></td>
-  <td>extract_rate_from_text() node in scrapers/utils/parsing.py.</td>
+  <td><code>_get_business_sections()</code><br><small style="color:var(--muted)">scrapers/utilities/nb_power.py</small><br><code>_parse_residential()</code><br><small style="color:var(--muted)">scrapers/utilities/nb_power.py</small><br><code>find_table_by_header()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small><br>+1 more</td>
+  <td><code>parse_html()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
+  <td>extract_tables() node in scrapers/utils/parsing.py.</td>
 </tr>
 <tr>
-  <td>23</td>
+  <td>25</td>
   <td><code>find_pdf_links()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_discover_handbook()</code><br><small style="color:var(--muted)">scrapers/utilities/enbridge_gas.py</small><br><code>_try_live_residential()</code><br><small style="color:var(--muted)">scrapers/utilities/nova_scotia_power.py</small><br><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/nl_hydro.py</small><br>+14 more</td>
@@ -766,7 +427,31 @@ flowchart LR
   <td>find_pdf_links() node in scrapers/utils/parsing.py.</td>
 </tr>
 <tr>
-  <td>24</td>
+  <td>26</td>
+  <td><code>find_table_by_header()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>extract_tables()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
+  <td>find_table_by_header() node in scrapers/utils/parsing.py.</td>
+</tr>
+<tr>
+  <td>27</td>
+  <td><code>find_text_near_label()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_extract_basic_charge()</code><br><small style="color:var(--muted)">scrapers/utilities/nova_scotia_power.py</small><br><code>_extract_energy_rate()</code><br><small style="color:var(--muted)">scrapers/utilities/nova_scotia_power.py</small><br><code>nova_scotia_power.py</code><br><small style="color:var(--muted)">scrapers/utilities/nova_scotia_power.py</small></td>
+  <td><code>re</code></td>
+  <td>find_text_near_label() node in scrapers/utils/parsing.py.</td>
+</tr>
+<tr>
+  <td>28</td>
+  <td><code>normalize_document_text()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>extract_pdf_pages()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small><br><code>extract_schedule_pages()</code><br><small style="color:var(--muted)">scrapers/utilities/fortisbc_electric.py</small><br><code>fortisbc_electric.py</code><br><small style="color:var(--muted)">scrapers/utilities/fortisbc_electric.py</small></td>
+  <td><code>re</code></td>
+  <td>normalize_document_text() node in scrapers/utils/parsing.py.</td>
+</tr>
+<tr>
+  <td>29</td>
   <td><code>normalize_province()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -774,52 +459,12 @@ flowchart LR
   <td>normalize_province() node in scrapers/utils/parsing.py.</td>
 </tr>
 <tr>
-  <td>25</td>
-  <td><code>read_xlsx_tables()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_try_live_scrape()</code><br><small style="color:var(--muted)">scrapers/utilities/energir.py</small><br><code>energir.py</code><br><small style="color:var(--muted)">scrapers/utilities/energir.py</small></td>
-  <td><code>io</code></td>
-  <td>read_xlsx_tables() node in scrapers/utils/parsing.py.</td>
-</tr>
-<tr>
-  <td>26</td>
-  <td><code>verify_tariff_values()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>base.py</code><br><small style="color:var(--muted)">scrapers/base.py</small><br><code>verify_official_records()</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
-  <td><code>rate_value_appears()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
-  <td>verify_tariff_values() node in scrapers/utils/parsing.py.</td>
-</tr>
-<tr>
-  <td>27</td>
-  <td><code>_validate_charge_value()</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>validate_tariff()</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
-  <td><code>RateComponent</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
-  <td>_validate_charge_value() node in scrapers/utils/validation.py.</td>
-</tr>
-<tr>
-  <td>28</td>
-  <td><code>ABC</code><br><small style="color:var(--muted)"></small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td><code>base.py</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>ABC node in project.</td>
-</tr>
-<tr>
-  <td>29</td>
-  <td><code>BeautifulSoup</code><br><small style="color:var(--muted)"></small></td>
-  <td><span class="tag tag-class">Class</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>BeautifulSoup node in project.</td>
-</tr>
-<tr>
   <td>30</td>
-  <td><code>base.py</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
-  <td><span class="tag tag-class">Module</span></td>
-  <td><code>aeso.py</code><br><small style="color:var(--muted)">scrapers/utilities/aeso.py</small><br><code>alberta_rolr.py</code><br><small style="color:var(--muted)">scrapers/utils/alberta_rolr.py</small><br><code>atco_electric.py</code><br><small style="color:var(--muted)">scrapers/utilities/atco_electric.py</small><br>+47 more</td>
-  <td><code>ABC</code><br><code>dataclasses</code><br><code>datetime</code><br>+14 more</td>
-  <td>Module file in scrapers/base.py.</td>
+  <td><code>rate_value_appears()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>verify_tariff_values()</code><br><small style="color:var(--muted)">scrapers/utils/parsing.py</small></td>
+  <td><code>re</code></td>
+  <td>rate_value_appears() node in scrapers/utils/parsing.py.</td>
 </tr>
 </table>
 
@@ -828,96 +473,86 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>scrapers/utils/oeb_tariff.py</code></td><td>93 nodes</td></tr>
-<tr><td><code>scrapers/utils/alberta_rolr.py</code></td><td>33 nodes</td></tr>
-<tr><td><code>pipeline/run_scrape.py</code></td><td>26 nodes</td></tr>
-<tr><td><code>scrapers/registry.py</code></td><td>23 nodes</td></tr>
-<tr><td><code>scrapers/utils/parsing.py</code></td><td>22 nodes</td></tr>
-<tr><td><code>scrapers/utils/market_pricing.py</code></td><td>20 nodes</td></tr>
-<tr><td><code>scrapers/utils/change_detection.py</code></td><td>18 nodes</td></tr>
-<tr><td><code>scrapers/utilities/epcor_energy_alberta.py</code></td><td>14 nodes</td></tr>
+      <tr><td><code>scrapers/utilities/ontario_ldc.py</code></td><td>87 nodes</td></tr>
+<tr><td><code>scrapers/utilities/nova_scotia_power.py</code></td><td>81 nodes</td></tr>
+<tr><td><code>scrapers/utilities/enbridge_gas.py</code></td><td>64 nodes</td></tr>
+<tr><td><code>scrapers/utilities/enmax_power.py</code></td><td>60 nodes</td></tr>
+<tr><td><code>scrapers/utilities/epcor_gas_ontario.py</code></td><td>60 nodes</td></tr>
+<tr><td><code>scrapers/utilities/centra_gas.py</code></td><td>58 nodes</td></tr>
+<tr><td><code>scrapers/utilities/epcor_distribution.py</code></td><td>56 nodes</td></tr>
+<tr><td><code>scrapers/utilities/ntpc.py</code></td><td>56 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: calls x253, imports x197, contains x157, imports x140. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x2311, references x744, contains x596, explains x544. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
 
-<!-- ====== 4. Pipeline: scrape, validate, export and models ====== -->
-<h2 id="pipeline">4. Pipeline: scrape, validate, export and models</h2>
-<p>Pipeline: scrape, validate, export and models groups implementation around pipeline, representative, modelspy, archetype, mostly in pipeline/representative_models.py, pipeline/spark_gap.py, pipeline/archetype_costs.py. This section covers 726 nodes and 1726 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<!-- ====== 3. Scraper framework and parsing helpers ====== -->
+<h2 id="scraper-framework">3. Scraper framework and parsing helpers</h2>
+<p>Scraper framework and parsing helpers groups implementation around scrapers, utils, oeb, tariffpy, mostly in scrapers/utils/oeb_tariff.py, scrapers/utils/market_pricing.py, scrapers/utils/validation.py. This section covers 129 nodes and 261 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Pipeline: scrape, validate, export and models (726 nodes, 1726 edges)
-    subgraph pipeline_pipeline_archetype_costs_py_25ba10f2["pipeline/archetype_costs.py"]
-        pipeline_archetype_costs_pricer_fda77291("Pricer<br/><small>pipeline/archetype_costs.py</small>")
-        pipeline_archetype_costs_pricer_init_81991564("__init__()<br/><small>pipeline/archetype_costs.py</small>")
-        pipeline_archetype_costs_pricer_context_40d70b92("_context()<br/><small>pipeline/archetype_costs.py</small>")
-        pipeline_archetype_costs_pricer_periods_cb0a73a7("_periods()<br/><small>pipeline/archetype_costs.py</small>")
-        pipeline_archetype_costs_pricer_check_periods_3675f4e0("_check_periods()<br/><small>pipeline/archetype_costs.py</small>")
-        pipeline_archetype_costs_pricer_price_fuel_570adf92("price_fuel()<br/><small>pipeline/archetype_costs.py</small>")
-        pipeline_archetype_costs_pricer_parts_b2c63215("_parts()<br/><small>pipeline/archetype_costs.py</small>")
+    %% Section: Scraper framework and parsing helpers (129 nodes, 261 edges)
+    subgraph scraper_framework_scrapers_utils_oeb_tariff_py_ba3a2621["scrapers/utils/oeb_tariff.py"]
+        scrapers_utils_oeb_tariff_build_demand_records_eb170cbd("build_demand_records()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_parse_tariff_pages_6e702b95("parse_tariff_pages()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_parse_tariff_pages_clo_6cde4075("close_class()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_new_charge_8a972c11("_new_charge()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_classification_aeaf2b5e("Classification<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_classification_find_afeadd73("find()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_tariffsheet_3f241f72("TariffSheet<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_tariffsheet_classifica_86e014c8("classification()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_norm_name_ffacca93("_norm_name()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_component_2a70d8cf("_component()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_connection_part_d2fa95de("_connection_part()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_parse_value_d9ba5b7b("_parse_value()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_unit_b153cd22("_unit()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_kind_5be2876f("_kind()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_iso_1fa76bd1("_iso()<br/><small>scrapers/utils/oeb_tariff.py</small>")
+        scrapers_utils_oeb_tariff_condition_75dfb9ad("_condition()<br/><small>scrapers/utils/oeb_tariff.py</small>")
     end
-    subgraph pipeline_pipeline_representative_models_py_a1c18e21["pipeline/representative_models.py"]
-        pipeline_representative_models_build_model_fa9f9c03("_build_model()<br/><small>pipeline/representative_models.py</small>")
-        pipeline_representative_models_build_models_80982d9d("build_models()<br/><small>pipeline/representative_models.py</small>")
-        pipeline_representative_models_prepare_12850ffc("_prepare()<br/><small>pipeline/representative_models.py</small>")
-        pipeline_representative_models_enfr_5220efb2("_EnFr<br/><small>pipeline/representative_models.py</small>")
-        pipeline_representative_models_enfr_new_40f6f364("__new__()<br/><small>pipeline/representative_models.py</small>")
+    subgraph scraper_framework_scrapers_utils_market_pricing_c22b6cdb["scrapers/utils/market_pricing.py"]
+        scrapers_utils_market_pricing_historical_market_5adaa56e("historical_market_price()<br/><small>scrapers/utils/market_pricing.py</small>")
+        scrapers_utils_market_pricing_load_shape_price_f4cb3dad("load_shape_price()<br/><small>scrapers/utils/market_pricing.py</small>")
     end
-    subgraph pipeline_pipeline_archetype_profiles_py_f2c06908["pipeline/archetype_profiles.py"]
-        pipeline_archetype_profiles_archetyperun_c06ed39e("ArchetypeRun<br/><small>pipeline/archetype_profiles.py</small>")
-        pipeline_archetype_profiles_archetyperun_annual_245de913("annual_kwh()<br/><small>pipeline/archetype_profiles.py</small>")
-        pipeline_archetype_profiles_archetyperun_annual_25b9f63d("annual_gas_gj()<br/><small>pipeline/archetype_profiles.py</small>")
-    end
-    subgraph pipeline_pipeline_model_monitoring_py_ea38c83d["pipeline/model_monitoring.py"]
-        pipeline_model_monitoring_main_a2682423("main()<br/><small>pipeline/model_monitoring.py</small>")
-        pipeline_model_monitoring_dd0238e5("model_monitoring.py")
-    end
-    pipeline_export_json_386f2418("export_json.py")
-    pipeline_representative_models_enfr_5220efb2 -->|method| pipeline_representative_models_enfr_new_40f6f364
-    pipeline_archetype_costs_pricer_fda77291 -->|method| pipeline_archetype_costs_pricer_init_81991564
-    pipeline_archetype_costs_pricer_fda77291 -->|method| pipeline_archetype_costs_pricer_context_40d70b92
-    pipeline_archetype_costs_pricer_fda77291 -->|method| pipeline_archetype_costs_pricer_periods_cb0a73a7
-    pipeline_archetype_costs_pricer_fda77291 -->|method| pipeline_archetype_costs_pricer_check_periods_3675f4e0
-    pipeline_archetype_costs_pricer_fda77291 -->|method| pipeline_archetype_costs_pricer_price_fuel_570adf92
-    pipeline_archetype_costs_pricer_fda77291 -->|method| pipeline_archetype_costs_pricer_parts_b2c63215
-    pipeline_archetype_profiles_archetyperun_c06ed39e -->|method| pipeline_archetype_profiles_archetyperun_annual_245de913
-    pipeline_archetype_profiles_archetyperun_c06ed39e -->|method| pipeline_archetype_profiles_archetyperun_annual_25b9f63d
-    pipeline_representative_models_build_model_fa9f9c03 -->|calls| pipeline_representative_models_prepare_12850ffc
-    pipeline_representative_models_build_model_fa9f9c03 -->|calls| pipeline_representative_models_enfr_5220efb2
-    pipeline_representative_models_prepare_12850ffc -->|calls| pipeline_representative_models_enfr_5220efb2
-    pipeline_representative_models_build_models_80982d9d -->|calls| pipeline_representative_models_enfr_5220efb2
-    pipeline_representative_models_build_models_80982d9d -->|calls| pipeline_representative_models_build_model_fa9f9c03
-    pipeline_archetype_costs_pricer_price_fuel_570adf92 -->|calls| pipeline_archetype_costs_pricer_context_40d70b92
-    pipeline_archetype_costs_pricer_price_fuel_570adf92 -->|calls| pipeline_archetype_costs_pricer_periods_cb0a73a7
-    pipeline_archetype_costs_pricer_price_fuel_570adf92 -->|calls| pipeline_representative_models_prepare_12850ffc
-    pipeline_archetype_costs_pricer_price_fuel_570adf92 -->|calls| pipeline_archetype_costs_pricer_check_periods_3675f4e0
-    pipeline_archetype_costs_pricer_price_fuel_570adf92 -->|calls| pipeline_archetype_costs_pricer_parts_b2c63215
-    pipeline_export_json_386f2418 -->|imports| pipeline_model_monitoring_dd0238e5
-    %% Omitted for readability: 708 nodes, 0 edges
-    class pipeline_archetype_costs_pricer_fda77291 klass;
-    class pipeline_archetype_costs_pricer_init_81991564 function;
-    class pipeline_archetype_costs_pricer_context_40d70b92 function;
-    class pipeline_archetype_costs_pricer_periods_cb0a73a7 function;
-    class pipeline_archetype_costs_pricer_check_periods_3675f4e0 function;
-    class pipeline_archetype_costs_pricer_price_fuel_570adf92 function;
-    class pipeline_archetype_costs_pricer_parts_b2c63215 function;
-    class pipeline_representative_models_build_model_fa9f9c03 function;
-    class pipeline_representative_models_build_models_80982d9d function;
-    class pipeline_representative_models_prepare_12850ffc function;
-    class pipeline_representative_models_enfr_5220efb2 function;
-    class pipeline_representative_models_enfr_new_40f6f364 function;
-    class pipeline_archetype_profiles_archetyperun_c06ed39e entry;
-    class pipeline_archetype_profiles_archetyperun_annual_245de913 function;
-    class pipeline_archetype_profiles_archetyperun_annual_25b9f63d function;
-    class pipeline_model_monitoring_main_a2682423 function;
-    class pipeline_model_monitoring_dd0238e5 module;
-    class pipeline_export_json_386f2418 module;
+    scrapers_utils_oeb_tariff_classification_aeaf2b5e -->|method| scrapers_utils_oeb_tariff_classification_find_afeadd73
+    scrapers_utils_oeb_tariff_tariffsheet_3f241f72 -->|method| scrapers_utils_oeb_tariff_tariffsheet_classifica_86e014c8
+    scrapers_utils_oeb_tariff_tariffsheet_classifica_86e014c8 -->|calls| scrapers_utils_oeb_tariff_norm_name_ffacca93
+    scrapers_utils_oeb_tariff_component_2a70d8cf -->|calls| scrapers_utils_oeb_tariff_connection_part_d2fa95de
+    scrapers_utils_oeb_tariff_new_charge_8a972c11 -->|calls| scrapers_utils_oeb_tariff_parse_value_d9ba5b7b
+    scrapers_utils_oeb_tariff_new_charge_8a972c11 -->|calls| scrapers_utils_oeb_tariff_unit_b153cd22
+    scrapers_utils_oeb_tariff_new_charge_8a972c11 -->|calls| scrapers_utils_oeb_tariff_kind_5be2876f
+    scrapers_utils_oeb_tariff_new_charge_8a972c11 -->|calls| scrapers_utils_oeb_tariff_iso_1fa76bd1
+    scrapers_utils_oeb_tariff_new_charge_8a972c11 -->|calls| scrapers_utils_oeb_tariff_condition_75dfb9ad
+    scrapers_utils_oeb_tariff_parse_tariff_pages_6e702b95 -->|calls| scrapers_utils_oeb_tariff_norm_name_ffacca93
+    scrapers_utils_oeb_tariff_parse_tariff_pages_6e702b95 -->|calls| scrapers_utils_oeb_tariff_classification_aeaf2b5e
+    scrapers_utils_oeb_tariff_parse_tariff_pages_6e702b95 -->|calls| scrapers_utils_oeb_tariff_tariffsheet_3f241f72
+    scrapers_utils_oeb_tariff_build_demand_records_eb170cbd -->|calls| scrapers_utils_oeb_tariff_component_2a70d8cf
+    scrapers_utils_oeb_tariff_build_demand_records_eb170cbd -->|calls| scrapers_utils_oeb_tariff_norm_name_ffacca93
+    %% Omitted for readability: 111 nodes, 0 edges
+    class scrapers_utils_oeb_tariff_build_demand_records_eb170cbd function;
+    class scrapers_utils_oeb_tariff_parse_tariff_pages_6e702b95 function;
+    class scrapers_utils_oeb_tariff_parse_tariff_pages_clo_6cde4075 function;
+    class scrapers_utils_oeb_tariff_new_charge_8a972c11 function;
+    class scrapers_utils_oeb_tariff_classification_aeaf2b5e klass;
+    class scrapers_utils_oeb_tariff_classification_find_afeadd73 function;
+    class scrapers_utils_oeb_tariff_tariffsheet_3f241f72 klass;
+    class scrapers_utils_oeb_tariff_tariffsheet_classifica_86e014c8 function;
+    class scrapers_utils_oeb_tariff_norm_name_ffacca93 function;
+    class scrapers_utils_oeb_tariff_component_2a70d8cf ui;
+    class scrapers_utils_oeb_tariff_connection_part_d2fa95de function;
+    class scrapers_utils_oeb_tariff_parse_value_d9ba5b7b function;
+    class scrapers_utils_oeb_tariff_unit_b153cd22 function;
+    class scrapers_utils_oeb_tariff_kind_5be2876f function;
+    class scrapers_utils_oeb_tariff_iso_1fa76bd1 function;
+    class scrapers_utils_oeb_tariff_condition_75dfb9ad function;
+    class scrapers_utils_market_pricing_historical_market_5adaa56e function;
+    class scrapers_utils_market_pricing_load_shape_price_f4cb3dad function;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -941,19 +576,372 @@ flowchart LR
 </tr>
 <tr>
   <td>1</td>
-  <td><code>_clean()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_energy_block()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>record_monthly_cost()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><code>math</code></td>
-  <td>_clean() node in pipeline/representative_models.py.</td>
+  <td><code>ValidationResult</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td><code>validate_tariff()</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>ValidationResult node in scrapers/utils/validation.py.</td>
 </tr>
 <tr>
   <td>2</td>
+  <td><code>validate_tariff()</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>validate_batch()</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
+  <td><code>_validate_charge_value()</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small><br><code>TariffRecord</code><br><small style="color:var(--muted)">scrapers/base.py</small><br><code>ValidationResult</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
+  <td>validate_tariff() node in scrapers/utils/validation.py.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>_validate_charge_value()</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>validate_tariff()</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
+  <td><code>RateComponent</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
+  <td>_validate_charge_value() node in scrapers/utils/validation.py.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>Check that a charge value is within reasonable bounds.</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Check that a charge value is within reasonable bounds..</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>Result of validating a TariffRecord.</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Result of validating a TariffRecord..</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>Validate a single TariffRecord. Returns a ValidationResult with any warnings…</code><br><small style="color:var(--muted)">scrapers/utils/validation.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Validate a single TariffRecord. Returns a ValidationResult with any warnings….</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>._build_session()</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>__init__()</code><br><small style="color:var(--muted)">scrapers/base.py</small><br><code>BaseScraper</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>._build_session() node in scrapers/base.py.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>Session</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Session node in project.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>Create a requests Session with retry logic.</code><br><small style="color:var(--muted)">scrapers/base.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Create a requests Session with retry logic..</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>_as_date()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>historical_market_price()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br><code>load_shape_price()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>_as_date() node in scrapers/utils/market_pricing.py.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>get_market_tariff_metadata()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>get_market_tariff_metadata() node in scrapers/utils/market_pricing.py.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><code>get_monthly_average()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>math</code><br><code>ontario market pricing()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td>Supports retrieval-augmented Q&amp;A or streaming chat.</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td><code>get_monthly_series()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>ontario market pricing()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td>get_monthly_series() node in scrapers/utils/market_pricing.py.</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td><code>get_observed_bin()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>ontario market pricing()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td>get_observed_bin() node in scrapers/utils/market_pricing.py.</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td><code>historical_market_price()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_benchmark()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>input_checks()</code><br><small style="color:var(--muted)">pipeline/model_monitoring.py</small><br><code>model_monitoring.py</code><br><small style="color:var(--muted)">pipeline/model_monitoring.py</small><br>+1 more</td>
+  <td><code>_as_date()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br><code>_month_index()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br><code>_month_key()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br>+3 more</td>
+  <td>historical_market_price() node in scrapers/utils/market_pricing.py.</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td><code>load_ontario_market_pricing()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>get_monthly_average()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br><code>get_monthly_series()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br><code>get_observed_bin()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br>+2 more</td>
+  <td><code>json</code></td>
+  <td>load_ontario_market_pricing() node in scrapers/utils/market_pricing.py.</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td><code>load_shape_price()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_energy_estimate()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>archetype_costs.py</code><br><small style="color:var(--muted)">pipeline/archetype_costs.py</small><br><code>price_fuel()</code><br><small style="color:var(--muted)">pipeline/archetype_costs.py</small><br>+1 more</td>
+  <td><code>_as_date()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br><code>_month_index()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br><code>_month_key()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br>+2 more</td>
+  <td>load_shape_price() node in scrapers/utils/market_pricing.py.</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td><code>_month_index()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>historical_market_price()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br><code>load_shape_price()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>_month_index() node in scrapers/utils/market_pricing.py.</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td><code>_month_key()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>historical_market_price()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br><code>load_shape_price()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>_month_key() node in scrapers/utils/market_pricing.py.</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td><code>_number()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>historical_market_price()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small><br><code>load_shape_price()</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><code>math</code></td>
+  <td>_number() node in scrapers/utils/market_pricing.py.</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td><code>market_pricing.py</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td><code>archetype_costs.py</code><br><small style="color:var(--muted)">pipeline/archetype_costs.py</small></td>
+  <td><code>datetime</code><br><code>json</code><br><code>logging</code><br>+3 more</td>
+  <td>Module file in scrapers/utils/market_pricing.py.</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td><code>date</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>date node in project.</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td><code>Path</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Path node in project.</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td><code>market_pricing.py -- Load and query the Ontario market history surface. Since…</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for market_pricing.py -- Load and query the Ontario market history surface. Since….</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td><code>Equal-month historical energy benchmark; not customer-load weighted or a tariff.</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Equal-month historical energy benchmark; not customer-load weighted or a tariff..</td>
+</tr>
+<tr>
+  <td>26</td>
+  <td><code>Market energy price ($/kWh) of a load shape over the observed 60-month history;…</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Market energy price ($/kWh) of a load shape over the observed 60-month history;….</td>
+</tr>
+<tr>
+  <td>27</td>
+  <td><code>Load the observed surface; reject files that are not built from IESO…</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Load the observed surface; reject files that are not built from IESO….</td>
+</tr>
+<tr>
+  <td>28</td>
+  <td><code>Get the observed average for one bin. Args: month: 1-12 day_type: &quot;weekday&quot; or…</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Get the observed average for one bin. Args: month: 1-12 day_type: &quot;weekday&quot; or….</td>
+</tr>
+<tr>
+  <td>29</td>
+  <td><code>Average of all observed hours in a month (each bin weighted by its…</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Average of all observed hours in a month (each bin weighted by its….</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td><code>The window&#x27;s monthly records (energy, Class B GA and total in $/kWh) of a…</code><br><small style="color:var(--muted)">scrapers/utils/market_pricing.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for The window&#x27;s monthly records (energy, Class B GA and total in $/kWh) of a….</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>scrapers/utils/oeb_tariff.py</code></td><td>93 nodes</td></tr>
+<tr><td><code>scrapers/utils/market_pricing.py</code></td><td>20 nodes</td></tr>
+<tr><td><code>scrapers/utils/validation.py</code></td><td>6 nodes</td></tr>
+<tr><td><code>scrapers/base.py</code></td><td>2 nodes</td></tr>
+<tr><td><code>scrapers/__init__.py</code></td><td>1 nodes</td></tr>
+<tr><td><code>scrapers/utilities/ontario_ldc.py</code></td><td>1 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x103, contains x72, references x41, explains x41. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 4. Pipeline: scrape, validate, export and models ====== -->
+<h2 id="pipeline">4. Pipeline: scrape, validate, export and models</h2>
+<p>Pipeline: scrape, validate, export and models groups implementation around pipeline, representative, modelspy, archetype, mostly in pipeline/representative_models.py, pipeline/spark_gap.py, pipeline/archetype_costs.py. This section covers 786 nodes and 1880 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Pipeline: scrape, validate, export and models (786 nodes, 1880 edges)
+    subgraph pipeline_pipeline_archetype_costs_py_25ba10f2["pipeline/archetype_costs.py"]
+        pipeline_archetype_costs_fail_a4a76bc5("_Fail<br/><small>pipeline/archetype_costs.py</small>")
+        pipeline_archetype_costs_fail_init_0fddfa7c("__init__()<br/><small>pipeline/archetype_costs.py</small>")
+        pipeline_archetype_costs_pricer_fda77291("Pricer<br/><small>pipeline/archetype_costs.py</small>")
+        pipeline_archetype_costs_pricer_init_81991564("__init__()<br/><small>pipeline/archetype_costs.py</small>")
+        pipeline_archetype_costs_pricer_context_40d70b92("_context()<br/><small>pipeline/archetype_costs.py</small>")
+        pipeline_archetype_costs_pricer_periods_cb0a73a7("_periods()<br/><small>pipeline/archetype_costs.py</small>")
+        pipeline_archetype_costs_pricer_check_periods_3675f4e0("_check_periods()<br/><small>pipeline/archetype_costs.py</small>")
+        pipeline_archetype_costs_pricer_price_fuel_570adf92("price_fuel()<br/><small>pipeline/archetype_costs.py</small>")
+        pipeline_archetype_costs_pricer_parts_b2c63215("_parts()<br/><small>pipeline/archetype_costs.py</small>")
+    end
+    subgraph pipeline_pipeline_representative_models_py_a1c18e21["pipeline/representative_models.py"]
+        pipeline_representative_models_build_model_fa9f9c03("_build_model()<br/><small>pipeline/representative_models.py</small>")
+        pipeline_representative_models_build_models_80982d9d("build_models()<br/><small>pipeline/representative_models.py</small>")
+        pipeline_representative_models_enfr_5220efb2("_EnFr<br/><small>pipeline/representative_models.py</small>")
+        pipeline_representative_models_enfr_new_40f6f364("__new__()<br/><small>pipeline/representative_models.py</small>")
+    end
+    subgraph pipeline_pipeline_model_monitoring_py_ea38c83d["pipeline/model_monitoring.py"]
+        pipeline_model_monitoring_dd0238e5("model_monitoring.py")
+        pipeline_model_monitoring_main_a2682423("main()<br/><small>pipeline/model_monitoring.py</small>")
+    end
+    subgraph pipeline_pipeline_run_scrape_py_0eb8a1a8["pipeline/run_scrape.py"]
+        pipeline_run_scrape_b852df2d("run_scrape.py")
+        pipeline_run_scrape_main_3befb113("main()<br/><small>pipeline/run_scrape.py</small>")
+    end
+    pipeline_archetype_profiles_archetyperun_c06ed39e("ArchetypeRun<br/><small>pipeline/archetype_profiles.py</small>")
+    pipeline_representative_models_enfr_5220efb2 -->|method| pipeline_representative_models_enfr_new_40f6f364
+    pipeline_archetype_costs_fail_a4a76bc5 -->|method| pipeline_archetype_costs_fail_init_0fddfa7c
+    pipeline_archetype_costs_pricer_fda77291 -->|method| pipeline_archetype_costs_pricer_init_81991564
+    pipeline_archetype_costs_pricer_fda77291 -->|method| pipeline_archetype_costs_pricer_context_40d70b92
+    pipeline_archetype_costs_pricer_fda77291 -->|method| pipeline_archetype_costs_pricer_periods_cb0a73a7
+    pipeline_archetype_costs_pricer_fda77291 -->|method| pipeline_archetype_costs_pricer_check_periods_3675f4e0
+    pipeline_archetype_costs_pricer_fda77291 -->|method| pipeline_archetype_costs_pricer_price_fuel_570adf92
+    pipeline_archetype_costs_pricer_fda77291 -->|method| pipeline_archetype_costs_pricer_parts_b2c63215
+    pipeline_representative_models_build_models_80982d9d -->|calls| pipeline_representative_models_enfr_5220efb2
+    pipeline_representative_models_build_models_80982d9d -->|calls| pipeline_representative_models_build_model_fa9f9c03
+    pipeline_representative_models_build_model_fa9f9c03 -->|calls| pipeline_representative_models_enfr_5220efb2
+    pipeline_archetype_costs_pricer_check_periods_3675f4e0 -->|calls| pipeline_archetype_costs_fail_a4a76bc5
+    pipeline_archetype_costs_pricer_price_fuel_570adf92 -->|calls| pipeline_archetype_costs_pricer_context_40d70b92
+    pipeline_archetype_costs_pricer_price_fuel_570adf92 -->|calls| pipeline_archetype_costs_pricer_periods_cb0a73a7
+    pipeline_archetype_costs_pricer_price_fuel_570adf92 -->|calls| pipeline_archetype_costs_fail_a4a76bc5
+    pipeline_archetype_costs_pricer_price_fuel_570adf92 -->|calls| pipeline_archetype_costs_pricer_check_periods_3675f4e0
+    pipeline_archetype_costs_pricer_price_fuel_570adf92 -->|calls| pipeline_archetype_costs_pricer_parts_b2c63215
+    %% Omitted for readability: 768 nodes, 0 edges
+    class pipeline_archetype_costs_fail_a4a76bc5 function;
+    class pipeline_archetype_costs_fail_init_0fddfa7c function;
+    class pipeline_archetype_costs_pricer_fda77291 klass;
+    class pipeline_archetype_costs_pricer_init_81991564 function;
+    class pipeline_archetype_costs_pricer_context_40d70b92 function;
+    class pipeline_archetype_costs_pricer_periods_cb0a73a7 function;
+    class pipeline_archetype_costs_pricer_check_periods_3675f4e0 function;
+    class pipeline_archetype_costs_pricer_price_fuel_570adf92 function;
+    class pipeline_archetype_costs_pricer_parts_b2c63215 function;
+    class pipeline_representative_models_build_model_fa9f9c03 function;
+    class pipeline_representative_models_build_models_80982d9d function;
+    class pipeline_representative_models_enfr_5220efb2 function;
+    class pipeline_representative_models_enfr_new_40f6f364 function;
+    class pipeline_model_monitoring_dd0238e5 module;
+    class pipeline_model_monitoring_main_a2682423 function;
+    class pipeline_run_scrape_b852df2d module;
+    class pipeline_run_scrape_main_3befb113 function;
+    class pipeline_archetype_profiles_archetyperun_c06ed39e entry;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
   <td><code>_compiled()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_fullmatch()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_regex_ok()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><code>re</code></td>
   <td>_compiled() node in pipeline/representative_models.py.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>_band()</code><br><small style="color:var(--muted)">pipeline/archetype_costs.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>price_electricity()</code><br><small style="color:var(--muted)">pipeline/archetype_costs.py</small></td>
+  <td><code>_band_limits()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td>_band() node in pipeline/archetype_costs.py.</td>
 </tr>
 <tr>
   <td>3</td>
@@ -981,6 +969,62 @@ flowchart LR
 </tr>
 <tr>
   <td>6</td>
+  <td><code>_annual_band_groups()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_prepare()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>_annual_band_groups() node in pipeline/representative_models.py.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>annual()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>annual() node in pipeline/representative_models.py.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>_as_date()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_as_of()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_prepare()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_tou_share_in_force()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br>+4 more</td>
+  <td>No direct outbound edge</td>
+  <td>_as_date() node in pipeline/representative_models.py.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>_as_of()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_after_subsidy_record()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_prepare()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>build_archetype_costs()</code><br><small style="color:var(--muted)">pipeline/archetype_costs.py</small><br>+6 more</td>
+  <td><code>_as_date()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td>_as_of() node in pipeline/representative_models.py.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>_band_limits()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_band()</code><br><small style="color:var(--muted)">pipeline/archetype_costs.py</small><br><code>_build_model()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>_band_limits() node in pipeline/representative_models.py.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>number()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>number() node in pipeline/representative_models.py.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><code>bands_for_demand()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>resolve_size_band()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><code>_kw()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td>bands_for_demand() node in pipeline/representative_models.py.</td>
+</tr>
+<tr>
+  <td>13</td>
   <td><code>block_period_entry()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_energy_tier_scale()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
@@ -988,23 +1032,7 @@ flowchart LR
   <td>block_period_entry() node in pipeline/representative_models.py.</td>
 </tr>
 <tr>
-  <td>7</td>
-  <td><code>_block_period_problem()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>block_periods_config()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>_block_period_problem() node in pipeline/representative_models.py.</td>
-</tr>
-<tr>
-  <td>8</td>
-  <td><code>block_periods_config()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>build_models()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>load_block_periods()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>record_monthly_cost()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><code>_block_period_problem()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td>Reads, resolves, or persists project configuration.</td>
-</tr>
-<tr>
-  <td>9</td>
+  <td>14</td>
   <td><code>bucket_of()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_prepare()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_select_variants()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
@@ -1012,7 +1040,15 @@ flowchart LR
   <td>bucket_of() node in pipeline/representative_models.py.</td>
 </tr>
 <tr>
-  <td>10</td>
+  <td>15</td>
+  <td><code>component_exclusion()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><span class="tag tag-hook">UI</span></td>
+  <td><code>_after_subsidy_record()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_prepare()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><code>_as_date()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_as_of()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_note_body()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td>component_exclusion() node in pipeline/representative_models.py.</td>
+</tr>
+<tr>
+  <td>16</td>
   <td><code>_context()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_build_model()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_context()</code><br><small style="color:var(--muted)">pipeline/archetype_costs.py</small><br><code>record_monthly_cost()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
@@ -1020,7 +1056,7 @@ flowchart LR
   <td>_context() node in pipeline/representative_models.py.</td>
 </tr>
 <tr>
-  <td>11</td>
+  <td>17</td>
   <td><code>_dates_text()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_after_subsidy_record()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
@@ -1028,7 +1064,7 @@ flowchart LR
   <td>_dates_text() node in pipeline/representative_models.py.</td>
 </tr>
 <tr>
-  <td>12</td>
+  <td>18</td>
   <td><code>_dates_text_fr()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_after_subsidy_record()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
@@ -1036,7 +1072,15 @@ flowchart LR
   <td>_dates_text_fr() node in pipeline/representative_models.py.</td>
 </tr>
 <tr>
-  <td>13</td>
+  <td>19</td>
+  <td><code>find_tou_shares()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_context()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><code>_as_of()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_tou_share_in_force()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td>find_tou_shares() node in pipeline/representative_models.py.</td>
+</tr>
+<tr>
+  <td>20</td>
   <td><code>fixed_charge_variant_rules()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_context()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
@@ -1044,7 +1088,7 @@ flowchart LR
   <td>fixed_charge_variant_rules() node in pipeline/representative_models.py.</td>
 </tr>
 <tr>
-  <td>14</td>
+  <td>21</td>
   <td><code>_fullmatch()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_after_subsidy_record()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_prepare()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_price()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br>+9 more</td>
@@ -1052,7 +1096,23 @@ flowchart LR
   <td>_fullmatch() node in pipeline/representative_models.py.</td>
 </tr>
 <tr>
-  <td>15</td>
+  <td>22</td>
+  <td><code>_is_percentage()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_prepare()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><code>re</code></td>
+  <td>_is_percentage() node in pipeline/representative_models.py.</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td><code>_kw()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>apply_usage_bounds()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>bands_for_demand()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>record_covers_level()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br>+1 more</td>
+  <td>No direct outbound edge</td>
+  <td>_kw() node in pipeline/representative_models.py.</td>
+</tr>
+<tr>
+  <td>24</td>
   <td><code>months_from_text()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>season_months()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
@@ -1060,15 +1120,15 @@ flowchart LR
   <td>months_from_text() node in pipeline/representative_models.py.</td>
 </tr>
 <tr>
-  <td>16</td>
-  <td><code>_note_sentences()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td>25</td>
+  <td><code>_note_body()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td><code>_after_subsidy_record()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><code>_EnFr</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>re</code></td>
-  <td>_note_sentences() node in pipeline/representative_models.py.</td>
+  <td><code>_tier_windows()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>component_exclusion()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>reference_customer_match()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>_note_body() node in pipeline/representative_models.py.</td>
 </tr>
 <tr>
-  <td>17</td>
+  <td>26</td>
   <td><code>peak_month_factor()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_context()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
@@ -1076,7 +1136,7 @@ flowchart LR
   <td>peak_month_factor() node in pipeline/representative_models.py.</td>
 </tr>
 <tr>
-  <td>18</td>
+  <td>27</td>
   <td><code>percentage_entries_for()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>_prepare()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
@@ -1084,7 +1144,7 @@ flowchart LR
   <td>percentage_entries_for() node in pipeline/representative_models.py.</td>
 </tr>
 <tr>
-  <td>19</td>
+  <td>28</td>
   <td><code>_percentage_entry_problem()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>percentage_riders_config()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
@@ -1092,7 +1152,7 @@ flowchart LR
   <td>_percentage_entry_problem() node in pipeline/representative_models.py.</td>
 </tr>
 <tr>
-  <td>20</td>
+  <td>29</td>
   <td><code>percentage_riders_config()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>build_models()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>load_percentage_riders()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>record_monthly_cost()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
@@ -1100,84 +1160,12 @@ flowchart LR
   <td>Reads, resolves, or persists project configuration.</td>
 </tr>
 <tr>
-  <td>21</td>
-  <td><code>_price()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_after_subsidy_record()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_build_model()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>record_monthly_cost()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><code>_bounds_text()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_EnFr</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_fullmatch()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br>+3 more</td>
-  <td>_price() node in pipeline/representative_models.py.</td>
-</tr>
-<tr>
-  <td>22</td>
-  <td><code>_program_problem()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>subsidies_config()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><code>_EnFr</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_regex_ok()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_selector_ok()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td>_program_problem() node in pipeline/representative_models.py.</td>
-</tr>
-<tr>
-  <td>23</td>
-  <td><code>record_monthly_cost()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td><code>_after_subsidy_record()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_as_of()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_clean()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br>+9 more</td>
-  <td>record_monthly_cost() node in pipeline/representative_models.py.</td>
-</tr>
-<tr>
-  <td>24</td>
-  <td><code>_record_selected()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_after_subsidy_record()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><code>_fullmatch()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td>_record_selected() node in pipeline/representative_models.py.</td>
-</tr>
-<tr>
-  <td>25</td>
-  <td><code>reference_customer_entries()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_context()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>reference_customer_entries() node in pipeline/representative_models.py.</td>
-</tr>
-<tr>
-  <td>26</td>
-  <td><code>_regex_ok()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_percentage_entry_problem()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_program_problem()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_selector_ok()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br>+1 more</td>
-  <td><code>_compiled()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td>_regex_ok() node in pipeline/representative_models.py.</td>
-</tr>
-<tr>
-  <td>27</td>
-  <td><code>season_months()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_after_subsidy_record()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_prepare()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_select_variants()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><code>_EnFr</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>months_from_text()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td>season_months() node in pipeline/representative_models.py.</td>
-</tr>
-<tr>
-  <td>28</td>
-  <td><code>_sector_group()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>subsidy_policy()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>subsidy_programs()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>_sector_group() node in pipeline/representative_models.py.</td>
-</tr>
-<tr>
-  <td>29</td>
-  <td><code>_select_variants()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_build_model()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>record_monthly_cost()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><code>_fullmatch()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_variant_rule_applies()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_variant_rule_kind()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br>+3 more</td>
-  <td>_select_variants() node in pipeline/representative_models.py.</td>
-</tr>
-<tr>
   <td>30</td>
-  <td><code>_selector_ok()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
+  <td><code>_prepare()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td><code>_program_problem()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td><code>_regex_ok()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small></td>
-  <td>_selector_ok() node in pipeline/representative_models.py.</td>
+  <td><code>_after_subsidy_record()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_build_model()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>price_fuel()</code><br><small style="color:var(--muted)">pipeline/archetype_costs.py</small><br>+1 more</td>
+  <td><code>_annual_band_groups()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_as_date()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_as_of()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br>+16 more</td>
+  <td>_prepare() node in pipeline/representative_models.py.</td>
 </tr>
 </table>
 
@@ -1189,82 +1177,82 @@ flowchart LR
       <tr><td><code>pipeline/representative_models.py</code></td><td>266 nodes</td></tr>
 <tr><td><code>pipeline/spark_gap.py</code></td><td>85 nodes</td></tr>
 <tr><td><code>pipeline/archetype_costs.py</code></td><td>83 nodes</td></tr>
-<tr><td><code>pipeline/model_monitoring.py</code></td><td>80 nodes</td></tr>
+<tr><td><code>pipeline/model_monitoring.py</code></td><td>81 nodes</td></tr>
 <tr><td><code>pipeline/archetype_profiles.py</code></td><td>52 nodes</td></tr>
-<tr><td><code>pipeline/export_packages.py</code></td><td>49 nodes</td></tr>
+<tr><td><code>pipeline/export_packages.py</code></td><td>48 nodes</td></tr>
 <tr><td><code>pipeline/export_json.py</code></td><td>26 nodes</td></tr>
-<tr><td><code>pipeline/rate_history.py</code></td><td>12 nodes</td></tr>
+<tr><td><code>pipeline/run_scrape.py</code></td><td>26 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: calls x756, contains x383, explains x266, references x218. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x820, contains x408, explains x290, references x220. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
 
 <!-- ====== 5. Market data and maintenance scripts ====== -->
 <h2 id="scripts">5. Market data and maintenance scripts</h2>
-<p>Market data and maintenance scripts groups implementation around scripts, ontario, build, market, mostly in scripts/generate_market_pricing.py, scripts/build_ontario_market.py, scripts/graphify_hook.py. This section covers 648 nodes and 1488 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Market data and maintenance scripts groups implementation around scripts, ontario, build, market, mostly in scripts/generate_market_pricing.py, scripts/build_ontario_market.py, scripts/graphify_hook.py. This section covers 628 nodes and 1417 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Market data and maintenance scripts (648 nodes, 1488 edges)
-    subgraph scripts_scripts_generate_market_pricing_py_82d3af1f["scripts/generate_market_pricing.py"]
-        scripts_generate_market_pricing_build_document_99a7acc1("build_document()<br/><small>scripts/generate_market_pricing.py</small>")
-        scripts_generate_market_pricing_reportsource_a3a4b01d("ReportSource<br/><small>scripts/generate_market_pricing.py</small>")
-        scripts_generate_market_pricing_reportsource_ini_72f3b8b1("__init__()<br/><small>scripts/generate_market_pricing.py</small>")
-        scripts_generate_market_pricing_reportsource_get_79932547("get()<br/><small>scripts/generate_market_pricing.py</small>")
-        scripts_generate_market_pricing_reportsource_arc_7bddb3f8("archived()<br/><small>scripts/generate_market_pricing.py</small>")
-        scripts_generate_market_pricing_reportsource_cac_7ee5f37e("_cache_path()<br/><small>scripts/generate_market_pricing.py</small>")
-    end
-    subgraph scripts_scripts_build_alberta_market_py_8e5bb2cc["scripts/build_alberta_market.py"]
-        scripts_build_alberta_market_b714aae0("build_alberta_market.py")
-        scripts_build_alberta_market_build_68c98532("build()<br/><small>scripts/build_alberta_market.py</small>")
-        scripts_build_alberta_market_source_f2fc2425("Source<br/><small>scripts/build_alberta_market.py</small>")
-        scripts_build_alberta_market_source_init_c7f61884("__init__()<br/><small>scripts/build_alberta_market.py</small>")
-        scripts_build_alberta_market_source_get_a163c60f("get()<br/><small>scripts/build_alberta_market.py</small>")
-    end
+    %% Section: Market data and maintenance scripts (628 nodes, 1417 edges)
     subgraph scripts_scripts_preserve_ieso_reports_py_0c1c4a5b["scripts/preserve_ieso_reports.py"]
         scripts_preserve_ieso_reports_rawreportsource_dc7381e5("RawReportSource<br/><small>scripts/preserve_ieso_reports.py</small>")
         scripts_preserve_ieso_reports_rawreportsource_in_b2726a1f("__init__()<br/><small>scripts/preserve_ieso_reports.py</small>")
         scripts_preserve_ieso_reports_rawreportsource_ca_7b6453cc("_cache_path()<br/><small>scripts/preserve_ieso_reports.py</small>")
         scripts_preserve_ieso_reports_rawreportsource_ge_2331867a("get()<br/><small>scripts/preserve_ieso_reports.py</small>")
+        scripts_preserve_ieso_reports_rawreportsource_ar_f4e43dba("archived()<br/><small>scripts/preserve_ieso_reports.py</small>")
+        scripts_preserve_ieso_reports_rawstore_bad6f040("RawStore<br/><small>scripts/preserve_ieso_reports.py</small>")
+        scripts_preserve_ieso_reports_rawstore_load_inde_d26d9a10("_load_index()<br/><small>scripts/preserve_ieso_reports.py</small>")
+        scripts_preserve_ieso_reports_rawstore_write_ind_b8f06174("_write_index()<br/><small>scripts/preserve_ieso_reports.py</small>")
+        scripts_preserve_ieso_reports_rawstore_names_31ca9e51("names()<br/><small>scripts/preserve_ieso_reports.py</small>")
+    end
+    subgraph scripts_scripts_build_alberta_market_py_8e5bb2cc["scripts/build_alberta_market.py"]
+        scripts_build_alberta_market_source_f2fc2425("Source<br/><small>scripts/build_alberta_market.py</small>")
+        scripts_build_alberta_market_source_init_c7f61884("__init__()<br/><small>scripts/build_alberta_market.py</small>")
+        scripts_build_alberta_market_source_get_a163c60f("get()<br/><small>scripts/build_alberta_market.py</small>")
+    end
+    subgraph scripts_scripts_build_ontario_market_py_8b46664b["scripts/build_ontario_market.py"]
+        scripts_build_ontario_market_build_80754a_b332b112("build()<br/><small>scripts/build_ontario_market.py</small>")
+        scripts_build_ontario_market_main_6005af33("main()<br/><small>scripts/build_ontario_market.py</small>")
     end
     scripts_archive_ontario_price_update_archive_bb84a868("update_archive()<br/><small>scripts/archive_ontario_price.py</small>")
-    scripts_build_ontario_market_build_80754a_b332b112("build()<br/><small>scripts/build_ontario_market.py</small>")
+    scripts_generate_market_pricing_build_document_99a7acc1("build_document()<br/><small>scripts/generate_market_pricing.py</small>")
+    scripts_graphify_hook_refresh_c87e2b0e("refresh()<br/><small>scripts/graphify_hook.py</small>")
     scripts_resource_monitor_store_a94d212c("Store<br/><small>scripts/resource_monitor.py</small>")
-    scripts_generate_market_pricing_reportsource_a3a4b01d -->|method| scripts_generate_market_pricing_reportsource_ini_72f3b8b1
-    scripts_generate_market_pricing_reportsource_a3a4b01d -->|method| scripts_generate_market_pricing_reportsource_get_79932547
-    scripts_generate_market_pricing_reportsource_a3a4b01d -->|method| scripts_generate_market_pricing_reportsource_arc_7bddb3f8
-    scripts_generate_market_pricing_reportsource_a3a4b01d -->|method| scripts_generate_market_pricing_reportsource_cac_7ee5f37e
     scripts_build_alberta_market_source_f2fc2425 -->|method| scripts_build_alberta_market_source_init_c7f61884
     scripts_build_alberta_market_source_f2fc2425 -->|method| scripts_build_alberta_market_source_get_a163c60f
     scripts_preserve_ieso_reports_rawreportsource_dc7381e5 -->|method| scripts_preserve_ieso_reports_rawreportsource_in_b2726a1f
     scripts_preserve_ieso_reports_rawreportsource_dc7381e5 -->|method| scripts_preserve_ieso_reports_rawreportsource_ca_7b6453cc
     scripts_preserve_ieso_reports_rawreportsource_dc7381e5 -->|method| scripts_preserve_ieso_reports_rawreportsource_ge_2331867a
-    scripts_generate_market_pricing_reportsource_get_79932547 -->|calls| scripts_generate_market_pricing_reportsource_cac_7ee5f37e
-    scripts_generate_market_pricing_build_document_99a7acc1 -->|calls| scripts_generate_market_pricing_reportsource_get_79932547
-    scripts_build_alberta_market_build_68c98532 -->|calls| scripts_build_alberta_market_source_get_a163c60f
-    %% Omitted for readability: 630 nodes, 0 edges
-    class scripts_generate_market_pricing_build_document_99a7acc1 function;
-    class scripts_generate_market_pricing_reportsource_a3a4b01d klass;
-    class scripts_generate_market_pricing_reportsource_ini_72f3b8b1 function;
-    class scripts_generate_market_pricing_reportsource_get_79932547 function;
-    class scripts_generate_market_pricing_reportsource_arc_7bddb3f8 function;
-    class scripts_generate_market_pricing_reportsource_cac_7ee5f37e function;
-    class scripts_build_alberta_market_b714aae0 module;
-    class scripts_build_alberta_market_build_68c98532 function;
-    class scripts_build_alberta_market_source_f2fc2425 klass;
-    class scripts_build_alberta_market_source_init_c7f61884 function;
-    class scripts_build_alberta_market_source_get_a163c60f function;
+    scripts_preserve_ieso_reports_rawreportsource_dc7381e5 -->|method| scripts_preserve_ieso_reports_rawreportsource_ar_f4e43dba
+    scripts_preserve_ieso_reports_rawstore_bad6f040 -->|method| scripts_preserve_ieso_reports_rawstore_load_inde_d26d9a10
+    scripts_preserve_ieso_reports_rawstore_bad6f040 -->|method| scripts_preserve_ieso_reports_rawstore_write_ind_b8f06174
+    scripts_preserve_ieso_reports_rawstore_bad6f040 -->|method| scripts_preserve_ieso_reports_rawstore_names_31ca9e51
+    scripts_preserve_ieso_reports_rawreportsource_in_b2726a1f -->|calls| scripts_preserve_ieso_reports_rawstore_bad6f040
+    scripts_build_ontario_market_main_6005af33 -->|calls| scripts_build_ontario_market_build_80754a_b332b112
+    scripts_preserve_ieso_reports_rawreportsource_in_b2726a1f -->|calls| scripts_preserve_ieso_reports_rawstore_names_31ca9e51
+    %% Omitted for readability: 610 nodes, 0 edges
     class scripts_preserve_ieso_reports_rawreportsource_dc7381e5 klass;
     class scripts_preserve_ieso_reports_rawreportsource_in_b2726a1f function;
     class scripts_preserve_ieso_reports_rawreportsource_ca_7b6453cc function;
     class scripts_preserve_ieso_reports_rawreportsource_ge_2331867a function;
-    class scripts_archive_ontario_price_update_archive_bb84a868 function;
+    class scripts_preserve_ieso_reports_rawreportsource_ar_f4e43dba function;
+    class scripts_preserve_ieso_reports_rawstore_bad6f040 ui;
+    class scripts_preserve_ieso_reports_rawstore_load_inde_d26d9a10 function;
+    class scripts_preserve_ieso_reports_rawstore_write_ind_b8f06174 function;
+    class scripts_preserve_ieso_reports_rawstore_names_31ca9e51 function;
+    class scripts_build_alberta_market_source_f2fc2425 klass;
+    class scripts_build_alberta_market_source_init_c7f61884 function;
+    class scripts_build_alberta_market_source_get_a163c60f function;
     class scripts_build_ontario_market_build_80754a_b332b112 function;
+    class scripts_build_ontario_market_main_6005af33 function;
+    class scripts_archive_ontario_price_update_archive_bb84a868 function;
+    class scripts_generate_market_pricing_build_document_99a7acc1 function;
+    class scripts_graphify_hook_refresh_c87e2b0e function;
     class scripts_resource_monitor_store_a94d212c ui;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
@@ -1345,6 +1333,30 @@ flowchart LR
 </tr>
 <tr>
   <td>8</td>
+  <td><code>and_list()</code><br><small style="color:var(--muted)">pipeline/french.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_heatmap_basis_fr()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>_rates_fr()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>_resolve()</code><br><small style="color:var(--muted)">pipeline/spark_gap.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>and_list() node in pipeline/french.py.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>day()</code><br><small style="color:var(--muted)">pipeline/french.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>_dates_text_fr()</code><br><small style="color:var(--muted)">pipeline/representative_models.py</small><br><code>_gap()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>_heatmap_basis_fr()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br>+5 more</td>
+  <td>No direct outbound edge</td>
+  <td>day() node in pipeline/french.py.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>money()</code><br><small style="color:var(--muted)">pipeline/french.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>number()</code><br><small style="color:var(--muted)">pipeline/french.py</small></td>
+  <td>money() node in pipeline/french.py.</td>
+</tr>
+<tr>
+  <td>11</td>
   <td><code>assemble()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-async">Async</span></td>
   <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1352,7 +1364,7 @@ flowchart LR
   <td>assemble() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>9</td>
+  <td>12</td>
   <td><code>build_bins()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1360,7 +1372,7 @@ flowchart LR
   <td>build_bins() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>10</td>
+  <td>13</td>
   <td><code>add()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1368,7 +1380,7 @@ flowchart LR
   <td>add() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>11</td>
+  <td>14</td>
   <td><code>_check_hoep_days()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>import_hoep()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>load_hoep_csv()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1376,7 +1388,7 @@ flowchart LR
   <td>_check_hoep_days() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>12</td>
+  <td>15</td>
   <td><code>choose_window()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1384,7 +1396,7 @@ flowchart LR
   <td>choose_window() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>13</td>
+  <td>16</td>
   <td><code>coverage()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1392,7 +1404,7 @@ flowchart LR
   <td>Supports retrieval-augmented Q&amp;A or streaming chat.</td>
 </tr>
 <tr>
-  <td>14</td>
+  <td>17</td>
   <td><code>describe_months()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1400,7 +1412,7 @@ flowchart LR
   <td>describe_months() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>15</td>
+  <td>18</td>
   <td><code>_era()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>assemble()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>load_monthly()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1408,7 +1420,15 @@ flowchart LR
   <td>_era() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>16</td>
+  <td>19</td>
+  <td><code>ga_adjustments_fr()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
+  <td><code>_rates_fr()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>_with_french()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>number()</code><br><small style="color:var(--muted)">pipeline/french.py</small></td>
+  <td>ga_adjustments_fr() node in scripts/build_ontario_market.py.</td>
+</tr>
+<tr>
+  <td>20</td>
   <td><code>_gap()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1416,7 +1436,7 @@ flowchart LR
   <td>_gap() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>17</td>
+  <td>21</td>
   <td><code>_heatmap_basis()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1424,7 +1444,15 @@ flowchart LR
   <td>_heatmap_basis() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>18</td>
+  <td>22</td>
+  <td><code>_heatmap_basis_fr()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
+  <td><code>_month_fr()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>and_list()</code><br><small style="color:var(--muted)">pipeline/french.py</small><br><code>day()</code><br><small style="color:var(--muted)">pipeline/french.py</small></td>
+  <td>_heatmap_basis_fr() node in scripts/build_ontario_market.py.</td>
+</tr>
+<tr>
+  <td>23</td>
   <td><code>hoep_energy()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1432,7 +1460,7 @@ flowchart LR
   <td>hoep_energy() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>19</td>
+  <td>24</td>
   <td><code>import_hoep()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1440,7 +1468,7 @@ flowchart LR
   <td>import_hoep() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>20</td>
+  <td>25</td>
   <td><code>_limits()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>coverage()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1448,7 +1476,7 @@ flowchart LR
   <td>_limits() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>21</td>
+  <td>26</td>
   <td><code>_load()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td>External entry / no inbound edge</td>
@@ -1456,7 +1484,7 @@ flowchart LR
   <td>_load() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>22</td>
+  <td>27</td>
   <td><code>load_ga()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
@@ -1464,68 +1492,28 @@ flowchart LR
   <td>load_ga() node in scripts/build_ontario_market.py.</td>
 </tr>
 <tr>
-  <td>23</td>
+  <td>28</td>
+  <td><code>load_ga_reports()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>load_ga()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
+  <td><code>parse_ga_report()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
+  <td>load_ga_reports() node in scripts/build_ontario_market.py.</td>
+</tr>
+<tr>
+  <td>29</td>
+  <td><code>load_hoep_csv()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
+  <td><code>_check_hoep_days()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>csv</code><br><code>io</code></td>
+  <td>load_hoep_csv() node in scripts/build_ontario_market.py.</td>
+</tr>
+<tr>
+  <td>30</td>
   <td><code>load_monthly()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
   <td><code>_era()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>csv</code><br><code>io</code><br>+2 more</td>
   <td>load_monthly() node in scripts/build_ontario_market.py.</td>
-</tr>
-<tr>
-  <td>24</td>
-  <td><code>main()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td>External entry / no inbound edge</td>
-  <td><code>_read()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>parse_args()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br>+5 more</td>
-  <td>main() node in scripts/build_ontario_market.py.</td>
-</tr>
-<tr>
-  <td>25</td>
-  <td><code>_month_end()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_check_hoep_days()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>_gap()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>_revisable()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br>+3 more</td>
-  <td><code>_ym()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td>_month_end() node in scripts/build_ontario_market.py.</td>
-</tr>
-<tr>
-  <td>26</td>
-  <td><code>_month_of()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_check_hoep_days()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>add()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small><br>+2 more</td>
-  <td>No direct outbound edge</td>
-  <td>_month_of() node in scripts/build_ontario_market.py.</td>
-</tr>
-<tr>
-  <td>27</td>
-  <td><code>monthly_record()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td><code>_per_kwh()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td>monthly_record() node in scripts/build_ontario_market.py.</td>
-</tr>
-<tr>
-  <td>28</td>
-  <td><code>_months_before()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>_revisable()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>_months_before() node in scripts/build_ontario_market.py.</td>
-</tr>
-<tr>
-  <td>29</td>
-  <td><code>_notes()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>_notes() node in scripts/build_ontario_market.py.</td>
-</tr>
-<tr>
-  <td>30</td>
-  <td><code>oemp_energy()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td><span class="tag tag-func">Function</span></td>
-  <td><code>build()</code><br><small style="color:var(--muted)">scripts/build_ontario_market.py</small></td>
-  <td>No direct outbound edge</td>
-  <td>oemp_energy() node in scripts/build_ontario_market.py.</td>
 </tr>
 </table>
 
@@ -1536,17 +1524,17 @@ flowchart LR
       <tr><th>File</th><th>Coverage</th></tr>
       <tr><td><code>scripts/generate_market_pricing.py</code></td><td>75 nodes</td></tr>
 <tr><td><code>scripts/build_ontario_market.py</code></td><td>74 nodes</td></tr>
-<tr><td><code>scripts/graphify_hook.py</code></td><td>67 nodes</td></tr>
+<tr><td><code>scripts/graphify_hook.py</code></td><td>68 nodes</td></tr>
 <tr><td><code>scripts/archive_ontario_price.py</code></td><td>66 nodes</td></tr>
 <tr><td><code>scripts/resource_monitor.py</code></td><td>54 nodes</td></tr>
 <tr><td><code>scripts/coverage_gate.py</code></td><td>43 nodes</td></tr>
-<tr><td><code>scripts/build_alberta_market.py</code></td><td>30 nodes</td></tr>
+<tr><td><code>scripts/build_alberta_market.py</code></td><td>29 nodes</td></tr>
 <tr><td><code>scripts/preserve_ieso_reports.py</code></td><td>26 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: calls x617, contains x327, references x214, explains x178. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x580, contains x321, references x211, explains x170. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -1988,17 +1976,17 @@ flowchart LR
   <div class="card">
     <h4>Graph</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>Nodes</td><td>3882</td></tr>
-      <tr><td>Edges</td><td>11570</td></tr>
+      <tr><td>Nodes</td><td>3885</td></tr>
+      <tr><td>Edges</td><td>11576</td></tr>
       <tr><td>Hyperedges</td><td>0</td></tr>
-      <tr><td>Communities</td><td>135</td></tr>
+      <tr><td>Communities</td><td>115</td></tr>
       <tr><td>Documented Sections</td><td>6</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Edge Confidence</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>EXTRACTED</td><td>11184</td></tr>
+      <tr><td>EXTRACTED</td><td>11190</td></tr>
       <tr><td>INFERRED</td><td>386</td></tr>
       <tr><td>AMBIGUOUS</td><td>0</td></tr>
     </table>
@@ -2007,7 +1995,7 @@ flowchart LR
 
 <div style="text-align:center; padding:40px 0; color: var(--muted); font-size:0.9rem;">
   <p>canada-utility-costs — Architecture Documentation</p>
-  <p>Generated: 2026-12-10 14:23 UTC · graphify callflow-html</p>
+  <p>Generated: 2026-12-11 17:33 UTC · graphify callflow-html</p>
 </div>
 
 </div><!-- .container -->

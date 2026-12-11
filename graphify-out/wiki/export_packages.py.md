@@ -1,12 +1,11 @@
 # export_packages.py
 
-> 54 nodes
+> 52 nodes
 
 ## Key Concepts
 
 - **export_packages.py** (48 connections) — `pipeline/export_packages.py`
 - **build_package()** (14 connections) — `pipeline/export_packages.py`
-- **collections** (12 connections)
 - **build_files()** (10 connections) — `pipeline/export_packages.py`
 - **PackageError** (9 connections) — `pipeline/export_packages.py`
 - **_date_text()** (9 connections) — `pipeline/export_packages.py`
@@ -15,7 +14,9 @@
 - **main()** (7 connections) — `pipeline/export_packages.py`
 - **tariff_document()** (7 connections) — `pipeline/export_packages.py`
 - **tariff_documents()** (6 connections) — `pipeline/export_packages.py`
+- **tempfile** (6 connections)
 - **check_generation()** (5 connections) — `pipeline/export_packages.py`
+- **_csv()** (5 connections) — `pipeline/export_packages.py`
 - **csv_cell()** (5 connections) — `pipeline/export_packages.py`
 - **_number()** (5 connections) — `pipeline/export_packages.py`
 - **_sha256()** (5 connections) — `pipeline/export_packages.py`
@@ -23,28 +24,24 @@
 - **Any** (5 connections)
 - **content_digest()** (4 connections) — `pipeline/export_packages.py`
 - **correction_documents()** (4 connections) — `pipeline/export_packages.py`
-- **_gzip()** (4 connections) — `pipeline/export_packages.py`
 - **model_documents()** (4 connections) — `pipeline/export_packages.py`
 - **schema_document()** (4 connections) — `pipeline/export_packages.py`
 - **tariff_key()** (4 connections) — `pipeline/export_packages.py`
-- **gzip** (4 connections)
 - **_stat()** (3 connections) — `pipeline/export_packages.py`
-- *... and 29 more nodes in this community*
+- **component_rows()** (3 connections) — `pipeline/export_packages.py`
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [json](json.md) (7 shared connections)
-- [io](io.md) (7 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (3 shared connections)
-- [re](re.md) (3 shared connections)
-- [subprocess](subprocess.md) (2 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)
-- [status](status.md) (2 shared connections)
+- [os](os.md) (8 shared connections)
+- [json](json.md) (6 shared connections)
+- [re](re.md) (5 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
+- [pathlib](pathlib.md) (4 shared connections)
+- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (3 shared connections)
+- [build_models](build_models.md) (2 shared connections)
 - [market_pricing.py](market_pricing.py.md) (2 shared connections)
-- [hashlib](hashlib.md) (2 shared connections)
-- [pathlib](pathlib.md) (2 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (2 shared connections)
-- [os](os.md) (1 shared connections)
+- [io](io.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 143 (100%)
+- EXTRACTED: 133 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

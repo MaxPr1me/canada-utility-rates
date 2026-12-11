@@ -1,6 +1,6 @@
 # spark_gap.py
 
-> 81 nodes
+> 82 nodes
 
 ## Key Concepts
 
@@ -15,6 +15,7 @@
 - **gas_runs()** (10 connections) — `pipeline/spark_gap.py`
 - **oil_region()** (9 connections) — `pipeline/spark_gap.py`
 - **_resolve()** (8 connections) — `pipeline/spark_gap.py`
+- **copy** (8 connections)
 - **_region_prices()** (7 connections) — `pipeline/spark_gap.py`
 - **date** (7 connections)
 - **_oil_price_problem_texts()** (6 connections) — `pipeline/spark_gap.py`
@@ -28,23 +29,20 @@
 - **stale_reviews()** (5 connections) — `pipeline/spark_gap.py`
 - **_texts()** (5 connections) — `pipeline/spark_gap.py`
 - **pipeline/__init__.py** (5 connections) — `pipeline/__init__.py`
-- **_date_ok()** (4 connections) — `pipeline/spark_gap.py`
-- *... and 56 more nodes in this community*
+- *... and 57 more nodes in this community*
 
 ## Relationships
 
-- [json](json.md) (17 shared connections)
+- [json](json.md) (16 shared connections)
 - [_build_model](_build_model.md) (7 shared connections)
-- [re](re.md) (5 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (4 shared connections)
+- [re](re.md) (6 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (5 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (5 shared connections)
+- [Any](Any.md) (4 shared connections)
 - [market_pricing.py](market_pricing.py.md) (4 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (3 shared connections)
-- [_prepare](_prepare.md) (2 shared connections)
-- [Any](Any.md) (2 shared connections)
-- [french.py](french.py.md) (2 shared connections)
-- [os](os.md) (2 shared connections)
-- [pathlib](pathlib.md) (2 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
+- [pathlib](pathlib.md) (4 shared connections)
+- [build_models](build_models.md) (3 shared connections)
+- [io](io.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 220 (100%)
+- EXTRACTED: 225 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

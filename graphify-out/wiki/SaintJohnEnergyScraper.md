@@ -16,9 +16,9 @@
 ## Relationships
 
 - [re](re.md) (5 shared connections)
-- [TariffRecord](TariffRecord.md) (3 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [.fetch_bytes](fetch_bytes.md) (1 shared connections)
+- [.fetch_page](fetch_page.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 
 ## Source Files

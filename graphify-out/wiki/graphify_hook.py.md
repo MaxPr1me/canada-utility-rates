@@ -1,44 +1,43 @@
 # graphify_hook.py
 
-> 28 nodes
+> 70 nodes
 
 ## Key Concepts
 
+- **graphify_hook.py** (50 connections) — `scripts/graphify_hook.py`
 - **Path** (29 connections)
+- **HookError** (17 connections) — `scripts/graphify_hook.py`
 - **refresh()** (15 connections) — `scripts/graphify_hook.py`
+- **status()** (14 connections) — `scripts/graphify_hook.py`
+- **build()** (12 connections) — `scripts/graphify_hook.py`
+- **install()** (12 connections) — `scripts/graphify_hook.py`
 - **hook_path()** (10 connections) — `scripts/graphify_hook.py`
+- **resolve_graphify()** (10 connections) — `scripts/graphify_hook.py`
 - **git()** (10 connections) — `scripts/graphify_hook.py`
+- **main()** (10 connections) — `scripts/graphify_hook.py`
 - **run_hook()** (10 connections) — `scripts/graphify_hook.py`
+- **Repo** (9 connections) — `scripts/graphify_hook.py`
 - **export_views()** (9 connections) — `scripts/graphify_hook.py`
+- **require_pinned()** (9 connections) — `scripts/graphify_hook.py`
+- **run_graphify()** (9 connections) — `scripts/graphify_hook.py`
 - **repo_state()** (8 connections) — `scripts/graphify_hook.py`
+- **installed_version()** (8 connections) — `scripts/graphify_hook.py`
+- **check_no_local_paths()** (7 connections) — `scripts/graphify_hook.py`
+- **read_pin()** (7 connections) — `scripts/graphify_hook.py`
+- **uninstall()** (7 connections) — `scripts/graphify_hook.py`
 - **working_changes()** (7 connections) — `scripts/graphify_hook.py`
-- **callflow_sections()** (6 connections) — `scripts/graphify_hook.py`
-- **changed_in_head()** (5 connections) — `scripts/graphify_hook.py`
-- **commit_outputs()** (5 connections) — `scripts/graphify_hook.py`
-- **community_labels()** (5 connections) — `scripts/graphify_hook.py`
-- **directory_rules()** (5 connections) — `scripts/graphify_hook.py`
-- **same_path()** (4 connections) — `scripts/graphify_hook.py`
-- **is_within()** (3 connections) — `scripts/graphify_hook.py`
-- **operation_in_progress()** (3 connections) — `scripts/graphify_hook.py`
-- **Run git inside *root* and return its output; failures keep git's message.** (1 connections) — `scripts/graphify_hook.py`
-- **Describe the checkout containing *path* with a single git call. Starting git…** (1 connections) — `scripts/graphify_hook.py`
-- **Locate post-commit in Git's active hooks directory. Linked worktrees share the…** (1 connections) — `scripts/graphify_hook.py`
-- **Return {community id: name} as recorded on graph.json's nodes. graphify keeps…** (1 connections) — `scripts/graphify_hook.py`
-- **Group communities into CALLFLOW_AREAS by where most of their nodes live.…** (1 connections) — `scripts/graphify_hook.py`
-- **Regenerate the wiki, call-flow and tree views from graph.json.** (1 connections) — `scripts/graphify_hook.py`
-- **graphify-out/ plus the plain directory rules in .graphifyignore (such as…** (1 connections) — `scripts/graphify_hook.py`
-- **Return (changed graph outputs, other uncommitted paths graphify may have read).…** (1 connections) — `scripts/graphify_hook.py`
-- **Record graphify-out/ in its own commit; never touches other paths or remotes.** (1 connections) — `scripts/graphify_hook.py`
-- *... and 3 more nodes in this community*
+- **existing_hook()** (6 connections) — `scripts/graphify_hook.py`
+- **graph_summary()** (6 connections) — `scripts/graphify_hook.py`
+- **hook_bytes()** (6 connections) — `scripts/graphify_hook.py`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [status](status.md) (30 shared connections)
-- [HookError](HookError.md) (15 shared connections)
-- [subprocess](subprocess.md) (5 shared connections)
-- [json](json.md) (3 shared connections)
-- [hashlib](hashlib.md) (2 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (1 shared connections)
+- [os](os.md) (10 shared connections)
+- [json](json.md) (6 shared connections)
+- [re](re.md) (4 shared connections)
+- [pathlib](pathlib.md) (4 shared connections)
+- [callflow_sections](callflow_sections.md) (3 shared connections)
 
 ## Source Files
 
@@ -46,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 100 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 208 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -36,7 +36,7 @@
 - base.py `EXTRACTED`
 - [enmax_power.py](enmax_power.py.md) `EXTRACTED`
 - [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
-- ontario_ldc.py `EXTRACTED`
+- [ontario_ldc.py](ontario_ldc.py.md) `EXTRACTED`
 - [fortisalberta.py](fortisalberta.py.md) `EXTRACTED`
 - epcor_gas_ontario.py `EXTRACTED`
 - [nl_hydro.py](nl_hydro.py.md) `EXTRACTED`
@@ -46,7 +46,7 @@
 - enmax_energy.py `EXTRACTED`
 - atco_gas.py `EXTRACTED`
 - alberta_rolr.py `EXTRACTED`
-- [lethbridge.py](lethbridge.py.md) `EXTRACTED`
+- lethbridge.py `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
 - [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`

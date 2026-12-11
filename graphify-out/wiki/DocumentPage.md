@@ -1,14 +1,16 @@
 # DocumentPage
 
-> 75 nodes
+> 94 nodes
 
 ## Key Concepts
 
 - **DocumentPage** (241 connections) — `scrapers/utils/parsing.py`
 - **NovaScotiaPowerScraper** (40 connections) — `scrapers/utilities/nova_scotia_power.py`
+- **FortisAlbertaScraper** (11 connections) — `scrapers/utilities/fortisalberta.py`
 - **._parse_industrial_tariff()** (11 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._order_context()** (11 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._parse_residential_tariffs()** (11 connections) — `scrapers/utilities/nova_scotia_power.py`
+- **FortisBCElectricScraper** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **._parse_business_tariff()** (10 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._parse_business_pilot()** (9 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._business_rider_components()** (9 connections) — `scrapers/utilities/nova_scotia_power.py`
@@ -17,6 +19,7 @@
 - **._try_live_commercial()** (9 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._try_live_scrape()** (9 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._parse_rtp_tariff()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
+- **.scrape()** (8 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **._parse_business_pilot_tariffs()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._parse_business_tariffs()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._parse_industrial_tariffs()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
@@ -26,35 +29,34 @@
 - **._parse_murb_tariff()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._parse_solar_garden_rider()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
 - **._footer_effective_date()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._murb_rider_components()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._rtp_rider_components()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_building_option_tariffs()** (6 connections) — `scrapers/utilities/nova_scotia_power.py`
-- *... and 50 more nodes in this community*
+- *... and 69 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (61 shared connections)
-- [TariffRecord](TariffRecord.md) (35 shared connections)
-- [fortisbc_electric.py](fortisbc_electric.py.md) (20 shared connections)
-- [enmax_power.py](enmax_power.py.md) (15 shared connections)
+- [re](re.md) (59 shared connections)
+- [RateComponent](RateComponent.md) (54 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (29 shared connections)
+- [fortisbc_electric.py](fortisbc_electric.py.md) (24 shared connections)
 - [epcor_distribution.py](epcor_distribution.py.md) (15 shared connections)
+- [enmax_power.py](enmax_power.py.md) (14 shared connections)
 - [nl_hydro.py](nl_hydro.py.md) (13 shared connections)
-- [RateComponent](RateComponent.md) (11 shared connections)
+- [.fetch_page](fetch_page.md) (12 shared connections)
 - [NewfoundlandPowerScraper](NewfoundlandPowerScraper.md) (11 shared connections)
-- [EnbridgeGasScraper](EnbridgeGasScraper.md) (10 shared connections)
-- [extract_effective_date](extract_effective_date.md) (8 shared connections)
+- [fortisalberta.py](fortisalberta.py.md) (10 shared connections)
+- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (8 shared connections)
 - [naka_power.py](naka_power.py.md) (7 shared connections)
-- [ntpc.py](ntpc.py.md) (6 shared connections)
 
 ## Source Files
 
+- `scrapers/utilities/fortisalberta.py`
+- `scrapers/utilities/fortisbc_electric.py`
 - `scrapers/utilities/nova_scotia_power.py`
 - `scrapers/utils/parsing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 310 (74%)
-- INFERRED: 111 (26%)
+- EXTRACTED: 360 (76%)
+- INFERRED: 114 (24%)
 - AMBIGUOUS: 0 (0%)
 
 ---

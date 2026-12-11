@@ -1,66 +1,63 @@
 # re
 
-> 73 nodes
+> 71 nodes
 
 ## Key Concepts
 
 - **re** (291 connections)
-- **maritime_electric.py** (25 connections) — `scrapers/utilities/maritime_electric.py`
-- **saint_john_energy.py** (23 connections) — `scrapers/utilities/saint_john_energy.py`
+- **lethbridge.py** (30 connections) — `scrapers/utilities/lethbridge.py`
 - **parse_manual()** (15 connections) — `scrapers/utilities/saint_john_energy.py`
+- **._try_live_scrape()** (12 connections) — `scrapers/utilities/lethbridge.py`
+- **parse_rates_page()** (12 connections) — `scrapers/utilities/lethbridge.py`
 - **parse_rates()** (12 connections) — `scrapers/utilities/nelson_hydro.py`
 - **parse_appendix()** (10 connections) — `scrapers/utilities/penticton.py`
-- **parse_bylaw()** (9 connections) — `scrapers/utilities/summerland.py`
+- **parse_tariff()** (9 connections) — `scrapers/utilities/lethbridge.py`
+- **LethbridgeScraper** (8 connections) — `scrapers/utilities/lethbridge.py`
+- **group_schedules()** (7 connections) — `scrapers/utilities/enbridge_gas.py`
 - **parse_rates_page()** (7 connections) — `scrapers/utilities/nelson_hydro.py`
+- **find_link()** (6 connections) — `scrapers/utilities/lethbridge.py`
+- **parse_bylaw()** (6 connections) — `scrapers/utilities/lethbridge.py`
 - **manual_revision()** (6 connections) — `scrapers/utilities/saint_john_energy.py`
-- **manual_effective()** (6 connections) — `scrapers/utilities/summerside_electric.py`
-- **normalize_document_text()** (6 connections) — `scrapers/utils/parsing.py`
-- **current_tariff_link()** (5 connections) — `scrapers/utilities/enmax_power.py`
-- **_schedule_date()** (5 connections) — `scrapers/utilities/maritime_electric.py`
-- **_schedule_sections()** (5 connections) — `scrapers/utilities/maritime_electric.py`
+- **_amount()** (5 connections) — `scrapers/utilities/lethbridge.py`
 - **_schedule_years()** (5 connections) — `scrapers/utilities/nelson_hydro.py`
-- **find_bylaw_url()** (5 connections) — `scrapers/utilities/penticton.py`
 - **_class_blocks()** (5 connections) — `scrapers/utilities/saint_john_energy.py`
 - **_energy_rows()** (5 connections) — `scrapers/utilities/saint_john_energy.py`
-- **find_bylaw_url()** (5 connections) — `scrapers/utilities/summerland.py`
-- **schedule_a_effective()** (5 connections) — `scrapers/utilities/summerland.py`
-- **parse_joint_schedules()** (5 connections) — `scrapers/utilities/yukon_energy.py`
-- **rider_a_terms()** (5 connections) — `scrapers/utilities/yukon_energy.py`
-- **_amounts()** (4 connections) — `scrapers/utilities/maritime_electric.py`
-- **_parse_date()** (4 connections) — `scrapers/utilities/maritime_electric.py`
-- **_tier_from_label()** (4 connections) — `scrapers/utilities/maritime_electric.py`
-- *... and 48 more nodes in this community*
+- **_heading()** (4 connections) — `scrapers/utilities/enbridge_gas.py`
+- **_iso()** (4 connections) — `scrapers/utilities/lethbridge.py`
+- **._discover()** (4 connections) — `scrapers/utilities/lethbridge.py`
+- **parse_rate_table()** (4 connections) — `scrapers/utilities/lethbridge.py`
+- **rate_table_words()** (4 connections) — `scrapers/utilities/lethbridge.py`
+- **_rolr_components()** (4 connections) — `scrapers/utilities/lethbridge.py`
+- **_schedule()** (4 connections) — `scrapers/utilities/nelson_hydro.py`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (83 shared connections)
-- [enmax_power.py](enmax_power.py.md) (18 shared connections)
-- [fortisbc_electric.py](fortisbc_electric.py.md) (17 shared connections)
+- [re](re.md) (76 shared connections)
+- [enmax_power.py](enmax_power.py.md) (16 shared connections)
+- [fortisbc_electric.py](fortisbc_electric.py.md) (16 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (15 shared connections)
 - [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (15 shared connections)
 - [nl_hydro.py](nl_hydro.py.md) (15 shared connections)
-- [DocumentPage](DocumentPage.md) (14 shared connections)
+- [DocumentPage](DocumentPage.md) (13 shared connections)
 - [epcor_distribution.py](epcor_distribution.py.md) (12 shared connections)
 - [ntpc.py](ntpc.py.md) (12 shared connections)
-- [maritime_electric.py](maritime_electric.py.md) (9 shared connections)
+- [RateComponent](RateComponent.md) (11 shared connections)
+- [.fetch_page](fetch_page.md) (9 shared connections)
 - [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) (9 shared connections)
-- [naka_power.py](naka_power.py.md) (9 shared connections)
-- [lethbridge.py](lethbridge.py.md) (8 shared connections)
 
 ## Source Files
 
-- `scrapers/utilities/enmax_power.py`
-- `scrapers/utilities/maritime_electric.py`
+- `scrapers/utilities/enbridge_gas.py`
+- `scrapers/utilities/lethbridge.py`
 - `scrapers/utilities/nelson_hydro.py`
 - `scrapers/utilities/penticton.py`
 - `scrapers/utilities/saint_john_energy.py`
-- `scrapers/utilities/summerland.py`
-- `scrapers/utilities/summerside_electric.py`
-- `scrapers/utilities/yukon_energy.py`
 - `scrapers/utils/parsing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 445 (98%)
+- EXTRACTED: 439 (98%)
 - INFERRED: 11 (2%)
 - AMBIGUOUS: 0 (0%)
 

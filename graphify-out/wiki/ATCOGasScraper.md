@@ -33,13 +33,12 @@
 
 ## Relationships
 
-- [re](re.md) (21 shared connections)
-- [TariffRecord](TariffRecord.md) (7 shared connections)
+- [re](re.md) (16 shared connections)
+- [NBPowerScraper](NBPowerScraper.md) (7 shared connections)
+- [RateComponent](RateComponent.md) (6 shared connections)
 - [DocumentPage](DocumentPage.md) (5 shared connections)
+- [.fetch_page](fetch_page.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [.fetch_bytes](fetch_bytes.md) (1 shared connections)
-- [RateComponent](RateComponent.md) (1 shared connections)
-- [.fetch_page](fetch_page.md) (1 shared connections)
 - [maritime_electric.py](maritime_electric.py.md) (1 shared connections)
 - [json](json.md) (1 shared connections)
 

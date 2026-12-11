@@ -1,6 +1,6 @@
 # generate_market_pricing.py
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -19,6 +19,7 @@
 - **check_hoep_unit()** (4 connections) — `scripts/generate_market_pricing.py`
 - **day_type()** (4 connections) — `scripts/generate_market_pricing.py`
 - **validate_document()** (4 connections) — `scripts/generate_market_pricing.py`
+- **check_years()** (3 connections) — `scripts/generate_market_pricing.py`
 - **coverage()** (2 connections) — `scripts/generate_market_pricing.py`
 - **_join()** (2 connections) — `scripts/generate_market_pricing.py`
 - **_ranges()** (2 connections) — `scripts/generate_market_pricing.py`
@@ -28,23 +29,22 @@
 - **Build the Ontario legacy market history surface from official IESO data (Phase…** (1 connections) — `scripts/generate_market_pricing.py`
 - **Every sheet of an .xlsx workbook as rows of cell values.** (1 connections) — `scripts/generate_market_pricing.py`
 - **Arithmetic mean over every hour of a month, $/MWh (the basis of the report's…** (1 connections) — `scripts/generate_market_pricing.py`
-- **What the published actual rates include for the 2020 deferral and the 2021…** (1 connections) — `scripts/generate_market_pricing.py`
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [MarketDataError](MarketDataError.md) (24 shared connections)
-- [_actual_rates](_actual_rates.md) (17 shared connections)
-- [ReportSource](ReportSource.md) (9 shared connections)
+- [_actual_rates](_actual_rates.md) (32 shared connections)
+- [parse_hoep_csv](parse_hoep_csv.md) (8 shared connections)
+- [ReportSource](ReportSource.md) (7 shared connections)
 - [main](main.md) (5 shared connections)
 - [parse_hoep_averages](parse_hoep_averages.md) (5 shared connections)
 - [market_pricing.py](market_pricing.py.md) (4 shared connections)
-- [io](io.md) (3 shared connections)
-- [os](os.md) (2 shared connections)
-- [re](re.md) (2 shared connections)
-- [pathlib](pathlib.md) (2 shared connections)
+- [re](re.md) (4 shared connections)
+- [pathlib](pathlib.md) (3 shared connections)
+- [json](json.md) (3 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (2 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
 - [fetch_heating_oil.py](fetch_heating_oil.py.md) (1 shared connections)
-- [json](json.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 134 (99%)
+- EXTRACTED: 135 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

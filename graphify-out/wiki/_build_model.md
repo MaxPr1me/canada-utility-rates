@@ -1,59 +1,60 @@
 # _build_model
 
-> 67 nodes
+> 96 nodes
 
 ## Key Concepts
 
 - **representative_models.py** (171 connections) — `pipeline/representative_models.py`
 - **_build_model()** (49 connections) — `pipeline/representative_models.py`
+- **french_of()** (19 connections) — `pipeline/representative_models.py`
+- **_energy_estimate()** (12 connections) — `pipeline/representative_models.py`
+- **_method_text()** (12 connections) — `pipeline/representative_models.py`
 - **statistics** (11 connections)
+- **market_reason_fr()** (10 connections) — `pipeline/representative_models.py`
 - **_market_energy_level()** (9 connections) — `pipeline/representative_models.py`
 - **summary_stats()** (9 connections) — `pipeline/representative_models.py`
 - **_energy_block()** (8 connections) — `pipeline/representative_models.py`
 - **_territorial_fields()** (8 connections) — `pipeline/representative_models.py`
 - **_after_subsidy_level()** (7 connections) — `pipeline/representative_models.py`
 - **_fr_count()** (7 connections) — `pipeline/representative_models.py`
+- **_fr_month()** (7 connections) — `pipeline/representative_models.py`
+- **_territorial_method_parts()** (7 connections) — `pipeline/representative_models.py`
 - **_archetype_context()** (6 connections) — `pipeline/representative_models.py`
 - **_estimate_assumptions()** (6 connections) — `pipeline/representative_models.py`
+- **_estimate_method_text()** (6 connections) — `pipeline/representative_models.py`
 - **gas_volume_unit()** (6 connections) — `pipeline/representative_models.py`
 - **key_label()** (6 connections) — `pipeline/representative_models.py`
-- **apply_tax_lines()** (5 connections) — `pipeline/representative_models.py`
-- **_band_limits()** (5 connections) — `pipeline/representative_models.py`
-- **_benchmark()** (5 connections) — `pipeline/representative_models.py`
-- **_bucket_stats()** (5 connections) — `pipeline/representative_models.py`
-- **closest_to_median()** (5 connections) — `pipeline/representative_models.py`
-- **find_outliers()** (5 connections) — `pipeline/representative_models.py`
-- **_french_join()** (5 connections) — `pipeline/representative_models.py`
-- **_group_skips()** (5 connections) — `pipeline/representative_models.py`
-- **find_market_energy_shape()** (4 connections) — `pipeline/representative_models.py`
-- **format_models()** (4 connections) — `pipeline/representative_models.py`
-- **level_applies()** (4 connections) — `pipeline/representative_models.py`
-- **_loss_factor_summary()** (4 connections) — `pipeline/representative_models.py`
-- *... and 42 more nodes in this community*
+- **pair_config()** (6 connections) — `pipeline/representative_models.py`
+- **record_covers_level()** (6 connections) — `pipeline/representative_models.py`
+- **_clean()** (5 connections) — `pipeline/representative_models.py`
+- **_decided_fr()** (5 connections) — `pipeline/representative_models.py`
+- **percent()** (5 connections) — `pipeline/french.py`
+- *... and 71 more nodes in this community*
 
 ## Relationships
 
-- [Any](Any.md) (48 shared connections)
-- [json](json.md) (33 shared connections)
+- [Any](Any.md) (78 shared connections)
+- [build_models](build_models.md) (29 shared connections)
 - [_EnFr](_EnFr.md) (22 shared connections)
-- [number](number.md) (22 shared connections)
-- [_prepare](_prepare.md) (19 shared connections)
-- [_kw](_kw.md) (9 shared connections)
+- [.price_fuel](price_fuel.md) (14 shared connections)
+- [json](json.md) (14 shared connections)
+- [re](re.md) (10 shared connections)
+- [market_pricing.py](market_pricing.py.md) (8 shared connections)
 - [spark_gap.py](spark_gap.py.md) (7 shared connections)
-- [re](re.md) (6 shared connections)
-- [market_pricing.py](market_pricing.py.md) (5 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (2 shared connections)
-- [os](os.md) (2 shared connections)
-- [build_archetype_costs](build_archetype_costs.md) (2 shared connections)
+- [math](math.md) (6 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (4 shared connections)
+- [pathlib](pathlib.md) (3 shared connections)
+- [io](io.md) (1 shared connections)
 
 ## Source Files
 
+- `pipeline/french.py`
 - `pipeline/representative_models.py`
 
 ## Audit Trail
 
-- EXTRACTED: 307 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 375 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---
