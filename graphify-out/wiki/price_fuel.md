@@ -1,6 +1,6 @@
 # .price_fuel
 
-> 47 nodes
+> 55 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,10 @@
 - **enmax_class()** (8 connections) — `pipeline/archetype_costs.py`
 - **.average_monthly_peak_kw()** (7 connections) — `pipeline/archetype_profiles.py`
 - **_wording()** (7 connections) — `pipeline/archetype_costs.py`
+- **_fr_count()** (7 connections) — `pipeline/representative_models.py`
+- **_fr_month()** (7 connections) — `pipeline/representative_models.py`
+- **_estimate_assumptions()** (6 connections) — `pipeline/representative_models.py`
+- **_estimate_method_text()** (6 connections) — `pipeline/representative_models.py`
 - **_not_computable()** (5 connections) — `pipeline/archetype_costs.py`
 - **._check_periods()** (5 connections) — `pipeline/archetype_costs.py`
 - **_bounds_text()** (5 connections) — `pipeline/representative_models.py`
@@ -25,26 +29,22 @@
 - **.kwh_per_kw()** (4 connections) — `pipeline/archetype_profiles.py`
 - **_effective()** (4 connections) — `pipeline/archetype_costs.py`
 - **._parts()** (4 connections) — `pipeline/archetype_costs.py`
-- **_stored_volume_bounds()** (4 connections) — `pipeline/representative_models.py`
-- **.average_monthly_kwh()** (3 connections) — `pipeline/archetype_profiles.py`
-- **.unmet_occupied_hours()** (3 connections) — `pipeline/archetype_profiles.py`
-- **_days()** (3 connections) — `pipeline/archetype_costs.py`
-- *... and 22 more nodes in this community*
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [archetype_costs.py](archetype_costs.py.md) (27 shared connections)
-- [_build_model](_build_model.md) (10 shared connections)
-- [Any](Any.md) (7 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (26 shared connections)
+- [build_models](build_models.md) (11 shared connections)
+- [Any](Any.md) (9 shared connections)
+- [_method_text](_method_text.md) (6 shared connections)
+- [_build_model](_build_model.md) (5 shared connections)
 - [_EnFr](_EnFr.md) (5 shared connections)
 - [math](math.md) (4 shared connections)
-- [french.py](french.py.md) (4 shared connections)
 - [french_of](french_of.md) (3 shared connections)
 - [market_pricing.py](market_pricing.py.md) (3 shared connections)
-- [apply_usage_bounds](apply_usage_bounds.md) (2 shared connections)
-- [_method_text](_method_text.md) (2 shared connections)
+- [ga_adjustments_fr](ga_adjustments_fr.md) (2 shared connections)
+- [ntpc.py](ntpc.py.md) (2 shared connections)
 - [parse_html](parse_html.md) (1 shared connections)
-- [re](re.md) (1 shared connections)
 
 ## Source Files
 
@@ -56,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 145 (89%)
-- INFERRED: 18 (11%)
+- EXTRACTED: 164 (90%)
+- INFERRED: 18 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

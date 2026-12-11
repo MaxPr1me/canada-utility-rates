@@ -13,6 +13,7 @@
 - **_get()** (3 connections) — `scripts/describe_downloads.py`
 - **published_packages()** (3 connections) — `scripts/describe_downloads.py`
 - **releases_page()** (3 connections) — `scripts/describe_downloads.py`
+- **urllib_request** (2 connections)
 - **Exception** (1 connections)
 - **Describe the newest published download package for the website's Downloads tab…** (1 connections) — `scripts/describe_downloads.py`
 - **The downloads.json document; never raises: a problem is recorded in it.** (1 connections) — `scripts/describe_downloads.py`
@@ -20,14 +21,15 @@
 - **Every published download package (the release list filtered on the package tag).** (1 connections) — `scripts/describe_downloads.py`
 - **Published data-exports releases, newest first; drafts and other releases (data-…** (1 connections) — `scripts/describe_downloads.py`
 - **The tab's entry for one release and its manifest. Raises DescribeError unless…** (1 connections) — `scripts/describe_downloads.py`
-- **urllib_request** (1 connections)
 
 ## Relationships
 
-- [re](re.md) (4 shared connections)
 - [json](json.md) (4 shared connections)
-- [pathlib](pathlib.md) (4 shared connections)
-- [os](os.md) (1 shared connections)
+- [pathlib](pathlib.md) (3 shared connections)
+- [ntpc.py](ntpc.py.md) (2 shared connections)
+- [os](os.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (2 shared connections)
+- [migrate_history.py](migrate_history.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,7 +37,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 39 (100%)
+- EXTRACTED: 40 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -33,10 +33,11 @@
 
 ## Relationships
 
-- [DocumentPage](DocumentPage.md) (29 shared connections)
-- [re](re.md) (24 shared connections)
-- [TariffRecord](TariffRecord.md) (20 shared connections)
-- [main](main.md) (1 shared connections)
+- [TariffRecord](TariffRecord.md) (25 shared connections)
+- [DocumentPage](DocumentPage.md) (20 shared connections)
+- [ntpc.py](ntpc.py.md) (17 shared connections)
+- [BaseScraper](BaseScraper.md) (8 shared connections)
+- [FortisBCElectricScraper](FortisBCElectricScraper.md) (4 shared connections)
 
 ## Source Files
 

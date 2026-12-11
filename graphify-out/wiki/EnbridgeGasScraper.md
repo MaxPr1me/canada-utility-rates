@@ -1,6 +1,6 @@
 # EnbridgeGasScraper
 
-> 58 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -29,16 +29,16 @@
 - **Edition** (8 connections) — `scrapers/utilities/enbridge_gas.py`
 - **._value()** (8 connections) — `scrapers/utilities/enbridge_gas.py`
 - **check_complete()** (8 connections) — `scrapers/utilities/enbridge_gas.py`
-- *... and 33 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (16 shared connections)
-- [DocumentPage](DocumentPage.md) (15 shared connections)
-- [TariffRecord](TariffRecord.md) (12 shared connections)
-- [.fetch_page](fetch_page.md) (5 shared connections)
+- [TariffRecord](TariffRecord.md) (18 shared connections)
+- [BaseScraper](BaseScraper.md) (12 shared connections)
+- [DocumentPage](DocumentPage.md) (9 shared connections)
+- [ntpc.py](ntpc.py.md) (7 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [main](main.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 267 (97%)
+- EXTRACTED: 265 (97%)
 - INFERRED: 8 (3%)
 - AMBIGUOUS: 0 (0%)
 

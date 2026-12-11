@@ -1,6 +1,6 @@
 # math
 
-> 39 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,7 @@
 - **datetime** (6 connections)
 - **_archetype_set()** (5 connections) — `pipeline/representative_models.py`
 - **_load()** (5 connections) — `pipeline/archetype_profiles.py`
+- **clock_labels()** (5 connections) — `pipeline/archetype_costs.py`
 - **holiday_date()** (5 connections) — `pipeline/archetype_profiles.py`
 - **read_workbook()** (5 connections) — `pipeline/archetype_profiles.py`
 - **ArchetypeDataError** (4 connections) — `pipeline/archetype_profiles.py`
@@ -28,32 +29,32 @@
 - **date** (3 connections)
 - **key()** (2 connections) — `pipeline/archetype_profiles.py`
 - **_within()** (2 connections) — `pipeline/archetype_profiles.py`
-- **functools** (2 connections)
-- *... and 14 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [archetype_costs.py](archetype_costs.py.md) (9 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (8 shared connections)
 - [market_pricing.py](market_pricing.py.md) (5 shared connections)
+- [build_models](build_models.md) (4 shared connections)
 - [.price_fuel](price_fuel.md) (4 shared connections)
-- [_build_model](_build_model.md) (3 shared connections)
 - [french_of](french_of.md) (2 shared connections)
 - [main](main.md) (2 shared connections)
-- [re](re.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (2 shared connections)
 - [_EnFr](_EnFr.md) (1 shared connections)
 - [Any](Any.md) (1 shared connections)
 - [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
-- [check_db_history.py](check_db_history.py.md) (1 shared connections)
+- [graphify_hook.py](graphify_hook.py.md) (1 shared connections)
 - [json](json.md) (1 shared connections)
 
 ## Source Files
 
+- `pipeline/archetype_costs.py`
 - `pipeline/archetype_profiles.py`
 - `pipeline/representative_models.py`
 
 ## Audit Trail
 
-- EXTRACTED: 98 (99%)
+- EXTRACTED: 101 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

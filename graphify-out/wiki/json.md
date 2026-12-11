@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **json** (92 connections)
+- **json** (94 connections)
 - **write_spark_gap()** (16 connections) — `pipeline/spark_gap.py`
 - **write_archetype_costs()** (15 connections) — `pipeline/archetype_costs.py`
 - **main()** (13 connections) — `pipeline/representative_models.py`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [pathlib](pathlib.md) (19 shared connections)
+- [build_models](build_models.md) (23 shared connections)
+- [pathlib](pathlib.md) (20 shared connections)
 - [archetype_costs.py](archetype_costs.py.md) (16 shared connections)
 - [spark_gap.py](spark_gap.py.md) (14 shared connections)
-- [build_models](build_models.md) (12 shared connections)
-- [_build_model](_build_model.md) (11 shared connections)
-- [re](re.md) (8 shared connections)
-- [os](os.md) (5 shared connections)
-- [main](main.md) (5 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (6 shared connections)
 - [export_packages.py](export_packages.py.md) (5 shared connections)
-- [run_scrape.py](run_scrape.py.md) (5 shared connections)
 - [graphify_hook.py](graphify_hook.py.md) (5 shared connections)
+- [BaseScraper](BaseScraper.md) (4 shared connections)
+- [os](os.md) (4 shared connections)
 - [check_db_history.py](check_db_history.py.md) (4 shared connections)
+- [describe_downloads.py](describe_downloads.py.md) (4 shared connections)
+- [fetch_heating_oil.py](fetch_heating_oil.py.md) (4 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 217 (100%)
+- EXTRACTED: 219 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

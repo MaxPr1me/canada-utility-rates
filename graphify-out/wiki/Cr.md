@@ -1,6 +1,6 @@
 # Cr
 
-> 46 nodes
+> 45 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **._drawColorBox()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getBody()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.handleEvent()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **f()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._createItems()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getFooter()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getTitle()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
@@ -28,23 +29,22 @@
 - **.drawFooter()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.drawTitle()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getAfterBody()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.getBeforeBody()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 21 more nodes in this community*
+- *... and 20 more nodes in this community*
 
 ## Relationships
 
 - [chart.umd.min.js](chart.umd.min.js.md) (20 shared connections)
-- [pa](pa.md) (7 shared connections)
-- [n](n.md) (5 shared connections)
-- [o](o.md) (5 shared connections)
-- [no](no.md) (3 shared connections)
-- [.update](update.md) (3 shared connections)
-- [_o](_o.md) (1 shared connections)
+- [no](no.md) (6 shared connections)
+- [pa](pa.md) (5 shared connections)
+- [o](o.md) (4 shared connections)
+- [n](n.md) (4 shared connections)
+- [_o](_o.md) (3 shared connections)
+- [a](a.md) (1 shared connections)
 - [Gs](Gs.md) (1 shared connections)
 - [s](s.md) (1 shared connections)
 - [fn](fn.md) (1 shared connections)
+- [wa](wa.md) (1 shared connections)
 - [Dn](Dn.md) (1 shared connections)
-- [l](l.md) (1 shared connections)
 
 ## Source Files
 

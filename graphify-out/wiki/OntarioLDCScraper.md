@@ -34,13 +34,12 @@
 ## Relationships
 
 - [ontario_ldc.py](ontario_ldc.py.md) (21 shared connections)
-- [TariffRecord](TariffRecord.md) (12 shared connections)
-- [DocumentPage](DocumentPage.md) (6 shared connections)
-- [re](re.md) (2 shared connections)
+- [TariffRecord](TariffRecord.md) (17 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (3 shared connections)
 - [parse_tariff_pages](parse_tariff_pages.md) (2 shared connections)
 - [build_demand_records](build_demand_records.md) (2 shared connections)
 - [oeb_tariff.py](oeb_tariff.py.md) (2 shared connections)
-- [.fetch_page](fetch_page.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (1 shared connections)
 - [extract_tariff_pages](extract_tariff_pages.md) (1 shared connections)
 
 ## Source Files

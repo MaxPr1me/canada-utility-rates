@@ -1,6 +1,6 @@
 # ATCOGasScraper
 
-> 46 nodes
+> 49 nodes
 
 ## Key Concepts
 
@@ -16,8 +16,10 @@
 - **._try_live_scrape()** (9 connections) — `scrapers/utilities/atco_gas.py`
 - **._uca_rate()** (8 connections) — `scrapers/utilities/atco_gas.py`
 - **._rider_table()** (7 connections) — `scrapers/utilities/atco_gas.py`
+- **._carbon()** (7 connections) — `scrapers/utilities/atco_gas.py`
 - **._rider_e()** (5 connections) — `scrapers/utilities/atco_gas.py`
 - **_amount()** (5 connections) — `scrapers/utilities/atco_gas.py`
+- **._pdf_pages()** (5 connections) — `scrapers/utilities/atco_gas.py`
 - **.scrape()** (5 connections) — `scrapers/utilities/atco_gas.py`
 - **_Page** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **RiderTable** (4 connections) — `scrapers/utilities/atco_gas.py`
@@ -27,16 +29,14 @@
 - **Commodity** (3 connections) — `scrapers/utilities/atco_gas.py`
 - **DeemedValue** (3 connections) — `scrapers/utilities/atco_gas.py`
 - **RiderRow** (3 connections) — `scrapers/utilities/atco_gas.py`
-- **Schedule** (3 connections) — `scrapers/utilities/atco_gas.py`
-- **._reject()** (3 connections) — `scrapers/utilities/atco_gas.py`
-- *... and 21 more nodes in this community*
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (27 shared connections)
-- [TariffRecord](TariffRecord.md) (8 shared connections)
-- [DocumentPage](DocumentPage.md) (7 shared connections)
-- [.fetch_page](fetch_page.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (25 shared connections)
+- [TariffRecord](TariffRecord.md) (11 shared connections)
+- [DocumentPage](DocumentPage.md) (4 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (4 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
@@ -45,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 129 (98%)
+- EXTRACTED: 135 (98%)
 - INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 

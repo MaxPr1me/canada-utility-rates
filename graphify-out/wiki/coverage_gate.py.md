@@ -33,14 +33,13 @@
 
 ## Relationships
 
-- [pathlib](pathlib.md) (4 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (3 shared connections)
+- [pathlib](pathlib.md) (3 shared connections)
 - [json](json.md) (3 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
+- [os](os.md) (2 shared connections)
 - [build_models](build_models.md) (1 shared connections)
-- [manual_update_reviews](manual_update_reviews.md) (1 shared connections)
-- [os](os.md) (1 shared connections)
 - [io](io.md) (1 shared connections)
-- [re](re.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (1 shared connections)
 
 ## Source Files
 

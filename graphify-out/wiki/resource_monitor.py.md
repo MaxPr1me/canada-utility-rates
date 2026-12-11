@@ -33,10 +33,10 @@
 
 ## Relationships
 
-- [pathlib](pathlib.md) (5 shared connections)
+- [pathlib](pathlib.md) (4 shared connections)
+- [os](os.md) (3 shared connections)
 - [graphify_hook.py](graphify_hook.py.md) (3 shared connections)
-- [re](re.md) (3 shared connections)
-- [os](os.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
 - [archive_ontario_price.py](archive_ontario_price.py.md) (2 shared connections)
 - [json](json.md) (2 shared connections)
 - [fetch_heating_oil.py](fetch_heating_oil.py.md) (2 shared connections)

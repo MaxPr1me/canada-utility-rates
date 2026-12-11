@@ -28,9 +28,9 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (7 shared connections)
-- [re](re.md) (3 shared connections)
-- [DocumentPage](DocumentPage.md) (3 shared connections)
+- [TariffRecord](TariffRecord.md) (8 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files

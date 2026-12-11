@@ -1,10 +1,11 @@
 # graphify_hook.py
 
-> 73 nodes
+> 75 nodes
 
 ## Key Concepts
 
 - **graphify_hook.py** (50 connections) — `scripts/graphify_hook.py`
+- **hashlib** (31 connections)
 - **Path** (29 connections)
 - **HookError** (17 connections) — `scripts/graphify_hook.py`
 - **refresh()** (15 connections) — `scripts/graphify_hook.py`
@@ -28,26 +29,31 @@
 - **uninstall()** (7 connections) — `scripts/graphify_hook.py`
 - **working_changes()** (7 connections) — `scripts/graphify_hook.py`
 - **callflow_sections()** (6 connections) — `scripts/graphify_hook.py`
-- **existing_hook()** (6 connections) — `scripts/graphify_hook.py`
-- *... and 48 more nodes in this community*
+- *... and 50 more nodes in this community*
 
 ## Relationships
 
-- [os](os.md) (6 shared connections)
+- [os](os.md) (8 shared connections)
+- [export_packages.py](export_packages.py.md) (7 shared connections)
 - [json](json.md) (5 shared connections)
-- [check_db_history.py](check_db_history.py.md) (4 shared connections)
-- [re](re.md) (4 shared connections)
+- [BaseScraper](BaseScraper.md) (5 shared connections)
 - [pathlib](pathlib.md) (4 shared connections)
 - [resource_monitor.py](resource_monitor.py.md) (3 shared connections)
-- [export_packages.py](export_packages.py.md) (2 shared connections)
+- [ntpc.py](ntpc.py.md) (3 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (3 shared connections)
+- [check_db_history.py](check_db_history.py.md) (3 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
+- [io](io.md) (2 shared connections)
+- [migrate_history.py](migrate_history.py.md) (2 shared connections)
 
 ## Source Files
 
+- `pipeline/export_packages.py`
 - `scripts/graphify_hook.py`
 
 ## Audit Trail
 
-- EXTRACTED: 216 (99%)
+- EXTRACTED: 245 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

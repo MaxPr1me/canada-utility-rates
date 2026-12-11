@@ -30,18 +30,17 @@
 
 ## Relationships
 
-- [chart.umd.min.js](chart.umd.min.js.md) (20 shared connections)
-- [fn](fn.md) (13 shared connections)
-- [a](a.md) (5 shared connections)
-- [o](o.md) (4 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (21 shared connections)
+- [fn](fn.md) (12 shared connections)
+- [a](a.md) (6 shared connections)
+- [_o](_o.md) (4 shared connections)
+- [s](s.md) (3 shared connections)
+- [o](o.md) (3 shared connections)
 - [Dn](Dn.md) (3 shared connections)
-- [_o](_o.md) (3 shared connections)
-- [s](s.md) (2 shared connections)
-- [pa](pa.md) (2 shared connections)
-- [n](n.md) (1 shared connections)
-- [.update](update.md) (1 shared connections)
+- [wa](wa.md) (2 shared connections)
+- [pa](pa.md) (1 shared connections)
+- [no](no.md) (1 shared connections)
 - [Cr](Cr.md) (1 shared connections)
-- [On](On.md) (1 shared connections)
 
 ## Source Files
 

@@ -33,11 +33,13 @@
 
 ## Relationships
 
-- [re](re.md) (26 shared connections)
-- [DocumentPage](DocumentPage.md) (20 shared connections)
-- [TariffRecord](TariffRecord.md) (9 shared connections)
-- [.fetch_page](fetch_page.md) (2 shared connections)
+- [DocumentPage](DocumentPage.md) (15 shared connections)
+- [TariffRecord](TariffRecord.md) (13 shared connections)
+- [ntpc.py](ntpc.py.md) (12 shared connections)
+- [BaseScraper](BaseScraper.md) (11 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (5 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (1 shared connections)
 
 ## Source Files
 

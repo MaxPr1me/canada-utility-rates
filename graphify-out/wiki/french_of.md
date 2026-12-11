@@ -1,10 +1,9 @@
 # french_of
 
-> 13 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **french_of()** (19 connections) — `pipeline/representative_models.py`
 - **_energy_estimate()** (12 connections) — `pipeline/representative_models.py`
 - **market_reason_fr()** (10 connections) — `pipeline/representative_models.py`
 - **runs_in_band()** (6 connections) — `pipeline/archetype_profiles.py`
@@ -16,21 +15,18 @@
 - **The French of a reason that scrapers.utils.market_pricing gives in English (or…** (1 connections) — `pipeline/representative_models.py`
 - **Estimated market energy price ($/kWh) of a model (method 7S-2, owner decisions…** (1 connections) — `pipeline/representative_models.py`
 - **A model the shape covers whose records all have a stored energy price: nothing…** (1 connections) — `pipeline/representative_models.py`
-- **The French version of a text built with _EnFr; None for any other text.** (1 connections) — `pipeline/representative_models.py`
 
 ## Relationships
 
-- [_build_model](_build_model.md) (12 shared connections)
-- [Any](Any.md) (8 shared connections)
+- [build_models](build_models.md) (6 shared connections)
+- [Any](Any.md) (5 shared connections)
 - [.price_fuel](price_fuel.md) (3 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (2 shared connections)
 - [math](math.md) (2 shared connections)
+- [_build_model](_build_model.md) (2 shared connections)
 - [market_pricing.py](market_pricing.py.md) (2 shared connections)
-- [_EnFr](_EnFr.md) (2 shared connections)
-- [build_models](build_models.md) (1 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
+- [ntpc.py](ntpc.py.md) (1 shared connections)
 - [_method_text](_method_text.md) (1 shared connections)
-- [re](re.md) (1 shared connections)
-- [french.py](french.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,8 +35,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 34 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

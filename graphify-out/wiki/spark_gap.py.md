@@ -34,17 +34,17 @@
 ## Relationships
 
 - [json](json.md) (14 shared connections)
-- [build_models](build_models.md) (8 shared connections)
-- [_build_model](_build_model.md) (6 shared connections)
-- [re](re.md) (5 shared connections)
+- [build_models](build_models.md) (10 shared connections)
+- [_build_model](_build_model.md) (4 shared connections)
 - [market_pricing.py](market_pricing.py.md) (4 shared connections)
-- [pathlib](pathlib.md) (4 shared connections)
+- [Any](Any.md) (3 shared connections)
 - [main](main.md) (3 shared connections)
-- [Any](Any.md) (2 shared connections)
-- [french.py](french.py.md) (2 shared connections)
+- [pathlib](pathlib.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
+- [ntpc.py](ntpc.py.md) (2 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (2 shared connections)
-- [_regex_ok](_regex_ok.md) (1 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
+- [os](os.md) (2 shared connections)
+- [ga_adjustments_fr](ga_adjustments_fr.md) (1 shared connections)
 
 ## Source Files
 

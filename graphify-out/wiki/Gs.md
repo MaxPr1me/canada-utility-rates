@@ -25,7 +25,7 @@
 - [o](o.md) (2 shared connections)
 - [Cr](Cr.md) (1 shared connections)
 - [fn](fn.md) (1 shared connections)
-- [yt](yt.md) (1 shared connections)
+- [no](no.md) (1 shared connections)
 
 ## Source Files
 

@@ -33,17 +33,17 @@
 
 ## Relationships
 
-- [main](main.md) (8 shared connections)
+- [BaseScraper](BaseScraper.md) (8 shared connections)
 - [ReportSource](ReportSource.md) (7 shared connections)
-- [re](re.md) (7 shared connections)
-- [pathlib](pathlib.md) (4 shared connections)
-- [os](os.md) (3 shared connections)
+- [main](main.md) (4 shared connections)
+- [ntpc.py](ntpc.py.md) (4 shared connections)
+- [os](os.md) (4 shared connections)
+- [pathlib](pathlib.md) (3 shared connections)
 - [json](json.md) (2 shared connections)
 - [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
 - [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
 - [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
 - [io](io.md) (1 shared connections)
-- [nb_power.py](nb_power.py.md) (1 shared connections)
 
 ## Source Files
 

@@ -25,12 +25,13 @@
 
 ## Relationships
 
-- [re](re.md) (6 shared connections)
-- [os](os.md) (6 shared connections)
-- [pathlib](pathlib.md) (4 shared connections)
+- [os](os.md) (7 shared connections)
+- [BaseScraper](BaseScraper.md) (4 shared connections)
 - [json](json.md) (4 shared connections)
+- [pathlib](pathlib.md) (3 shared connections)
 - [market_pricing.py](market_pricing.py.md) (3 shared connections)
 - [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
+- [ntpc.py](ntpc.py.md) (2 shared connections)
 
 ## Source Files
 

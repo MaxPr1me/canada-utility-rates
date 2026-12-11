@@ -1,6 +1,6 @@
 # fn
 
-> 73 nodes
+> 70 nodes
 
 ## Key Concepts
 
@@ -22,26 +22,27 @@
 - **._sync()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._update()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.updateElement()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **an()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.applyStack()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getMinMax()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getSharedOptions()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getStyle()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._insertElements()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._resolveElementOptions()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 48 more nodes in this community*
+- **ct()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
-- [chart.umd.min.js](chart.umd.min.js.md) (25 shared connections)
-- [l](l.md) (13 shared connections)
-- [o](o.md) (10 shared connections)
-- [a](a.md) (4 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (24 shared connections)
+- [l](l.md) (12 shared connections)
+- [o](o.md) (8 shared connections)
+- [a](a.md) (5 shared connections)
 - [s](s.md) (3 shared connections)
-- [_o](_o.md) (2 shared connections)
-- [pa](pa.md) (2 shared connections)
+- [_o](_o.md) (3 shared connections)
 - [Cr](Cr.md) (1 shared connections)
 - [Gs](Gs.md) (1 shared connections)
+- [pa](pa.md) (1 shared connections)
+- [wa](wa.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 211 (100%)
+- EXTRACTED: 205 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,31 +1,25 @@
 # parse_manual
 
-> 14 nodes
+> 8 nodes
 
 ## Key Concepts
 
 - **parse_manual()** (11 connections) — `scrapers/utilities/summerside_electric.py`
-- **SummersideElectricScraper** (8 connections) — `scrapers/utilities/summerside_electric.py`
-- **._try_live_scrape()** (8 connections) — `scrapers/utilities/summerside_electric.py`
 - **manual_effective()** (6 connections) — `scrapers/utilities/summerside_electric.py`
-- **._discover()** (4 connections) — `scrapers/utilities/summerside_electric.py`
-- **.scrape()** (3 connections) — `scrapers/utilities/summerside_electric.py`
 - **_iso()** (2 connections) — `scrapers/utilities/summerside_electric.py`
 - **record()** (2 connections) — `scrapers/utilities/summerside_electric.py`
-- **.__init__()** (2 connections) — `scrapers/utilities/summerside_electric.py`
 - **where()** (1 connections) — `scrapers/utilities/summerside_electric.py`
 - **date** (1 connections)
-- **Parse Summerside Electric's building-service rate schedules.** (1 connections) — `scrapers/utilities/summerside_electric.py`
 - **Most recent date of the page-2 revision table (rate adjustments only).** (1 connections) — `scrapers/utilities/summerside_electric.py`
 - **Build the in-scope Section N schedules; raise ValueError (fail closed) on a…** (1 connections) — `scrapers/utilities/summerside_electric.py`
 
 ## Relationships
 
-- [re](re.md) (9 shared connections)
-- [TariffRecord](TariffRecord.md) (6 shared connections)
-- [DocumentPage](DocumentPage.md) (3 shared connections)
-- [.fetch_page](fetch_page.md) (2 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
+- [TariffRecord](TariffRecord.md) (3 shared connections)
+- [ntpc.py](ntpc.py.md) (2 shared connections)
+- [DocumentPage](DocumentPage.md) (2 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,8 +27,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 33 (92%)
-- INFERRED: 3 (8%)
+- EXTRACTED: 16 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

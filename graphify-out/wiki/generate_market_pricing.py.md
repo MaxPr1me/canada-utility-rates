@@ -1,6 +1,6 @@
 # generate_market_pricing.py
 
-> 28 nodes
+> 27 nodes
 
 ## Key Concepts
 
@@ -19,7 +19,6 @@
 - **check_hoep_unit()** (4 connections) — `scripts/generate_market_pricing.py`
 - **day_type()** (4 connections) — `scripts/generate_market_pricing.py`
 - **validate_document()** (4 connections) — `scripts/generate_market_pricing.py`
-- **check_years()** (3 connections) — `scripts/generate_market_pricing.py`
 - **coverage()** (2 connections) — `scripts/generate_market_pricing.py`
 - **_join()** (2 connections) — `scripts/generate_market_pricing.py`
 - **_ranges()** (2 connections) — `scripts/generate_market_pricing.py`
@@ -29,22 +28,23 @@
 - **Build the Ontario legacy market history surface from official IESO data (Phase…** (1 connections) — `scripts/generate_market_pricing.py`
 - **Every sheet of an .xlsx workbook as rows of cell values.** (1 connections) — `scripts/generate_market_pricing.py`
 - **Arithmetic mean over every hour of a month, $/MWh (the basis of the report's…** (1 connections) — `scripts/generate_market_pricing.py`
-- *... and 3 more nodes in this community*
+- **What the published actual rates include for the 2020 deferral and the 2021…** (1 connections) — `scripts/generate_market_pricing.py`
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [MarketDataError](MarketDataError.md) (32 shared connections)
-- [ReportSource](ReportSource.md) (17 shared connections)
-- [main](main.md) (7 shared connections)
+- [MarketDataError](MarketDataError.md) (41 shared connections)
+- [ReportSource](ReportSource.md) (9 shared connections)
+- [main](main.md) (6 shared connections)
 - [parse_hoep_averages](parse_hoep_averages.md) (5 shared connections)
 - [market_pricing.py](market_pricing.py.md) (4 shared connections)
-- [pathlib](pathlib.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (4 shared connections)
 - [os](os.md) (3 shared connections)
-- [re](re.md) (2 shared connections)
+- [pathlib](pathlib.md) (2 shared connections)
 - [json](json.md) (1 shared connections)
+- [ntpc.py](ntpc.py.md) (1 shared connections)
 - [resource_monitor.py](resource_monitor.py.md) (1 shared connections)
-- [write_json](write_json.md) (1 shared connections)
-- [parse_html](parse_html.md) (1 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 135 (99%)
+- EXTRACTED: 134 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

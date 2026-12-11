@@ -1,12 +1,11 @@
 # parse_html
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **medicine_hat.py** (24 connections) — `scrapers/utilities/medicine_hat.py`
 - **calendar** (14 connections)
-- **._try_live_scrape()** (10 connections) — `scrapers/utilities/medicine_hat.py`
 - **parse_energy_page()** (10 connections) — `scrapers/utilities/medicine_hat.py`
 - **parse_rates()** (10 connections) — `scrapers/utilities/medicine_hat.py`
 - **MedicineHatScraper** (7 connections) — `scrapers/utilities/medicine_hat.py`
@@ -29,18 +28,18 @@
 
 ## Relationships
 
-- [re](re.md) (18 shared connections)
+- [BaseScraper](BaseScraper.md) (14 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (6 shared connections)
 - [TariffRecord](TariffRecord.md) (6 shared connections)
-- [DocumentPage](DocumentPage.md) (6 shared connections)
+- [DocumentPage](DocumentPage.md) (4 shared connections)
+- [ntpc.py](ntpc.py.md) (4 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (3 shared connections)
-- [main](main.md) (2 shared connections)
-- [.fetch_page](fetch_page.md) (2 shared connections)
+- [re](re.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 - [.price_fuel](price_fuel.md) (1 shared connections)
 - [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
 - [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
 - [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 77 (96%)
+- EXTRACTED: 73 (96%)
 - INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 

@@ -33,10 +33,11 @@
 
 ## Relationships
 
-- [re](re.md) (27 shared connections)
-- [DocumentPage](DocumentPage.md) (18 shared connections)
-- [TariffRecord](TariffRecord.md) (6 shared connections)
-- [main](main.md) (2 shared connections)
+- [ntpc.py](ntpc.py.md) (18 shared connections)
+- [DocumentPage](DocumentPage.md) (15 shared connections)
+- [BaseScraper](BaseScraper.md) (11 shared connections)
+- [TariffRecord](TariffRecord.md) (7 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
 - [os](os.md) (1 shared connections)
 - [io](io.md) (1 shared connections)
 

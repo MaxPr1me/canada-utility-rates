@@ -1,6 +1,6 @@
 # _EnFr
 
-> 28 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -9,10 +9,8 @@
 - **_tier_windows()** (8 connections) — `pipeline/representative_models.py`
 - **_block_windows()** (7 connections) — `pipeline/representative_models.py`
 - **_demand_windows()** (7 connections) — `pipeline/representative_models.py`
-- **load_market_document()** (7 connections) — `pipeline/representative_models.py`
 - **_period_and_tier_checks()** (7 connections) — `pipeline/representative_models.py`
 - **_demand_tier_factor()** (5 connections) — `pipeline/representative_models.py`
-- **_market_context()** (5 connections) — `pipeline/representative_models.py`
 - **block_period_entry()** (4 connections) — `pipeline/representative_models.py`
 - **_fixed_variant_groups()** (4 connections) — `pipeline/representative_models.py`
 - **_threshold_problem()** (4 connections) — `pipeline/representative_models.py`
@@ -29,22 +27,18 @@
 - **Attach TOU shares, block windows and demand thresholds to priced items;…** (1 connections) — `pipeline/representative_models.py`
 - **Fixed-charge items named as variants of one charge ('Stem (qualifier)'), by…** (1 connections) — `pipeline/representative_models.py`
 - **Unconditional fixed charges printed as variants of one charge, e.g. 'Basic…** (1 connections) — `pipeline/representative_models.py`
-- *... and 3 more nodes in this community*
+- **An English text (a plain str to every caller and in the JSON) that carries its…** (1 connections) — `pipeline/representative_models.py`
+- **First block_periods entry for the record: same utility, every match criterion…** (1 connections) — `pipeline/representative_models.py`
 
 ## Relationships
 
-- [_build_model](_build_model.md) (17 shared connections)
-- [Any](Any.md) (17 shared connections)
+- [build_models](build_models.md) (20 shared connections)
+- [Any](Any.md) (18 shared connections)
 - [.price_fuel](price_fuel.md) (5 shared connections)
-- [build_models](build_models.md) (4 shared connections)
-- [re](re.md) (2 shared connections)
-- [french_of](french_of.md) (2 shared connections)
-- [json](json.md) (2 shared connections)
-- [apply_usage_bounds](apply_usage_bounds.md) (1 shared connections)
+- [_build_model](_build_model.md) (2 shared connections)
+- [ntpc.py](ntpc.py.md) (2 shared connections)
 - [math](math.md) (1 shared connections)
-- [_regex_ok](_regex_ok.md) (1 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
-- [market_pricing.py](market_pricing.py.md) (1 shared connections)
+- [json](json.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 87 (100%)
+- EXTRACTED: 78 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
