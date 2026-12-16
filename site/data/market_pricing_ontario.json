@@ -28,8 +28,8 @@
       2025,
       2026
     ],
-    "generated_at": "2026-12-09T19:21:00Z",
-    "as_of": "2026-12-09",
+    "generated_at": "2026-12-16T02:05:26Z",
+    "as_of": "2026-12-16",
     "change_date": "2025-05-01",
     "eras": [
       {
@@ -581,8 +581,8 @@
     "incomplete_months": [
       {
         "month": "2026-11",
-        "reason": "energy not validated (not in the IESO monthly table); no Class B GA actual rate published (latest: SecondEstimateRate)",
-        "reason_fr": "énergie non validée (absente du tableau mensuel de la SIERE); aucun taux réel de l'AG de catégorie B publié (dernier taux publié : SecondEstimateRate)"
+        "reason": "energy not validated (not in the IESO monthly table)",
+        "reason_fr": "énergie non validée (absente du tableau mensuel de la SIERE)"
       }
     ],
     "revisions": [],
@@ -1187,16 +1187,9 @@
         "basis_fr": "taux réel de catégorie B du classeur du répertoire de données (Data Directory) de la SIERE comparé à ActualRate dans le rapport mensuel de l'ajustement global de la SIERE, pour les mois présents dans les deux",
         "unit": "$/MWh",
         "tolerance": 0.005,
-        "months_checked": 2,
+        "months_checked": 1,
         "max_abs_difference": 0.0,
         "months": [
-          {
-            "month": "2025-11",
-            "workbook": 18.16,
-            "monthly_report": 18.16,
-            "difference": 0.0,
-            "file": "PUB_GlobalAdjustment_202511_v3.xml"
-          },
           {
             "month": "2025-12",
             "workbook": -2.92,
@@ -1206,7 +1199,6 @@
           }
         ],
         "reports": {
-          "2025-11": "PUB_GlobalAdjustment_202511_v3.xml",
           "2025-12": "PUB_GlobalAdjustment_202512_v3.xml",
           "2026-01": "PUB_GlobalAdjustment_202601_v3.xml",
           "2026-02": "PUB_GlobalAdjustment_202602_v3.xml",
@@ -1218,7 +1210,7 @@
           "2026-08": "PUB_GlobalAdjustment_202608_v3.xml",
           "2026-09": "PUB_GlobalAdjustment_202609_v3.xml",
           "2026-10": "PUB_GlobalAdjustment_202610_v3.xml",
-          "2026-11": "PUB_GlobalAdjustment_202611_v2.xml",
+          "2026-11": "PUB_GlobalAdjustment_202611_v3.xml",
           "2026-12": "PUB_GlobalAdjustment_202612_v1.xml"
         }
       }
