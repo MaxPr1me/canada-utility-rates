@@ -645,6 +645,36 @@
       "size": 6004,
       "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261210_v1.xml"
     },
+    "PUB_DAHourlyOntarioZonalPrice_20261211_v1.xml.15940cdf025e290d41ab1d0e64200560e337196cc1ecbb63c4772f0f3e5675df.gz": {
+      "sha256": "15940cdf025e290d41ab1d0e64200560e337196cc1ecbb63c4772f0f3e5675df",
+      "size": 6018,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261211_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261212_v1.xml.c5037f211961221797357c8d8951dbc7c0f6026140a5b2805391a98cbf68903e.gz": {
+      "sha256": "c5037f211961221797357c8d8951dbc7c0f6026140a5b2805391a98cbf68903e",
+      "size": 6049,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261212_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261213_v1.xml.d5ae1c873cf0e66f23070af5c6b98b1f971d34839b5a31a702978a8b95d25548.gz": {
+      "sha256": "d5ae1c873cf0e66f23070af5c6b98b1f971d34839b5a31a702978a8b95d25548",
+      "size": 6068,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261213_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261214_v1.xml.2041a271cf31cb44717d8bbbb49b161aa1fb7565ea4a3f2c1daa9490f827de7f.gz": {
+      "sha256": "2041a271cf31cb44717d8bbbb49b161aa1fb7565ea4a3f2c1daa9490f827de7f",
+      "size": 6045,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261214_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261215_v1.xml.12c6696fe03822ad854d16f37db5f05bc5be149c5c05fb86c7b48408f18a3d94.gz": {
+      "sha256": "12c6696fe03822ad854d16f37db5f05bc5be149c5c05fb86c7b48408f18a3d94",
+      "size": 6033,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261215_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261216_v1.xml.1a5b103a7437b2e05f45cecfbd3579385597247b0a6f6332d443366ab9281a66.gz": {
+      "sha256": "1a5b103a7437b2e05f45cecfbd3579385597247b0a6f6332d443366ab9281a66",
+      "size": 6006,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261216_v1.xml"
+    },
     "PUB_HourlyLFDA_2025_v1.csv.2454e4689c6eb7536f0e845ae3ea778ef9e0936ae5099c663b44611a329a6747.gz": {
       "sha256": "2454e4689c6eb7536f0e845ae3ea778ef9e0936ae5099c663b44611a329a6747",
       "size": 145471,
@@ -653,6 +683,11 @@
     "PUB_HourlyLFDA_2026_v1.csv.009b7c3ddd5c5815ede479b664ff51c5051a679b4caad45717676d63b673f715.gz": {
       "sha256": "009b7c3ddd5c5815ede479b664ff51c5051a679b4caad45717676d63b673f715",
       "size": 197538,
+      "source_url": "https://reports-public.ieso.ca/public/HourlyLFDA/PUB_HourlyLFDA_2026_v1.csv"
+    },
+    "PUB_HourlyLFDA_2026_v1.csv.1d80fcfcd0ee3bb697ed3849e67c6f05d7a302d5067bfd7cbfed4de905b50b62.gz": {
+      "sha256": "1d80fcfcd0ee3bb697ed3849e67c6f05d7a302d5067bfd7cbfed4de905b50b62",
+      "size": 209193,
       "source_url": "https://reports-public.ieso.ca/public/HourlyLFDA/PUB_HourlyLFDA_2026_v1.csv"
     },
     "PUB_HourlyLFDA_2026_v1.csv.1da316079fe9829df81afc4a9b691d96701313f9bd9357395728796306d63932.gz": {
