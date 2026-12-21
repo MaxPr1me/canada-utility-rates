@@ -10,7 +10,7 @@
   "service": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
   "basis": "Consumer Price Index average retail prices, treated as prices paid including sales tax (owner decision 165, 2026-11-26)."
  },
- "updated_at": "2026-11-26T16:32:32+00:00",
+ "updated_at": "2026-12-21T15:15:56+00:00",
  "series": {
   "NB": {
    "vector": "v735159",
@@ -159,6 +159,12 @@
      "status": null,
      "symbol": null,
      "release_time": "2026-11-16T08:30"
+    },
+    "2026-11": {
+     "value": 254.4,
+     "status": null,
+     "symbol": null,
+     "release_time": "2026-12-14T08:30"
     }
    }
   },
@@ -309,6 +315,12 @@
      "status": null,
      "symbol": null,
      "release_time": "2026-11-16T08:30"
+    },
+    "2026-11": {
+     "value": 238.7,
+     "status": null,
+     "symbol": null,
+     "release_time": "2026-12-14T08:30"
     }
    }
   },
@@ -459,6 +471,12 @@
      "status": null,
      "symbol": null,
      "release_time": "2026-11-16T08:30"
+    },
+    "2026-11": {
+     "value": 197.2,
+     "status": null,
+     "symbol": null,
+     "release_time": "2026-12-14T08:30"
     }
    }
   },
@@ -609,6 +627,12 @@
      "status": null,
      "symbol": null,
      "release_time": "2026-11-16T08:30"
+    },
+    "2026-11": {
+     "value": 232.6,
+     "status": null,
+     "symbol": null,
+     "release_time": "2026-12-14T08:30"
     }
    }
   },
@@ -759,6 +783,12 @@
      "status": null,
      "symbol": null,
      "release_time": "2026-11-16T08:30"
+    },
+    "2026-11": {
+     "value": 266.6,
+     "status": null,
+     "symbol": null,
+     "release_time": "2026-12-14T08:30"
     }
    }
   },
@@ -909,6 +939,12 @@
      "status": null,
      "symbol": null,
      "release_time": "2026-11-16T08:30"
+    },
+    "2026-11": {
+     "value": 260.2,
+     "status": null,
+     "symbol": null,
+     "release_time": "2026-12-14T08:30"
     }
    }
   }

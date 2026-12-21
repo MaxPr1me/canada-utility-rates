@@ -38,6 +38,11 @@
       "General Three-Phase Distribution (Rate 994)",
       "Medium Three-Phase Distribution (Rate 995)",
       "Large Three-Phase Distribution (Rate 996)",
+      "Primary Distribution (Rate 997)",
+      "Medium Single Phase Distribution (Rate 992)",
+      "General Three-Phase Distribution (Rate 994)",
+      "Medium Three-Phase Distribution (Rate 995)",
+      "Large Three-Phase Distribution (Rate 996)",
       "Primary Distribution (Rate 997)"
     ]
   },
