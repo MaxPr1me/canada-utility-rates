@@ -1,5 +1,5 @@
 ---
-description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History), js/i18n.js and js/i18n/ (English/French interface) and the site/data/ JSON it reads. Covers the eight views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare (up to four tariffs grouped by charge type, never totalled or converted), the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, the deployment settings and branding/contact slots, the Content Security Policy and the vendored Chart.js (site/vendor), the bilingual interface (t()/tp() keys, French dictionaries, source text marked lang=en, dataText for pipeline texts, French glossary, completeness and pseudo-language tests), offline browser tests, and accessibility (WCAG 2.2 AA automated checks in both languages, colour tokens, focus, dialog and filter-list keyboard behaviour, the heatmap values table)."
+description: "Use when changing the static website under site/: index.html, css/, js/app.js (Rate Browser, Market Pricing, Compare), js/tariff-charts.js (time-of-use strip and energy block chart), js/models.js (Representative Models), js/archetypes.js (Building Archetypes), js/across-canada.js, js/rate-history.js (Rate History), js/i18n.js and js/i18n/ (English/French interface) and the site/data/ JSON it reads. Covers the eight views, keeping seed (estimated) rates out of the rate views, the tariff Copy control, filterState Sets, the province-to-utility cascade, dedupe by effective date, formatCharge, Compare (up to four tariffs grouped by charge type, never totalled or converted), the time-of-use strip and energy block step chart of the details window and Compare (decision 180: reviewed hours only, fail closed), the Ontario/Alberta market dashboard, the window.CanadaUtilityModels API and shared lazy load, the Rate History periods, reviewed series and event lists and hand-built SVG charts, safe DOM building, failure notices, the estimated market energy note, the Building Archetypes tab (simulated, lazy, phone cards), the Across-Canada sub-tabs and spark gap view, the deployment settings and branding/contact slots, the Content Security Policy and the vendored Chart.js (site/vendor), the bilingual interface (t()/tp() keys, French dictionaries, source text marked lang=en, dataText for pipeline texts, French glossary, completeness and pseudo-language tests), offline browser tests, and accessibility (WCAG 2.2 AA automated checks in both languages, colour tokens, focus, dialog and filter-list keyboard behaviour, the heatmap values table)."
 applyTo: "site/**"
 ---
 # Static website
@@ -129,6 +129,43 @@ stays a comparison of published charges: never a total, a bill, a ranking or a c
 - Tests: `tests/test_rate_browser_site.py` (four tariffs by type, replacement, focus, card state, French, 320 px).
   Manual check: serve the site, add four cards, open Compare, remove or replace one, and check the sideways-scrolling
   table on a phone-sized screen.
+
+## Time-of-use strip and energy blocks (`site/js/tariff-charts.js`, owner decision 180, 2026-12-11)
+
+Decision 180 reopened 7F's "no new charts" for these two pictures only: no demand ladder, and median time-of-use
+periods, median tier curves and demand bands stay parked (decision 181). Both are drawn from one tariff's stored
+components and fail closed: when anything is in doubt, nothing is shown, never a guess.
+
+- Placement: in the details window after the Charge Components table, under "Time-of-use hours" and "Energy blocks";
+  in Compare, a section below the table with each compared tariff's own pictures under its name (left out when none
+  has one). Never a total, a conversion or a picture merged across tariffs. `app.js` passes its price formatting
+  (`formatCharge`, the "Ended" tag); the module builds everything with DOM methods.
+- **Strip:** only reviewed hour descriptions (`REVIEWED_HOURS`: Ontario's seven standard Regulated Price Plan texts,
+  time-of-use and ultra-low overnight, checked against the OEB schedules, each with the hour cells it covers). Another
+  utility's hours join the table only after the same review of their official source. Matching ignores only spacing
+  and the dash character. Every component with a time-of-use period or hours must match an entry of its province with
+  the same period, carry no season, tier, demand threshold or sub-component of its own, belong to one schedule, and
+  together they must cover every hour of every row exactly once. Rows are season by type of day, columns the 24
+  hour-beginning hours; holidays follow the weekend row (a note says so). Each cell shows a code and a colour (On,
+  Mid, Off, ULO; in French P, MP, HP, NTB) and screen readers hear the period's name; a legend gives each period's
+  price as published. A real table with a caption and `scope` headers in a focusable named region (`.tou-scroll`);
+  the details window widens to 52rem while it holds a strip, so a desktop shows all 24 hours.
+- **Energy blocks:** per-unit energy prices ($ or ¢ per kWh, MWh, GJ or m³) with a tier number or threshold; demand
+  and fixed charges never enter. Withheld when one such price is qualified (any sub-component, such as conditional),
+  market-linked, value-less, negative, time-of-use or demand-dependent. One chart per stored season (blocks without a
+  season belong to each). A chart needs tiers 1 to n (n of at least 2), one charge type, price unit and limit unit,
+  increasing upper limits (a stored threshold below the last block is its cumulative upper limit), an open last block
+  (threshold empty or equal to where it starts), and every limit a charge name states ("First 500", "Next 1,050",
+  "Over 28,300", "up to") agreeing. A hand-built SVG at natural size: equal-width steps (not to scale, a note says
+  so), price axis from zero, each price on its step ("(ended)" once its end date has passed), an arrow on the open
+  block and the stored limit unit as the axis title, followed by a table of each block's range, price and charge name
+  in the same focusable region. Limits stay as stored, in the published unit; a note asks readers to check the billing
+  period.
+- Stored values, units, names and seasons are source text (`lang="en"` on French pages); the reviewed period and row
+  names are translated. `.tou-cell`, `.tou-key` and `.tier-chart` are in the forced-colours block of `style.css`.
+- Tests: `tests/test_tariff_charts_site.py` (strip cells at sample hours, withheld hours, step chart and table ranges
+  with seasons and ended prices, withheld blocks, Compare, French and pseudo-language, 320 px, forced colours); the
+  accessibility walk opens a details window with each picture and Compare with both.
 
 ## Market Pricing
 
@@ -417,9 +454,10 @@ Owner decisions 44-57 (2026-11-23) and 80-84 (2026-11-24).
 The target is WCAG 2.2 level AA. Never claim certification or full conformance: only the automated checks below
 pass, and no manual review has been done yet.
 
-- `tests/test_site_accessibility.py` checks every view and opened state (filter list, details window, Rate History
-  chart, heatmap values table, Alberta market, archetype detail, spark gap, Compare) at 1280 and 320 px, on the
-  frozen documents of the other site tests (never the live `site/data` files). It checks:
+- `tests/test_site_accessibility.py` checks every view and opened state (filter list, details window, details windows
+  with a time-of-use strip and with energy blocks, Rate History chart, heatmap values table, Alberta market, archetype
+  detail, spark gap, Compare, Compare with both pictures) at 1280 and 320 px, on the frozen documents of the other site
+  tests (never the live `site/data` files). It checks:
   - accessible names, labels and ARIA references (1.1.1, 1.3.1, 4.1.2);
   - text contrast of at least 4.5:1, or 3:1 for large text (1.4.3);
   - links inside sentences marked by more than colour (1.4.1);
@@ -454,9 +492,9 @@ pass, and no manual review has been done yet.
     nothing is lost with a reader's text spacing (the filter buttons and list options wrap long utility names).
   - **Forced colours:** the browser replaces author colours, so never show a state only by a fill. The
     `@media (forced-colors: active)` block at the end of `style.css` paints the current tab and pressed buttons with
-    `Highlight`/`HighlightText` and lets the colour-coded data (heatmap cells, legend and fuel keys) and the charts
-    (canvas, `.rh-svg`, `.arch-chart`, on white) keep their own colours (`forced-color-adjust: none`). A new pressed
-    control or chart joins that block and the forced-colours test.
+    `Highlight`/`HighlightText` and lets the colour-coded data (heatmap cells, legend and fuel keys, time-of-use strip
+    cells and keys) and the charts (canvas, `.rh-svg`, `.arch-chart`, `.tier-chart`, on white) keep their own colours
+    (`forced-color-adjust: none`). A new pressed control or chart joins that block and the forced-colours test.
   - **Focus:** the global `:focus-visible` ring (2 px `--color-primary-dark`). Never remove an outline without a
     replacement.
   - **States:** the nav marks the current view with `aria-current="page"`; filter buttons are named by their label

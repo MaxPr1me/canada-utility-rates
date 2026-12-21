@@ -696,6 +696,54 @@
             if (remaining.length) remaining[Math.min(index, remaining.length - 1)].focus();
             else focusViewHeading("compare");
         }));
+        container.append(...compareTariffCharts());
+    }
+
+    // ── Time-of-use hours and energy blocks (owner decision 180, 2026-12-11) ──
+
+    // site/js/tariff-charts.js draws a tariff's time-of-use strip and energy block chart from its stored components
+    // and withholds them whenever the data leaves a doubt; the prices keep this script's formatting, with the "Ended"
+    // tag of a price whose end date has passed.
+    const TARIFF_CHART_PRICES = {
+        priceText: c => formatCharge(c, true),
+        priceNode: c => {
+            const span = document.createElement("span");
+            span.innerHTML = chargeHtml(c, true) + endedBadge(c);
+            return span;
+        },
+        ended: c => componentEnded(c),
+    };
+
+    function tariffCharts(rate, level) {
+        const charts = window.CanadaUtilityTariffCharts;
+        return charts ? charts.sections(rate, Object.assign({ level }, TARIFF_CHART_PRICES)) : [];
+    }
+
+    // Below the Compare table: each compared tariff's own pictures under its name, never merged across tariffs. A
+    // tariff without any is left out, and the section only appears when one tariff has some.
+    function compareTariffCharts() {
+        const groups = comparison.map(rate => ({ rate, parts: tariffCharts(rate, 5) }))
+            .filter(group => group.parts.length);
+        if (!groups.length) return [];
+        const section = document.createElement("section");
+        section.className = "compare-charts";
+        const heading = document.createElement("h3");
+        heading.textContent = t("Time-of-use hours and energy blocks");
+        const note = document.createElement("p");
+        note.className = "tariff-chart-note";
+        note.textContent = t("Shown for each compared tariff whose hours match a reviewed schedule or whose energy "
+            + "blocks are complete and consistent; nothing is added up.");
+        section.append(heading, note);
+        groups.forEach(({ rate, parts }) => {
+            const group = document.createElement("div");
+            group.className = "compare-chart-group";
+            const title = document.createElement("h4");
+            title.innerHTML = `${rate.name ? sourceHtml(rate.name) : escapeHtml(tariffNames(rate).tariff)} `
+                + `<span class="compare-chart-utility">(${escapeHtml(rate.utility_name || "")})</span>`;
+            group.append(title, ...parts);
+            section.append(group);
+        });
+        return [section];
     }
 
     // ── Modal ─────────────────────────────────────────────────
@@ -786,8 +834,12 @@
 
             <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">${escapeHtml(t("Charge Components"))}</h3>
             ${componentTable}
+            <div class="tariff-charts-slot"></div>
             ${marketCallout}
         `;
+        // Owner decision 180 (2026-12-11): the time-of-use hours and energy blocks follow the charge table, when the
+        // tariff's data allows them.
+        content.querySelector(".tariff-charts-slot").replaceWith(...tariffCharts(rate, 3));
 
         // Attach market link click handler
         const marketLink = content.querySelector(".btn-market-link");

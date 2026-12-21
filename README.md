@@ -133,10 +133,13 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
 
 - The Rate Browser, its details and Compare show only live rates, and every tariff has a **Copy**
   button that copies the whole tariff as plain text.
-- **Compare** (expanded December 9): up to four tariffs side by side, their charges grouped by type
-  (fixed, energy, demand, riders and so on) at their published precision. A charge type a tariff does
-  not list says so instead of showing a zero, rows whose units differ are flagged and never converted,
-  and notes explain the tax, rebate, subsidy and delivery-only boundaries. Nothing is ever totalled.
+- **Compare & tariff charts** (expanded December 9; charts added December 21, decision 180): up to four
+  tariffs side by side, their charges grouped by type (fixed, energy, demand, riders and so on) at
+  their published precision. A charge type a tariff does not list says so instead of showing a zero,
+  rows whose units differ are flagged and never converted, and notes explain the tax, rebate, subsidy
+  and delivery-only boundaries. Nothing is ever totalled. Tariff details and Compare also show a
+  time-of-use 24-hour strip (for reviewed hour descriptions) and a tier-step chart for structured
+  energy blocks, each with an accessible values table.
 - **Representative Models:** 94 models (method `7S-3`) for the provinces and territories (electricity,
   including the 5,000 kW and over reference level in the ten provinces, and natural gas for homes and
   small and mid-size buildings). 34 are priced from several utilities and 52 from a single one; 6 add
@@ -209,12 +212,12 @@ every earlier one (owner decision 176; Deploy Site writes that list when it publ
 [matrix](docs/phase5_completion_matrix.md#where-things-stand)): every waiting question was answered,
 including the provisional choices of December 8 and 10, which the owner confirmed.
 
-**Next approved work, in order:** the 5,000 kW model (a new method version), the "Typical costs"
-comparison in Across-Canada, time-of-use and tier charts, the cost calculator (manual entry first,
-then interval files). The handover preparation is done: the database migration mode (which also copies
-the download packages), the two-organization branding and the step-by-step runbook in English and
-French. The owner is doing a manual accessibility review and the 2027 Ontario tariffs are added as they
-are issued.
+**Next approved work, in order:** the "Typical costs" comparison in Across-Canada (decisions 177-179)
+and the cost calculator (decisions 182-189: JS engine parity, demand-interval list, manual entry, then
+interval files). The 5,000 kW model (method `7S-3`), the time-of-use strip and tier-step chart (decision
+180), and the ownership-transfer preparation (code, two-organization branding and EN/FR runbook) are
+done. The owner is doing a manual accessibility review and the 2027 Ontario tariffs are added as they are
+issued.
 
 **Validation:** all 2,942 tests passed on Python 3.11 using `pytest tests`.
 

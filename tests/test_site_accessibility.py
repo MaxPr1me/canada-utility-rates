@@ -204,6 +204,13 @@ def walk_views(page, visit):
     expect(page.locator("#modal-overlay")).to_be_visible()
     visit("Rate Browser, details window")
     page.keyboard.press("Escape")
+    # Owner decision 180 (2026-12-11): a details window with a time-of-use strip, then one with energy blocks.
+    for state, tariff in (("Rate Browser, details window with time-of-use hours", ULO_TARIFF),
+                          ("Rate Browser, details window with energy blocks", BLOCKS_TARIFF)):
+        _card(page, tariff).locator(".card-title").click()
+        expect(page.locator("#modal-content .tariff-chart-section")).to_be_visible()
+        visit(state)
+        page.keyboard.press("Escape")
 
     page.locator('[data-view="rate-history"]').click()
     expect(page.locator(".rh-recent-item").first).to_be_visible()
@@ -244,10 +251,27 @@ def walk_views(page, visit):
     page.locator(".rate-card .compare-add").nth(1).click()
     expect(page.locator(".comparison-table")).to_be_visible()
     visit("Compare")
+    for tariff in (ULO_TARIFF, TIERED_TARIFF):
+        page.locator('[data-view="rates"]').click()
+        _card(page, tariff).locator(".compare-add").click()
+    expect(page.locator(".compare-charts .tou-strip")).to_be_visible()
+    visit("Compare, time-of-use hours and energy blocks")
 
     page.locator('[data-view="downloads"]').click()
     expect(page.locator("#downloads-content table")).to_be_visible()
     visit("Downloads")
+
+
+# Tariffs of the frozen Rate History records whose details show the decision 180 pictures: reviewed Ontario
+# ultra-low overnight hours, gas delivery blocks and seasonal RPP tiers.
+ULO_TARIFF = "Residential -- Ultra-Low Overnight (ULO)"
+BLOCKS_TARIFF = "Rate 6 General Service (EGD Rate Zone)"
+TIERED_TARIFF = "Residential -- Tiered Pricing"
+
+
+def _card(page, tariff):
+    return page.locator(".rate-card").filter(
+        has=page.locator(".card-title", has_text=re.compile(f"^{re.escape(tariff)}$")))
 
 
 def _every_view(page):
