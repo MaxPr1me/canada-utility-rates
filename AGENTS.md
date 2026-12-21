@@ -425,15 +425,15 @@ automatic trigger (`workflow_run`) only fires from the default branch.
    `Heritage Gas`). Such a stopped run does not open a monitoring issue. Leave the three **Migration
    only** boxes empty: they are for the one-time move of the database to a new repository (below).
 
-**Moving the database to another repository (migration mode; owner decision 194, December 11, 2026).** For
-the Canmet handover (planned January 25, 2027), the new repository's own Monthly Scrape copies the database
-and its dated backups from this repository's `data-history` release, started by hand with the **migrate_from**
-box (this repository's `OWNER/NAME`), the **expected_sha256** box (the fingerprint GitHub shows for `rates.db`
-on this repository's `data-history` release page) and the **cutoff_scrape_run** box (the number of the last
-scrape run here, after which this repository's data workflows are switched off). It scrapes nothing, checks
-every fingerprint and the database itself, never overwrites a different database, then copies every published
-download package too, and can simply be started again if it stops halfway. Every step of the move waits for the
-owner's go; the step-by-step plan is in [docs/handover.md](docs/handover.md).
+**Transferring the repository to another owner (owner decision, December 21, 2026).** For the Canmet
+handover (planned January 25, 2027), the owner transfers GitHub repository ownership directly from
+`MaxPr1me/canada-utility-rates` to `canmet-energy/canada-utility-rates` instead of forking or mirroring, so
+Git history, issues, the `data-history` release (`rates.db` and its backups) and all `data-exports-*` releases
+move intact automatically. Every step waits for the owner's go; see [docs/handover.md](docs/handover.md)
+([en français](docs/fr/transfert.md)). The Monthly Scrape's **Migration only** mode (`scripts/migrate_history.py`,
+inputs `migrate_from`, `expected_sha256` and `cutoff_scrape_run`) remains available only if history ever needs
+to be copied into a separate new repository; leave those three boxes empty during normal scrapes and during an
+ownership transfer.
 
 The **Ontario Price Archive** workflow can be started the same way. The owner's computer has no
 GitHub command-line tool, so start workflows from the website. **Deploy Site** can also be run by

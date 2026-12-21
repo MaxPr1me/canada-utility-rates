@@ -61,7 +61,13 @@ async function collectContext({ github, context, core }) {
             });
             runs.sort((a, b) => b.updated_at.localeCompare(a.updated_at));
             for (const run of runs) {
-                if (run.head_repository.full_name !== repository || run.head_branch !== "main") continue;
+                // Match by immutable repository id when present so runs from before an ownership transfer or
+                // rename still belong to this repository, while fork PR runs stay excluded.
+                const sameRepo = (run.head_repository && run.repository
+                    && run.head_repository.id != null && run.repository.id != null)
+                    ? run.head_repository.id === run.repository.id
+                    : Boolean(run.head_repository && run.head_repository.full_name === repository);
+                if (!sameRepo || run.head_branch !== "main") continue;
                 const entry = Object.fromEntries(
                     ["id", "run_attempt", "status", "conclusion", "created_at", "updated_at", "html_url"].map(key => [key, run[key]]));
                 entry.evidence = {};

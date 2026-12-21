@@ -195,11 +195,13 @@ every earlier one (owner decision 176; Deploy Site writes that list when it publ
 - **January 8 and 15:** dated ledger reviews (the Alberta Rate of Last Resort providers and Medicine
   Hat; EPCOR Distribution, Lethbridge and Red Deer). The first full January run also opens the first
   quarterly "Rates not updated in a year" report.
-- **January 25, 2027:** the project moves to
-  [canmet-energy/canada-utility-rates](https://github.com/canmet-energy/canada-utility-rates), with the
-  website at `canmet-energy.github.io/canada-utility-rates` (owner decisions 193-200). Each step (the
-  copy of the database and its history, the website settings, the test runs) waits for the owner's go:
-  see the [handover runbook](docs/handover.md) ([en français](docs/fr/transfert.md)).
+- **January 25, 2027:** the repository transfers ownership on GitHub to
+  [canmet-energy/canada-utility-rates](https://github.com/canmet-energy/canada-utility-rates), moving the
+  website to `canmet-energy.github.io/canada-utility-rates` (owner decisions 193-200, updated December 21 to
+  transfer ownership instead of forking/mirroring so Git history, issues, `data-history` and `data-exports-*`
+  releases move automatically). Each step (pausing writers, transfer, Pages/Actions/branding settings, smoke
+  runs) waits for the owner's go: see the [handover runbook](docs/handover.md)
+  ([en français](docs/fr/transfert.md)).
 - **February 4 and 27:** 14, then 61 ledger audits reach the coverage gate's 120-day limit and must be
   redone. Later dates are in the matrix.
 

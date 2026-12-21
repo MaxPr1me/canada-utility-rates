@@ -69,21 +69,16 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   returned nothing is named by the run's provenance notice.
 - A failure after the input check opens an issue that includes a Database History section.
   Deployment is separate.
-- **Migration mode (owner decision 194, 2026-12-11; the Canmet handover):** a manual run with `migrate_from`
-  (OWNER/NAME), `expected_sha256` (the source rates.db digest shown on its data-history release) and
-  `cutoff_scrape_run` (the source's newest scrape run) skips the scrape and monitor jobs and runs only the
-  `migrate` job: `scripts/migrate_history.py` (standard library, reusing `check_db_history.read_stats`). It reads
-  the source release without changing it; requires one uploaded rates.db whose digest equals `expected_sha256`
-  and a digest on every dated backup; checks each download's size and SHA-256, the database's integrity and that
-  its newest scrape run equals the cutoff; refuses a destination release whose rates.db or a backup differs (an
-  existing history is never overwritten); skips identical assets, so an interrupted copy resumes and a finished
-  one re-runs as a no-op; and uploads the backups, then rates.db, then `migration-manifest.json` (source,
-  destination, cutoff, digests, counts, run address). A release without rates.db makes the next restore fail,
-  never start an empty database. It then copies every published `data-exports-*` release (owner decision 198):
-  oldest first, each created as a draft, given every asset (digests checked) and then published with
-  `make_latest: false`; a package already published there is skipped, one that differs stops the run, and an
-  unfinished draft is completed. `utility` and `province` must stay empty. Each migration run needs the owner's
-  go at the time (decision 193). `tests/test_migrate_history.py` covers it on synthetic databases.
+- **Ownership transfer and optional migration mode (owner decisions 194 & 198 of 2026-12-11, updated
+  2026-12-21):** the Canmet handover uses GitHub repository ownership transfer (`docs/handover.md`), which
+  moves Git history, issues, `data-history` and all `data-exports-*` releases automatically without running a
+  copy. `scripts/model_monitoring_issue.js` matches workflow runs by immutable repository ID when present so
+  pre-transfer runs continue to match. Monthly Scrape's migration mode (`scripts/migrate_history.py`, manual
+  run with `migrate_from`, `expected_sha256` and `cutoff_scrape_run`; `utility` and `province` empty) stays in
+  the codebase only for copying history into a separate new repository if ever needed: it skips scraping,
+  verifies every digest and integrity, refuses to overwrite a differing target, resumes interrupted copies,
+  copies all published `data-exports-*` releases oldest-first with `make_latest: false`, and writes
+  `migration-manifest.json`. `tests/test_migrate_history.py` covers it on synthetic databases.
 
 ## All workflows
 

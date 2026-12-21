@@ -693,6 +693,46 @@ collectContext({github, context: {repo: {owner: 'test', repo: 'example'}}, core:
     assert not (tmp_path / "model-evidence-1-2.zip").exists()
 
 
+def test_actions_collection_keeps_pre_transfer_runs_by_repo_id_and_skips_forks_or_null_head():
+    helper = Path(__file__).resolve().parents[1] / "scripts" / "model_monitoring_issue.js"
+    script = r"""
+const assert = require('node:assert/strict');
+const {collectContext} = require(process.argv[1]);
+const actions = {listWorkflowRuns() {}, listWorkflowRunArtifacts() {}};
+const github = {rest: {actions}, paginate: async (method, args) => {
+  if (method === actions.listWorkflowRuns) {
+    if (args.workflow_id !== 'scrape.yml') return [];
+    return [
+      {id: 10, run_attempt: 1, status: 'completed', conclusion: 'success',
+       created_at: '2026-12-01T09:00:00Z', updated_at: '2026-12-01T09:00:00Z',
+       head_branch: 'main', repository: {id: 42, full_name: 'new-org/repo'},
+       head_repository: {id: 42, full_name: 'old-owner/repo'},
+       html_url: 'https://github.com/new-org/repo/actions/runs/10'},
+      {id: 11, run_attempt: 1, status: 'completed', conclusion: 'success',
+       created_at: '2026-12-02T09:00:00Z', updated_at: '2026-12-02T09:00:00Z',
+       head_branch: 'main', repository: {id: 42, full_name: 'new-org/repo'},
+       head_repository: {id: 99, full_name: 'fork-user/repo'},
+       html_url: 'https://github.com/new-org/repo/actions/runs/11'},
+      {id: 12, run_attempt: 1, status: 'completed', conclusion: 'success',
+       created_at: '2026-12-03T09:00:00Z', updated_at: '2026-12-03T09:00:00Z',
+       head_branch: 'main', repository: {id: 42, full_name: 'new-org/repo'},
+       head_repository: null,
+       html_url: 'https://github.com/new-org/repo/actions/runs/12'},
+    ];
+  }
+  return [];
+}};
+collectContext({github, context: {repo: {owner: 'new-org', repo: 'repo'}}, core: {warning() {}}})
+  .then(result => {
+    const ids = result.workflows['scrape.yml'].runs.map(r => r.id);
+    assert.deepEqual(ids, [10]);
+  })
+  .catch(error => {console.error(error); process.exitCode = 1;});
+"""
+    result = subprocess.run(["node", "-e", script, str(helper)], capture_output=True, text=True, check=False)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
 def test_issue_deduplication_scoped_recovery_and_unrelated_issues_are_preserved():
     helper = Path(__file__).resolve().parents[1] / "scripts" / "model_monitoring_issue.js"
     script = r"""
