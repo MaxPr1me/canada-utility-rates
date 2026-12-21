@@ -2,7 +2,8 @@
 Alberta wires + Rate of Last Resort pairs (Phase 7C), the territories with reviewed percentage riders and before/after-
 subsidy costs (method 7T-1, owner decisions 2026-11-24), and method 7S-1: the opt-in simulated-shape sidecar (Ontario
 and Alberta market energy priced with simulated BTAP archetype load shapes, replacing Phase 7E's made-up profile) and
-province-specific 50-499 kW and 500-4,999 kW example customers."""
+province-specific 50-499 kW and 500-4,999 kW example customers, which methods 7S-2 (estimated market energy in the main
+table) and 7S-3 (the 5,000 kW and over reference customer, owner decisions 190-192 of 2026-12-11) replaced."""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +20,7 @@ from pathlib import Path
 from typing import Any, Iterable, Optional, Union
 
 from pipeline import french as fr
+from pipeline.repository import repository_or_none, server_url
 
 logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,10 +90,24 @@ def load_crosswalk(path: PathLike = None) -> dict:
         return json.load(fh)
 
 
+def _resolve_repo_paths(value: Any, repo: Optional[str], host: str) -> Any:
+    """Resolve repository-relative source entries (``repo_path``) into URLs for the publishing repository."""
+    if isinstance(value, list):
+        return [_resolve_repo_paths(item, repo, host) for item in value]
+    if isinstance(value, dict):
+        resolved = {k: _resolve_repo_paths(v, repo, host) for k, v in value.items()}
+        repo_path = resolved.get("repo_path")
+        if isinstance(repo_path, str) and "url" not in resolved:
+            resolved["url"] = f"{host}/{repo}/tree/HEAD/{repo_path.lstrip('/')}" if repo else None
+        return resolved
+    return value
+
+
 def load_usage_levels(path: PathLike = None) -> dict:
     """Read the usage-level definitions (default data/models/usage_levels.json)."""
     with open(path or USAGE_LEVELS_PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+        data = json.load(fh)
+    return _resolve_repo_paths(data, repository_or_none(), server_url())
 
 
 def load_rates(path: PathLike = None) -> list[dict]:
@@ -383,7 +399,12 @@ def format_coverage(report: dict, limit: int = 25) -> str:
 # (usage_levels market_energy_shapes), labelled estimated and falling back to market_energy_pending when an input fails;
 # every province uses m1 = 25,000 kWh at 100 kW and l1 = 250,000 kWh at 1,000 kW (a level's optional "provinces" list
 # is kept but unused).
-METHOD_VERSION = "7S-2"
+# 7S-3 (owner decisions 190-192, 2026-12-11): the 5,000 kW and over models price the reference customer x1 = 2,570,500 kWh
+# at 5,000 kW (the OEB Large User class average, power factor 0.90) in the ten provinces, each utility on the lowest-
+# voltage published class open to a 5,000 kW building; ratchets are disclosed, not applied (flat demand), the New
+# Brunswick and PEI residual classes are labelled unverified at 5 MW and above (crosswalk large_user), and the Ontario and
+# Alberta market energy is estimated with the 500-4,999 kW general shape scaled to x1 (Ontario: Class B GA basis).
+METHOD_VERSION = "7S-3"
 # Every percentage component of a record in these jurisdictions needs a reviewed percentage_riders.json entry; one without
 # makes the record not computable. Provinces keep disclosing percentage adjustments unapplied (owner decision 64).
 TERRITORIES = ("YT", "NT", "NU")
@@ -2703,6 +2724,7 @@ def _method_text(model: dict, key: tuple, levels: list[dict], component_counts: 
         parts.append(("No usage level is defined for this size band yet; only component buckets are reported.",
                       "Aucun niveau de consommation n'est encore défini pour cette tranche de taille; seules les "
                       "catégories de frais sont présentées."))
+    parts.extend(_large_user_method_parts(model))
     if conversions:
         ordered = sorted(conversions)
         parts.append(("Conversions: " + "; ".join(ordered) + ".",
@@ -2850,8 +2872,9 @@ def find_market_energy_shape(usage_levels: Optional[dict], province: Any, fuel: 
 
 def level_applies(level: dict, province: Any) -> bool:
     """True when a usage level applies to a province: levels without a 'provinces' list apply everywhere. Method 7S-1
-    used the list to give Ontario and Alberta their own 50-499 kW and 500-4,999 kW customers; since method 7S-2 (owner
-    decision 120) no level has one, and the feature stays for a future province-specific level."""
+    used the list to give Ontario and Alberta their own 50-499 kW and 500-4,999 kW customers (method 7S-2, owner decision
+    120, removed it); since method 7S-3 the 5,000 kW and over level x1 lists the ten provinces, so the territories have
+    no model at that size (owner decision 190, D10, as decision 73)."""
     provinces = level.get("provinces")
     if provinces is None:
         return True
@@ -2988,6 +3011,47 @@ _ESTIMATE_NOT_MODELED_FR = {
           "distribution. Un site qui consomme 250 000 kWh par année ou plus ne peut pas bénéficier du tarif de dernier "
           "recours; son énergie suit donc le prix du pool par l'entremise d'un détaillant.",
 }
+# Owner decisions 191 and 192 (2026-12-11): the 5,000 kW and over estimate (a shape with a 'shape_band') replaces the
+# first and third assumptions, adds a sentence to the shape's, and Ontario's "Not modeled" names its Class B basis.
+_SCALED_ESTIMATE_ITEMS = ((
+    "Estimated, not live: these customers' market energy has no published price, so the table adds this modeled amount "
+    "(method 7S-3, owner decision 192, December 11, 2026, which extends decisions 119 to 123 of November 25, 2026 to this "
+    "size). It never counts as live coverage.",
+    "Estimation, et non une donnée en direct : l'énergie du marché de ces clients n'a pas de prix publié; le tableau "
+    "ajoute donc ce montant modélisé (méthode 7S-3, décision 192 du responsable du projet, 11 décembre 2026, qui étend à "
+    "cette taille les décisions 119 à 123 du 25 novembre 2026). Il ne compte jamais comme une couverture en direct."), (
+    "Example customer unchanged: billing demand stays at the level's own kW, and the shape only spreads the level's "
+    "energy over the hours, so it sets the price per kWh; the energy amount is the level's kWh x the price.",
+    "Client type inchangé : la puissance facturée reste celle du niveau, et le profil répartit seulement l'énergie du "
+    "niveau sur les heures, ce qui détermine le prix par kWh; le montant d'énergie correspond aux kWh du niveau x le "
+    "prix."))
+_ESTIMATE_NOT_MODELED_CLASS_B = (
+    "Not modeled: Class A Global Adjustment (see the Class B basis above), retail contracts, and the distributors' loss "
+    "factors (next item).",
+    "Non modélisé : l'ajustement global (AG) de catégorie A (voir la base de catégorie B ci-dessus), les contrats de "
+    "détail et les facteurs de pertes des distributeurs (point suivant).")
+
+
+def _scaled_shape_sentence(scaling: dict) -> tuple[str, str]:
+    """Owner decision 192 (2026-12-11): the shape of smaller simulated buildings is scaled to the level, and its own load
+    factor differs from the level's; as (English, French)."""
+    factors = scaling.get("shape_load_factor") or {}
+    levels = [level for level in scaling.get("levels") or [] if isinstance(level.get("load_factor"), (int, float))]
+    english = "The shape of these smaller buildings is scaled to the level's energy (owner decision 192 accepts that scaling)."
+    french = ("Le profil de ces bâtiments plus petits est ramené à l'énergie du niveau (la décision 192 du responsable du "
+              "projet accepte cette mise à l'échelle).")
+    if factors and levels:
+        english += (" Its own load factor differs from the level's: the buildings' own load factors (average use over the "
+                    f"average monthly peak) are {factors['min'] * 100:.1f}% to {factors['max'] * 100:.1f}% (median "
+                    f"{factors['median'] * 100:.1f}%), against "
+                    + " and ".join(f"{level['load_factor'] * 100:.1f}% at {level['id']}" for level in levels) + ".")
+        french += (" Son facteur de charge propre diffère de celui du niveau : les facteurs de charge propres des "
+                   "bâtiments (consommation moyenne sur la pointe mensuelle moyenne) vont de "
+                   f"{fr.percent(factors['min'] * 100, '.1f')} à {fr.percent(factors['max'] * 100, '.1f')} (médiane de "
+                   f"{fr.percent(factors['median'] * 100, '.1f')}), contre "
+                   + " et ".join(f"{fr.percent(level['load_factor'] * 100, '.1f')} à {level['id']}" for level in levels)
+                   + ".")
+    return english, french
 # The note the Ontario scraper writes on every record (scrapers/utilities/ontario_ldc.py): "Published total loss factors
 # (...): <label> <value>; <label> <value>."
 _LOSS_NOTE_RE = re.compile(r"Published total loss factors \([^)]*\): (?P<values>.+?)\.(?:\s|$)")
@@ -3114,8 +3178,11 @@ def _energy_estimate(key: tuple, shape_id: str, shape: dict, market: dict, as_of
     decision 121) is priced with the observed market heatmap (scrapers.utils.market_pricing.load_shape_price, owner
     decision 12). Each building is also priced alone for the published list and range, and a flat load gives the
     same-use-every-hour comparison. Any doubtful input leaves the estimate unavailable with its reason and
-    ``input_problem`` set (fail closed): the model then stays market_energy_pending (decision 119)."""
-    province, band = key[0], key[4]
+    ``input_problem`` set (fail closed): the model then stays market_energy_pending (decision 119).
+
+    A shape with a 'shape_band' takes its buildings from that band instead of the model's: the 5,000 kW and over models
+    use the 500-4,999 kW buildings, since no simulated building reaches 5,000 kW (owner decision 192, 2026-12-11)."""
+    province, band = key[0], shape.get("shape_band") or key[4]
     info = _estimate_info(shape_id, shape, market)
 
     def unavailable(reason: str, reason_fr: Optional[str] = None) -> dict:
@@ -3216,6 +3283,28 @@ def _no_estimate(shape_id: str, shape: dict, market: dict, reason: str) -> dict:
             "input_problem": False}
 
 
+def _estimate_scaling(info: dict, shape: dict, province: Any, levels: list[dict], hours: float) -> None:
+    """Add to an available estimate what owner decisions 191 and 192 (2026-12-11) make the 5,000 kW and over models
+    state, only where their shape asks for it, so the 50-499 kW and 500-4,999 kW estimates stay unchanged.
+
+    'scaling' (a shape with a 'shape_band'): the shape of smaller buildings is scaled to the model's level, so the
+    buildings' own load factors (average monthly kWh over the average monthly peak x the hours of a month) are stated
+    beside each level's. 'global_adjustment' (the shape's reviewed entry for the province): Ontario's Class B basis."""
+    if shape.get("shape_band"):
+        factors = sorted(float(building["kwh_per_kw"]) / hours for building in info.get("buildings") or []
+                         if isinstance(building.get("kwh_per_kw"), (int, float)))
+        info["scaling"] = {
+            "shape_band": shape["shape_band"],
+            "shape_load_factor": {"min": round(factors[0], 4), "median": round(statistics.median(factors), 4),
+                                  "max": round(factors[-1], 4)} if factors else None,
+            "levels": [{"id": level.get("id"), "load_factor": round(float(level["kwh"]) / (float(level["kw"]) * hours), 4)}
+                       for level in levels if level.get("kw") and level.get("kwh")]}
+    basis = (shape.get("global_adjustment") or {}).get(province)
+    if isinstance(basis, dict) and basis.get("label"):
+        info["global_adjustment"] = {field: basis.get(field) for field in ("basis", "label", "label_fr", "note",
+                                                                            "note_fr")}
+
+
 def _loss_factor_summary(contributing: dict[str, list[tuple[dict, dict]]]) -> dict:
     """The contributing Ontario records' published total loss factors for a secondary-metered customer (a record's only
     value when it publishes one), read from the note the scraper writes; decision 122: stated, never applied."""
@@ -3240,8 +3329,11 @@ def _loss_factor_summary(contributing: dict[str, list[tuple[dict, dict]]]) -> di
 
 def _estimate_assumptions(key: tuple, info: dict, document: Optional[dict], singular: str) -> list[tuple[str, str]]:
     """The plain-language assumptions of an available estimate (decision 119: the energy states its assumptions), each
-    as (English, French)."""
-    province, band = key[0], key[4]
+    as (English, French). An estimate with 'scaling' (the 5,000 kW and over models, owner decision 192 of 2026-12-11)
+    also states that its shape comes from smaller buildings, scaled to the level, and how their load factors differ;
+    one with 'global_adjustment' states its Global Adjustment basis (decision 191)."""
+    scaling, ga_basis = info.get("scaling"), info.get("global_adjustment")
+    province, band = key[0], (scaling or {}).get("shape_band") or key[4]
     shape, window = info["shape"], info["window"] or {}
     singular_fr = NOUNS_FR.get(singular, (singular, singular, False))[0]
     fuels = " and ".join(f"{count} {_HEATING_TEXT.get(fuel, fuel)}-heated" for fuel, count in
@@ -3319,8 +3411,15 @@ def _estimate_assumptions(key: tuple, info: dict, document: Optional[dict], sing
         f"Taxes : les lignes de taxes du modèle s'appliquent aux frais de livraison de chaque {singular_fr} plus cette "
         "énergie, comme pour tous frais d'énergie."),
     ]
+    if scaling:
+        items[0], items[2] = _SCALED_ESTIMATE_ITEMS
+        items[1] = (items[1][0] + " " + _scaled_shape_sentence(scaling)[0],
+                    items[1][1] + " " + _scaled_shape_sentence(scaling)[1])
+    if ga_basis and ga_basis.get("note"):
+        items.insert(4, (ga_basis["note"], ga_basis.get("note_fr") or ga_basis["note"]))
     if province in _ESTIMATE_NOT_MODELED:
-        items.append((_ESTIMATE_NOT_MODELED[province], _ESTIMATE_NOT_MODELED_FR[province]))
+        items.append(_ESTIMATE_NOT_MODELED_CLASS_B if province == "ON" and ga_basis else
+                     (_ESTIMATE_NOT_MODELED[province], _ESTIMATE_NOT_MODELED_FR[province]))
     losses = info.get("loss_factors")
     if losses and losses["records"]:
         records = losses["records"]
@@ -3362,37 +3461,51 @@ def _estimate_assumptions(key: tuple, info: dict, document: Optional[dict], sing
 
 def _estimate_method_text(model: dict) -> Optional[tuple[str, str]]:
     """The method sentence of an estimated model, as (English, French) (decision 122: Ontario states its published loss
-    factors)."""
+    factors). The 5,000 kW and over models' estimate ('scaling', owner decision 192 of 2026-12-11) names its method,
+    the scaled shape of the smaller buildings with their load factors, and Ontario's Class B basis (decision 191)."""
     info = model.get("energy_estimate") or {}
     if not info.get("available"):
         return None
-    province, band = model["key"]["province"], model["key"].get("size_band")
+    scaling = info.get("scaling")
+    province, band = model["key"]["province"], (scaling or {}).get("shape_band") or model["key"].get("size_band")
     shape, window = info["shape"], info["window"] or {}
     singular = model["coverage"]["contributor_noun"]["singular"]
     singular_fr = NOUNS_FR.get(singular, (singular, singular, False))[0]
     start_fr, end_fr = _fr_month(window.get("start_month")), _fr_month(window.get("end_month"))
-    text = (f"Energy (estimated, method 7S-2, owner decisions 119 to 123 of 2026-11-25): the market energy, which has "
+    method = ("method 7S-3, owner decision 192 of 2026-12-11, extending decisions 119 to 123" if scaling
+              else "method 7S-2, owner decisions 119 to 123 of 2026-11-25")
+    method_fr = ("méthode 7S-3, décision 192 du responsable du projet, 2026-12-11, qui étend les décisions 119 à 123"
+                 if scaling else "méthode 7S-2, décisions 119 à 123 du responsable du projet, 2026-11-25")
+    class_b = " (Class B basis, decision 191)" if info.get("global_adjustment") else ""
+    class_b_fr = " (base de catégorie B, décision 191)" if info.get("global_adjustment") else ""
+    scaled = ", scaled to each level's energy" if scaling else ""
+    scaled_fr = ", ramené à l'énergie de chaque niveau" if scaling else ""
+    text = (f"Energy (estimated, {method}): the market energy, which has "
             f"no stored price, is priced at ${info['price_per_kwh']:.6f}/kWh, the {window.get('start_month')} to "
             f"{window.get('end_month')} observed "
-            + ("IESO energy price plus actual Class B Global Adjustment" if province == "ON" else "AESO pool price")
+            + (f"IESO energy price plus actual Class B Global Adjustment{class_b}" if province == "ON"
+               else "AESO pool price")
             + f" of the general load shape of {shape['buildings']} simulated {' and '.join(shape['cities'])} buildings "
-            f"with an average monthly peak of {_BAND_TEXT.get(band, band)} (same use every hour: "
+            f"with an average monthly peak of {_BAND_TEXT.get(band, band)}{scaled} (same use every hour: "
             f"${info['flat_price_per_kwh']:.6f}/kWh), x each level's kWh, added to each {singular}'s delivery cost "
             "before tax. Estimated, not live coverage; if an input fails the model falls back to delivery charges only "
             "(see the estimate's assumptions).")
-    text_fr = ("Énergie (estimée, méthode 7S-2, décisions 119 à 123 du responsable du projet, 2026-11-25) : l'énergie "
+    text_fr = (f"Énergie (estimée, {method_fr}) : l'énergie "
                f"du marché, qui n'a pas de prix enregistré, est évaluée à {fr.number(info['price_per_kwh'], '.6f')} "
                "$/kWh, soit "
                + (f"le prix de l'énergie de la SIERE observé de {start_fr} à {end_fr}, plus l'ajustement global (AG) "
-                  "réel de catégorie B," if province == "ON" else
+                  f"réel de catégorie B{class_b_fr}," if province == "ON" else
                   f"le prix du pool de l'AESO observé de {start_fr} à {end_fr},")
                + f" pour le profil de charge général de "
                f"{_fr_count(shape['buildings'], 'bâtiment simulé', 'bâtiments simulés')} de {' et '.join(shape['cities'])} "
-               f"dont la pointe mensuelle moyenne est de {_BAND_TEXT_FR.get(band, band)} (même consommation à chaque "
-               f"heure : {fr.number(info['flat_price_per_kwh'], '.6f')} $/kWh); ce prix est multiplié par les kWh de "
-               f"chaque niveau, et le montant est ajouté au coût de livraison de chaque {singular_fr} avant taxes. "
+               f"dont la pointe mensuelle moyenne est de {_BAND_TEXT_FR.get(band, band)}{scaled_fr} (même consommation "
+               f"à chaque heure : {fr.number(info['flat_price_per_kwh'], '.6f')} $/kWh); ce prix est multiplié par les "
+               f"kWh de chaque niveau, et le montant est ajouté au coût de livraison de chaque {singular_fr} avant taxes. "
                "Estimation, et non une couverture en direct; si une donnée d'entrée fait défaut, le modèle revient aux "
                "seuls frais de livraison (voir les hypothèses de l'estimation).")
+    if scaling:
+        english, french = _scaled_shape_sentence(scaling)
+        text, text_fr = f"{text} {english}", f"{text_fr} {french}"
     losses = info.get("loss_factors")
     if losses and losses["records"]:
         text += (f" Published total loss factors (secondary metered) of {losses['records']} contributing records: "
@@ -3565,13 +3678,174 @@ def _territorial_fields(model: dict, chosen: dict, preps: dict, crosswalk: dict,
                           "problem": config.get("problem"), "skipped": config.get("skipped") or []}
 
 
+# Method 7S-3 (owner decisions 190-192, 2026-12-11): the reviewed crosswalk section 'large_user' of the 5,000 kW and over
+# models. Its entries label and disclose; none changes a number: the New Brunswick and PEI residual classes are priced but
+# labelled unverified at 5 MW and above (decision 190, D10), the ratchets and minimum-demand rules that the flat reference
+# customer never triggers are disclosed, not applied (D7), and the higher-voltage or otherwise unpriced classes open to the
+# same building are named, not priced (D1, D6).
+LARGE_USER_MATCH_FIELDS = ("tariff_code_regex", "name_regex")
+
+
+def large_user_config(crosswalk: Optional[dict]) -> dict:
+    """The crosswalk 'large_user' section (method 7S-3), or {}."""
+    section = (crosswalk or {}).get("large_user")
+    return section if isinstance(section, dict) else {}
+
+
+def _large_user_match(entry: Any, names: set, record: dict) -> bool:
+    """Whether a 'large_user' entry applies to a record of one of ``names``: its tariff code and name fully match the
+    entry's regexes. An entry without an id, a utility or a regex never applies, so nothing is labelled by accident."""
+    if not isinstance(entry, dict) or not entry.get("id") or entry.get("utility") not in names:
+        return False
+    fields = [field for field in LARGE_USER_MATCH_FIELDS if field in entry]
+    values = {"tariff_code_regex": record.get("tariff_code"), "name_regex": record.get("name")}
+    return bool(fields) and all(_fullmatch(entry[field], values[field]) for field in fields)
+
+
+def _large_user_fields(model: dict, key: tuple, levels: list[dict], chosen: dict, crosswalk: dict,
+                       live_records: Iterable[dict], level_out: list[dict]) -> None:
+    """Add the method 7S-3 'large_user' block (owner decisions 190-192, 2026-12-11) to a model of the section's size band
+    that has usage levels: each level's reviewed method note, the unverified labels (also flagged on the utility rows
+    and as a warning), the disclosed ratchets of the mapped classes, the province's disclosed alternative classes (with
+    the stored record when there is one) and the mapped classes that a reviewed demand_bounds wording leaves out at a
+    level's kW. Other models are untouched."""
+    cfg = large_user_config(crosswalk)
+    if not cfg or key[4] != cfg.get("size_band") or not levels:
+        return
+    # A pair (Alberta) answers to its unit label and to its wires utility, whose tariff code it keeps.
+    wires = {unit.get("label"): unit.get("wires") for unit in pair_config(crosswalk).get("units") or []
+             if isinstance(unit, dict)}
+    mapped = [(utility, record) for utility, rows in chosen.items() for record, _, _ in rows]
+
+    def hits(entry: Any) -> list[tuple[str, dict]]:
+        return [(utility, record) for utility, record in mapped if _large_user_match(
+            entry, {record.get("utility_name"), wires.get(record.get("utility_name"))} - {None}, record)]
+
+    def codes(found: list[tuple[str, dict]]) -> list[str]:
+        return sorted({str(record.get("tariff_code") or record.get("name")) for _, record in found})
+
+    unverified = []
+    for entry in cfg.get("unverified_at_reference") or []:
+        found = hits(entry)
+        if found and entry.get("label") and entry.get("reason"):
+            unverified.append({"id": entry["id"], "utility": found[0][0], "tariff_codes": codes(found),
+                               "records": [record.get("id") for _, record in found],
+                               **{field: entry.get(field) for field in ("label", "label_fr", "reason", "reason_fr",
+                                                                        "quote", "source", "decided", "decided_fr")}})
+    flagged = {record_id for item in unverified for record_id in item["records"]}
+    for level in level_out:
+        for row in level["utilities"]:
+            if flagged & set(row.get("records") or []):
+                row["unverified"] = True
+    demand = []
+    for entry in cfg.get("demand_history") or []:
+        found = hits(entry)
+        if found and entry.get("rule"):
+            demand.append({"id": entry["id"], "utility": found[0][0], "tariff_codes": codes(found), "applied": False,
+                           **{field: entry.get(field) for field in ("rule", "rule_fr", "quote", "source_url")}})
+    ruled = {item["utility"] for item in demand}
+    province_records = [record for record in live_records if isinstance(record, dict)
+                        and record.get("province") == key[0] and record.get("utility_type") == key[1]]
+    variants = []
+    for entry in cfg.get("voltage_variants") or []:
+        if not isinstance(entry, dict) or entry.get("province") != key[0] or not entry.get("name"):
+            continue
+        stored = [record for record in province_records
+                  if _large_user_match(entry, {record.get("utility_name")}, record)]
+        variants.append({"id": entry.get("id"), "utility": entry.get("utility"), "name": entry.get("name"),
+                         "stored": bool(stored), "record_id": stored[0].get("id") if stored else None,
+                         "tariff_code": stored[0].get("tariff_code") if stored else None,
+                         "note": entry.get("note"), "note_fr": entry.get("note_fr")})
+    bounds = {entry.get("id"): entry for entry in (crosswalk or {}).get("demand_bounds") or [] if isinstance(entry, dict)}
+    boundary = []
+    for utility, record in mapped:
+        entry, inclusive = bounds.get(record.get("demand_bounds_entry")), record.get("demand_inclusive")
+        if entry is None or not inclusive:
+            continue
+        low, high = _kw(record.get("demand_min_kw"), 0.0), _kw(record.get("demand_max_kw"), math.inf)
+        for level in levels:
+            kw = level.get("kw")
+            if kw is not None and ((float(kw) == low and not inclusive[0]) or (float(kw) == high and not inclusive[1])):
+                item = {"utility": utility, "tariff_code": record.get("tariff_code"), "record_id": record.get("id"),
+                        "level": level.get("id"), "entry": entry.get("id"), "quote": entry.get("quote")}
+                if item not in boundary:
+                    boundary.append(item)
+    model["large_user"] = {
+        "decided": cfg.get("decided"), "decided_fr": cfg.get("decided_fr"),
+        "notes": [{"level": level.get("id"), "note": level["method_note"], "note_fr": level.get("method_note_fr")}
+                  for level in levels if isinstance(level.get("method_note"), str) and level["method_note"]],
+        "unverified": unverified, "demand_history": demand,
+        "no_demand_rule": sorted(name for name in model["coverage"]["contributing_utilities"] if name not in ruled),
+        "voltage_variants": variants, "boundary": boundary}
+    for item in unverified:
+        where = f"{item['utility']} [{', '.join(item['tariff_codes'])}]"
+        model["warnings"].append(f"{item['label']}: {where} ({item.get('decided')})")
+        model["warnings_fr"].append(f"{item.get('label_fr') or item['label']} : {where} "
+                                    f"({item.get('decided_fr') or item.get('decided')})")
+
+
+def _large_user_method_parts(model: dict) -> list[tuple[str, str]]:
+    """The method sentences of a model's 'large_user' block (method 7S-3, owner decisions 190-192, 2026-12-11), each as
+    (English, French); [] for every other model, so their methods are unchanged. Names, codes and quoted wording stay as
+    published inside the French."""
+    info = model.get("large_user")
+    if not isinstance(info, dict):
+        return []
+    parts = [(item["note"], item.get("note_fr") or item["note"]) for item in info.get("notes") or []]
+    for item in info.get("unverified") or []:
+        where = f"{item['utility']} [{', '.join(item['tariff_codes'])}]"
+        parts.append((f"{item['label']}: {where} ({item.get('decided')}): {item['reason'].rstrip('.')}.",
+                      f"{item.get('label_fr') or item['label']} : {where} ({item.get('decided_fr') or item.get('decided')})"
+                      f" : {(item.get('reason_fr') or item['reason']).rstrip('.')}."))
+    rules = info.get("demand_history") or []
+    if rules:
+        others = " No such rule is recorded for the other contributing classes." if info.get("no_demand_rule") else ""
+        others_fr = (" Aucune règle de ce genre n'est enregistrée pour les autres catégories contributrices."
+                     if info.get("no_demand_rule") else "")
+        parts.append(("Ratchets and minimum-demand rules, disclosed and not applied (owner decision 190, D7: the reference "
+                      "customer's demand is the same every month): " + "; ".join(
+                          f"{item['utility']} [{', '.join(item['tariff_codes'])}]: {item['rule']}" for item in rules)
+                      + "." + others,
+                      "Cliquets et règles de puissance minimale, présentés mais non appliqués (décision 190 du "
+                      "responsable du projet, D7 : la puissance du client de référence est la même chaque mois) : "
+                      + "; ".join(f"{item['utility']} [{', '.join(item['tariff_codes'])}] : "
+                                  f"{item.get('rule_fr') or item['rule']}" for item in rules) + "." + others_fr))
+    elif info.get("no_demand_rule"):
+        parts.append(("No ratchet or minimum-demand rule is recorded for the contributing classes (owner decision 190, "
+                      "D7: such rules are disclosed, not applied).",
+                      "Aucun cliquet ni aucune règle de puissance minimale n'est enregistré pour les catégories "
+                      "contributrices (décision 190 du responsable du projet, D7 : ces règles sont présentées, mais non "
+                      "appliquées)."))
+    variants = info.get("voltage_variants") or []
+    if variants:
+        parts.append(("Other classes open to the building, disclosed and not priced (owner decision 190, D1 and D6): "
+                      + "; ".join(f"{item['utility']} {item['name']}" + ("" if item.get("stored") else " (not stored)")
+                                  + f": {item.get('note')}" for item in variants) + ".",
+                      "Autres catégories ouvertes au bâtiment, présentées mais non évaluées (décision 190 du responsable "
+                      "du projet, D1 et D6) : " + "; ".join(
+                          f"{item['utility']} {item['name']}" + ("" if item.get("stored") else " (non enregistré)")
+                          + f" : {item.get('note_fr') or item.get('note')}" for item in variants) + "."))
+    boundary = info.get("boundary") or []
+    if boundary:
+        parts.append(("Left out where a class's reviewed wording excludes the level's kW: " + "; ".join(
+            f"{item['utility']} [{item['tariff_code']}] at {item['level']} (\"{item['quote']}\", demand_bounds "
+            f"{item['entry']})" for item in boundary) + ".",
+            "Exclus lorsque le libellé révisé d'une catégorie exclut les kW du niveau : " + "; ".join(
+                f"{item['utility']} [{item['tariff_code']}] à {item['level']} (« {item['quote']} », demand_bounds "
+                f"{item['entry']})" for item in boundary) + "."))
+    return parts
+
+
 def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, crosswalk: dict, usage_levels: dict,
                  taxes: dict, as_of: date, zone_policy: str, province_utilities: set[str], input_label: str,
                  block_periods: Optional[list] = None, archetypes: Optional[dict] = None,
                  benchmark_market: Optional[dict] = None, percentage_riders: Optional[list] = None,
-                 subsidies: Optional[dict] = None, exact_costs: bool = False) -> dict:
+                 subsidies: Optional[dict] = None, exact_costs: bool = False,
+                 live_records: Optional[list] = None) -> dict:
     """One model: per-utility costs at each usage level, statistics, buckets, energy blocks and method text; for a
-    territory also the cost after automatic subsidies (subsidy_policy) and the reviewed percentage riders it applies."""
+    territory also the cost after automatic subsidies (subsidy_policy) and the reviewed percentage riders it applies; for
+    the 5,000 kW and over models the method 7S-3 'large_user' block (``live_records``: the build's latest live records,
+    where its disclosed alternative classes are looked up)."""
     province, fuel, sector, structure, band = key
     level_sector = band if sector == "commercial" and band else sector
     raw_levels = (usage_levels.get(fuel) or {}).get(level_sector) if isinstance(usage_levels.get(fuel), dict) else None
@@ -3619,13 +3893,17 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
     estimate = None
     if shape is not None:
         if any(prep["energy_status"] == "market_pending" for prep in preps.values()):
+            # Owner decision 192 (2026-12-11): a shape with its own 'shape_band' (the 5,000 kW and over models use the
+            # simulated 500-4,999 kW buildings) is priced with that band's buildings.
             estimate = _energy_estimate(key, shape_id, shape, benchmark_market or {}, as_of,
                                         archetypes if archetypes is not None else _archetype_context(None),
-                                        _band_limits(crosswalk, band))
+                                        _band_limits(crosswalk, shape.get("shape_band") or band))
         else:
             estimate = _no_estimate(shape_id, shape, benchmark_market or {}, _EnFr(
                 "no record of this model has a market energy price without a stored value",
                 "aucun enregistrement de ce modèle n'a de prix de l'énergie du marché sans valeur enregistrée"))
+    if estimate is not None and estimate["available"]:
+        _estimate_scaling(estimate, shape, province, levels, ctx["days_per_month"] * 24)
     estimate_price = estimate["price_per_kwh"] if estimate is not None and estimate["available"] else None
     rule_levels = crosswalk_rule_levels(crosswalk)
     electives = elective_class_groups(crosswalk)
@@ -4044,6 +4322,7 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
              "withheld_at": [str(level_id) for level_id, names in withheld_missing.items()
                              if set(names) & set(e.get("utilities") or [])]} for e in required]
     _territorial_fields(model, chosen, preps, crosswalk, ctx, policy, level_out)
+    _large_user_fields(model, key, levels, chosen, crosswalk, live_records or [], level_out)
     if estimate is not None:
         if estimate["available"]:
             if province == "ON":
@@ -4387,7 +4666,8 @@ def build_models(rates: Union[list[dict], dict], crosswalk: dict, usage_levels: 
                            province_utilities=province_utilities[(key[0], key[1])], input_label=input_label,
                            block_periods=periods["entries"], archetypes=archetype_ctx,
                            benchmark_market=benchmarks.get(key[0]),
-                           percentage_riders=riders["entries"], subsidies=subsidy_cfg, exact_costs=exact_costs)
+                           percentage_riders=riders["entries"], subsidies=subsidy_cfg, exact_costs=exact_costs,
+                           live_records=live)
               for key in sorted(groups, key=lambda k: _model_order(k, crosswalk))]
     shapes_used = {k: v for k, v in (usage_levels.get("market_energy_shapes") or {}).items()
                    if isinstance(v, dict) and (wanted is None or wanted & set(
@@ -4491,6 +4771,9 @@ def build_models(rates: Union[list[dict], dict], crosswalk: dict, usage_levels: 
                 "programs": subsidy_cfg.get("programs"), "skipped": subsidy_cfg.get("skipped")},
             "interim_rates": [e for e in crosswalk.get("interim_rates") or [] if isinstance(e, dict)],
             "shared_rate_books": [e for e in crosswalk.get("shared_rate_books") or [] if isinstance(e, dict)],
+            # Method 7S-3 (owner decisions 190-192, 2026-12-11): the reviewed labels and disclosures of the 5,000 kW and
+            # over models.
+            "large_user": large_user_config(crosswalk) or None,
         },
         "models": models,
         "coverage_report": coverage_report(rows, crosswalk),
@@ -4530,8 +4813,9 @@ def format_models(result: dict) -> str:
                          f"closest {closest.get('utility')}" + (f"  outliers: {outliers}" if outliers else ""))
             estimate = level.get("market_energy_estimate")
             if estimate:
+                method = "7S-3" if (model.get("energy_estimate") or {}).get("scaling") else "7S-2"
                 lines.append(f"           includes estimated market energy ${estimate['price_per_kwh']:.6f}/kWh "
-                             f"(${estimate['cost']:,.2f}/month; method 7S-2)")
+                             f"(${estimate['cost']:,.2f}/month; method {method})")
             after = level.get("after_subsidy")
             if after and after.get("available"):
                 lines.append(f"           after automatic subsidies (before tax only): median "

@@ -290,5 +290,21 @@ window.CUC_I18N.addFrench({
 "kWh per kW": "kWh par kW",
 "Market energy price": "Prix de l'énergie du marché",
 "Not stated": "Non précisé",
-"* More than 300 occupied hours with unmet heating or cooling in the simulation (a quality flag).": "* Plus de 300 heures d'occupation où les besoins de chauffage ou de climatisation ne sont pas satisfaits dans la simulation (un indicateur de qualité)."
+"* More than 300 occupied hours with unmet heating or cooling in the simulation (a quality flag).": "* Plus de 300 heures d'occupation où les besoins de chauffage ou de climatisation ne sont pas satisfaits dans la simulation (un indicateur de qualité).",
+"Unverified at 5 MW and above: {utilities}": "Non vérifié à 5 MW et plus : {utilities}",
+"These customers buy their energy at market prices, which have no published tariff price. The table above includes an estimate: the market price of the general load shape of simulated 500 to 4,999 kW buildings, scaled to this level's energy (owner decision 192). It is not live and not a bill.": "Ces clients achètent leur énergie au prix du marché, qui n'a pas de prix tarifaire publié. Le tableau ci-dessus comprend une estimation : le prix du marché du profil de charge général des bâtiments simulés de 500 à 4 999 kW, ramené à l'énergie de ce niveau (décision 192 du responsable du projet). Il ne s'agit ni d'une donnée en direct ni d'une facture.",
+"Load factor": "Facteur de charge",
+"Simulated buildings {low}% to {high}% (median {median}%); this level {level}%": "Bâtiments simulés : {low} % à {high} % (médiane de {median} %); ce niveau : {level} %",
+"Global Adjustment": "Ajustement global",
+"Customer of 5,000 kW and over": "Client de 5 000 kW et plus",
+"Unverified at 5 MW and above": "Non vérifié à 5 MW et plus",
+"Ratchets and minimum demand: disclosed, not applied": "Cliquets et puissance minimale : présentés, mais non appliqués",
+"{who}: {rule}": "{who} : {rule}",
+"No ratchet or minimum-demand rule is recorded for: {utilities}.": "Aucun cliquet ni aucune règle de puissance minimale n'est enregistré pour : {utilities}.",
+"No ratchet or minimum-demand rule is recorded for the contributing classes: {utilities}.": "Aucun cliquet ni aucune règle de puissance minimale n'est enregistré pour les catégories contributrices : {utilities}.",
+"Other classes open to the building: disclosed, not priced": "Autres catégories ouvertes au bâtiment : présentées, mais non évaluées",
+"{utility} {name} (not stored): {note}": "{utility} {name} (non enregistré) : {note}",
+"{utility} {name}: {note}": "{utility} {name} : {note}",
+"Left out at the level's exact kW": "Exclus aux kW exacts du niveau",
+"{who} at {level}: {quote}": "{who} à {level} : {quote}"
 });

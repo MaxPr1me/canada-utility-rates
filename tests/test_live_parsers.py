@@ -15196,7 +15196,9 @@ def test_rm7a_usage_levels_hold_the_approved_values():
         # Owner decision 120 (2026-11-25, method 7S-2): every province, sized from the simulated archetypes.
         "commercial_medium": [{"id": "m1", "kwh": 25000, "kw": 100}],
         "commercial_large": [{"id": "l1", "kwh": 250000, "kw": 1000}],
-        "commercial_xlarge": [],
+        # Owner decisions 190-192 (2026-12-11, method 7S-3): the REF reference customer, in the ten provinces only.
+        "commercial_xlarge": [{"id": "x1", "kwh": 2570500, "kw": 5000,
+                               "provinces": ["AB", "BC", "MB", "NB", "NL", "NS", "ON", "PE", "QC", "SK"]}],
     }
     # Decision 29 roles and the documented backing of every level (owner rule 2026-11-20).
     assert [lv["role"] for lv in levels["electricity"]["residential"]] == ["sensitivity", "reference", "sensitivity"]
@@ -15226,11 +15228,12 @@ def test_rm7a_size_band_reference_loads_match_usage_levels():
     bands = RM7A_load_crosswalk(RM7A_CROSSWALK)["vocabulary"]["size_bands"]
     electricity = RM7A_load_usage_levels(RM7A_USAGE_LEVELS)["electricity"]
     assert list(bands) == [SMALL, MEDIUM, LARGE, XLARGE]
-    for band in (SMALL, MEDIUM, LARGE):
+    for band in (SMALL, MEDIUM, LARGE, XLARGE):
         # The band lists each level's kW once (method 7S-1 split a level into province entries; 7S-2 merged them).
         assert sorted(bands[band]["reference_kw"]) == sorted({level["kw"] for level in electricity[band]})
-        assert all(bands[band]["min_kw"] <= kw < bands[band]["max_kw"] for kw in bands[band]["reference_kw"])
-    assert electricity[XLARGE] == [] and bands[XLARGE]["max_kw"] is None
+        assert all(bands[band]["min_kw"] <= kw < (bands[band]["max_kw"] or float("inf"))
+                   for kw in bands[band]["reference_kw"])
+    assert bands[XLARGE]["max_kw"] is None and [level["role"] for level in electricity[XLARGE]] == ["reference"]
 
 
 def test_rm7a_crosswalk_rules_follow_the_schema():

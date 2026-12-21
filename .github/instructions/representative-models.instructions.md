@@ -1,5 +1,5 @@
 ---
-description: "Use when changing representative models, model change monitoring, their inputs or the views that read them. Covers crosswalk rules, required contributors, usage levels, taxes, block periods, model states, the estimated market energy (method 7S-2) and the observed benchmark, semantic change history, the quarter-end model costs for Rate History, METHOD_VERSION, Across-Canada constraints, the spark gap comparison (method SG-1: comparison fuels, heating values, heating-oil prices, efficiencies, break-even COP) and the simulated building archetype costs (method AC-1: rate classes from each building's own load, RPP and Rate of Last Resort eligibility, clock periods and holidays, demand ratchets, Ontario loss factors)."
+description: "Use when changing representative models, model change monitoring, their inputs or the views that read them. Covers crosswalk rules, required contributors, usage levels, taxes, block periods, model states, the estimated market energy (methods 7S-2 and 7S-3), the 5,000 kW and over reference customer (method 7S-3) and the observed benchmark, semantic change history, the quarter-end model costs for Rate History, METHOD_VERSION, Across-Canada constraints, the spark gap comparison (method SG-1: comparison fuels, heating values, heating-oil prices, efficiencies, break-even COP) and the simulated building archetype costs (method AC-1: rate classes from each building's own load, RPP and Rate of Last Resort eligibility, clock periods and holidays, demand ratchets, Ontario loss factors)."
 applyTo: "pipeline/representative_models.py, pipeline/archetype_profiles.py, pipeline/archetype_costs.py, pipeline/model_monitoring.py, pipeline/spark_gap.py, scripts/fetch_heating_oil.py, tests/test_model_monitoring.py, tests/test_model_cost_quarterly.py, tests/test_archetype_profiles.py, tests/test_archetype_costs.py, tests/test_spark_gap.py, tests/test_heating_oil_prices.py, data/models/**, data/fuel/**, site/js/models.js, site/js/across-canada.js, site/js/spark-gap.js, site/js/archetypes.js, site/css/models.css, site/css/across-canada.css, site/css/spark-gap.css, site/css/archetypes.css, site/data/representative_models.json, site/data/model_change_history.json, site/data/model_cost_quarterly.json, site/data/spark_gap.json, site/data/archetype_costs.json"
 ---
 # Representative models
@@ -16,7 +16,9 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   and the s1/s2 levels, decisions of 2026-11-20; 7T-1: territorial models, decisions 64-79 of
   2026-11-24; 7S-1: an opt-in simulated-shape sidecar and province-specific m1/l1 levels, requested by
   the owner 2026-11-25; 7S-2: estimated market energy in the main table and one m1/l1 customer per band
-  for every province, owner decisions 119-123 of 2026-11-25); update the tests that assert it.
+  for every province, owner decisions 119-123 of 2026-11-25; 7S-3: the 5,000 kW and over reference
+  customer x1 in the ten provinces, its Ontario and Alberta energy estimated from the 500-4,999 kW shape,
+  owner decisions 190-192 of 2026-12-11); update the tests that assert it.
 - `export_json.export_all()` calls `export_representative_models()` after the other exports
   (`MODEL_PROVINCES` = all 13 jurisdictions: ON, AB, BC, MB, NB, NL, NS, PE, QC, SK, YT, NT, NU;
   `zone_policy="median_of_zones"`). The
@@ -28,8 +30,8 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   from 3.11 and once moved a median by a cent.
 - Tests use frozen record fixtures (`tests/fixtures/rm_records_sample.json`, `rm_engine_sample.json`,
   `rm_records_b12.json`, `rm_records_b14.json`, `rm_records_ws_6d.json`, `rm_records_7d_gas.json`,
-  `rm_records_7d2_gas.json`, `rm_records_b18.json`, `rm_records_b18_ab.json`, `rm_records_t.json`), so the
-  pre-scrape CI tests never depend on the live export.
+  `rm_records_7d2_gas.json`, `rm_records_b18.json`, `rm_records_b18_ab.json`, `rm_records_t.json`,
+  `rm_records_x1.json`), so the pre-scrape CI tests never depend on the live export.
 - The export and model CLI accept `--generation-receipt PATH`. This optional record distinguishes
   successful unchanged generation from failure retaining an old file; monitoring defects cannot
   break the primary export. The CLI requires `--build --output` when requesting a receipt.
@@ -61,7 +63,9 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   (`illustrative`, `illustrative_all_in`, `synthetic_profiles`, `simulated_profiles`, kept so older
   histories still compare), and every `<key>_fr` field at any depth: the French version of a text written for the
   website (bilingual interface, brief section 11, 2026-12-09; `pipeline/french.py`) never changes a model, an input
-  fingerprint or the change history. Method 7S-2's estimated market energy is part of the models: the level costs
+  fingerprint or the change history. The 7S-3 `large_user` labels and disclosures (model, assumptions and the
+  crosswalk section) are recorded and fingerprinted like the other model fields and inputs.
+  The estimated market energy (methods 7S-2 and 7S-3) is part of the models: the level costs
   and `level.market_energy_estimate` are recorded, and its inputs are fingerprinted
   (`usage_levels.market_energy_shapes` and the build's `assumptions.market_energy_shapes`, whose archetype
   summary carries a SHA-256 of the simulated values). The model-level `energy_estimate` (building list,
@@ -160,13 +164,17 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   2026-11-19).
 - Out of medians (owner decision 2026-10-16): optional TOU/peak-event products and pilots outside
   Ontario (BC Hydro 2101 combinations, FortisBC 22A/32, Hydro-Quebec Flex D/G, ATCO D13). ATCO T31,
-  FortisAlberta 65, ENMAX D410 and EPCOR DAS-TOUP are supply-voltage alternatives.
+  FortisAlberta 65, ENMAX D410, Red Deer 78, BC Hydro 1830, SaskPower E23/E24 and Manitoba's General
+  Service Large classes are supply-voltage alternatives, disclosed beside the 5,000 kW and over models
+  (method 7S-3). EPCOR DAS-TOUP serves only those models (DAS-TOU stops below 5,000 kVA).
 - `pairs` (owner decision 2026-10-16): ENMAX Power + ENMAX Energy, ATCO Electric + DERS (without the
   admin charge, noted), EPCOR Distribution + EPCOR Energy Alberta, FortisAlberta + EPCOR Energy
   Alberta. One composite record `<wires id>+<retail id>` per wires class; each pair counts once and
   each charge keeps its own source. The RoLR variant applies only below 250,000 kWh/year (12 x the
   level's kWh); above it the market variant is wires plus a value-less pool-price energy line, estimated
-  in the m1/l1 models (method 7S-2) and `market_energy_pending` otherwise. Retailer fees, losses and unpriced conditional charges are excluded.
+  in the m1, l1 and x1 models (methods 7S-2 and 7S-3) and `market_energy_pending` when an input fails.
+  EPCOR's DAS-TOUP class has no retail record (`retail_code` null, `retail_missing` says why): it is
+  priced only in the market variant. Retailer fees, losses and unpriced conditional charges are excluded.
 - Alberta cities (owner decisions 2026-11-04 and 2026-11-19):
   - Lethbridge and Red Deer are single-utility pairs units: the City's wires class plus its own Rate
     of Last Resort record.
@@ -182,7 +190,8 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   `source`) decide class selection (see Gas models).
 - `demand_bounds`: reviewed inclusivity of a kW class limit where the published wording differs from
   the engine default `[min, max)` (FortisBC Electric Rate 20 "not more than 40 kW", so s2 at 40 kW
-  stays on Rate 20; Rate 21 is "greater than 40 kW"). Different stored numbers fail closed.
+  stays on Rate 20; Rate 21 is "greater than 40 kW"; Elexicon's Large Use is "greater than ... 5,000
+  kW", so no Elexicon class covers x1). Different stored numbers fail closed.
 - A rule's `model.also` lists further {sector, structure, size_band} targets that the same record
   serves (decision 18: Union 01/M1 and ATCO Low Use in the commercial gas models).
 - `elective_classes`: classes open to the same customers, of which the model prices the cheapest at
@@ -206,8 +215,9 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
 - Owner-approved levels: residential 500, 1,000 and 2,000 kWh (1,000 is the reference level, 500
   and 2,000 sensitivity levels, decision 29); commercial under 50 kW 2,000 kWh at 14 kW (s1) and
   10,000 kWh at 40 kW (s2, three phase; decisions 27-28 of 2026-11-20 replaced 10 kW and 8,000 kWh
-  at 25 kW); 50-499 kW 25,000 kWh at 100 kW (m1); 500-4,999 kW 250,000 kWh at 1,000 kW (l1). There
-  is no 5,000 kW+ level (those models report buckets only). Gas levels: see Gas models.
+  at 25 kW); 50-499 kW 25,000 kWh at 100 kW (m1); 500-4,999 kW 250,000 kWh at 1,000 kW (l1); 5,000 kW
+  and over 2,570,500 kWh at 5,000 kW (x1, one reference level and no sensitivity levels; see the
+  5,000 kW and over models below). Gas levels: see Gas models.
 - m1 and l1 are sized from the simulated archetypes for every province (owner decision 120,
   2026-11-25, method 7S-2): the runs in each size band use a median 260 and 256 kWh per kW of average
   monthly peak, and Hydro-Quebec's price comparison prints 100 kW at 25,000 kWh. They replaced 40,000
@@ -215,7 +225,7 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   by method 7S-1). The known difference is documented in the levels: Ontario's GS 50 kW and over and
   Large User classes use more per kW. A level's optional `provinces` list (unused since 7S-2) limits
   where it applies; exactly one entry per level id may apply to a province (a second one fails the
-  build). The territories have no m1/l1 models (decision 73). `tests/test_archetype_profiles.py`
+  build). The territories have no m1/l1/x1 models (decision 73). `tests/test_archetype_profiles.py`
   re-derives the band figures quoted in the level sources.
 - A month is 30.4375 days everywhere (owner decision 2026-10-30), although Hydro-Quebec and Manitoba
   Hydro define a month as 30 days. kVA uses power factor 0.9.
@@ -295,9 +305,9 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
 - Per level: median, n, min, p25, p75, max, the real utility closest to the median, and outliers
   (more than 30% from the median or outside 1.5 x IQR, n >= 3), which are named with their distance
   from the median, never removed.
-- States: `modeled`, `single_source`, `market_energy_estimated` (the Ontario and Alberta m1/l1 models
-  with estimated market energy, method 7S-2), `market_energy_pending` (market-priced energy without an
-  estimate: the 5,000 kW and over models, or an m1/l1 model whose estimate input failed) and
+- States: `modeled`, `single_source`, `market_energy_estimated` (the Ontario and Alberta m1, l1 and x1
+  models with estimated market energy, methods 7S-2 and 7S-3), `market_energy_pending` (market-priced
+  energy without an estimate: one of those models whose estimate input failed) and
   `not_computable`. Estimated models have energy status `market_estimated` and cost basis
   `delivery_and_estimated_market_energy`; `energy.market_pending` still lists the value-less components. `coverage.contributor_noun` names the contributors (utilities, distributors, or
   Alberta service areas).
@@ -378,7 +388,7 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   their `required_components`, and apply only to the zone records `applies_to` selects; `absent` names
   the zone records without a stored price, with the reviewed reason; `disclose` programs are only named.
 
-## Estimated market energy (method 7S-2, owner decisions 119-123 of 2026-11-25)
+## Estimated market energy (methods 7S-2 and 7S-3, owner decisions 119-123 of 2026-11-25 and 192 of 2026-12-11)
 
 - History: owner decisions 11 and 12 (2026-11-20) replaced the Phase 7E made-up business-hours profile
   (`synthetic_profiles`, 2026-10-16) with the simulated archetypes priced on the observed market bins.
@@ -388,7 +398,8 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   market energy has no stored value. The estimate is in the main table (costs, medians, outliers,
   closest utility, change history and Rate History), labelled estimated, states its assumptions, never
   counts as live coverage, and falls back to `market_energy_pending` when an input fails (safeguard 8's
-  exception in AGENTS.md).
+  exception in AGENTS.md). Decision 192 (2026-12-11, method 7S-3) extends it, with the same rules, to
+  the 5,000 kW and over models (x1; see their section).
 - Shape (decision 121, `usage_levels.market_energy_shapes.BTAP_NECB2020_BAND_GENERAL_SHAPE`): every
   validated archetype run of the province (Toronto, Calgary) whose average monthly peak (mean of the 12
   monthly highest 15-minute demands) is in the model's crosswalk size band, both heating fuels. Each
@@ -400,6 +411,14 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   15-minute steps, IESO bins in EST, AESO bins in prevailing time with AESO's own labels: the hour
   before the spring change goes in hour 2 with AESO's HE03 price, decision 166 of 2026-11-26; a
   failing run is left out with its reason; `archetype_fingerprint()` hashes the values used).
+- A shape with a `shape_band` takes its runs from that band instead of the model's: the x1 shape
+  (decision 192, `BTAP_NECB2020_L1_SHAPE_FOR_X1`) is the 500-4,999 kW general shape (the l1 runs)
+  scaled to x1's kWh, a scaling the owner accepted as an exception to brief section 9's no-scaling rule.
+  Its estimate adds `energy_estimate.scaling` (the shape band, the runs' own load factors: minimum,
+  median, maximum, and each level's) and an assumption saying that the shape's load factor differs from
+  the level's. A shape's `global_adjustment` entry for a province labels its Global Adjustment basis
+  (Ontario x1: "Class B basis", decision 191) in `energy_estimate.global_adjustment`, and Ontario's "Not
+  modeled" assumption then names Class A. A shape without these fields leaves the m1/l1 output unchanged.
 - Applying it: price x the level's kWh is added to each market-priced record's cost and energy
   subtotal before the tax lines and the per-utility medians (`level.market_energy_estimate`
   {price_per_kwh, cost}; utility rows `estimated_market_energy`). The level's kWh and kW are unchanged
@@ -421,6 +440,45 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
 - No real commercial load profile is qualified: Toronto Hydro's EB-2023-0195 Exhibit 7 example is
   illustrative (its full-year attachment and rights are unverified), and FortisAlberta's assigned
   settlement shapes are not observed commercial class loads.
+
+## 5,000 kW and over models (method 7S-3, owner decisions 190-192 of 2026-12-11)
+
+- Scope (decision 190: the large-user research packet of 2026-12-08, its decisions D1-D10 approved as
+  recommended except D5, replaced by decision 192): one reference customer, x1, billing 5,000 kW every
+  month (5,555.6 kVA at power factor 0.90 where a class bills kVA) and 2,570,500 kWh (514.1 kWh per
+  kW-month, the OEB RRR 2.1.5.4 Large User class figure for 2025: an average of mixed customers, a 70.4%
+  load factor). The ten provinces only; the territories have no x1 model (decision 73). The 10,000 kW
+  (S1), ratchet (S2) and data-centre-like (S3) scenarios and Ontario Class A above 5 MW are deferred:
+  build none without a new owner decision.
+- Classes (D1, D6, D8): building tariffs and classes defined by size, never industrial-only ones; each
+  utility's lowest-voltage published class open to a 5,000 kW building, without discounts. Check every
+  class's stored `demand_min_kw`/`demand_max_kw` and eligibility wording against 5,000 kW and never
+  guess a boundary: Ontario's distributors are priced on Large Use or on an open-ended general-service
+  class whose stored limits include 5,000 kW (Hydro One GSd, North Bay GS 3,000+ kW), never on a class
+  that stops at "less than 5,000 kW". Alberta uses ATCO D31, EPCOR
+  DAS-TOUP, ENMAX D310, FortisAlberta 63, Lethbridge 996 and Red Deer 64, wires plus the estimated pool
+  energy. SaskPower uses E22 at 25 kV (its SaskPower-supplied E05-E08 stop at 3,000 kVA), Manitoba
+  General Service Medium (no ceiling; General Service Large needs customer-owned transformation) and
+  Hydro-Quebec LG only, never the cheaper of M or LG. A class without stored eligibility (the BC
+  municipal open-ended classes, Medicine Hat 4.1) stays out.
+- Crosswalk `large_user` section: disclosures that never change a number, built into `model.large_user`
+  (each level's reviewed `method_note` from `usage_levels.json` joins the method text):
+  - `unverified_at_reference` (D10): the New Brunswick and PEI residual general-service classes (NB Power
+    GS1, Saint John Energy 002, Maritime Electric 232, Summerside GS1) are priced but labelled
+    "Unverified at 5 MW and above" (utility rows `unverified: true`, a model warning and a page badge).
+  - `demand_history` (D7): the ratchets and minimum-demand rules of the mapped classes, quoted from the
+    stored records and never applied (the reference demand is flat); contributors without a recorded
+    rule are named.
+  - `voltage_variants` (D1, D6): the higher-voltage or otherwise unpriced classes open to the same
+    building, named with whether a record is stored, never priced.
+  - Entries match a mapped record by `utility` and a full match of `tariff_code_regex` and/or
+    `name_regex` (Manitoba stores no codes); an entry without an id, a utility or a regex never applies,
+    and an Alberta pairs unit answers to its wires utility. `model.large_user.boundary` names mapped
+    classes that a reviewed `demand_bounds` wording leaves out at x1.
+- Ontario (decision 191): energy and Global Adjustment are estimated as above, the Global Adjustment on
+  the Class B basis and labelled so (the customer is in the Class A opt-in tier at exactly 5,000 kW). The
+  Ontario Electricity Rebate does not apply: its O. Reg. 363/16 thresholds (50 kW or 250,000 kWh a year)
+  fail.
 
 ## Market benchmark sidecars (method 7C-4)
 

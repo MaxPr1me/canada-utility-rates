@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from pipeline.representative_models import build_models, load_crosswalk, load_rates, load_taxes, load_usage_levels
+from scrapers.utils.market_pricing import ALBERTA_METHOD
 from tests.test_models_7c import ARCHETYPES, _market_doc
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,6 +109,14 @@ def _builds():
         "territorial": build_models(load_rates(FIXTURES / "rm_records_t.json"), load_crosswalk(), load_usage_levels(),
                                     load_taxes(), provinces=("YT", "NT", "NU"), as_of="2026-11-24",
                                     market_documents={"ON": None, "AB": None}),
+        # Method 7S-3 (owner decisions 190-192, 2026-12-11): the 5,000 kW and over reference customer x1, with the
+        # scaled-shape estimate in Ontario and Alberta and the large_user labels and disclosures.
+        "large_user": build_models(load_rates(FIXTURES / "rm_records_x1.json"), load_crosswalk(), load_usage_levels(),
+                                   load_taxes(), provinces=("AB", "MB", "NB", "ON", "PE", "QC", "SK"),
+                                   as_of="2026-12-11", archetypes=ARCHETYPES,
+                                   market_documents={"ON": _market_doc(end="2026-11", business=0.08),
+                                                     "AB": _market_doc(end="2026-11", method=ALBERTA_METHOD,
+                                                                       business=0.08)}),
     }
 
 
@@ -266,7 +275,7 @@ RANGE_FIELDS = ("min", "max")
 BUILDING_FIELDS = ("building_type", "heating_fuel", "city", "average_monthly_peak_kw", "kwh_per_kw", "quality_flag",
                    "price_per_kwh")
 BENCHMARK_LEVEL_FIELDS = ("available", "market_energy_per_kwh", "market_energy_cost", "without_tax", "with_tax")
-ESTIMATE_BANDS = {"commercial_medium", "commercial_large"}
+ESTIMATE_BANDS = {"commercial_medium", "commercial_large", "commercial_xlarge"}
 
 
 def _js_functions(source):
@@ -475,3 +484,51 @@ def test_rm7t_website_reads_the_territorial_fields_and_never_taxes_the_after_sub
     # Decision 74: the after-subsidy cost is published before tax only; the browser never derives a taxed figure.
     for source in (models_js, across_js):
         assert not re.search(r"after_subsidy[^;\n]*with_tax", source)
+
+
+# Method 7S-3 (owner decisions 190-192, 2026-12-11): the 5,000 kW and over models' large_user block and the scaled-shape
+# estimate fields that site/js/models.js reads.
+LARGE_USER_FIELDS = {"notes": ("level", "note"), "unverified": ("utility", "tariff_codes", "reason", "label"),
+                     "demand_history": ("utility", "tariff_codes", "rule", "applied", "source_url"),
+                     "voltage_variants": ("utility", "name", "stored", "note"),
+                     "boundary": ("utility", "tariff_code", "level", "quote")}
+SCALING_FIELDS = ("shape_band", "shape_load_factor", "levels")
+
+
+def test_s3_large_user_fields_have_the_shape_models_js_reads():
+    models_js = MODELS_JS.read_text(encoding="utf-8")
+    fields = ({"large_user", "no_demand_rule", "scaling", "global_adjustment", "label", "shape_load_factor",
+               "load_factor"} | set(LARGE_USER_FIELDS) | {field for group in LARGE_USER_FIELDS.values() for field in group})
+    unread = sorted(field for field in fields if not re.search(rf"\b{re.escape(field)}\b", models_js))
+    assert not unread, f"listed in the contract but not read by models.js: {unread}"
+    blocks = [(name, model) for name, result in BUILDS.items() for model in result["models"] if "large_user" in model]
+    assert {model["key"]["size_band"] for _, model in blocks} == {"commercial_xlarge"}
+    seen = set()
+    for name, model in blocks:
+        for field, inner in LARGE_USER_FIELDS.items():
+            for item in model["large_user"][field]:
+                _assert_fields(item, inner, f"{name} {model['id']} large_user.{field}")
+                seen.add(field)
+        assert all(isinstance(utility, str) for utility in model["large_user"]["no_demand_rule"])
+    assert seen == set(LARGE_USER_FIELDS)
+    for model in BUILDS["large_user"]["models"]:
+        info = model.get("energy_estimate") or {}
+        if model["key"]["size_band"] == "commercial_xlarge" and info.get("available"):
+            _assert_fields(info["scaling"], SCALING_FIELDS, f"{model['id']} scaling")
+            assert all(isinstance(level["load_factor"], float) for level in info["scaling"]["levels"])
+            assert (model["key"]["province"] == "ON") == ("global_adjustment" in info)
+
+
+def test_s3_unverified_badge_and_large_user_section_are_built_safely():
+    functions = _js_functions(MODELS_JS.read_text(encoding="utf-8"))
+    badge = functions["renderBadge"]
+    assert "unverifiedBadge(interim)" in badge and '"Unverified at 5 MW and above: {utilities}"' in badge
+    assert 'badge.id = "models-unverified"' in functions["unverifiedBadge"]
+    assert "largeUserNotes(model)" in functions["renderNotes"]
+    section = functions["largeUserNotes"]
+    for needle in ("info.unverified", "info.demand_history", "info.voltage_variants", "info.boundary",
+                   'dataNode(item, "reason")', 'dataNode(item, "rule")', 'dataNode(item, "note")'):
+        assert needle in section, needle
+    note = functions["energyNote"]
+    assert "info.scaling" in note and "info.global_adjustment" in note and "(owner decision 192)" in note
+    assert ".rm-large-user" in MODELS_CSS.read_text(encoding="utf-8")

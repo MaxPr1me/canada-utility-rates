@@ -6,6 +6,9 @@
  * Models are comparison indicators (medians across utilities), never a rate anyone is billed.
  * Method 7S-2: the Ontario and Alberta 50-499 kW and 500-4,999 kW models include estimated market energy in the table,
  * labelled estimated, with an always-visible note on its price and assumptions (owner decisions 119-123, 2026-11-25).
+ * Method 7S-3 (owner decisions 190-192, 2026-12-11): the 5,000 kW and over reference customer x1, with the same note for
+ * Ontario and Alberta (the 500-4,999 kW shape scaled to x1, Ontario's Class B basis), an "unverified at 5 MW and above"
+ * badge for the New Brunswick and PEI residual classes and a section with the disclosed ratchets and unpriced classes.
  * The DOM is built with createElement/textContent only, so no JSON string is ever parsed as HTML.
  *
  * Interface text, numbers and dates follow the page language (site/js/i18n.js; brief section 11, 2026-12-09). Source
@@ -111,6 +114,8 @@
     const moneyFormat = numberFormat({ style: "currency", currency: "CAD" });
     const decimalFormat = numberFormat({ maximumFractionDigits: 2 });
     const centsFormat = numberFormat({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    // A load factor in percent with one decimal ("70.4").
+    const tenthFormat = numberFormat({ minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const deviationFormat = numberFormat({ minimumFractionDigits: 1, maximumFractionDigits: 2, signDisplay: "exceptZero" });
     // A stored percentage as written (a subsidy's -25), without grouping.
     const plainFormat = numberFormat({ useGrouping: false, maximumFractionDigits: 6 });
@@ -714,12 +719,34 @@
                 ? fill(t("Interim rates: {utilities}"), { utilities: joinNames(utilities.map(name => src(name))) }) : []));
             interim.classList.toggle("hidden", utilities.length === 0);
         }
+        // Owner decision 190 (2026-12-11, D10): the New Brunswick and PEI residual classes priced at 5,000 kW and over
+        // without evidence of a building that large on them are labelled beside the state badge.
+        const unverified = unverifiedBadge(interim);
+        if (unverified) {
+            const names = [...new Set(list((model.large_user || {}).unverified).map(item => item && item.utility)
+                .filter(name => typeof name === "string" && name))];
+            unverified.replaceChildren(...nodes(names.length ? fill(t("Unverified at 5 MW and above: {utilities}"), {
+                utilities: joinNames(names.map(name => src(name))),
+            }) : []));
+            unverified.classList.toggle("hidden", names.length === 0);
+        }
         const reasons = model.state === "not_computable" ? notComputableReasons(model) : [];
         const target = byId("models-reasons");
         target.replaceChildren(...nodes(reasons.length ? fill(t("Reasons: {reasons}"), {
             reasons: joinWith(reasons.map(reason => src(reason.text, reason.source)), "; "),
         }) : []));
         target.classList.toggle("hidden", reasons.length === 0);
+    }
+
+    // The unverified label's badge sits beside the interim one; it is created here so the page markup stays unchanged.
+    function unverifiedBadge(after) {
+        let badge = byId("models-unverified");
+        if (!badge && after && after.parentNode) {
+            badge = el("span", "rm-badge rm-badge-caution hidden");
+            badge.id = "models-unverified";
+            after.after(badge);
+        }
+        return badge;
     }
 
     function stateText(model, levels) {
@@ -886,6 +913,8 @@
         if (assumptions) box.append(assumptions);
         const classes = classSelectionNote(model);
         if (classes) box.append(classes);
+        const large = largeUserNotes(model);
+        if (large) box.append(large);
         if (level) box.append(...taxBlock(level));
         box.append(...territorialNotes(model));
         box.append(el("h3", null, t("Method")), model.method
@@ -934,6 +963,53 @@
 
     function isCommercialGas(model) {
         return model.key.fuel === "gas" && model.key.sector === "commercial";
+    }
+
+    // ── Method 7S-3: the customer of 5,000 kW and over (owner decisions 190-192, 2026-12-11) ──
+    // The reference customer's own note, then the reviewed labels and disclosures of large_user: the unverified residual
+    // classes (D10), the ratchets and minimum-demand rules that the flat customer never triggers (D7), the classes open to
+    // the same building that are not priced (D1, D6) and the classes whose wording leaves out the level's exact kW.
+    function largeUserNotes(model) {
+        const info = model.large_user;
+        if (!info || typeof info !== "object") return null;
+        const section = el("section", "rm-large-user");
+        section.append(el("h3", null, t("Customer of 5,000 kW and over")));
+        list(info.notes).filter(item => item && typeof item.note === "string" && item.note)
+            .forEach(item => section.append(dataEl("p", "rm-text", item, "note")));
+        const block = (title, items) => {
+            if (!items.length) return;
+            const ul = el("ul", "rm-lines rm-text");
+            items.forEach(item => ul.append(el("li", null, item)));
+            section.append(el("h4", null, title), ul);
+        };
+        const where = item => [src(item.utility), " ", src(`[${list(item.tariff_codes).join(", ")}]`)];
+        block(t("Unverified at 5 MW and above"), list(info.unverified)
+            .filter(item => item && item.utility && item.reason)
+            .map(item => fill(t("{who}: {reason}"), { who: where(item), reason: dataNode(item, "reason") })));
+        const rules = list(info.demand_history).filter(item => item && item.utility && item.rule);
+        block(t("Ratchets and minimum demand: disclosed, not applied"), rules.map(item => {
+            const parts = fill(t("{who}: {rule}"), { who: where(item), rule: dataNode(item, "rule") });
+            const link = sourceLink(item.source_url);
+            return link ? [...parts, " ", link] : parts;
+        }));
+        const none = list(info.no_demand_rule).filter(name => typeof name === "string" && name);
+        if (none.length) {
+            section.append(el("p", "rm-text", fill(rules.length
+                ? t("No ratchet or minimum-demand rule is recorded for: {utilities}.")
+                : t("No ratchet or minimum-demand rule is recorded for the contributing classes: {utilities}."),
+            { utilities: joinWith(none.map(name => src(name)), ", ") })));
+        }
+        block(t("Other classes open to the building: disclosed, not priced"), list(info.voltage_variants)
+            .filter(item => item && item.utility && item.name)
+            .map(item => fill(item.stored === false ? t("{utility} {name} (not stored): {note}")
+                : t("{utility} {name}: {note}"), { utility: src(item.utility), name: src(item.name),
+                note: dataNode(item, "note") })));
+        block(t("Left out at the level's exact kW"), list(info.boundary).filter(item => item && item.utility)
+            .map(item => fill(t("{who} at {level}: {quote}"), {
+                who: [src(item.utility), " ", src(`[${item.tariff_code}]`)], level: src(item.level),
+                quote: src(`\u201c${item.quote}\u201d`),
+            })));
+        return section;
     }
 
     // Method 7D-2: a utility's commercial gas classes share one model; the class used depends on the level.
@@ -1031,9 +1107,16 @@
             if (textOf(value)) grid.append(el("span", "meta-label", label), el("span", null, value));
         };
         if (estimated) {
-            section.append(el("p", "rm-text", t("These customers buy their energy at market prices, which have no "
-                + "published tariff price. The table above includes an estimate: the market price of the general load "
-                + "shape of simulated buildings of this size. It is not live and not a bill.")));
+            // Owner decision 192 (2026-12-11): the 5,000 kW and over models price their energy with the general shape
+            // of the simulated 500-4,999 kW buildings, scaled to the level; the note says so and states both load factors.
+            const scaling = info.scaling && typeof info.scaling === "object" ? info.scaling : null;
+            section.append(el("p", "rm-text", scaling
+                ? t("These customers buy their energy at market prices, which have no published tariff price. The table "
+                    + "above includes an estimate: the market price of the general load shape of simulated 500 to 4,999 kW "
+                    + "buildings, scaled to this level's energy (owner decision 192). It is not live and not a bill.")
+                : t("These customers buy their energy at market prices, which have no published tariff price. The table "
+                    + "above includes an estimate: the market price of the general load shape of simulated buildings of "
+                    + "this size. It is not live and not a bill.")));
             const shape = info.shape && typeof info.shape === "object" ? info.shape : {};
             const span = windowText(info.window);
             const costs = level.market_energy_estimate;
@@ -1051,6 +1134,19 @@
             add(t("Estimated energy price"), fill(priceText, params));
             add(t("Estimated energy amount"), fill(t("{amount} a month ({usage} at that price), included in the table"),
                 { amount: money(costs.cost), usage: usageText(level) }));
+            const factors = scaling && scaling.shape_load_factor;
+            const own = scaling && list(scaling.levels).find(item => item && item.id === level.id);
+            if (factors && [factors.min, factors.median, factors.max].every(isNum) && own && isNum(own.load_factor)) {
+                add(t("Load factor"), t("Simulated buildings {low}% to {high}% (median {median}%); this level {level}%", {
+                    low: tenthFormat.format(factors.min * 100), high: tenthFormat.format(factors.max * 100),
+                    median: tenthFormat.format(factors.median * 100), level: tenthFormat.format(own.load_factor * 100),
+                }));
+            }
+            // Owner decision 191: Ontario's Global Adjustment on the Class B basis at 5,000 kW.
+            const ga = info.global_adjustment;
+            if (ga && typeof ga === "object" && typeof ga.label === "string" && ga.label) {
+                add(t("Global Adjustment"), [dataNode(ga, "label")]);
+            }
         } else if (pending) {
             const reason = failed && typeof info.reason === "string" && info.reason ? dataText(info, "reason") : null;
             let opening = [t("These customers buy their energy at market prices, which have no published tariff price.")];

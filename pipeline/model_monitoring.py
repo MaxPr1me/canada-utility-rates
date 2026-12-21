@@ -41,6 +41,8 @@ MODEL_FIELDS = (
     "fixed_charge_variants", "required_contributors",
     # Method 7T-1 territorial fields (owner decisions 2026-11-24).
     "subsidies", "interim", "percentage_riders", "shared_rate_books",
+    # Method 7S-3 (owner decisions 190-192, 2026-12-11): the 5,000 kW and over models' labels and disclosures.
+    "large_user",
 )
 USAGE_FIELDS = ("id", "kwh", "kw", "quantity", "unit", "role")
 LEVEL_FIELDS = USAGE_FIELDS + (
@@ -59,10 +61,12 @@ ASSUMPTION_FIELDS = (
     "percentage_riders", "subsidies", "interim_rates", "shared_rate_books",
     # Method 7S-2 inputs (owner decisions 119-123, 2026-11-25).
     "market_energy_shapes",
+    # Method 7S-3 input (owner decisions 190-192, 2026-12-11).
+    "large_user",
 )
 INPUT_FIELDS = {
     "crosswalk": ("vocabulary", "pairs", "required_contributors", "usage_bounds", "rules", "elective_classes",
-                  "demand_bounds", "interim_rates", "shared_rate_books"),
+                  "demand_bounds", "interim_rates", "shared_rate_books", "large_user"),
     "usage_levels": (
         "days_per_month", "power_factor_for_kva", "market_benchmarks", "electricity", "gas",
         "tou_shares", "seasons", "reference_customer", "fixed_charge_variants", "peak_month_factors",

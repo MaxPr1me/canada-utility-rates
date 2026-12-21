@@ -6,6 +6,7 @@ template and values, so both say the same thing; the English stays exactly as be
 the French on French pages. Models are built from the frozen fixtures of tests/test_site_models.py and
 tests/test_models_7d2_gas.py, never from site/data.
 """
+import copy
 import hashlib
 import json
 import re
@@ -20,8 +21,8 @@ from tests.test_across_canada import model_template  # noqa: F401
 from tests.test_alberta_market import built  # noqa: F401
 from tests.test_archetypes_site import document  # noqa: F401
 from tests.test_models_7d2_gas import _build as _gas_build
-from tests.test_rate_history_site import browser  # noqa: F401
-from tests.test_site_accessibility import files, open_site  # noqa: F401
+from tests.test_rate_history_site import browser, new_page  # noqa: F401
+from tests.test_site_accessibility import AUDIT, files, open_site  # noqa: F401
 from tests.test_site_models import BUILDS, MEDIUM, RES_TOU, _model
 from tests.test_spark_gap import inputs, result  # noqa: F401
 
@@ -30,9 +31,10 @@ SINGLE = "ON|electricity|residential|tou|-"
 NT_RES, NU_RES = "NT|electricity|residential|flat|-", "NU|electricity|residential|flat|-"
 NB_GAS = "NB|gas|commercial|tiered|commercial_small"
 # The English method texts of these fixture builds before the French versions were added (2026-12-09). When a method
-# sentence changes on purpose, replace the digest with the one the failure prints.
+# sentence changes on purpose, replace the digest with the one the failure prints. 2026-12-11 (method 7S-3, owner
+# decisions 190-192): only the Ontario 5,000 kW and over model of export_like changed (its new reference customer x1).
 PINNED_BUILDS = ("export_like", "single_source", "estimated", "territorial")
-METHODS_SHA256 = "d96366068b31bcb596d343b7a377ca9eddc2d394c9dbe9850cb72b8df143b2f1"
+METHODS_SHA256 = "220ef8db0a32617b89abe8cb369a395c1f58c546e31456d0d08f402c4150b9cb"
 SINGLE_METHOD = (
     "Modeled comparison indicator, not a tariff anyone is billed. Single source: Only Hydro (Only Hydro TOU-R [TOU-R]) "
     "is the only Ontario distributor with a computable live residential time-of-use (TOU) record; no averaging. TOU "
@@ -86,6 +88,17 @@ def test_the_english_methods_are_unchanged():
     ("gas", NB_GAS, ["Source unique : Liberty Utilities Gas NB", "gj_small_low (15 GJ par mois)",
                      "frais de client du Mid-General Service pour une consommation mensuelle maximale d'au plus 60 GJ",
                      "utilisent 1,85 x le niveau (nb-commercial-gas-january, décision : responsable du projet"]),
+    # Method 7S-3 (owner decisions 190-192, 2026-12-11): the 5,000 kW and over models.
+    ("large_user", "ON|electricity|commercial|demand|commercial_xlarge", [
+        "Client de référence x1 (décisions 190 à 192 du responsable du projet, 11 décembre 2026, méthode 7S-3)",
+        "Énergie (estimée, méthode 7S-3, décision 192 du responsable du projet", "ramené à l'énergie de chaque niveau",
+        "(base de catégorie B, décision 191)", "contre 70,4 % à x1",
+        "Exclus lorsque le libellé révisé d'une catégorie exclut les kW du niveau : Elexicon Energy Inc. [LU] à x1",
+        "Autres catégories ouvertes au bâtiment, présentées mais non évaluées"]),
+    ("large_user", "NB|electricity|commercial|demand|commercial_xlarge", [
+        "Non vérifié à 5 MW et plus : NB Power [GS1] (décision 190 du responsable du projet (11 décembre 2026, D10))",
+        "Cliquets et règles de puissance minimale, présentés mais non appliqués",
+        "Aucune règle de ce genre n'est enregistrée pour les autres catégories contributrices."]),
 ])
 def test_each_kind_of_model_has_a_french_method(gas, name, model_id, phrases):
     model = _french_model(name, model_id, gas)
@@ -191,3 +204,51 @@ def test_a_french_page_shows_the_french_method(open_site, model_template):  # no
     assert method.inner_text().replace("\u00a0", " ") == model["method_fr"]
     assert page.evaluate("window.CUC_I18N.missing()") == []
     assert not errors
+
+
+# Method 7S-3 (owner decisions 190-192, 2026-12-11): the 5,000 kW and over models on the page, in both languages: the
+# scaled-shape energy note with Ontario's Class B basis, the "unverified at 5 MW and above" badge and the disclosures.
+LARGE_USER_TEXT = {
+    "en": {"note": "scaled to this level's energy (owner decision 192)", "load": "Load factor",
+           "ga": "Class B basis", "section": "Customer of 5,000 kW and over",
+           "badge": "Unverified at 5 MW and above: NB Power and Saint John Energy",
+           "rules": "Ratchets and minimum demand: disclosed, not applied"},
+    "fr": {"note": "ramené à l'énergie de ce niveau (décision 192 du responsable du projet)", "load": "Facteur de charge",
+           "ga": "Base de catégorie B", "section": "Client de 5 000 kW et plus",
+           "badge": "Non vérifié à 5 MW et plus : NB Power et Saint John Energy",
+           "rules": "Cliquets et puissance minimale : présentés, mais non appliqués"},
+}
+
+
+def _text(locator):
+    return re.sub(r"[\u00a0\u202f]", " ", locator.inner_text())
+
+
+@pytest.mark.parametrize("lang", ["en", "fr"])
+def test_the_5000_kw_models_show_their_estimate_label_and_disclosures(browser, model_template, files, lang):  # noqa: F811
+    payload = copy.deepcopy(model_template)
+    payload["models"] = [m for m in payload["models"] if m["key"]["size_band"] != "commercial_xlarge"] + [
+        copy.deepcopy(m) for m in BUILDS["large_user"]["models"] if m["key"]["size_band"] == "commercial_xlarge"]
+    context, page, errors = new_page(browser, payload, files=files, hash_="?lang=fr" if lang == "fr" else "")
+    text = LARGE_USER_TEXT[lang]
+    try:
+        page.locator('[data-view="models"]').click()
+        expect(page.locator("#models-table-wrap table")).to_be_visible()
+        page.select_option("#models-segment", "commercial|commercial_xlarge")
+        expect(page.locator(".rm-large-user")).to_be_visible()
+        energy = _text(page.locator(".rm-energy"))
+        for key in ("note", "load", "ga"):
+            assert text[key] in energy, key
+        assert text["section"] in _text(page.locator(".rm-large-user h3"))
+        expect(page.locator("#models-unverified")).to_be_hidden()
+        page.select_option("#models-province", "NB")
+        page.select_option("#models-segment", "commercial|commercial_xlarge")
+        expect(page.locator("#models-unverified")).to_be_visible()
+        assert _text(page.locator("#models-unverified")) == text["badge"]
+        assert text["rules"] in _text(page.locator(".rm-large-user"))
+        audit = {key: items for key, items in page.evaluate(AUDIT).items() if items}
+        assert not audit, audit
+        assert page.evaluate("window.CUC_I18N.missing()") == []
+        assert not errors
+    finally:
+        context.close()

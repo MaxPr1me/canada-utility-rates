@@ -23,12 +23,18 @@
   .rm-energy .methodology-grid .meta-label { margin-top: 0.5rem; }
 }
 .rm-fixed-assumptions,
-.rm-class-selection {
+.rm-class-selection,
+.rm-large-user {
     border-left: 4px solid #536b8a;
     padding: 0.25rem 1rem;
     margin: 1rem 0;
     overflow-wrap: anywhere;
 }
+/* Method 7S-3 (owner decisions 190-192, 2026-12-11): the 5,000 kW and over customer's disclosures. */
+.rm-large-user h4 { margin: 0.75rem 0 0.25rem; font-size: 0.95rem; }
+/* The caution badges of this view (state, interim and the 'unverified at 5 MW and above' label) need 4.5:1 for their
+   12 px text (WCAG 2.2 AA 1.4.3): style.css's #8a6d00 on #fff3cd gives 4.44:1, #725a00 gives about 6:1. */
+#view-models .rm-badge-caution { color: #725a00; }
 .rm-history { overflow-wrap: anywhere; }
 .rm-history summary { cursor: pointer; font-weight: 600; }
 .rm-history p, .rm-history select, .rm-history button { margin: 0.5rem 0; }

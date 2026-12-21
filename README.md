@@ -137,11 +137,11 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
   (fixed, energy, demand, riders and so on) at their published precision. A charge type a tariff does
   not list says so instead of showing a zero, rows whose units differ are flagged and never converted,
   and notes explain the tax, rebate, subsidy and delivery-only boundaries. Nothing is ever totalled.
-- **Representative Models:** 91 models for the provinces and territories (electricity, and natural
-  gas for homes and small and mid-size buildings). 32 are priced from several utilities and 46 from a
-  single one; 4 add labelled estimated market energy (Ontario and Alberta, 50-499 kW and
-  500-4,999 kW); 2 show delivery charges only, with market energy pending (Ontario and Alberta,
-  5,000 kW and over); 7 are not computable.
+- **Representative Models:** 94 models (method `7S-3`) for the provinces and territories (electricity,
+  including the 5,000 kW and over reference level in the ten provinces, and natural gas for homes and
+  small and mid-size buildings). 34 are priced from several utilities and 52 from a single one; 6 add
+  labelled estimated market energy (Ontario and Alberta: 50-499 kW, 500-4,999 kW and 5,000 kW and
+  over); 2 are not computable.
 - **Building Archetypes:** all 68 simulated buildings are priced at today's stored tariffs (36 are
   flagged for many unmet heating or cooling hours). The owner has reviewed and accepted the tab.
 - **Rate History, Market Pricing and the spark gap** follow the stored data and market history.

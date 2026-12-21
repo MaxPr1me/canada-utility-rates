@@ -32,6 +32,7 @@ AB_RES = "AB|electricity|residential|flat|-"
 AB_SMALL = "AB|electricity|commercial|demand|commercial_small"
 AB_MEDIUM = "AB|electricity|commercial|demand|commercial_medium"
 AB_LARGE = "AB|electricity|commercial|demand|commercial_large"
+AB_XLARGE = "AB|electricity|commercial|demand|commercial_xlarge"
 BC_RES_FLAT = "BC|electricity|residential|flat|-"
 BC_RES_TIERED = "BC|electricity|residential|tiered|-"
 NL_RES = "NL|electricity|residential|flat|-"
@@ -41,6 +42,7 @@ ENMAX, ATCO = "ENMAX Power + ENMAX Energy Corporation", "ATCO Electric + Direct 
 EPCOR, FORTIS = "EPCOR Distribution + EPCOR Energy Alberta", "FortisAlberta + EPCOR Energy Alberta"
 STATES = {"modeled", "single_source", "market_energy_pending", "market_energy_estimated", "not_computable"}
 PROFILE = "BTAP_NECB2020_BAND_GENERAL_SHAPE"
+X1_PROFILE = "BTAP_NECB2020_L1_SHAPE_FOR_X1"
 BCH_1101 = {"id": "test-bc-hydro-1101", "utility": "BC Hydro", "match": {"tariff_code": "1101"},
             "threshold_period": "two_months", "quote": "Bi-monthly threshold shown; monthly threshold is 675 kWh.",
             "source_url": "https://example.org/bchydro-electric-tariff.pdf", "location": "Rate Schedule 1101",
@@ -271,7 +273,7 @@ def test_optional_time_of_use_and_peak_event_products_stay_out_of_the_medians():
 
 def test_province_labels_method_texts_and_states_are_generic():
     result = _build()
-    assert result["method_version"] == rm.METHOD_VERSION == "7S-2"
+    assert result["method_version"] == rm.METHOD_VERSION == "7S-3"
     assert result["input"]["fuels"] == ["electricity", "gas"] and result["input"]["provinces"] == sorted(PROVINCES)
     for model in result["models"]:
         province = model["key"]["province"]
@@ -307,8 +309,12 @@ def test_crosswalk_maps_alberta_wires_classes_and_marks_retail_records_as_pair_p
     assert {k for k, v in seen.items() if v == "paired_retail_component"} == {
         (u, c) for u, c in seen if u in ("Direct Energy Regulated Services", "ENMAX Energy Corporation",
                                          "EPCOR Energy Alberta")}
+    # Owner decision 190 (2026-12-11, D6): EPCOR's DAS-TOUP is the only class open to a new 5,000 kW building in its
+    # area (DAS-TOU stops below 5,000 kVA), so it maps to the 5,000 kW and over model only.
     assert {k for k, v in seen.items() if v == "supply_voltage_alternative"} == {
-        ("ENMAX Power", "D410"), ("ATCO Electric", "T31"), ("EPCOR Distribution", "DAS-TOUP"), ("FortisAlberta", "65")}
+        ("ENMAX Power", "D410"), ("ATCO Electric", "T31"), ("FortisAlberta", "65")}
+    assert match_record(next(r for r in b12 if r["tariff_code"] == "DAS-TOUP"), crosswalk)["model"]["size_band"] == [
+        "commercial_xlarge"]
     assert seen[("ATCO Electric", "D13")] == "optional_product"
     units = {u["wires"]: {c["wires_code"] for c in u["classes"]} for u in crosswalk["pairs"]["units"]}
     for (utility, code), value in seen.items():
@@ -367,7 +373,7 @@ def test_gas_models_are_residential_or_commercial_building_bands_and_territories
 def test_ontario_engine_fixture_keeps_its_7b_numbers():
     fx = json.loads((FIXTURES / "rm_engine_sample.json").read_text(encoding="utf-8"))
     result = build_models(fx, fx["crosswalk"], fx["usage_levels"], fx["taxes"], as_of="2026-10-09")
-    assert result["version"] == 1 and result["method_version"] == "7S-2" and result["as_of"] == "2026-10-09"
+    assert result["version"] == 1 and result["method_version"] == "7S-3" and result["as_of"] == "2026-10-09"
     assert result["input"]["records_considered"] == 36 and result["input"]["rates_generated_at"] == "2026-10-08T15:23:54Z"
     assert all(m["state"] in STATES and m["provenance"] == "modeled" for m in result["models"])
     typical = _level(_model(result, "ON|electricity|residential|tou|-"), "typical")
@@ -394,7 +400,7 @@ def test_export_hook_writes_compact_all_province_models_and_keeps_the_previous_f
     written = json.loads(text)
     assert text == json.dumps(written, separators=(",", ":"), ensure_ascii=False) + "\n"
     assert written["input"]["provinces"] == sorted(PROVINCES) and written["input"]["fuels"] == ["electricity", "gas"]
-    assert written["method_version"] == "7S-2" and AB_RES in {m["id"] for m in result["models"]}
+    assert written["method_version"] == "7S-3" and AB_RES in {m["id"] for m in result["models"]}
     previous = out.read_bytes()
 
     def broken(*args, **kwargs):
@@ -774,7 +780,7 @@ def test_estimated_market_energy_prices_the_general_shape_and_enters_the_models_
         "floor_area_m2": 6000.0, "average_monthly_kwh": 50000, "average_monthly_peak_kw": 200.0, "kwh_per_kw": 250.0,
         "quality_flag": True, "price_per_kwh": 0.11}
     shapes = result["assumptions"]["market_energy_shapes"]
-    assert list(shapes["profiles"]) == [PROFILE] and shapes["market_files"]["ON"] == {
+    assert list(shapes["profiles"]) == [PROFILE, X1_PROFILE] and shapes["market_files"]["ON"] == {
         "derivation_method": ROLLING_METHOD, "generated_at": "2026-10-16T00:00:00Z"}
     assert shapes["archetypes"]["runs"] == len(RUNS) and shapes["archetypes"]["cities"] == {
         "AB": ["Calgary"], "ON": ["Toronto"]}
@@ -856,8 +862,9 @@ def test_estimate_covers_market_priced_ontario_and_alberta_models_only():
                           as_of=AS_OF, block_periods=None, market_documents={"ON": None, "AB": pool},
                           archetypes=ARCHETYPES)
     assert {m["id"] for m in result["models"] if "energy_estimate" in m} == {
-        AB_MEDIUM, AB_LARGE, ON_MEDIUM, ON_LARGE} & {m["id"] for m in result["models"]}
-    for model_id, buildings in ((AB_MEDIUM, ["ab-a"]), (AB_LARGE, ["ab-big"])):
+        AB_MEDIUM, AB_LARGE, AB_XLARGE, ON_MEDIUM, ON_LARGE} & {m["id"] for m in result["models"]}
+    # Owner decision 192 (2026-12-11): the 5,000 kW and over model prices its energy with the 500-4,999 kW buildings.
+    for model_id, buildings in ((AB_MEDIUM, ["ab-a"]), (AB_LARGE, ["ab-big"]), (AB_XLARGE, ["ab-big"])):
         model = _model(result, model_id)
         info = model["energy_estimate"]
         assert model["state"] == "market_energy_estimated" and info["available"] is True, info["reason"]
