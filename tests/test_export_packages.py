@@ -246,15 +246,30 @@ def test_a_rebuild_of_the_same_data_is_byte_identical_and_names_the_same_version
     (lambda docs: docs["models"]["input"].update(latest_record_created_at="2026-10-01 00:00:00"), "models' newest record"),
     (lambda docs: docs["models"]["input"].update(records_considered=99), "the models read 99 live records"),
     (lambda docs: docs["revisions"]["latest_snapshot"].update(scrape_run_id=47), "revisions' newest snapshot"),
+    (lambda docs: docs["summary"]["last_scrape_run"].update(id=47), "revisions' newest snapshot"),
+    (lambda docs: [r.update(scrape_run_id=47) for r in docs["rates"]], "revisions' newest snapshot"),
 ])
 def test_inputs_from_different_generations_are_refused(tmp_path, change, message):
-    docs = {"models": models_document(RATES), "revisions": copy.deepcopy(REVISIONS)}
+    docs = {"rates": copy.deepcopy(RATES), "models": models_document(RATES),
+            "revisions": copy.deepcopy(REVISIONS), "summary": copy.deepcopy(SUMMARY)}
     change(docs)
-    site = write_site(tmp_path, models=docs["models"], revisions=docs["revisions"])
+    site = write_site(tmp_path, rates=docs["rates"], models=docs["models"],
+                      revisions=docs["revisions"], summary=docs["summary"])
     with pytest.raises(ep.PackageError, match="mixed data generations") as error:
         ep.build_package(site, tmp_path / "out", as_of=AS_OF)
     assert message in str(error.value)
     assert not (tmp_path / "out").exists()
+
+
+def test_a_zero_record_scrape_run_ahead_of_the_latest_snapshot_still_exports(tmp_path):
+    # A targeted scrape whose utility returned zero valid records advances summary.last_scrape_run without
+    # adding a row to tariffs or historical_snapshots; rates.json and rate_history_revisions.json still match.
+    summary = copy.deepcopy(SUMMARY)
+    summary["last_scrape_run"]["id"] = 49
+    manifest, out = build(tmp_path, site=write_site(tmp_path, summary=summary))
+    assert manifest["source"]["last_scrape_run"]["id"] == 49
+    assert manifest["source"]["revisions_latest_snapshot"]["scrape_run_id"] == 48
+    assert (out / "manifest.json").exists()
 
 
 def test_missing_or_malformed_inputs_and_a_used_folder_are_refused(tmp_path):

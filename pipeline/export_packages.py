@@ -188,8 +188,11 @@ def check_generation(inputs: dict) -> dict:
     """The models, revisions and summary must describe the same data generation as rates.json.
 
     The models record how many latest live records they read and the newest creation time among them (the
-    representative-model engine's own selection); the revisions record the newest snapshot's scrape run, which is
-    the summary's last scrape run when both come from one export. A mismatch means mixed generations.
+    representative-model engine's own selection). Every stored tariff upserts its ``scrape_run_id`` and appends a
+    ``historical_snapshots`` row together, so the revisions' newest snapshot must match the newest ``scrape_run_id``
+    in ``rates.json`` and cannot be newer than the summary's last scrape run. A targeted run that stores zero valid
+    records advances ``summary.json`` without adding a snapshot, so ``last_run`` may be ahead of both while all
+    three files still belong to one export.
     """
     from pipeline.representative_models import latest_live_records
 
@@ -205,9 +208,15 @@ def check_generation(inputs: dict) -> dict:
                         f"rates.json ({max(created) if created else None})")
     last_run = (inputs["summary"].get("last_scrape_run") or {}).get("id")
     snapshot_run = (inputs["revisions"].get("latest_snapshot") or {}).get("scrape_run_id")
-    if last_run is None or snapshot_run != last_run:
-        problems.append(f"the revisions' newest snapshot (scrape run {snapshot_run}) is not the summary's last scrape "
-                        f"run ({last_run})")
+    rate_runs = [r["scrape_run_id"] for r in inputs["rates"]
+                 if isinstance(r.get("scrape_run_id"), int) and not isinstance(r.get("scrape_run_id"), bool)]
+    max_rate_run = max(rate_runs) if rate_runs else None
+    if not isinstance(last_run, int) or isinstance(last_run, bool):
+        problems.append("summary.json has no last scrape run")
+    elif (not isinstance(snapshot_run, int) or isinstance(snapshot_run, bool)
+          or max_rate_run is None or snapshot_run != max_rate_run or max_rate_run > last_run):
+        problems.append(f"the revisions' newest snapshot (scrape run {snapshot_run}) does not match rates.json "
+                        f"(newest stored scrape run {max_rate_run}) and summary.json (last scrape run {last_run})")
     if problems:
         raise PackageError("mixed data generations: " + "; ".join(problems))
     models = inputs["models"]

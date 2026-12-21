@@ -103,6 +103,9 @@ DENYLIST: dict[str, str] = {
     # 2026-11-04: HTTP 301 to .../rates-tariffs.html, then 404.
     "https://www.northlandutilities.com/about/rates-tariffs":
         "https://www.nakapower.com/en-ca/customer-billing-rates/rates-regulations.html",
+    # 2026-12-21: HTTP 404 (City of Lethbridge replaced the dated consolidation with the rolling bylaw PDF).
+    "https://media-001-ca.cdn.govstack.com/lethbridge-001-ca/media/pckj4114/bylaw-6364-2025-12-08-consolidated.pdf":
+        "https://www.lethbridge.ca/media/pckj4114/bylaw-6364-electric-distribution-tariff-consolidated.pdf",
 }
 
 # Kept dead seed citations (see the docstring); each comment gives the check date, HTTP status and archive result.

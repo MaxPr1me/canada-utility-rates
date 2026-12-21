@@ -100,7 +100,7 @@ More commands: [Common Commands](#common-commands). If something goes wrong:
 
 ## Current Status
 
-*Where things stand on December 11, 2026. This section stays short and current: finished work is
+*Where things stand on December 21, 2026. This section stays short and current: finished work is
 described in the sections below, dated history is in git, and the open work queue with its pending
 decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-things-stand).*
 
@@ -110,29 +110,24 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
   utilities in the 13 provinces and territories (the newest stored version of each tariff). The
   database also keeps 484 labelled estimates (fallback values), which the website never shows.
 - **Latest stored runs:** the full Monthly Scrape of December 2, the monthly-price run of December 4
-  and three single-utility runs started by the owner on December 11 (Eastward Energy, EPCOR
-  Distribution and Hydro-Québec; scrape runs 47 to 51).
+  and the single-utility runs started by the owner on December 11 (Eastward Energy, EPCOR
+  Distribution, Hydro-Québec and Énergir; scrape runs 47 to 52; run 53 for Lethbridge returned no
+  records).
 - **Coverage gate:** passes (89 of 89 utilities live and audited). "Coverage complete" is still not
   claimed: its scoped wording will be drafted for the owner's approval after the January renewals.
   Since December 10 it also warns, without failing, when a utility's latest run did not store one of
-  its current live tariffs again; after the December 11 runs it names only Lethbridge (below).
+  its current live tariffs again; it currently names only Lethbridge (below).
 - **Known source problems:**
-  - Énergir's December gas supply price is not stored yet: the November 20 rule waited for its
-    price-history workbooks, which still do not list December. On December 11 the owner decided that a
-    month is also confirmed by a tariff edition of that month printing the same price (decision 170; a
-    workbook that lists the month must still agree). The parser follows it since December 11 (a dry run
-    reads December's 9.510 ¢/m³, confirmed by the December 1 tariff); until a run for Énergir stores it,
-    the three Québec gas models are not computable and Rate History has no December line (monitoring
-    issue [#11](https://github.com/MaxPr1me/canada-utility-rates/issues/11)).
-  - Lethbridge changed its utility rates page in December, so the December 2 run did not store its
-    six distribution classes again (their November prices are still shown). The parser was fixed on
-    December 8 (a dry run gives 8 live records); the next run that includes Lethbridge stores them.
+  - Lethbridge's consolidated Bylaw 6364 PDF moved to the 2027 rates (effective January 1, 2027) on
+    December 7 while the Utility Rates page kept the 2026 Rate Table, so the December 11 run and the
+    December 16 Source Health check returned no records (monitoring issue
+    [#12](https://github.com/MaxPr1me/canada-utility-rates/issues/12)). The parser was updated on
+    December 21 to handle the year-boundary transition (medium confidence from the current-year Rate
+    Table until December 31 and from the enacted bylaw from January 1 until the new Rate Table is
+    posted; dry run: 8 live, 0 seed, 0 invalid). The next Monthly Scrape that includes Lethbridge
+    stores the refreshed tariffs and lets monitoring close #12.
   - Maritime Electric's website blocks GitHub, so it is updated by hand (yearly review by
     September 1, 2027).
-  - The Utilities Consumer Advocate's website (ucahelps.alberta.ca), whose table the Alberta default
-    electricity prices and ATCO Gas's default gas rate must match, has reset every connection since
-    December 10 (still on December 11; the rest of alberta.ca answers). Nothing stored has changed; if it
-    is still down at the January runs, those prices stay estimates until it returns.
 
 **Website** (eight views, described in [What This Project Does](#what-this-project-does))
 
@@ -180,7 +175,6 @@ every earlier one (owner decision 176; Deploy Site writes that list when it publ
 
 **Coming up**
 
-- **December 15:** the Ontario Price Archive and Source Health runs.
 - **December 31:** the Alberta Rate of Last Resort term ends. The Utilities Consumer Advocate already
   lists the 2027-2028 prices (DERS 10.82, ENMAX 10.85, EPCOR 10.81 cents/kWh) and Lethbridge prints
   its own ($0.10756/kWh). The providers', Red Deer's and Medicine Hat's default prices stop counting

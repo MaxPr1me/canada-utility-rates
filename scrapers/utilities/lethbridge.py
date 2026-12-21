@@ -10,9 +10,14 @@ Official sources:
 - Electric Distribution Tariff Bylaw 6364 (the City's consolidation, linked from
   https://www.lethbridge.ca/utilities/electric/ as "Bylaw <n> Electric Distribution Tariff"): per rate code, the
   transmission and distribution access charges, eligibility, the on-peak hours and the ratchet rule.
-- The 2026 Rate Table (linked from https://www.lethbridge.ca/utilities/utility-rates/ as "<year> Rate Table"):
-  every bylaw value must equal the table's value for its rate code and row, read by column position. The two
-  documents must name the same rate year.
+- The year's Rate Table (linked from https://www.lethbridge.ca/utilities/utility-rates/ as "<year> Rate Table"):
+  every bylaw value must equal the table's value for its rate code and row, read by column position, when both
+  documents publish the same rate year (high confidence). Around the year boundary the City updates the two
+  documents asynchronously: when the consolidated bylaw already publishes next year's rates ahead of January 1
+  while the current year's Rate Table is still posted, the current year's distribution charges are read from the
+  Rate Table (using the bylaw's charge structure and definitions, medium confidence, ending December 31); once
+  the consolidated bylaw's effective date arrives before the new year's Rate Table is posted, the enacted bylaw's
+  charges are used at medium confidence until the matching Rate Table appears. Any other mismatch fails closed.
 - The Utility Rates page: the Rate of Last Resort price whose printed term covers today and the dated City riders.
   Rider A (the 15.50% Local Access Fee) stays a note, as for Alberta's other municipal access fees; Riders B
   (Balancing Pool) and C (AESO DTS) are dated per-kWh charges and must match the page's rider table (compared as
@@ -41,8 +46,8 @@ from scrapers.utils.parsing import DocumentPage, extract_pdf_pages, parse_html
 UTILITY = "City of Lethbridge Electric Utility"
 RATES_PAGE_URL = "https://www.lethbridge.ca/utilities/utility-rates/"
 ELECTRIC_PAGE_URL = "https://www.lethbridge.ca/utilities/electric/"
-LAST_KNOWN_BYLAW_URL = ("https://media-001-ca.cdn.govstack.com/lethbridge-001-ca/media/pckj4114/"
-                        "bylaw-6364-2025-12-08-consolidated.pdf")
+LAST_KNOWN_BYLAW_URL = ("https://www.lethbridge.ca/media/pckj4114/"
+                        "bylaw-6364-electric-distribution-tariff-consolidated.pdf")
 LAST_KNOWN_RATE_TABLE_URL = ("https://media-001-ca.cdn.govstack.com/lethbridge-001-ca/media/f5fhdlhv/"
                              "2026-rate-table-final.pdf")
 
@@ -127,6 +132,27 @@ def find_link(html: str, pattern: str, base_url: str) -> Optional[tuple[str, str
         if re.fullmatch(pattern, text) and anchor["href"].lower().split("?")[0].endswith(".pdf"):
             return urljoin(base_url, anchor["href"]), text
     return None
+
+
+def find_rate_table_link(html: str, base_url: str, today: date) -> Optional[tuple[str, str]]:
+    """(URL, link text) of the rate table PDF link for ``today.year`` (else newest <= ``today.year``, else newest).
+
+    Avoids picking an older table if the Utility Rates page lists both the outgoing and incoming years' tables.
+    """
+    found: list[tuple[int, str, str]] = []
+    for anchor in parse_html(html or "").find_all("a", href=True):
+        text = _flat(anchor)
+        match = re.fullmatch(r"(20\d\d) Rate Table", text)
+        if match and anchor["href"].lower().split("?")[0].endswith(".pdf"):
+            found.append((int(match.group(1)), urljoin(base_url, anchor["href"]), text))
+    if not found:
+        return None
+    for year, url, text in found:
+        if year == today.year:
+            return url, text
+    not_future = [item for item in found if item[0] <= today.year]
+    _, url, text = max(not_future or found, key=lambda item: item[0])
+    return url, text
 
 
 def rate_table_words(pdf_bytes: bytes) -> list[dict]:
@@ -315,14 +341,38 @@ def _rolr_components(rolr: dict) -> tuple[list[RateComponent], str]:
                           source_url=RATES_PAGE_URL, source_detail=detail)], note
 
 
+def _wires_mode(bylaw: dict, table_year: int, today: date) -> str:
+    """How the consolidated bylaw and Rate Table align on ``today``; raises ValueError on any other mismatch.
+
+    - ``matched``: both documents publish the same rate year and the bylaw is in effect (high confidence).
+    - ``rate_table_transition``: the consolidated bylaw already publishes next year's rates ahead of its
+      effective date while the current calendar year's Rate Table is still posted (medium confidence,
+      ending December 31 of the Rate Table year).
+    - ``bylaw_transition``: the enacted consolidated bylaw for the current calendar year has taken effect
+      while the Utility Rates page still links the previous year's Rate Table (medium confidence until
+      the matching Rate Table appears).
+    """
+    bylaw_year, bylaw_eff, day = bylaw["year"], bylaw["effective"], today.isoformat()
+    if table_year == bylaw_year:
+        if not bylaw_eff.startswith(f"{bylaw_year}-"):
+            raise ValueError(f"bylaw rate year {bylaw_year} disagrees with effective date {bylaw_eff}")
+        if bylaw_eff > day:
+            raise ValueError(f"bylaw rates take effect {bylaw_eff}, after {day}")
+        return "matched"
+    if bylaw_eff.startswith(f"{bylaw_year}-"):
+        if bylaw_year == table_year + 1 and table_year == today.year and bylaw_eff > day:
+            return "rate_table_transition"
+        if bylaw_year == today.year and bylaw_eff <= day and table_year == bylaw_year - 1:
+            return "bylaw_transition"
+    raise ValueError(f"rate table year {table_year} differs from the bylaw's {bylaw_year} rates "
+                     f"(effective {bylaw_eff}, as of {day})")
+
+
 def parse_tariff(bylaw: dict, table: tuple[int, dict], page: dict, bylaw_url: str, table_url: str,
                  today: date, discovery_note: str = "") -> tuple[list[TariffRecord], dict[str, str]]:
     """Wires records for each in-scope rate code plus the Rate of Last Resort records; (records, rejections)."""
     table_year, table_values = table
-    if table_year != bylaw["year"]:
-        raise ValueError(f"rate table year {table_year} differs from the bylaw's {bylaw['year']} rates")
-    if bylaw["effective"] > today.isoformat():
-        raise ValueError(f"bylaw rates take effect {bylaw['effective']}, after {today.isoformat()}")
+    mode = _wires_mode(bylaw, table_year, today)
     rejections: dict[str, str] = {}
     records: list[TariffRecord] = []
     riders = page["riders"]
@@ -339,32 +389,93 @@ def parse_tariff(bylaw: dict, table: tuple[int, dict], page: dict, bylaw_url: st
         if riders is None:
             rejections[code] = "City riders unavailable"
             continue
-        mismatch = []
-        expected = set()
-        for key, row in TABLE_ROWS.items():
-            if key in section["charges"]:
-                value = section["charges"][key][0]
-                listed = table_values.get((row, code))
-                if value:
-                    expected.add(row)
-                if (listed is None and value != 0) or (listed is not None and abs(listed - value) > 1e-9):
-                    mismatch.append(f"{key[0]} {key[1]} {value} vs rate table {listed}")
-        extra = sorted(row for row, column in table_values if column == code and row not in expected)
-        if extra:
-            mismatch.append("rate table rows without a bylaw charge: " + ", ".join(extra))
-        if mismatch:
-            rejections[code] = "bylaw and rate table disagree: " + "; ".join(mismatch)
-            continue
-        detail = f"Electric Distribution Tariff Bylaw 6364 (consolidation), Rate Code {code}, PDF page {section['page']}"
+        bylaw_detail = (f"Electric Distribution Tariff Bylaw 6364 (consolidation), Rate Code {code}, "
+                        f"PDF page {section['page']}")
         components, zero = [], []
-        for (access, charge), (value, unit) in section["charges"].items():
-            if value == 0:
-                zero.append(f"{access} {charge.lower()}")
+        if mode == "matched":
+            mismatch = []
+            expected = set()
+            for key, row in TABLE_ROWS.items():
+                if key in section["charges"]:
+                    value = section["charges"][key][0]
+                    listed = table_values.get((row, code))
+                    if value:
+                        expected.add(row)
+                    if (listed is None and value != 0) or (listed is not None and abs(listed - value) > 1e-9):
+                        mismatch.append(f"{key[0]} {key[1]} {value} vs rate table {listed}")
+            extra = sorted(row for row, column in table_values if column == code and row not in expected)
+            if extra:
+                mismatch.append("rate table rows without a bylaw charge: " + ", ".join(extra))
+            if mismatch:
+                rejections[code] = "bylaw and rate table disagree: " + "; ".join(mismatch)
                 continue
-            component = _component(access, charge, value, unit, code, bylaw["on_peak"])
-            component.effective_date, component.source_url = bylaw["effective"], bylaw_url
-            component.source_detail = detail + "; matches the rate table"
-            components.append(component)
+            for (access, charge), (value, unit) in section["charges"].items():
+                if value == 0:
+                    zero.append(f"{access} {charge.lower()}")
+                    continue
+                component = _component(access, charge, value, unit, code, bylaw["on_peak"])
+                component.effective_date, component.source_url = bylaw["effective"], bylaw_url
+                component.source_detail = bylaw_detail + "; matches the rate table"
+                components.append(component)
+            record_source_url, record_source_page = bylaw_url, bylaw_detail
+            record_end_date, record_confidence = None, "high"
+            lead_note = (f"City of Lethbridge Electric Distribution Tariff, Rate Code {code} ({section['name']}): "
+                         f"{bylaw['year']} rates effective {bylaw['effective']}. Wires charges only; energy is billed "
+                         "separately (Rate of Last Resort or a retailer).")
+        elif mode == "rate_table_transition":
+            missing = []
+            mapped_rows = {TABLE_ROWS[key] for key in section["charges"] if key in TABLE_ROWS}
+            extra = sorted(row for row, column in table_values if column == code and row not in mapped_rows)
+            if extra:
+                missing.append("rate table rows without a bylaw charge: " + ", ".join(extra))
+            for (access, charge), (bylaw_val, unit) in section["charges"].items():
+                row = TABLE_ROWS.get((access, charge))
+                listed = table_values.get((row, code)) if row else None
+                if listed is None:
+                    if bylaw_val != 0:
+                        missing.append(f"rate table missing {row or f'{access} {charge}'}")
+                    else:
+                        zero.append(f"{access} {charge.lower()}")
+                    continue
+                if listed == 0:
+                    zero.append(f"{access} {charge.lower()}")
+                    continue
+                component = _component(access, charge, listed, unit, code, bylaw["on_peak"])
+                component.effective_date = f"{table_year}-01-01"
+                component.end_date = f"{table_year}-12-31"
+                component.source_url = table_url
+                component.source_detail = f"{table_year} Rate Table (PDF), Rate Code {code}; charge structure from Bylaw 6364"
+                component.confidence = "medium"
+                components.append(component)
+            if missing:
+                rejections[code] = f"{table_year} rate table incomplete: " + "; ".join(missing)
+                continue
+            record_source_url = table_url
+            record_source_page = f"{table_year} Rate Table (PDF), Rate Code {code}"
+            record_end_date, record_confidence = f"{table_year}-12-31", "medium"
+            lead_note = (f"City of Lethbridge Electric Distribution Tariff, Rate Code {code} ({section['name']}): "
+                         f"{table_year} rates from the City's {table_year} Rate Table (effective {table_year}-01-01 "
+                         f"to {table_year}-12-31; cross-check against the {table_year} bylaw unavailable because the "
+                         f"consolidated Bylaw 6364 PDF already publishes the {bylaw['year']} rates effective "
+                         f"{bylaw['effective']}). Wires charges only; energy is billed separately (Rate of Last "
+                         "Resort or a retailer).")
+        else:  # bylaw_transition
+            for (access, charge), (value, unit) in section["charges"].items():
+                if value == 0:
+                    zero.append(f"{access} {charge.lower()}")
+                    continue
+                component = _component(access, charge, value, unit, code, bylaw["on_peak"])
+                component.effective_date, component.source_url = bylaw["effective"], bylaw_url
+                component.source_detail = bylaw_detail + f"; {bylaw['year']} rate table cross-check pending"
+                component.confidence = "medium"
+                components.append(component)
+            record_source_url, record_source_page = bylaw_url, bylaw_detail
+            record_end_date, record_confidence = None, "medium"
+            lead_note = (f"City of Lethbridge Electric Distribution Tariff, Rate Code {code} ({section['name']}): "
+                         f"{bylaw['year']} rates effective {bylaw['effective']} (cross-check against a "
+                         f"{bylaw['year']} Rate Table is pending: the Utility Rates page still links the "
+                         f"{table_year} Rate Table). Wires charges only; energy is billed separately (Rate of Last "
+                         "Resort or a retailer).")
         for letter, name, value, note in (
                 ("B", "Rider B - Balancing Pool Consumer Allocation Rider", riders["B"],
                  "Balancing Pool amounts passed through by the AESO; applies to all distribution tariff rates."),
@@ -375,9 +486,7 @@ def parse_tariff(bylaw: dict, table: tuple[int, dict], page: dict, bylaw_url: st
                 component_type="rebate" if value < 0 else "rider", component_name=name, charge_value=value,
                 charge_unit="$/kWh", effective_date=riders["date"], source_url=RATES_PAGE_URL,
                 source_detail="Utility Rates page, Electric rates, City of Lethbridge riders", notes=note))
-        notes = [f"City of Lethbridge Electric Distribution Tariff, Rate Code {code} ({section['name']}): "
-                 f"{bylaw['year']} rates effective {bylaw['effective']}. Wires charges only; energy is billed "
-                 "separately (Rate of Last Resort or a retailer).",
+        notes = [lead_note,
                  f"Rider A Local Access Fee: {riders['A']:.2f}% of the total distribution and transmission access "
                  "charges (not included as a charge).",
                  "The billing period is monthly."]
@@ -396,9 +505,9 @@ def parse_tariff(bylaw: dict, table: tuple[int, dict], page: dict, bylaw_url: st
             tariff_name=f"{section['name']} (Rate {code})", tariff_code=code, customer_class=customer_class,
             sub_class=section["name"].lower(), eligibility=section["eligibility"] or None,
             rate_structure=structure, pricing_method="municipal",
-            effective_date=max(c.effective_date for c in components),
-            source_url=bylaw_url, source_page=detail, confidence="high", notes=" ".join(notes),
-            components=components))
+            effective_date=max(c.effective_date for c in components), end_date=record_end_date,
+            source_url=record_source_url, source_page=record_source_page, confidence=record_confidence,
+            notes=" ".join(notes), components=components))
     rolr = page["rolr"]
     if rolr is None:
         rejections["RoLR"] = f"no Rate of Last Resort price whose term covers {today.isoformat()} on the rates page"
@@ -436,25 +545,27 @@ class LethbridgeScraper(BaseScraper):
             self.logger.warning("Lethbridge: no live records (no seed fallback)")
         return records
 
-    def _discover(self, page_url: str, pattern: str, last_known: str, label: str) -> tuple[str, str, str]:
+    def _discover(self, page_url: str, finder, last_known: str, label: str) -> tuple[str, str, str]:
         try:
             html = self.fetch_page(page_url)
         except Exception as exc:
             self.logger.warning("Lethbridge page %s unavailable: %s", page_url, exc)
             html = ""
-        found = find_link(html, pattern, page_url)
+        found = finder(html, page_url)
         if found:
             return html, found[0], ""
         return html, last_known, f"The City's page did not link the {label}, so the last known copy was read."
 
     def _try_live_scrape(self) -> list[TariffRecord]:
         today = date.today()
-        rates_html, table_url, table_note = self._discover(RATES_PAGE_URL, r"20\d\d Rate Table",
-                                                           LAST_KNOWN_RATE_TABLE_URL, "rate table")
+        rates_html, table_url, table_note = self._discover(
+            RATES_PAGE_URL, lambda html, base: find_rate_table_link(html, base, today),
+            LAST_KNOWN_RATE_TABLE_URL, "rate table")
         if not rates_html:
             return []
-        _, bylaw_url, bylaw_note = self._discover(ELECTRIC_PAGE_URL, r"Bylaw \d+ Electric Distribution Tariff",
-                                                  LAST_KNOWN_BYLAW_URL, "distribution tariff bylaw")
+        _, bylaw_url, bylaw_note = self._discover(
+            ELECTRIC_PAGE_URL, lambda html, base: find_link(html, r"Bylaw \d+ Electric Distribution Tariff", base),
+            LAST_KNOWN_BYLAW_URL, "distribution tariff bylaw")
         try:
             page = parse_rates_page(rates_html, today)
             bylaw = parse_bylaw(extract_pdf_pages(self.fetch_bytes(bylaw_url), drop_repeated_lines=False))

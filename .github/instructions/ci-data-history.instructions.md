@@ -127,7 +127,9 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   access. `pipeline/export_packages.py` builds the package from the committed `site/data/` files and
   fails closed on missing or malformed inputs and on mixed generations (the models' `records_considered`
   and `latest_record_created_at` must match `latest_live_records(rates.json)`, and the revisions' newest
-  snapshot run must be the summary's last scrape run). The tag `data-exports-<as_of>-<content digest>`
+  snapshot run must match the newest stored `scrape_run_id` in `rates.json` and cannot be newer than the
+  summary's last scrape run — a targeted run that stored zero valid records advances `summary.json`
+  without adding a snapshot). The tag `data-exports-<as_of>-<content digest>`
   comes from the uncompressed file contents, so unchanged data publishes nothing. The release is created
   as a draft with every asset, then published with `--latest=false`. Unpublished `data-exports-` drafts
   (only failed runs leave them, whatever their tag) are removed first; published versions are never
