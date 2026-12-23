@@ -139,7 +139,8 @@ _CORPORATE_SUFFIX_RE = re.compile(r",?\s+(?:Inc\.|Ltd\.|Limited|Corp\.|Corporati
 _DATE = r"[A-Z][a-z]+\.?\s+\d{1,2}\s*,?\s*\d{4}"
 _TARIFF_LINE_RE = re.compile(r"^TARIFF OF RATES AND CHARGES\b(?P<rest>.*)$")
 _EFF_IMPL_RE = re.compile(rf"Effective and Implementation Date\s+(?P<d>{_DATE})")
-_EFF_RE = re.compile(rf"Effective Date\s+(?P<d>{_DATE})")
+# Lakefront Utilities 2027 (EB-2026-0054) prints "Effective January 1 2027" without "Date".
+_EFF_RE = re.compile(rf"Effective(?:\s+Date)?\s+(?P<d>{_DATE})")
 _IMPL_RE = re.compile(rf"Implementation Date\s+(?P<d>{_DATE})")
 _CASE_RE = re.compile(r"\bEB-\d{4}-\d{4}\b")
 _PAGE_NO_RE = re.compile(r"^(?:Page\s+)?\d+\s+of\s+\d+$", re.I)
@@ -152,7 +153,8 @@ _BARE_DATE_RE = re.compile(rf"(?:^|(?<=\.)\s+)(?P<d>{_DATE})\s*$")
 _FINAL_SCHEDULE_FOOTER_RE = re.compile(r"(?:^|\s+)\d+\.\s+Final Tariff Schedule Page \d+\s*$")
 _PAGE_OF_RE = re.compile(r"^(?:Page\s+)?(\d+)\s+of\s+(\d+)$", re.I)
 _PROPOSED_COVER_RE = re.compile(r"\b(?:Proposed|Draft)\s+Tariff of Rates and Charges\b", re.I)
-_CLASS_RE = re.compile(r"^(?P<name>\S.{1,120}?) SERVICE CLASSIFICATION\b\s*(?P<rest>.*)$")
+# Toronto Hydro 2027 (EB-2026-0073) prints a kerning space inside "SERVICE C LASSIFICATION".
+_CLASS_RE = re.compile(r"^(?P<name>\S.{1,120}?) SERVICE C\s*LASSIFICATION\b\s*(?P<rest>.*)$")
 # Lower-case text a class heading may print; any other lower-case word marks a prose line, not a heading. Demand-size
 # words: Canadian Niagara Power 2027 "GENERAL SERVICE Greater Than 50 kW to Less Than 1,000 kW SERVICE CLASSIFICATION".
 _HEADING_LOWER_OK_RE = re.compile(r"(?i:micro)|kW|\b(?:Greater Than|Less Than|Equal To|to|or)\b")
@@ -636,7 +638,7 @@ def _split_page(page: DocumentPage) -> Optional[dict]:
     remaining = lines[index + 1:]
     for position, line in enumerate(remaining):
         if in_header:
-            if _IMPL_RE.match(line) or _SUPERSEDES_RE.match(line):
+            if _EFF_RE.match(line) or _IMPL_RE.match(line) or _SUPERSEDES_RE.match(line):
                 continue
             if m := _APPROVED_RE.match(line):
                 rest = m.group("rest")

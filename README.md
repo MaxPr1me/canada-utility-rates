@@ -185,11 +185,15 @@ every earlier one (owner decision 176; Deploy Site writes that list when it publ
   themselves. Nelson Hydro's and Penticton's yearly prices also end, and NS Power is expected to
   return estimates until it posts a complete 2027 rate book.
 - **January 1:** the Monthly Scrape; Alberta quarterly riders, Enbridge and EPCOR gas supply prices,
-  and the 2027 Ontario tariffs with January rate years. Canadian Niagara Power's and Rideau
-  St. Lawrence's are already configured (Rideau moves from May to January), and so is Alectra's (issued
-  December 10; its five rate zones, Horizon keeping its established name); the other 19 are added as soon
-  as the Ontario Energy Board issues them, each used from its own date. A class a new tariff no longer
-  prints is marked ended the day before (Canadian Niagara Power splits its 50-4,999 kW class).
+  and the 2027 Ontario tariffs with January rate years. Twenty-two Ontario distributors' 2027 final
+  orders are configured ahead of January 1 (Alectra, Algoma, Burlington, Canadian Niagara Power, Centre
+  Wellington, Enova, Enwin, Essex, Festival, GrandBridge, Grimsby, Hydro One, Kingston, Lakefront,
+  Milton, Newmarket-Tay, Niagara Peninsula Energy, Oakville, Oshawa PUC, Rideau St. Lawrence, Toronto
+  Hydro and Westario), each switching automatically on its own date. Hydro Ottawa's December 22 order
+  (`EB-2026-0051`) is held back pending an OEB errata for a truncated rider label on Residential page 24,
+  and InnPower's Cost of Service settlement conference is in February 2027. A class a new tariff no longer
+  prints is marked ended the day before (Canadian Niagara Power splits its 50-4,999 kW class; Lakefront
+  merges its 50-2,999 kW and 3,000-4,999 kW classes into 50-4,999 kW).
 - **January 4:** the monthly-price run (Énergir, Eastward, Liberty, Medicine Hat and ATCO Gas's
   default rate, and the four Alberta Rate of Last Resort sellers: DERS, ENMAX Energy, EPCOR Energy
   Alberta and Red Deer, owner decision 171), so a 2027-2028 term posted by then is stored without a

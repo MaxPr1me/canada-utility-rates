@@ -63,11 +63,13 @@ Market history: [market-data.instructions.md](market-data.instructions.md).
 - In-scope classes that classify as "other" surface as rejections.
 - Keep every document strict. The only per-document settings are:
   - `"extract": {"y_tolerance": N}` for PDFs whose values print slightly above their labels
-    (Kingston 6, Midland 1, Grimsby 4). Never fix such a PDF with a guessed value.
+    (Kingston 6, Midland 1, Grimsby 4, Essex 2027 1.5, Hydro One 2027 4). Never fix such a PDF with a
+    guessed value.
   - `"extract": {"page_range": [first, last]}` (PDF pages, inclusive) for a Decision and Rate Order that
     also reprints other tariffs, for example a settlement proposal with the old tariff and draft pages
     (Canadian Niagara Power 2027: Schedule A on pages 9-21 of 402; Alectra 2027: tariff pages 31-97 of
-    199). The pages read must hold one complete "Page 1 of N" to "Page N of N" tariff (`numbering_gap`),
+    199; Lakefront 2027: Schedule A on pages 15-25 of 101). The pages read must hold one complete "Page 1
+    of N" to "Page N of N" tariff (`numbering_gap`),
     else the document is rejected; a range beyond the PDF reads nothing. A multi-zone tariff may number
     its pages across all its zones (Alectra 2027: "Page 1 of 67" to "67 of 67" over five zones): the zone
     sheets of the document then form the run together, in page order (2026-12-11).

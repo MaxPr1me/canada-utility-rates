@@ -931,10 +931,18 @@ OEB_DEFAULT_ZONES: dict[str, dict[str, str]] = {
 _OEB_RDS_DOC = "https://www.rds.oeb.ca/CMWebDrawer/Record/{}/File/document"
 
 OEB_TARIFF_DOCUMENTS: dict[str, list[dict]] = {
-    "Toronto Hydro-Electric System Ltd.": [{
-        "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/925317/File/document",
-        "case_number": "EB-2025-0006", "zones": None, "default_zone": "",
-    }],
+    "Toronto Hydro-Electric System Ltd.": [
+        {
+            "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/925317/File/document",
+            "case_number": "EB-2025-0006", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(968467),
+            "case_number": "EB-2026-0073", "zones": None, "default_zone": "",
+        },
+    ],
+    # 2027 order (EB-2026-0051, record 968906, issued 2026-12-22) held back: Residential p. 24 prints a
+    # truncated rider label ("(2027) - effective until December 31, 2027 $/kWh 0.0005") that fails closed.
     "Hydro Ottawa Ltd.": [{
         "url": "https://www.rds.oeb.ca/CMWebDrawer/Record/943758/File/document",
         "case_number": "EB-2024-0115", "zones": None, "default_zone": "",
@@ -959,24 +967,45 @@ OEB_TARIFF_DOCUMENTS: dict[str, list[dict]] = {
             "zone_labels": {"Horizon": "Horizon Utilities"},
         },
     ],
-    "Hydro One Networks Inc.": [{
-        "url": "https://www.hydroone.com/abouthydroone/RegulatoryInformation/rateschedules/"
-               "Documents/Distribution%20Rates/dec_rate_order_HydroOne_20251223.PDF",
-        "case_number": "EB-2025-0030", "zones": None,
-        "default_zone": {"residential": "R1", "gs": "GSe"},
-    }],
+    "Hydro One Networks Inc.": [
+        {
+            "url": "https://www.hydroone.com/abouthydroone/RegulatoryInformation/rateschedules/"
+                   "Documents/Distribution%20Rates/dec_rate_order_HydroOne_20251223.PDF",
+            "case_number": "EB-2025-0030", "zones": None,
+            "default_zone": {"residential": "R1", "gs": "GSe"},
+        },
+        {
+            "url": _OEB_RDS_DOC.format(968916),
+            "case_number": "EB-2026-0049", "zones": None,
+            "default_zone": {"residential": "R1", "gs": "GSe"},
+            # Keeps the two Sub Transmission high/low-voltage HVDS Facility Charge units aligned with their labels.
+            "extract": {"y_tolerance": 4},
+        },
+    ],
     "Elexicon Energy Inc.": [{
         "url": _OEB_RDS_DOC.format(932087),
         "case_number": "EB-2025-0046", "zones": ["Whitby", "Veridian"], "default_zone": "Veridian",
     }],
-    "Niagara Peninsula Energy Inc.": [{
-        "url": _OEB_RDS_DOC.format(925214),
-        "case_number": "EB-2025-0020", "zones": None, "default_zone": "",
-    }],
-    "Milton Hydro Distribution Inc.": [{
-        "url": _OEB_RDS_DOC.format(925125),
-        "case_number": "EB-2025-0022", "zones": None, "default_zone": "",
-    }],
+    "Niagara Peninsula Energy Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(925214),
+            "case_number": "EB-2025-0020", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967360),
+            "case_number": "EB-2026-0059", "zones": None, "default_zone": "",
+        },
+    ],
+    "Milton Hydro Distribution Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(925125),
+            "case_number": "EB-2025-0022", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(968053),
+            "case_number": "EB-2026-0057", "zones": None, "default_zone": "",
+        },
+    ],
     "Bluewater Power Distribution": [{
         "url": _OEB_RDS_DOC.format(936449),
         "case_number": "EB-2025-0052", "zones": None, "default_zone": "",
@@ -985,10 +1014,18 @@ OEB_TARIFF_DOCUMENTS: dict[str, list[dict]] = {
         "url": _OEB_RDS_DOC.format(938337),
         "case_number": "EB-2025-0034", "zones": None, "default_zone": "",
     }],
-    "Essex Powerlines Corp.": [{
-        "url": _OEB_RDS_DOC.format(925198),
-        "case_number": "EB-2025-0040", "zones": None, "default_zone": "",
-    }],
+    "Essex Powerlines Corp.": [
+        {
+            "url": _OEB_RDS_DOC.format(925198),
+            "case_number": "EB-2025-0040", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967720),
+            "case_number": "EB-2026-0038", "zones": None, "default_zone": "",
+            # Keeps the CBR Class B applicability tail attached to the preceding rider without interleaving.
+            "extract": {"y_tolerance": 1.5},
+        },
+    ],
     "Erie Thames Powerlines Corp.": [{
         "url": _OEB_RDS_DOC.format(936464),
         "case_number": "EB-2025-0041", "zones": ["Main", "Goderich"], "default_zone": "Main",
@@ -1001,41 +1038,72 @@ OEB_TARIFF_DOCUMENTS: dict[str, list[dict]] = {
         "url": _OEB_RDS_DOC.format(936213),
         "case_number": "EB-2025-0008", "zones": None, "default_zone": "",
     }],
-    "Enwin Utilities Ltd.": [{
-        "url": _OEB_RDS_DOC.format(925336),
-        "case_number": "EB-2025-0043", "zones": None, "default_zone": "",
-    }],
+    "Enwin Utilities Ltd.": [
+        {
+            "url": _OEB_RDS_DOC.format(925336),
+            "case_number": "EB-2025-0043", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967376),
+            "case_number": "EB-2026-0035", "zones": None, "default_zone": "",
+        },
+    ],
     "London Hydro Inc.": [{
         "url": _OEB_RDS_DOC.format(936432),
         "case_number": "EB-2025-0023", "zones": None, "default_zone": "",
     }],
-    "Kingston Hydro Corporation": [{
-        "url": _OEB_RDS_DOC.format(925245),
-        "case_number": "EB-2025-0026", "zones": None, "default_zone": "",
-        # Wider line grouping keeps the GS 50-4,999 kW labels with their rates.
-        "extract": {"y_tolerance": 6},
-    }],
+    "Kingston Hydro Corporation": [
+        {
+            "url": _OEB_RDS_DOC.format(925245),
+            "case_number": "EB-2025-0026", "zones": None, "default_zone": "",
+            # Wider line grouping keeps the GS 50-4,999 kW labels with their rates.
+            "extract": {"y_tolerance": 6},
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967683),
+            "case_number": "EB-2026-0053", "zones": None, "default_zone": "",
+            "extract": {"y_tolerance": 6},
+        },
+    ],
     "Greater Sudbury Hydro Inc.": [{
         "url": _OEB_RDS_DOC.format(936646),
         "case_number": "EB-2025-0036", "zones": None, "default_zone": "",
     }],
-    "Oakville Hydro Electricity Distribution Inc.": [{
-        "url": _OEB_RDS_DOC.format(925312),
-        "case_number": "EB-2025-0016", "zones": None, "default_zone": "",
-    }],
-    "Burlington Hydro Inc.": [{
-        "url": _OEB_RDS_DOC.format(925320),
-        "case_number": "EB-2025-0051", "zones": None, "default_zone": "",
-    }],
+    "Oakville Hydro Electricity Distribution Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(925312),
+            "case_number": "EB-2025-0016", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(968037),
+            "case_number": "EB-2026-0063", "zones": None, "default_zone": "",
+        },
+    ],
+    "Burlington Hydro Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(925320),
+            "case_number": "EB-2025-0051", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967586),
+            "case_number": "EB-2026-0028", "zones": None, "default_zone": "",
+        },
+    ],
     # Revised rate order (2026-03-31); zones harmonized into one tariff from 2026-05-01.
     "Entegrus Powerlines Inc.": [{
         "url": _OEB_RDS_DOC.format(937681),
         "case_number": "EB-2025-0044", "zones": None, "default_zone": "",
     }],
-    "Oshawa PUC Networks Inc.": [{
-        "url": _OEB_RDS_DOC.format(947598),
-        "case_number": "EB-2025-0014", "zones": None, "default_zone": "",
-    }],
+    "Oshawa PUC Networks Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(947598),
+            "case_number": "EB-2025-0014", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967622),
+            "case_number": "EB-2026-0065", "zones": None, "default_zone": "",
+        },
+    ],
     # The 2027 Decision and Rate Order (issued 2026-12-03) is a 402-page PDF: decision (pages 1-8), Schedule A
     # (cover page 9, the only page printing the case number; tariff pages 10-21, "Page 1 of 12" to "12 of 12",
     # effective and implemented January 1, 2027), then Schedule B, the settlement proposal, which reprints the
@@ -1051,29 +1119,54 @@ OEB_TARIFF_DOCUMENTS: dict[str, list[dict]] = {
             "extract": {"page_range": [9, 21]},
         },
     ],
-    "Grimsby Power Inc.": [{
-        "url": _OEB_RDS_DOC.format(925220),
-        "case_number": "EB-2025-0035", "zones": None, "default_zone": "",
-        # GS 50-4,999 kW rates print a few points above their labels.
-        "extract": {"y_tolerance": 4},
-    }],
+    "Grimsby Power Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(925220),
+            "case_number": "EB-2025-0035", "zones": None, "default_zone": "",
+            # GS 50-4,999 kW rates print a few points above their labels.
+            "extract": {"y_tolerance": 4},
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967617),
+            "case_number": "EB-2026-0044", "zones": None, "default_zone": "",
+            "extract": {"y_tolerance": 4},
+        },
+    ],
     "Welland Hydro-Electric System Corp.": [{
         "url": _OEB_RDS_DOC.format(936222),
         "case_number": "EB-2025-0004", "zones": None, "default_zone": "",
     }],
     # Revised rate order.
-    "Centre Wellington Hydro Ltd.": [{
-        "url": _OEB_RDS_DOC.format(926741),
-        "case_number": "EB-2025-0049", "zones": None, "default_zone": "",
-    }],
-    "Festival Hydro Inc.": [{
-        "url": _OEB_RDS_DOC.format(925779),
-        "case_number": "EB-2025-0039", "zones": None, "default_zone": "",
-    }],
-    "Westario Power Inc.": [{
-        "url": _OEB_RDS_DOC.format(924811),
-        "case_number": "EB-2025-0002", "zones": None, "default_zone": "",
-    }],
+    "Centre Wellington Hydro Ltd.": [
+        {
+            "url": _OEB_RDS_DOC.format(926741),
+            "case_number": "EB-2025-0049", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967673),
+            "case_number": "EB-2026-0030", "zones": None, "default_zone": "",
+        },
+    ],
+    "Festival Hydro Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(925779),
+            "case_number": "EB-2025-0039", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967606),
+            "case_number": "EB-2026-0040", "zones": None, "default_zone": "",
+        },
+    ],
+    "Westario Power Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(924811),
+            "case_number": "EB-2025-0002", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967588),
+            "case_number": "EB-2026-0077", "zones": None, "default_zone": "",
+        },
+    ],
     "Tillsonburg Hydro Inc.": [{
         "url": _OEB_RDS_DOC.format(939423),
         "case_number": "EB-2025-0007", "zones": None, "default_zone": "",
@@ -1090,10 +1183,20 @@ OEB_TARIFF_DOCUMENTS: dict[str, list[dict]] = {
         "url": _OEB_RDS_DOC.format(926802),
         "case_number": "EB-2025-0027", "zones": None, "default_zone": "",
     }],
-    "Lakefront Utilities Inc.": [{
-        "url": _OEB_RDS_DOC.format(925193),
-        "case_number": "EB-2025-0025", "zones": None, "default_zone": "",
-    }],
+    # 2027 Decision and Rate Order (EB-2026-0054, 101 pages): Schedule A cover p. 15, tariff pp. 16-25
+    # ("Page 1 of 10" to "10 of 10", effective January 1, 2027); merges GS 50-2,999 kW and GS 3,000-4,999 kW
+    # into GS 50-4,999 kW (both 2026 classes end 2026-12-31 via _dropped_class_records).
+    "Lakefront Utilities Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(925193),
+            "case_number": "EB-2025-0025", "zones": None, "default_zone": "",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(968074),
+            "case_number": "EB-2026-0054", "zones": None, "default_zone": "",
+            "extract": {"page_range": [15, 25]},
+        },
+    ],
     # Final rate order, effective 2026-09-01.
     "Lakeland Power Distribution Ltd.": [{
         "url": _OEB_RDS_DOC.format(954612),
@@ -1153,11 +1256,17 @@ OEB_TARIFF_DOCUMENTS: dict[str, list[dict]] = {
         "connection_rate": oeb_tariff.CONNECTION_RATE_NOT_PRINTED,
     }],
     # R1 criteria (i) (year-round dwelling) keeps the legacy residential codes; no GS classes.
-    "Algoma Power Inc.": [{
-        "url": _OEB_RDS_DOC.format(926153),
-        "case_number": "EB-2025-0054", "zones": None, "default_zone": {"residential": "R1 (i)"},
-    }],
-    # Revised Newmarket-Tay zone sheet supersedes that zone in the original order.
+    "Algoma Power Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(926153),
+            "case_number": "EB-2025-0054", "zones": None, "default_zone": {"residential": "R1 (i)"},
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967662),
+            "case_number": "EB-2026-0025", "zones": None, "default_zone": {"residential": "R1 (i)"},
+        },
+    ],
+    # Revised Newmarket-Tay zone sheet supersedes that zone in the original order; 2027 revised order covers both zones.
     "Newmarket-Tay Power Distribution Ltd.": [
         {
             "url": _OEB_RDS_DOC.format(935092),
@@ -1169,18 +1278,41 @@ OEB_TARIFF_DOCUMENTS: dict[str, list[dict]] = {
             # Tighter line grouping keeps Midland's wrapped rider conditions on their own lines.
             "extract": {"y_tolerance": 1},
         },
+        {
+            "url": _OEB_RDS_DOC.format(968255),
+            "case_number": "EB-2026-0058", "zones": ["Newmarket-Tay"], "default_zone": "Newmarket-Tay",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(968255),
+            "case_number": "EB-2026-0058", "zones": ["Midland"], "default_zone": "Newmarket-Tay",
+            "extract": {"y_tolerance": 1},
+        },
     ],
     # Successors with no seed data: live records only.
-    "Enova Power Corp.": [{
-        "url": _OEB_RDS_DOC.format(925278),
-        "case_number": "EB-2025-0045", "zones": ["Kitchener-Wilmot Hydro", "Waterloo North"],
-        "default_zone": "Kitchener-Wilmot Hydro",
-    }],
-    "GrandBridge Energy Inc.": [{
-        "url": _OEB_RDS_DOC.format(925329),
-        "case_number": "EB-2025-0037", "zones": ["Brantford Power", "Energy+"],
-        "default_zone": "Energy+",
-    }],
+    "Enova Power Corp.": [
+        {
+            "url": _OEB_RDS_DOC.format(925278),
+            "case_number": "EB-2025-0045", "zones": ["Kitchener-Wilmot Hydro", "Waterloo North"],
+            "default_zone": "Kitchener-Wilmot Hydro",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967630),
+            "case_number": "EB-2026-0033", "zones": ["Kitchener-Wilmot Hydro", "Waterloo North"],
+            "default_zone": "Kitchener-Wilmot Hydro",
+        },
+    ],
+    "GrandBridge Energy Inc.": [
+        {
+            "url": _OEB_RDS_DOC.format(925329),
+            "case_number": "EB-2025-0037", "zones": ["Brantford Power", "Energy+"],
+            "default_zone": "Energy+",
+        },
+        {
+            "url": _OEB_RDS_DOC.format(967392),
+            "case_number": "EB-2026-0042", "zones": ["Brantford Power", "Energy+"],
+            "default_zone": "Energy+",
+        },
+    ],
 }
 
 # Configured LDCs that are not (yet) registry entries; they emit live records only.

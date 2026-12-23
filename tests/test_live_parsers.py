@@ -10003,9 +10003,14 @@ def test_onl2_onl_b2_new_ldcs_configured():
         }
         if name == "Grimsby Power Inc.":
             entry["extract"] = {"y_tolerance": 4}
-        # The 2027 editions configured ahead of January 1, 2027 follow the edition in effect (ONX_ tests below).
+        # The 2027 editions configured ahead of January 1, 2027 follow the edition in effect.
         assert docs[name][0] == entry, name
-        assert len(docs[name]) == (2 if name in ONX_KEYS else 1), name
+        has_2027 = name in {
+            "Canadian Niagara Power Inc.", "Grimsby Power Inc.", "Centre Wellington Hydro Ltd.",
+            "Festival Hydro Inc.", "Westario Power Inc.", "Lakefront Utilities Inc.",
+            "Rideau St. Lawrence Distribution Inc.",
+        }
+        assert len(docs[name]) == (2 if has_2027 else 1), name
     assert docs["PUC Distribution Inc."][0]["connection_rate"] == "not_printed"
     assert docs["Algoma Power Inc."][0]["default_zone"] == {"residential": "R1 (i)"}
 
@@ -10424,6 +10429,8 @@ def ALG2_alg_run(monkeypatch, mutate=None, tariffs=True, today=None):
     else:
         ONL_patch_sources(monkeypatch, today=today)
     data, pages = ALG2_alg_pages(mutate)
+    monkeypatch.setitem(ontario_ldc.OEB_TARIFF_DOCUMENTS, ALG2_ALG_NAME,
+                        [ontario_ldc.OEB_TARIFF_DOCUMENTS[ALG2_ALG_NAME][0]])
 
     def fake_pages(self, url, **kw):
         if not tariffs or url != data["source_url"]:
@@ -10478,10 +10485,66 @@ def test_alg2_alg_fixture_metadata():
 
 
 def test_alg2_alg_configured():
-    assert ontario_ldc.OEB_TARIFF_DOCUMENTS[ALG2_ALG_NAME] == [{
+    assert ontario_ldc.OEB_TARIFF_DOCUMENTS[ALG2_ALG_NAME][0] == {
         "url": ontario_ldc._OEB_RDS_DOC.format(926153),
         "case_number": "EB-2025-0054", "zones": None, "default_zone": {"residential": "R1 (i)"},
-    }]
+    }
+    assert any(d["case_number"] == "EB-2026-0025" and d["url"] == ontario_ldc._OEB_RDS_DOC.format(967662)
+               for d in ontario_ldc.OEB_TARIFF_DOCUMENTS[ALG2_ALG_NAME])
+
+
+def test_onx_2027_oeb_effective_without_date_word_and_kerned_classification_heading():
+    """2027 final orders: Lakefront (EB-2026-0054) prints 'Effective January 1 2027' without 'Date', and Toronto
+    Hydro (EB-2026-0073) prints a kerning space inside 'SERVICE C LASSIFICATION'."""
+    lakefront_page = DocumentPage(16, "\n".join([
+        "Page 1 of 1",
+        "Lakefront Utilities Inc.",
+        "TARIFF OF RATES AND CHARGES",
+        "Effective January 1 2027",
+        "This schedule supersedes and replaces all previously",
+        "approved schedules of Rates, Charges and Loss Factors EB-2026-0054",
+        "RESIDENTIAL SERVICE CLASSIFICATION",
+        "This classification refers to an account taking electricity at 750 volts or less.",
+        "MONTHLY RATES AND CHARGES - Delivery Component",
+        "Service Charge $ 36.00",
+        "Retail Transmission Rate - Network Service Rate $/kWh 0.0110",
+        "Retail Transmission Rate - Line and Transformation Connection Service Rate $/kWh 0.0070",
+        "MONTHLY RATES AND CHARGES - Regulatory Component",
+        "Wholesale Market Service Rate (WMS) - not including CBR $/kWh 0.0029",
+        "Capacity Based Recovery (CBR) - Applicable for Class B Customers $/kWh 0.0006",
+        "Rural or Remote Electricity Rate Protection Charge (RRRP) $/kWh 0.0001",
+        "Standard Supply Service - Administrative Charge (if applicable) $ 0.25",
+    ]))
+    sheet = oeb_tariff.parse_tariff_pages([lakefront_page], source_url="https://example.org/lakefront",
+                                          today="2027-01-01")
+    assert sheet.effective_date == "2027-01-01" and sheet.case_number == "EB-2026-0054" and not sheet.errors
+    assert len(sheet.classifications) == 1 and sheet.classifications[0].name == "RESIDENTIAL"
+
+    toronto_pages = [
+        DocumentPage(18, "\n".join([
+            "Page 1 of 2", "Toronto Hydro-Electric System Limited",
+            "TARIFF OF RATES AND CHARGES Effective and Implementation Date January 1, 2027",
+            "This schedule supersedes and replaces all previously",
+            "approved schedules of Rates, Charges and Loss Factors EB-2026-0073",
+            "RESIDENTIAL SERVICE CLASSIFICATION",
+            "This classification is applicable to a residential dwelling.",
+            "MONTHLY RATES AND CHARGES - Delivery Component",
+            "Service Charge $ 53.00 (per 30 days)",
+        ])),
+        DocumentPage(19, "\n".join([
+            "Page 2 of 2", "Toronto Hydro-Electric System Limited",
+            "TARIFF OF RATES AND CHARGES Effective and Implementation Date January 1, 2027",
+            "This schedule supersedes and replaces all previously",
+            "approved schedules of Rates, Charges and Loss Factors EB-2026-0073",
+            "COMPETITIVE SECTOR MULTI-UNIT RESIDENTIAL SERVICE C LASSIFICATION",
+            "This classification is applicable to a multi-unit residential building.",
+            "MONTHLY RATES AND CHARGES - Delivery Component",
+            "Service Charge $ 43.47 (per 30 days)",
+        ])),
+    ]
+    th_sheet = oeb_tariff.parse_tariff_pages(toronto_pages, source_url="https://example.org/th", today="2027-01-01")
+    assert [c.name for c in th_sheet.classifications] == ["RESIDENTIAL", "COMPETITIVE SECTOR MULTI-UNIT RESIDENTIAL"]
+    assert [[ch.value for ch in c.charges if ch.kind == "service"] for c in th_sheet.classifications] == [[53.0], [43.47]]
 
 
 def test_alg2_alg_sheet_classes_and_categories():
