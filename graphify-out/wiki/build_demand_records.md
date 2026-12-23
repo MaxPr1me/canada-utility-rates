@@ -1,6 +1,6 @@
 # build_demand_records
 
-> 27 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -21,6 +21,7 @@
 - **_st_load_path()** (4 connections) — `scrapers/utils/oeb_tariff.py`
 - **_tariff_code()** (4 connections) — `scrapers/utils/oeb_tariff.py`
 - **_validate_st()** (4 connections) — `scrapers/utils/oeb_tariff.py`
+- **.classification()** (3 connections) — `scrapers/utils/oeb_tariff.py`
 - **_energy_loss_factors()** (3 connections) — `scrapers/utilities/ontario_ldc.py`
 - **_validate_common()** (3 connections) — `scrapers/utils/oeb_tariff.py`
 - **kW floor of a residential class billed on a demand basis; ``None`` unless every…** (1 connections) — `scrapers/utils/oeb_tariff.py`
@@ -28,13 +29,12 @@
 - **Loss factors that belong to ``cls``. Code-keyed tables (Hydro One "General…** (1 connections) — `scrapers/utils/oeb_tariff.py`
 - **Why an "excluded" class is never built (``None`` for other categories).** (1 connections) — `scrapers/utils/oeb_tariff.py`
 - **Whether the class prints any Retail Transmission Connection line (standard or…** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- **The ST "Load which: ..." eligibility path, without the embedded-LDC supply path.** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- *... and 2 more nodes in this community*
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [oeb_tariff.py](oeb_tariff.py.md) (34 shared connections)
-- [TariffCharge](TariffCharge.md) (9 shared connections)
+- [oeb_tariff.py](oeb_tariff.py.md) (32 shared connections)
+- [TariffCharge](TariffCharge.md) (10 shared connections)
 - [ontario_ldc.py](ontario_ldc.py.md) (4 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (2 shared connections)
 - [TariffRecord](TariffRecord.md) (1 shared connections)
@@ -46,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 99 (98%)
+- EXTRACTED: 100 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

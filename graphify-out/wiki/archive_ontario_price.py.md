@@ -1,6 +1,6 @@
 # archive_ontario_price.py
 
-> 63 nodes
+> 69 nodes
 
 ## Key Concepts
 
@@ -25,25 +25,25 @@
 - **serialize()** (6 connections) — `scripts/archive_ontario_price.py`
 - **MonthStatus** (5 connections) — `scripts/archive_ontario_price.py`
 - **Row** (5 connections) — `scripts/archive_ontario_price.py`
+- **SiteApiSource** (5 connections) — `scripts/archive_ontario_price.py`
 - **_by_month()** (5 connections) — `scripts/archive_ontario_price.py`
 - **_check_days()** (5 connections) — `scripts/archive_ontario_price.py`
 - **_hour()** (5 connections) — `scripts/archive_ontario_price.py`
-- **load_lfda()** (5 connections) — `scripts/archive_ontario_price.py`
-- *... and 38 more nodes in this community*
+- *... and 44 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (11 shared connections)
-- [json](json.md) (6 shared connections)
-- [ReportSource](ReportSource.md) (6 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (4 shared connections)
-- [os](os_2.md) (4 shared connections)
-- [SiteApiSource](SiteApiSource.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (8 shared connections)
+- [ReportSource](ReportSource.md) (7 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (4 shared connections)
+- [argparse](argparse.md) (3 shared connections)
+- [os](os.md) (3 shared connections)
+- [Any](Any.md) (2 shared connections)
+- [pathlib](pathlib.md) (2 shared connections)
 - [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
 - [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
-- [ntpc.py](ntpc.py.md) (1 shared connections)
-- [_load_generator](_load_generator.md) (1 shared connections)
+- [calc_parity.py](calc_parity.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -51,7 +51,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 205 (100%)
+- EXTRACTED: 210 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

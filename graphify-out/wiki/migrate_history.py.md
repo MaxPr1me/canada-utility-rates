@@ -1,6 +1,6 @@
 # migrate_history.py
 
-> 23 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **read_source()** (5 connections) — `scripts/migrate_history.py`
 - **_sha256()** (3 connections) — `scripts/migrate_history.py`
 - **Path** (2 connections)
-- **urllib_request** (2 connections)
 - **published()** (1 connections) — `scripts/migrate_history.py`
 - **Exception** (1 connections)
 - **Copy the canonical history database into this repository: the Monthly Scrape…** (1 connections) — `scripts/migrate_history.py`
@@ -30,12 +29,16 @@
 
 ## Relationships
 
-- [json](json.md) (6 shared connections)
-- [BaseScraper](BaseScraper.md) (5 shared connections)
-- [os](os_2.md) (4 shared connections)
+- [pathlib](pathlib.md) (4 shared connections)
 - [GitHub](GitHub.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
 - [check_db_history.py](check_db_history.py.md) (2 shared connections)
-- [run_scrape.py](run_scrape.py.md) (2 shared connections)
+- [argparse](argparse.md) (2 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (2 shared connections)
+- [Any](Any.md) (2 shared connections)
+- [hashlib](hashlib.md) (2 shared connections)
+- [os](os.md) (1 shared connections)
+- [describe_downloads.py](describe_downloads.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 64 (100%)
+- EXTRACTED: 63 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

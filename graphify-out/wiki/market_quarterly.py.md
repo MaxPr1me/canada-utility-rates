@@ -30,10 +30,11 @@
 
 ## Relationships
 
-- [json](json.md) (2 shared connections)
-- [BaseScraper](BaseScraper.md) (2 shared connections)
+- [Any](Any.md) (2 shared connections)
 - [archive_ontario_price.py](archive_ontario_price.py.md) (1 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (1 shared connections)
+- [medicine_hat.py](medicine_hat.py.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (1 shared connections)
 - [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
 
 ## Source Files

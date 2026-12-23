@@ -12,9 +12,7 @@
 
 ## Relationships
 
-- [Any](Any.md) (3 shared connections)
-- [_build_model](_build_model.md) (2 shared connections)
-- [_EnFr](_EnFr.md) (1 shared connections)
+- [Any](Any.md) (6 shared connections)
 
 ## Source Files
 

@@ -1,6 +1,6 @@
 # calc-engine.js
 
-> 132 nodes
+> 137 nodes
 
 ## Key Concepts
 
@@ -29,11 +29,11 @@
 - **blockWindows()** (11 connections) — `site/js/calc-engine.js`
 - **checkEligibilityRaw()** (11 connections) — `site/js/calc-engine.js`
 - **makeContext()** (11 connections) — `site/js/calc-engine.js`
-- *... and 107 more nodes in this community*
+- *... and 112 more nodes in this community*
 
 ## Relationships
 
-- [o](o.md) (3 shared connections)
+- [o](o.md) (2 shared connections)
 
 ## Source Files
 
@@ -41,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 524 (93%)
-- INFERRED: 38 (7%)
+- EXTRACTED: 529 (93%)
+- INFERRED: 40 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

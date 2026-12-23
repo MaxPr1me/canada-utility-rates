@@ -26,9 +26,9 @@
 - atco_gas.py `EXTRACTED`
 - [lethbridge.py](lethbridge.py.md) `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
-- naka_power.py `EXTRACTED`
+- [naka_power.py](naka_power.py.md) `EXTRACTED`
 - nb_power.py `EXTRACTED`
-- [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
+- maritime_electric.py `EXTRACTED`
 - yukon_energy.py `EXTRACTED`
 - *…and 26 more `imports` connection(s) not listed (lowest-degree first to go)*
 
@@ -42,7 +42,7 @@
 - BCHydroScraper `EXTRACTED`
 - [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) `EXTRACTED`
 - NBPowerScraper `EXTRACTED`
-- NewfoundlandPowerScraper `EXTRACTED`
+- [NewfoundlandPowerScraper](NewfoundlandPowerScraper.md) `EXTRACTED`
 - [ATCOGasScraper](ATCOGasScraper.md) `EXTRACTED`
 - HydroQuebecScraper `EXTRACTED`
 - NLHydroScraper `EXTRACTED`

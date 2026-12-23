@@ -1,47 +1,42 @@
 # pa
 
-> 35 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **pa** (22 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **ei()** (12 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **ha()** (10 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.drawGrid()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **Z()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getDistanceFromCenterForValue()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **aa()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **ga()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.drawLabels()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getIndexAngle()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **tt()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **da()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **K()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getPointPosition()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getPointPositionForValue()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **ca()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.getBaseValue()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.drawBackground()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.fit()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getBasePosition()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getPointLabelContext()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **ts()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **za()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.interpolate()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **la()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 10 more nodes in this community*
+- **.computeTickLimit()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.getValueForDistanceFromCenter()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.setCenterPoint()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.setDimensions()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.constructor()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.drawBorder()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.drawTitle()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.getPointLabelPosition()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
 
 ## Relationships
 
-- [chart.umd.min.js](chart.umd.min.js.md) (19 shared connections)
-- [Dn](Dn.md) (6 shared connections)
-- [Cr](Cr.md) (5 shared connections)
-- [s](s.md) (4 shared connections)
-- [o](o.md) (4 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (8 shared connections)
+- [Cr](Cr.md) (4 shared connections)
 - [a](a.md) (3 shared connections)
 - [n](n.md) (2 shared connections)
-- [As](As.md) (1 shared connections)
-- [_o](_o.md) (1 shared connections)
+- [Dn](Dn.md) (2 shared connections)
+- [o](o.md) (2 shared connections)
+- [wa](wa.md) (1 shared connections)
+- [s](s.md) (1 shared connections)
 
 ## Source Files
 
@@ -49,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 97 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 57 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

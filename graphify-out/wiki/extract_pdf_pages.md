@@ -45,12 +45,12 @@
 - atco_gas.py `EXTRACTED`
 - [lethbridge.py](lethbridge.py.md) `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
-- naka_power.py `EXTRACTED`
+- [naka_power.py](naka_power.py.md) `EXTRACTED`
 - yukon_energy.py `EXTRACTED`
 - grand_forks.py `EXTRACTED`
 - hydro_quebec.py `EXTRACTED`
 - [saint_john_energy.py](saint_john_energy.py.md) `EXTRACTED`
-- red_deer.py `EXTRACTED`
+- [red_deer.py](red_deer.py.md) `EXTRACTED`
 - new_westminster.py `EXTRACTED`
 - summerland.py `EXTRACTED`
 - *…and 10 more `imports` connection(s) not listed (lowest-degree first to go)*

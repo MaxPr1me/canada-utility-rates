@@ -25,30 +25,32 @@
 - **_billing_demand_rules()** (4 connections) — `scrapers/utilities/atco_electric.py`
 - **_footer_date()** (4 connections) — `scrapers/utilities/atco_electric.py`
 - **_parse_cells()** (4 connections) — `scrapers/utilities/atco_electric.py`
+- **_schedule_pages()** (4 connections) — `scrapers/utilities/atco_electric.py`
 - **_tou_hours()** (4 connections) — `scrapers/utilities/atco_electric.py`
 - **_Column** (3 connections) — `scrapers/utilities/atco_electric.py`
 - **_iso()** (3 connections) — `scrapers/utilities/atco_electric.py`
-- **_price_region()** (3 connections) — `scrapers/utilities/atco_electric.py`
 - *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (28 shared connections)
-- [TariffRecord](TariffRecord.md) (7 shared connections)
-- [RateComponent](RateComponent.md) (5 shared connections)
-- [DocumentPage](DocumentPage.md) (4 shared connections)
-- [.fetch_page](fetch_page.md) (4 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (23 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (7 shared connections)
+- [TariffRecord](TariffRecord.md) (6 shared connections)
+- [RateComponent](RateComponent.md) (6 shared connections)
+- [DocumentPage](DocumentPage.md) (5 shared connections)
+- [.fetch_page](fetch_page.md) (1 shared connections)
+- [.__init__](__init__.md) (1 shared connections)
+- [.mark_live_parsed](mark_live_parsed.md) (1 shared connections)
+- [medicine_hat.py](medicine_hat.py.md) (1 shared connections)
 
 ## Source Files
 
 - `scrapers/utilities/atco_electric.py`
-- `scrapers/utilities/bc_hydro.py`
 
 ## Audit Trail
 
-- EXTRACTED: 110 (96%)
-- INFERRED: 5 (4%)
+- EXTRACTED: 111 (95%)
+- INFERRED: 6 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

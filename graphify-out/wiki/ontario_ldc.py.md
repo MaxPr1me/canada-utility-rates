@@ -1,6 +1,6 @@
 # ontario_ldc.py
 
-> 50 nodes
+> 49 nodes
 
 ## Key Concepts
 
@@ -29,20 +29,20 @@
 - **oeb_distributor_for_registry()** (3 connections) — `scrapers/utilities/ontario_ldc.py`
 - **.__init__()** (3 connections) — `scrapers/utilities/ontario_ldc.py`
 - **_parse_rpp_date()** (3 connections) — `scrapers/utilities/ontario_ldc.py`
-- *... and 25 more nodes in this community*
+- *... and 24 more nodes in this community*
 
 ## Relationships
 
 - [OntarioLDCScraper](OntarioLDCScraper.md) (19 shared connections)
-- [BaseScraper](BaseScraper.md) (11 shared connections)
+- [BaseScraper](BaseScraper.md) (10 shared connections)
 - [build_demand_records](build_demand_records.md) (4 shared connections)
 - [TariffRecord](TariffRecord.md) (3 shared connections)
 - [RateComponent](RateComponent.md) (2 shared connections)
 - [oeb_tariff.py](oeb_tariff.py.md) (2 shared connections)
-- [.fetch_page](fetch_page.md) (1 shared connections)
-- [json](json.md) (1 shared connections)
-- [parse_hoep_averages](parse_hoep_averages.md) (1 shared connections)
-- [MarketDataError](MarketDataError.md) (1 shared connections)
+- [.__init__](__init__.md) (1 shared connections)
+- [argparse](argparse.md) (1 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (1 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 124 (98%)
+- EXTRACTED: 122 (98%)
 - INFERRED: 3 (2%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,63 +1,59 @@
 # os
 
-> 58 nodes
+> 33 nodes
 
 ## Key Concepts
 
-- **hashlib** (33 connections)
-- **pathlib** (30 connections)
-- **pull_history_db.py** (25 connections) — `scripts/pull_history_db.py`
-- **fetch_heating_oil.py** (24 connections) — `scripts/fetch_heating_oil.py`
-- **repository.py** (17 connections) — `pipeline/repository.py`
-- **pull()** (12 connections) — `scripts/pull_history_db.py`
-- **requests** (12 connections)
-- **repository_or_none()** (11 connections) — `pipeline/repository.py`
-- **refresh()** (11 connections) — `scripts/fetch_heating_oil.py`
-- **server_url()** (10 connections) — `pipeline/repository.py`
-- **download()** (9 connections) — `scripts/pull_history_db.py`
-- **resolve_repository()** (9 connections) — `pipeline/repository.py`
-- **resolve_asset()** (8 connections) — `scripts/pull_history_db.py`
-- **RepositoryError** (6 connections) — `pipeline/repository.py`
-- **PullError** (6 connections) — `scripts/pull_history_db.py`
-- **origin_repository()** (6 connections) — `pipeline/repository.py`
-- **merge()** (6 connections) — `scripts/fetch_heating_oil.py`
-- **parse()** (6 connections) — `scripts/fetch_heating_oil.py`
-- **download()** (5 connections) — `scripts/fetch_heating_oil.py`
-- **write()** (5 connections) — `scripts/fetch_heating_oil.py`
-- **main()** (5 connections) — `scripts/pull_history_db.py`
-- **RevisionError** (4 connections) — `scripts/fetch_heating_oil.py`
-- **_user_agent()** (4 connections) — `scrapers/base.py`
-- **main()** (4 connections) — `scripts/fetch_heating_oil.py`
-- **file_sha256()** (4 connections) — `scripts/pull_history_db.py`
-- *... and 33 more nodes in this community*
+- **export_json.py** (35 connections) — `pipeline/export_json.py`
+- **export_all()** (14 connections) — `pipeline/export_json.py`
+- **export_representative_models()** (12 connections) — `pipeline/export_json.py`
+- **build_revisions()** (9 connections) — `pipeline/export_json.py`
+- **export_rate_history_revisions()** (9 connections) — `pipeline/export_json.py`
+- **start_model_receipt()** (8 connections) — `pipeline/export_json.py`
+- **Path** (8 connections)
+- **derive_provenance()** (6 connections) — `pipeline/export_json.py`
+- **write_json()** (6 connections) — `pipeline/export_json.py`
+- **export_archetype_costs()** (5 connections) — `pipeline/export_json.py`
+- **export_calculator_config()** (5 connections) — `pipeline/export_json.py`
+- **export_spark_gap()** (5 connections) — `pipeline/export_json.py`
+- **contextlib** (5 connections)
+- **_number_or_none()** (4 connections) — `pipeline/export_json.py`
+- **_same_value()** (4 connections) — `pipeline/export_json.py`
+- **_none_first()** (3 connections) — `pipeline/export_json.py`
+- **Connection** (2 connections)
+- **ModuleType** (1 connections)
+- **export_json.py — Export database contents to JSON for the static site. The…** (1 connections) — `pipeline/export_json.py`
+- **A value the revisions file can carry: a finite number, or None for a value-less…** (1 connections) — `pipeline/export_json.py`
+- **Equal stored values, ignoring floating-point noise such as 0.10859999999999999…** (1 connections) — `pipeline/export_json.py`
+- **Sort key that puts None first and never compares a number with text.** (1 connections) — `pipeline/export_json.py`
+- **Find the same-date price corrections in the database snapshots (owner decision…** (1 connections) — `pipeline/export_json.py`
+- **Write the same-date corrections for the Rate History tab (owner decision 55,…** (1 connections) — `pipeline/export_json.py`
+- **Keep optional monitoring setup out of the primary generation's failure path.** (1 connections) — `pipeline/export_json.py`
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [json](json.md) (20 shared connections)
-- [BaseScraper](BaseScraper.md) (19 shared connections)
-- [os](os_2.md) (7 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (7 shared connections)
-- [Any](Any.md) (6 shared connections)
-- [math](math.md) (6 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (5 shared connections)
-- [graphify_hook.py](graphify_hook.py.md) (5 shared connections)
-- [export_packages.py](export_packages.py.md) (5 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (4 shared connections)
-- [run_scrape.py](run_scrape.py.md) (4 shared connections)
-- [check_db_history.py](check_db_history.py.md) (4 shared connections)
+- [Any](Any.md) (12 shared connections)
+- [pathlib](pathlib.md) (11 shared connections)
+- [run_scrape.py](run_scrape.py.md) (3 shared connections)
+- [os](os.md) (3 shared connections)
+- [market_pricing.py](market_pricing.py.md) (3 shared connections)
+- [export_calculator.py](export_calculator.py.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (2 shared connections)
+- [write_spark_gap](write_spark_gap.md) (1 shared connections)
+- [main](main.md) (1 shared connections)
+- [argparse](argparse.md) (1 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
+- [spark_gap.py](spark_gap.py.md) (1 shared connections)
 
 ## Source Files
 
-- `pipeline/repository.py`
-- `scrapers/base.py`
-- `scrapers/utils/parsing.py`
-- `scripts/fetch_heating_oil.py`
-- `scripts/pull_history_db.py`
+- `pipeline/export_json.py`
 
 ## Audit Trail
 
-- EXTRACTED: 220 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 100 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

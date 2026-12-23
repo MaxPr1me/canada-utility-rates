@@ -1,6 +1,6 @@
 # enmax_power.py
 
-> 47 nodes
+> 43 nodes
 
 ## Key Concepts
 
@@ -28,18 +28,19 @@
 - **_split_footer()** (5 connections) — `scrapers/utilities/enmax_power.py`
 - **_Riders** (4 connections) — `scrapers/utilities/enmax_power.py`
 - **_component()** (4 connections) — `scrapers/utilities/enmax_power.py`
-- **render_page_words()** (4 connections) — `scrapers/utilities/enmax_power.py`
-- *... and 22 more nodes in this community*
+- **_require()** (4 connections) — `scrapers/utilities/enmax_power.py`
+- *... and 18 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (26 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (16 shared connections)
 - [DocumentPage](DocumentPage.md) (14 shared connections)
-- [ENMAXPowerScraper](ENMAXPowerScraper.md) (6 shared connections)
+- [BaseScraper](BaseScraper.md) (10 shared connections)
+- [ENMAXPowerScraper](ENMAXPowerScraper.md) (7 shared connections)
 - [RateComponent](RateComponent.md) (3 shared connections)
 - [TariffRecord](TariffRecord.md) (3 shared connections)
-- [os](os_2.md) (1 shared connections)
-- [json](json.md) (1 shared connections)
+- [os](os.md) (1 shared connections)
+- [calc_parity.py](calc_parity.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 158 (91%)
+- EXTRACTED: 154 (91%)
 - INFERRED: 15 (9%)
 - AMBIGUOUS: 0 (0%)
 

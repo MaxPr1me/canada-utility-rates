@@ -33,12 +33,13 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (50 shared connections)
+- [BaseScraper](BaseScraper.md) (34 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (14 shared connections)
 - [TariffRecord](TariffRecord.md) (11 shared connections)
+- [.__init__](__init__.md) (10 shared connections)
 - [RateComponent](RateComponent.md) (8 shared connections)
-- [.fetch_page](fetch_page.md) (8 shared connections)
 - [DocumentPage](DocumentPage.md) (4 shared connections)
-- [json](json.md) (2 shared connections)
+- [Any](Any.md) (2 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
 - [epcor_distribution.py](epcor_distribution.py.md) (1 shared connections)
 - [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)

@@ -13,7 +13,7 @@
 ## Relationships
 
 - [BaseScraper](BaseScraper.md) (2 shared connections)
-- [TariffRecord](TariffRecord.md) (1 shared connections)
+- [.fetch_page](fetch_page.md) (1 shared connections)
 
 ## Source Files
 

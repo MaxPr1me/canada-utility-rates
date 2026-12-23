@@ -8,9 +8,9 @@
 
 ### calls
 - [re](re.md) `EXTRACTED`
-- [json](json.md) `EXTRACTED`
+- json `EXTRACTED`
 - build_models() `EXTRACTED`
-- [_EnFr](_EnFr.md) `EXTRACTED`
+- _EnFr `EXTRACTED`
 - _prepare() `EXTRACTED`
 - french_of() `EXTRACTED`
 - _after_subsidy_record() `EXTRACTED`
@@ -20,7 +20,7 @@
 - _energy_estimate() `EXTRACTED`
 - _select_variants() `EXTRACTED`
 - _price() `EXTRACTED`
-- [statistics](statistics.md) `EXTRACTED`
+- statistics `EXTRACTED`
 - volume_bound_problem() `EXTRACTED`
 - gas_volume_unit() `EXTRACTED`
 - summary_stats() `EXTRACTED`

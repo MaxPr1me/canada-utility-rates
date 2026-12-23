@@ -1,19 +1,21 @@
 # As
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **As** (11 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **fs()** (11 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **cs()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **us()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **ds()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **hs()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **dataset()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **index()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **ls()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **gs()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **qa()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._drawDataset()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **Ge()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **Xe()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **as()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.draw()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **os()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **beforeDatasetDraw()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **beforeDatasetsDraw()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **beforeDraw()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **Xa()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.acquireContext()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.addEventListener()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getDevicePixelRatio()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
@@ -22,14 +24,13 @@
 - **.releaseContext()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.removeEventListener()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.updateConfig()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **h()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
 
 ## Relationships
 
-- [chart.umd.min.js](chart.umd.min.js.md) (13 shared connections)
-- [o](o.md) (4 shared connections)
-- [s](s.md) (3 shared connections)
-- [pa](pa.md) (1 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (11 shared connections)
+- [no](no.md) (3 shared connections)
+- [Dn](Dn.md) (2 shared connections)
+- [n](n.md) (2 shared connections)
 
 ## Source Files
 
@@ -37,8 +38,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 40 (93%)
-- INFERRED: 3 (7%)
+- EXTRACTED: 40 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

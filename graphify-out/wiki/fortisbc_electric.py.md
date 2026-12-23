@@ -33,9 +33,10 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (25 shared connections)
 - [DocumentPage](DocumentPage.md) (24 shared connections)
 - [TariffRecord](TariffRecord.md) (17 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (16 shared connections)
+- [BaseScraper](BaseScraper.md) (9 shared connections)
 - [RateComponent](RateComponent.md) (8 shared connections)
 
 ## Source Files
