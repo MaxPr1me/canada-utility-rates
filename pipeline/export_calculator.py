@@ -37,6 +37,25 @@ DAILY_TIER_UNITS = {"kwh/day", "kwh per day", "m3/day", "m³/day", "m3 per day",
 KVA_UNIT_RE = re.compile(r"\bkva\b", re.IGNORECASE)
 KW_UNIT_RE = re.compile(r"\bkw\b(?!h)", re.IGNORECASE)
 
+# Reviewed province/territory IANA timezones and standard UTC offsets in seconds (interval contract D7, decision 185).
+# Saskatchewan (America/Regina) and Yukon (America/Whitehorse, permanent MST since 2020) observe no DST;
+# Newfoundland & Labrador (America/St_Johns) uses the half-hour UTC-3:30 (-12600 s) standard offset.
+PROVINCE_TIMEZONES: dict[str, dict[str, Any]] = {
+    "BC": {"iana": "America/Vancouver", "std_offset_s": -28800, "observes_dst": True},
+    "AB": {"iana": "America/Edmonton", "std_offset_s": -25200, "observes_dst": True},
+    "SK": {"iana": "America/Regina", "std_offset_s": -21600, "observes_dst": False},
+    "MB": {"iana": "America/Winnipeg", "std_offset_s": -21600, "observes_dst": True},
+    "ON": {"iana": "America/Toronto", "std_offset_s": -18000, "observes_dst": True},
+    "QC": {"iana": "America/Toronto", "std_offset_s": -18000, "observes_dst": True},
+    "NB": {"iana": "America/Moncton", "std_offset_s": -14400, "observes_dst": True},
+    "NS": {"iana": "America/Halifax", "std_offset_s": -14400, "observes_dst": True},
+    "PE": {"iana": "America/Halifax", "std_offset_s": -14400, "observes_dst": True},
+    "NL": {"iana": "America/St_Johns", "std_offset_s": -12600, "observes_dst": True},
+    "YT": {"iana": "America/Whitehorse", "std_offset_s": -25200, "observes_dst": False},
+    "NT": {"iana": "America/Yellowknife", "std_offset_s": -25200, "observes_dst": True},
+    "NU": {"iana": "America/Iqaluit", "std_offset_s": -18000, "observes_dst": True},
+}
+
 
 def _norm_unit(value: Any) -> str:
     return re.sub(r"\s+", " ", str(value or "").strip().lower())
@@ -448,6 +467,7 @@ def build_calculator_config(tariffs: Iterable[dict], *, as_of: Optional[str] = N
             "golden_not_computable": len(records_meta) - computable_count,
             "alberta_pairable_wires": len(pair_links),
         },
+        "timezones": PROVINCE_TIMEZONES,
         "assumptions": assumptions,
         "documents": docs,
         "records": records_meta,

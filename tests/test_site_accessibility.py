@@ -274,6 +274,10 @@ def walk_views(page, visit):
     expect(page.locator(".calc-totals-grid")).to_be_visible()
     expect(page.locator("#calc-results table")).to_be_visible()
     visit("Calculator, result shown")
+    page.locator("#calc-mode-interval").click()
+    expect(page.locator("#calc-file-input")).to_be_visible()
+    visit("Calculator, interval upload")
+    page.locator("#calc-mode-manual").click()
 
     page.locator('[data-view="downloads"]').click()
     expect(page.locator("#downloads-content table")).to_be_visible()

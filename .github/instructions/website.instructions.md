@@ -14,7 +14,7 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
 ## Content Security Policy and vendored scripts (interval contract D17, owner decision 185, 2026-12-11)
 
 - `index.html` sets the policy in a `<meta http-equiv="Content-Security-Policy">` before any script or stylesheet:
-  scripts, data (`connect-src`) and fonts from this site only, no plugins (`object-src 'none'`), `base-uri` and
+  scripts, Web Workers (`worker-src 'self'`), data (`connect-src`) and fonts from this site only, no plugins (`object-src 'none'`), `base-uri` and
   `form-action` limited to this site, images from this site, `data:` or `https:` (an approved logo). Inline styles stay
   allowed (style attributes cannot run code; the tests also inject style sheets to simulate a reader's spacing).
   Never add an inline `<script>`, an `on...=` attribute, `eval` or `new Function`, or a script, font or data file
@@ -38,21 +38,27 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
   Across-Canada, Compare and Calculator stay separate.
 - Test over HTTP (`python -m http.server --directory site 8000`); opening the HTML file directly does
   not reliably load the JSON.
-- **Browser pricing engine (`site/js/calc-engine.js`, owner decision 183, 2026-12-11) and Calculator
-  tab (`site/js/calculator.js`, `site/css/calculator.css`, `site/js/i18n/fr-calculator.js`,
-  `pipeline/export_calculator.py`, `site/data/calculator_config.json`, owner decisions 182 and 184):**
+- **Browser pricing engine (`site/js/calc-engine.js`, owner decision 183, 2026-12-11), interval
+  parsers (`site/js/calc-intervals.js`, `site/js/calc-intervals-worker.js`, decisions 185-189), and
+  Calculator tab (`site/js/calculator.js`, `site/css/calculator.css`, `site/js/i18n/fr-calculator.js`,
+  `pipeline/export_calculator.py`, `site/data/calculator_config.json`, decisions 182 and 184):**
   `calc-engine.js` (`window.CanadaUtilityCalcEngine`) ports `pipeline/representative_models.py`'s
   per-record pricing, tax and eligibility rules to plain JS, failing closed with bilingual
-  `{status: "engine_error", reasons: [...]}` and making zero network requests. `calculator.js` loads
+  `{status: "engine_error", reasons: [...]}` and making zero network requests. `calc-intervals.js`
+  and its same-origin Web Worker parse Green Button ESPI XML (minimal streaming XML tokenizer, no
+  `DOMParser`, exact typed-href resolution adapted from SPARK per decision 189, D1-D8, plausibility
+  gate [5 W, 20 MW] with explicit unit declaration per decision 188), BTAP `timestep.csv` and
+  EnergyPlus ReadVarsESO CSV, implementing Scenario Modes P and C, energy conservation checks,
+  reviewed demand-interval peak derivation (`data/models/demand_intervals.json`, decision 187) and
+  opt-in coarser-file lower-bound peaks (decision 186). `calculator.js` loads
   `data/calculator_config.json` lazily, verifies each tariff's Python golden bit for bit (`floatHex`)
-  before showing any total, keeps the three approved opt-in assumptions (Ontario dated TOU split,
-  0.90 power factor, 30.4375-day month) off until explicitly checked, keeps all user inputs strictly
-  in browser memory (no storage, cookies, URL state, telemetry or console logs), and is reachable
-  both from the **Calculator** tab and the `"Estimate a monthly cost"` button in every tariff detail
-  window. Whenever per-record pricing logic changes in `pipeline/representative_models.py`, update
-  `site/js/calc-engine.js` in the same change and prove parity with
-  `pytest tests/test_calc_engine_parity.py tests/test_calculator_site.py` and
-  `python -m pipeline.calc_parity`.
+  before showing any total, keeps all opt-in assumptions off until explicitly checked, keeps all user
+  inputs strictly in browser memory (no storage, cookies, URL state, telemetry or console logs), and
+  is reachable both from the **Calculator** tab and the `"Estimate a monthly cost"` button in every
+  tariff detail window. Whenever per-record pricing logic changes in
+  `pipeline/representative_models.py`, update `site/js/calc-engine.js` in the same change and prove
+  parity with `pytest tests/test_calc_engine_parity.py tests/test_calculator_site.py tests/test_calc_intervals.py tests/test_demand_intervals.py`
+  and `python -m pipeline.calc_parity`.
 - **Deployment settings (fork portability, 2026-12-08):** the footer's "View on GitHub" and licence
   links come from `site/js/site-config.js` (`window.CUC_SITE_CONFIG`), loaded before `app.js` and
   applied by `applySiteConfig()`. The tracked copy names no repository (`null`); Deploy Site rewrites it

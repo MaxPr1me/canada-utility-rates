@@ -359,6 +359,59 @@
     margin-top: 0.3rem;
 }
 
+.calc-mode-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.calc-mode-btn {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.calc-mode-btn[aria-pressed="true"] {
+    background: #e7f1ff;
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+}
+
+.calc-mode-btn[aria-pressed="true"]::before {
+    content: "\2713\00a0";
+}
+
+.calc-file-input {
+    width: 100%;
+    padding: 0.45rem;
+    font-size: 0.88rem;
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+}
+
+.calc-progress {
+    margin-top: 0.65rem;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.calc-progress:empty {
+    display: none;
+}
+
+.calc-month-detail {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+}
+
 @media (max-width: 640px) {
     .calc-card {
         padding: 0.9rem;
@@ -383,5 +436,9 @@
 
     .btn-primary-calc {
         border: 2px solid ButtonText;
+    }
+
+    .calc-mode-btn[aria-pressed="true"] {
+        border: 2px solid Highlight;
     }
 }

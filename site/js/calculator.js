@@ -77,9 +77,11 @@
     let liveById = new Map();
     let initialized = false;
     let pendingTariffId = null;
+    let activeWorker = null;
 
     // Memory-only calculator state (cleared completely on Clear inputs).
     let state = {
+        inputMode: "manual", // "manual" | "interval"
         province: "",
         fuel: "",
         utility: "",
@@ -94,6 +96,23 @@
         optOntTou: false,
         optPf: false,
         optDays: false,
+        // Interval-upload state (memory-only; never persisted or uploaded)
+        fileFormat: "green_button",
+        selectedFile: null,
+        scenarioMode: "P",
+        scenarioYear: "",
+        epYear: "2026",
+        epDst: true,
+        epNoOnsiteGen: false,
+        optCoarserPeak: false,
+        gbStreamId: "",
+        gbCandidates: null,
+        gbDeclaredUnit: "",
+        gbNeedsUnitDecl: false,
+        epColIndex: "",
+        epColumns: null,
+        epSegIndex: "",
+        epSegments: null,
         lastResult: null,
     };
 
@@ -257,7 +276,26 @@
         });
     }
 
+    function terminateWorker() {
+        if (activeWorker) {
+            try { activeWorker.terminate(); } catch (_e) { /* ignore */ }
+            activeWorker = null;
+        }
+    }
+
+    function resetIntervalDisambiguation() {
+        state.gbStreamId = "";
+        state.gbCandidates = null;
+        state.gbDeclaredUnit = "";
+        state.gbNeedsUnitDecl = false;
+        state.epColIndex = "";
+        state.epColumns = null;
+        state.epSegIndex = "";
+        state.epSegments = null;
+    }
+
     function resetInputsOnly() {
+        terminateWorker();
         state.energy = "";
         state.touKwh = {};
         state.kw = "";
@@ -268,6 +306,12 @@
         state.optPf = false;
         state.optDays = false;
         state.includeRolr = false;
+        state.selectedFile = null;
+        state.scenarioMode = "P";
+        state.scenarioYear = "";
+        state.epNoOnsiteGen = false;
+        state.optCoarserPeak = false;
+        resetIntervalDisambiguation();
         state.lastResult = null;
     }
 
@@ -792,6 +836,490 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
+    function detectOntarioTouMode(rec, meta) {
+        if (!rec || !meta || rec.province !== "ON" || rec.utility_type !== "electricity") return null;
+        const periods = Array.isArray(meta.tou_periods) ? meta.tou_periods : [];
+        if (!periods.length) return null;
+        if (periods.includes("ultra-low-overnight")) return "on_ulo";
+        if (meta.ontario_tou_eligible) return "on_tou";
+        return null;
+    }
+
+    function formatBytesSize(bytes) {
+        if (!Number.isFinite(bytes)) return "\u2014";
+        if (bytes >= 1024 * 1024) return `${formatNum(bytes / (1024 * 1024), 2)} MB`;
+        if (bytes >= 1024) return `${formatNum(bytes / 1024, 1)} kB`;
+        return `${bytes} B`;
+    }
+
+    function runIntervalParse(resultsBox, statusEl, cancelBtn, onNeedRedraw) {
+        const ENG = window.CanadaUtilityCalcEngine;
+        const { rec, meta } = getSelected();
+        if (!rec || !meta || !configDoc) {
+            renderErrorBox(resultsBox, t("Select a tariff to calculate an estimate."), [], "info");
+            return;
+        }
+        if (!state.selectedFile) {
+            renderErrorBox(resultsBox, t("Choose a local interval file before parsing."), [], "warn");
+            return;
+        }
+
+        // Validate golden self-check BEFORE running interval pricing.
+        const check = verifyGolden(rec, meta, configDoc);
+        if (!check.ok) {
+            renderErrorBox(
+                resultsBox,
+                t("Self-check failed: the browser pricing engine did not match the reference model for this tariff."),
+                [check.detail],
+                "error"
+            );
+            return;
+        }
+
+        let targetRec = prepareRecord(rec, meta);
+        let pairedInfo = null;
+        if (state.includeRolr && meta.pair_rolr) {
+            const rolrRec = liveById.get(String(meta.pair_rolr.retail_record_id));
+            const rolrMeta = rolrRec ? (configDoc.records || {})[String(rolrRec.id)] : null;
+            if (!rolrRec || !rolrMeta || !verifyGolden(rolrRec, rolrMeta, configDoc).ok) {
+                renderErrorBox(resultsBox, t("The paired Rate of Last Resort tariff failed self-check or is unavailable."), [], "error");
+                return;
+            }
+            targetRec = buildPairedRecord(rec, meta, rolrRec, rolrMeta);
+            pairedInfo = meta.pair_rolr;
+        }
+
+        // Validate power factor and service variant if required by the selected tariff.
+        const preErrors = [];
+        const docs = configDoc.documents;
+        let chosenPf = docs.usage_levels.power_factor_for_kva || 0.90;
+        if (meta.needs_kva) {
+            if (state.optPf) {
+                chosenPf = (configDoc.assumptions && configDoc.assumptions.power_factor) || 0.90;
+            } else {
+                const parsedPf = parseStrictNumber(state.pf);
+                if (parsedPf.empty) preErrors.push(t("Enter a power factor between 0.01 and 1.00, or switch on the 0.90 power factor assumption."));
+                else if (parsedPf.invalid || parsedPf.value <= 0 || parsedPf.value > 1) preErrors.push(t("Power factor must be greater than 0 and at most 1.00."));
+                else chosenPf = parsedPf.value;
+            }
+        }
+        let chosenLevel = null;
+        if (meta.variant_options && meta.variant_options.length > 0) {
+            if (!state.variantLevel) preErrors.push(t("Select a service option for this tariff's fixed charge."));
+            else chosenLevel = state.variantLevel;
+        } else if (meta.has_annual_volume_variant) {
+            chosenLevel = "g1";
+        }
+        if (preErrors.length > 0) {
+            renderErrorBox(resultsBox, t("More information is needed before estimating this tariff:"), preErrors, "warn");
+            return;
+        }
+
+        // Non-Ontario TOU tariffs lack reviewed hour-to-period maps for interval files -> fail closed cleanly.
+        const hasTou = Array.isArray(meta.tou_periods) && meta.tou_periods.length > 0;
+        const touMode = detectOntarioTouMode(rec, meta);
+        if (hasTou && !touMode) {
+            renderErrorBox(
+                resultsBox,
+                t("Interval pricing is not yet available for this time-of-use tariff."),
+                [t("Reviewed hourly period rules for interval files currently cover Ontario RPP TOU and Ultra-Low Overnight tariffs. Use manual monthly entry for this tariff.")],
+                "warn"
+            );
+            return;
+        }
+
+        const tzMap = configDoc.timezones || {};
+        const tzInfo = tzMap[rec.province] || { iana: "America/Toronto", std_offset_s: -18000, observes_dst: true };
+        const demandIntervalMinutes = meta.demand_interval ? meta.demand_interval.interval_minutes : null;
+
+        const workerOptions = {
+            fuel: rec.utility_type,
+            tzInfo,
+            selectedStreamId: state.gbStreamId || null,
+            declaredUnit: state.gbDeclaredUnit || null,
+            declaredYear: state.epYear ? Number(state.epYear) : null,
+            dstObserved: Boolean(state.epDst),
+            noOnsiteGen: Boolean(state.epNoOnsiteGen),
+            selectedColIndex: state.epColIndex !== "" ? Number(state.epColIndex) : null,
+            selectedSegmentIndex: state.epSegIndex !== "" ? Number(state.epSegIndex) : null,
+            scenarioMode: state.scenarioMode || "P",
+            scenarioYear: state.scenarioYear ? Number(state.scenarioYear) : null,
+            demandIntervalMinutes,
+            allowCoarserLowerBound: Boolean(state.optCoarserPeak),
+            touMode,
+        };
+
+        terminateWorker();
+        if (cancelBtn) cancelBtn.disabled = false;
+        if (statusEl) statusEl.textContent = t("Reading interval file in browser memory…");
+
+        function handleWorkerOutcome(outcome) {
+            if (cancelBtn) cancelBtn.disabled = true;
+            if (statusEl) statusEl.textContent = "";
+            if (!outcome || !outcome.ok) {
+                if (outcome && outcome.chooseStream && outcome.candidates) {
+                    state.gbCandidates = outcome.candidates;
+                    onNeedRedraw();
+                } else if (outcome && outcome.needsUnitDeclaration) {
+                    state.gbNeedsUnitDecl = true;
+                    onNeedRedraw();
+                } else if (outcome && outcome.chooseColumn && outcome.columns) {
+                    state.epColumns = outcome.columns;
+                    onNeedRedraw();
+                } else if (outcome && outcome.chooseSegment && outcome.segments) {
+                    state.epSegments = outcome.segments;
+                    onNeedRedraw();
+                }
+                const errLine = outcome
+                    ? `${outcome.code || "ERR"} · ${outcome.location || "file"} · ${outcome.message || t("Parsing failed.")}`
+                    : t("Interval file parsing failed.");
+                renderErrorBox(resultsBox, t("Interval file could not be priced:"), [errLine], "error");
+                return;
+            }
+
+            // Commodity / unit compatibility check (G-1 / D11: never convert GJ <-> m3 silently).
+            const isGas = rec.utility_type === "gas";
+            const expectedUnit = isGas ? (meta.volume_unit === "GJ" ? "GJ" : "m3") : "kWh";
+            if (outcome.unit !== expectedUnit) {
+                renderErrorBox(
+                    resultsBox,
+                    t("File unit does not match the selected tariff unit."),
+                    [t("The uploaded file provides {fileUnit}, whereas this tariff bills in {tariffUnit}. Units are never converted silently without a reviewed heating value.", {
+                        fileUnit: outcome.unit,
+                        tariffUnit: expectedUnit === "m3" ? "m\u00b3" : expectedUnit,
+                    })],
+                    "warn"
+                );
+                return;
+            }
+
+            const agg = outcome.aggregation;
+            if (!agg.conservation_ok) {
+                renderErrorBox(resultsBox, t("Energy conservation check failed; pricing withheld."), [], "error");
+                return;
+            }
+
+            // If demand tariff + coarser file + lower-bound opt-in is OFF, explain clearly and withhold totals (decision 186).
+            if (meta.needs_kw && agg.peak_mode === "coarser_blocked") {
+                renderErrorBox(
+                    resultsBox,
+                    t("Peak demand cannot be derived from a coarser interval file without opting in."),
+                    [t("This file's interval ({fileMin} min) is coarser than the tariff's demand interval ({tariffMin} min). Switch on “Use coarser-interval peak as lower bound (assumption)” to estimate a lower bound, or use manual entry with your metered kW.", {
+                        fileMin: formatNum(agg.file_interval_minutes, 1),
+                        tariffMin: formatNum(agg.demand_interval_minutes, 0),
+                    })],
+                    "warn"
+                );
+                return;
+            }
+
+            // Price each complete month with actual month days (SY-2 / D13) through calc-engine.js!
+            const pricedMonths = agg.months.map(m => {
+                if (!m.complete) {
+                    return Object.assign({}, m, { priced: null, tax: null, status: "incomplete" });
+                }
+                const customUL = Object.assign({}, docs.usage_levels, {
+                    days_per_month: m.days,
+                    power_factor_for_kva: chosenPf,
+                });
+                if (m.tou && m.total > 0) {
+                    const shares = {};
+                    Object.keys(m.tou).forEach(p => { shares[p] = m.tou[p] / m.total; });
+                    customUL.tou_shares = {
+                        interval_tou: {
+                            applies_to: {
+                                province: targetRec.province,
+                                fuel: targetRec.utility_type,
+                                structure: [meta.structure],
+                                sectors: [meta.sector],
+                            },
+                            shares,
+                        },
+                    };
+                } else if (m.tou) {
+                    const shares = {};
+                    const ks = meta.tou_periods || ["off-peak"];
+                    ks.forEach(p => { shares[p] = 1 / ks.length; });
+                    customUL.tou_shares = {
+                        interval_tou: {
+                            applies_to: { province: targetRec.province, fuel: targetRec.utility_type, structure: [meta.structure], sectors: [meta.sector] },
+                            shares,
+                        },
+                    };
+                }
+
+                const kwVal = meta.needs_kw ? m.peak_kw : null;
+                const priced = ENG.recordMonthlyCost(targetRec, m.total, kwVal, {
+                    sector: meta.sector,
+                    structure: meta.structure,
+                    usage_levels: customUL,
+                    as_of: configDoc.as_of,
+                    block_periods: docs.block_periods,
+                    level: chosenLevel,
+                    percentage_riders: docs.percentage_riders,
+                    subsidies: docs.subsidies,
+                });
+                if (!priced || priced.status !== "ok") {
+                    return Object.assign({}, m, { priced, tax: null, status: "not_computable" });
+                }
+                const tax = ENG.applyTaxes(
+                    docs.taxes, targetRec.province, targetRec.utility_type, meta.sector,
+                    isGas ? null : m.total, kwVal, configDoc.as_of,
+                    priced.cost, priced.energy_charge_subtotal
+                );
+                const elig = ENG.checkEligibility(targetRec, m.total, kwVal, {
+                    sector: meta.sector, volume_unit: meta.volume_unit, usage_levels: customUL,
+                });
+                return Object.assign({}, m, { priced, tax, elig, status: (tax && tax.status === "ok") ? "ok" : "error" });
+            });
+
+            renderIntervalResults(resultsBox, {
+                rec: targetRec,
+                meta,
+                pairedInfo,
+                outcome,
+                agg,
+                pricedMonths,
+                chosenPf,
+                optPf: Boolean(state.optPf),
+                asOf: configDoc.as_of,
+            });
+        }
+
+        if (typeof Worker !== "undefined") {
+            try {
+                const worker = new Worker("js/calc-intervals-worker.js");
+                activeWorker = worker;
+                worker.onmessage = (ev) => {
+                    const data = ev.data || {};
+                    if (data.type === "progress" && statusEl) {
+                        const pct = data.total > 0 ? Math.min(100, Math.round((data.received / data.total) * 100)) : 0;
+                        statusEl.textContent = data.phase === "parsing"
+                            ? t("Validating intervals and computing monthly totals…")
+                            : t("Reading file ({pct}%)…", { pct });
+                    } else if (data.type === "result") {
+                        terminateWorker();
+                        handleWorkerOutcome(data.result);
+                    }
+                };
+                worker.onerror = (err) => {
+                    terminateWorker();
+                    handleWorkerOutcome({ ok: false, code: "CM-E99", location: "worker", message: err && err.message ? err.message : t("Worker execution failed.") });
+                };
+                worker.postMessage({ type: "parse", format: state.fileFormat, file: state.selectedFile, options: workerOptions });
+                return;
+            } catch (_err) {
+                terminateWorker();
+            }
+        }
+        handleWorkerOutcome({ ok: false, code: "CM-E99", location: "browser", message: t("Web Workers are unavailable in this browser.") });
+    }
+
+    function renderIntervalResults(container, data) {
+        const frag = document.createDocumentFragment();
+        const { rec, meta, pairedInfo, outcome, agg, pricedMonths, chosenPf, optPf, asOf } = data;
+        const isLowerBound = agg.peak_mode === "coarser_lower_bound";
+
+        const banner = el("div", "calc-notice" + (isLowerBound ? " calc-notice-warn" : ""));
+        banner.setAttribute("role", "status");
+        banner.append(
+            el("strong", null, isLowerBound
+                ? t("Lower-bound monthly cost estimate — comparison aid, not a utility bill.")
+                : t("Interval monthly cost estimate — comparison aid, not a utility bill.")),
+            document.createTextNode(" " + t("Priced with current stored tariffs as of {date} using actual month day counts.", {
+                date: I18N.formatDay(asOf),
+            }))
+        );
+        frag.append(banner);
+
+        // Provenance & disclosures card (D3, D6, D8, 186, 187, 188, BT-6, SY-4).
+        const disc = el("div", "calc-disclosures");
+        disc.append(el("h4", null, t("File provenance and assumptions")));
+        const ul = el("ul");
+        ul.append(el("li", null, t("Cadence: {min} min intervals · Scenario mode: {mode} · Energy conservation verified.", {
+            min: formatNum(agg.file_interval_minutes, 1),
+            mode: agg.mode === "C" ? t("Mode C (calendar-equivalent year {year})", { year: agg.scenario_year }) : t("Mode P (pass-through)"),
+        })));
+        if (outcome.source.first_utc && outcome.source.last_utc) {
+            ul.append(el("li", null, t("Time span (UTC): {first} to {last} · Local ({tz}): {firstLocal} to {lastLocal}.", {
+                first: outcome.source.first_utc, last: outcome.source.last_utc,
+                tz: outcome.clock.tz, firstLocal: outcome.source.first_local, lastLocal: outcome.source.last_local,
+            })));
+        } else if (outcome.source.first_local) {
+            ul.append(el("li", null, t("Simulated time span (standard clock): {first} to {last}.", {
+                first: outcome.source.first_local, last: outcome.source.last_local,
+            })));
+        }
+        if (outcome.source.simulated) {
+            ul.append(el("li", null, t("Simulated input: not cross-checked against an external workbook.")));
+        }
+        if (outcome.counts.estimated_share > 0) {
+            ul.append(el("li", null, t("Utility-estimated or flagged readings account for {pct}% of total energy.", {
+                pct: formatNum(outcome.counts.estimated_share * 100, 2),
+            })));
+        }
+        if (outcome.source.unit_declaration) {
+            ul.append(el("li", null, t("Explicit user unit declaration applied: {unit} (overriding file multiplier 10^{pom}; recorded in provenance).", {
+                unit: outcome.source.unit_declaration.declared_unit,
+                pom: outcome.source.unit_declaration.file_pom,
+            })));
+        }
+        if (meta.demand_interval) {
+            const diNode = el("li");
+            diNode.append(document.createTextNode(t("Demand interval rule:") + " "));
+            const diText = I18N.lang === "fr" ? meta.demand_interval.label_fr : meta.demand_interval.label_en;
+            diNode.append(el("span", null, diText));
+            ul.append(diNode);
+        }
+        if (isLowerBound) {
+            ul.append(el("li", null, t("Lower bound: peaks are derived from a coarser interval ({fileMin} min vs {tariffMin} min); the billed peak and total may be higher.", {
+                fileMin: formatNum(agg.file_interval_minutes, 1),
+                tariffMin: formatNum(agg.demand_interval_minutes, 0),
+            })));
+        }
+        if (meta.needs_kva && optPf) {
+            ul.append(el("li", null, t("0.90 power factor assumption applied to convert kW to kVA (kVA = kW / 0.90).")));
+        }
+        if (outcome.warnings && outcome.warnings.length) {
+            outcome.warnings.forEach(w => {
+                const li = el("li");
+                li.append(I18N.markSource(el("span", null, w)));
+                ul.append(li);
+            });
+        }
+        disc.append(ul);
+        frag.append(disc);
+
+        // Month-by-month summary table
+        const wrap = el("div", "rm-table-wrap");
+        wrap.tabIndex = 0;
+        wrap.setAttribute("role", "region");
+        wrap.setAttribute("aria-label", t("Monthly interval estimates"));
+        const table = el("table", "rm-table calc-table");
+        table.append(el("caption", null, t("Monthly estimates from uploaded interval data ({tariff})", { tariff: rec.name || "" })));
+        const thead = el("thead");
+        const hr = el("tr");
+        [t("Month"), t("Status"), t("Energy ({unit})", { unit: outcome.unit }), t("Derived peak (kW)"),
+         t("Before tax and rebates"), t("With tax and rebates"), t("Details")].forEach(h => {
+            const th = el("th", null, h);
+            th.scope = "col";
+            hr.append(th);
+        });
+        thead.append(hr);
+        table.append(thead);
+
+        const detailSlot = el("div", "calc-month-detail hidden");
+        const tbody = el("tbody");
+        let pricedCount = 0;
+        let sumBefore = 0;
+        let sumAfter = 0;
+
+        pricedMonths.forEach(m => {
+            const tr = el("tr");
+            const mTh = el("th", null, m.key);
+            mTh.scope = "row";
+            tr.append(mTh);
+
+            if (!m.complete) {
+                tr.append(
+                    el("td", null, t("Incomplete — not priced ({missing} missing, {conflicted} conflicted)", {
+                        missing: m.missing_slots, conflicted: m.conflicted_slots,
+                    })),
+                    el("td", "rm-num", formatNum(m.total, 2)),
+                    el("td", "rm-num", "\u2014"),
+                    el("td", "rm-num", t("Not priced")),
+                    el("td", "rm-num", t("Not priced")),
+                    el("td", null, "\u2014")
+                );
+            } else if (m.status !== "ok") {
+                tr.append(
+                    el("td", null, t("Not computable")),
+                    el("td", "rm-num", formatNum(m.total, 2)),
+                    el("td", "rm-num", m.peak_kw != null ? formatNum(m.peak_kw, 2) : "\u2014"),
+                    el("td", "rm-num", "\u2014"),
+                    el("td", "rm-num", "\u2014"),
+                    el("td", null, "\u2014")
+                );
+            } else {
+                pricedCount += 1;
+                sumBefore += m.priced.cost;
+                sumAfter += m.tax.with_tax;
+                const peakText = m.peak_kw == null
+                    ? "\u2014"
+                    : (m.peak_is_lower_bound
+                        ? t("at least {kw} kW (billed peak may be higher)", { kw: formatNum(m.peak_kw, 2) })
+                        : formatNum(m.peak_kw, 2));
+                const afterText = m.peak_is_lower_bound
+                    ? t("{amount} (lower bound)", { amount: money(m.tax.with_tax) })
+                    : money(m.tax.with_tax);
+                const btn = el("button", "btn-secondary", t("View breakdown"));
+                btn.type = "button";
+                btn.addEventListener("click", () => {
+                    detailSlot.classList.remove("hidden");
+                    const monthSnap = {
+                        tariffName: `${rec.name} (${m.key})`,
+                        utilityName: rec.utility_name,
+                        province: rec.province,
+                        tariffCode: rec.tariff_code,
+                        fuel: rec.utility_type,
+                        volumeUnit: meta.volume_unit,
+                        asOf,
+                        totalEnergy: m.total,
+                        peakKw: meta.needs_kw ? m.peak_kw : null,
+                        chosenDays: m.days,
+                        chosenPf,
+                        activeAssumptions: m.peak_is_lower_bound
+                            ? [t("Lower bound: peaks are derived from a coarser interval ({fileMin} min vs {tariffMin} min); the billed peak and total may be higher.", {
+                                fileMin: formatNum(agg.file_interval_minutes, 1), tariffMin: formatNum(agg.demand_interval_minutes, 0),
+                            })] : [],
+                        pairedInfo,
+                        hasSeasonal: Boolean(meta.has_seasonal),
+                        interim: Boolean(meta.interim),
+                        elig: m.elig,
+                        priced: m.priced,
+                        tax: m.tax,
+                    };
+                    renderResults(detailSlot, monthSnap);
+                });
+                const btnTd = el("td");
+                btnTd.append(btn);
+                tr.append(
+                    el("td", null, t("Complete ({days} d)", { days: m.days })),
+                    el("td", "rm-num", formatNum(m.total, 2)),
+                    el("td", "rm-num", peakText),
+                    el("td", "rm-num", money(m.priced.cost)),
+                    el("td", "rm-num", afterText),
+                    btnTd
+                );
+            }
+            tbody.append(tr);
+        });
+
+        if (pricedCount > 1) {
+            const sumTr = el("tr", "rm-row-highlight");
+            const sumTh = el("th", null, tp(
+                "Total across {n} complete priced month",
+                "Total across {n} complete priced months",
+                pricedCount
+            ));
+            sumTh.scope = "row";
+            sumTh.colSpan = 4;
+            sumTr.append(
+                sumTh,
+                el("td", "rm-num", money(sumBefore)),
+                el("td", "rm-num", isLowerBound ? t("{amount} (lower bound)", { amount: money(sumAfter) }) : money(sumAfter)),
+                el("td", null, "")
+            );
+            tbody.append(sumTr);
+        }
+
+        table.append(tbody);
+        wrap.append(table);
+        frag.append(wrap);
+        frag.append(detailSlot);
+        container.replaceChildren(frag);
+    }
+
     function renderApp(root) {
         const layout = el("div", "calc-layout");
 
@@ -848,9 +1376,24 @@
         selCard.append(metaBox);
         layout.append(selCard);
 
-        // ── Card 2: Usage inputs & opt-in assumptions ──
+        // ── Card 2: Usage inputs & opt-in assumptions (Manual monthly entry OR Interval file upload) ──
         const formCard = el("section", "calc-card");
         formCard.append(el("h3", null, t("2. Enter monthly usage")));
+
+        const modeBar = el("div", "calc-mode-switch");
+        modeBar.setAttribute("role", "group");
+        modeBar.setAttribute("aria-label", t("Input method"));
+        const manualBtn = el("button", "calc-mode-btn", t("Manual monthly entry"));
+        manualBtn.type = "button";
+        manualBtn.id = "calc-mode-manual";
+        manualBtn.setAttribute("aria-pressed", state.inputMode === "manual" ? "true" : "false");
+        const intervalBtn = el("button", "calc-mode-btn", t("Upload interval file"));
+        intervalBtn.type = "button";
+        intervalBtn.id = "calc-mode-interval";
+        intervalBtn.setAttribute("aria-pressed", state.inputMode === "interval" ? "true" : "false");
+        modeBar.append(manualBtn, intervalBtn);
+        formCard.append(modeBar);
+
         const form = el("form");
         form.id = "calc-form";
         form.noValidate = true;
@@ -863,11 +1406,20 @@
         const submitBtn = el("button", "btn-primary-calc", t("Calculate estimate"));
         submitBtn.type = "submit";
         submitBtn.id = "calc-submit";
+        const cancelBtn = el("button", "btn-secondary hidden", t("Cancel"));
+        cancelBtn.type = "button";
+        cancelBtn.id = "calc-interval-cancel";
+        cancelBtn.disabled = true;
         const clearBtn = el("button", "btn-secondary", t("Clear inputs"));
         clearBtn.type = "button";
         clearBtn.id = "calc-clear";
-        actBar.append(submitBtn, clearBtn);
+        actBar.append(submitBtn, cancelBtn, clearBtn);
         form.append(actBar);
+
+        const progressEl = el("p", "calc-progress");
+        progressEl.id = "calc-interval-status";
+        progressEl.setAttribute("role", "status");
+        form.append(progressEl);
 
         form.append(el("p", "calc-privacy-note", t("Private in-browser calculation: your numbers stay in this tab's memory, are never saved or sent anywhere, and are erased when you clear or close the tab.")));
         formCard.append(form);
@@ -993,6 +1545,296 @@
 
             // Dynamic form fields
             const fFrag = document.createDocumentFragment();
+            manualBtn.setAttribute("aria-pressed", state.inputMode === "manual" ? "true" : "false");
+            intervalBtn.setAttribute("aria-pressed", state.inputMode === "interval" ? "true" : "false");
+            cancelBtn.classList.toggle("hidden", state.inputMode !== "interval");
+            submitBtn.textContent = state.inputMode === "interval" ? t("Parse & estimate") : t("Calculate estimate");
+
+            if (state.inputMode === "interval") {
+                const ig = el("div", "calc-inputs-grid");
+
+                // Format selector (CR-2: user chooses format, no content sniffing)
+                const fmtField = el("div", "calc-field");
+                const fmtLbl = el("label", null, t("File format"));
+                fmtLbl.htmlFor = "calc-file-format";
+                const fmtSel = el("select");
+                fmtSel.id = "calc-file-format";
+                fmtSel.append(
+                    new Option(t("Green Button ESPI XML (electricity)"), "green_button"),
+                    new Option(t("BTAP timestep.csv"), "btap"),
+                    new Option(t("EnergyPlus CSV (eplusmtr.csv / eplusout.csv)"), "energyplus")
+                );
+                fmtSel.value = state.fileFormat;
+                fmtSel.addEventListener("change", () => {
+                    state.fileFormat = fmtSel.value;
+                    resetIntervalDisambiguation();
+                    renderSelectedMetaAndFields();
+                });
+                fmtField.append(fmtLbl, fmtSel);
+                ig.append(fmtField);
+
+                // Local file picker (RS-7: shows size before parsing)
+                const fileField = el("div", "calc-field");
+                const fileLbl = el("label", null, t("Local interval file"));
+                fileLbl.htmlFor = "calc-file-input";
+                const fileInp = document.createElement("input");
+                fileInp.type = "file";
+                fileInp.id = "calc-file-input";
+                fileInp.className = "calc-file-input";
+                fileInp.accept = state.fileFormat === "green_button" ? ".xml,application/xml,text/xml" : ".csv,text/csv";
+                const sizeNote = el("span", "calc-help", state.selectedFile
+                    ? t("Selected file size: {size}", { size: formatBytesSize(state.selectedFile.size) })
+                    : t("Parsed only in your browser (Web Worker); never uploaded."));
+                fileInp.addEventListener("change", () => {
+                    state.selectedFile = (fileInp.files && fileInp.files[0]) || null;
+                    resetIntervalDisambiguation();
+                    sizeNote.textContent = state.selectedFile
+                        ? t("Selected file size: {size}", { size: formatBytesSize(state.selectedFile.size) })
+                        : t("Parsed only in your browser (Web Worker); never uploaded.");
+                });
+                fileField.append(fileLbl, fileInp, sizeNote);
+                ig.append(fileField);
+
+                // Scenario-year mode (D12: P default, C calendar-equivalent)
+                const scField = el("div", "calc-field");
+                const scLbl = el("label", null, t("Scenario year mapping"));
+                scLbl.htmlFor = "calc-scenario-mode";
+                const scSel = el("select");
+                scSel.id = "calc-scenario-mode";
+                scSel.append(
+                    new Option(t("Mode P — Pass-through (original dates)"), "P"),
+                    new Option(t("Mode C — Calendar-equivalent year"), "C")
+                );
+                scSel.value = state.scenarioMode;
+                scSel.addEventListener("change", () => {
+                    state.scenarioMode = scSel.value;
+                    renderSelectedMetaAndFields();
+                });
+                scField.append(scLbl, scSel);
+                ig.append(scField);
+
+                if (state.scenarioMode === "C") {
+                    const syField = el("div", "calc-field");
+                    const syLbl = el("label", null, t("Target scenario year"));
+                    syLbl.htmlFor = "calc-scenario-year";
+                    const syInp = document.createElement("input");
+                    syInp.type = "number";
+                    syInp.id = "calc-scenario-year";
+                    syInp.min = "1900";
+                    syInp.max = "2100";
+                    syInp.step = "1";
+                    syInp.value = state.scenarioYear;
+                    syInp.addEventListener("input", () => { state.scenarioYear = syInp.value; });
+                    syField.append(syLbl, syInp);
+                    ig.append(syField);
+                }
+
+                // EnergyPlus explicit declarations (EP-3, EP-6, EP-10)
+                if (state.fileFormat === "energyplus") {
+                    const epYField = el("div", "calc-field");
+                    const epYLbl = el("label", null, t("EnergyPlus calendar year"));
+                    epYLbl.htmlFor = "calc-ep-year";
+                    const epYInp = document.createElement("input");
+                    epYInp.type = "number";
+                    epYInp.id = "calc-ep-year";
+                    epYInp.min = "1900";
+                    epYInp.max = "2100";
+                    epYInp.step = "1";
+                    epYInp.value = state.epYear;
+                    epYInp.addEventListener("input", () => { state.epYear = epYInp.value; });
+                    epYField.append(epYLbl, epYInp);
+                    ig.append(epYField);
+
+                    if (state.epColumns && state.epColumns.length > 1) {
+                        const colField = el("div", "calc-field");
+                        const colLbl = el("label", null, t("Meter column"));
+                        colLbl.htmlFor = "calc-ep-col";
+                        const colSel = el("select");
+                        colSel.id = "calc-ep-col";
+                        colSel.append(new Option(t("Choose meter column"), ""));
+                        state.epColumns.forEach(c => {
+                            const o = new Option(c.header, String(c.colIndex));
+                            I18N.markSource(o);
+                            colSel.append(o);
+                        });
+                        colSel.value = state.epColIndex;
+                        colSel.addEventListener("change", () => { state.epColIndex = colSel.value; });
+                        colField.append(colLbl, colSel);
+                        ig.append(colField);
+                    }
+                    if (state.epSegments && state.epSegments.length > 1) {
+                        const segField = el("div", "calc-field");
+                        const segLbl = el("label", null, t("Simulation segment"));
+                        segLbl.htmlFor = "calc-ep-seg";
+                        const segSel = el("select");
+                        segSel.id = "calc-ep-seg";
+                        segSel.append(new Option(t("Choose segment"), ""));
+                        state.epSegments.forEach(s => {
+                            segSel.append(new Option(t("Segment {n}: {first} to {last} ({days} days)", {
+                                n: s.index + 1, first: s.first_label, last: s.last_label, days: s.days,
+                            }), String(s.index)));
+                        });
+                        segSel.value = state.epSegIndex;
+                        segSel.addEventListener("change", () => { state.epSegIndex = segSel.value; });
+                        segField.append(segLbl, segSel);
+                        ig.append(segField);
+                    }
+                }
+
+                // Green Button stream chooser (D2 / GB-E06)
+                if (state.fileFormat === "green_button" && state.gbCandidates && state.gbCandidates.length > 1) {
+                    const stField = el("div", "calc-field calc-field-wide");
+                    const stLbl = el("label", null, t("Qualifying import-delta stream"));
+                    stLbl.htmlFor = "calc-gb-stream";
+                    const stSel = el("select");
+                    stSel.id = "calc-gb-stream";
+                    stSel.append(new Option(t("Choose stream"), ""));
+                    state.gbCandidates.forEach(c => {
+                        stSel.append(new Option(t("Stream {n}: {min} min, {count} readings ({first} to {last}, avg {kw} kW)", {
+                            n: c.index, min: formatNum(c.delta_s / 60, 0), count: c.count,
+                            first: c.first_local || "", last: c.last_local || "", kw: formatNum(c.avg_kw, 3),
+                        }), c.id));
+                    });
+                    stSel.value = state.gbStreamId;
+                    stSel.addEventListener("change", () => { state.gbStreamId = stSel.value; });
+                    stField.append(stLbl, stSel);
+                    ig.append(stField);
+                }
+
+                // Green Button explicit unit declaration override (D6 / owner decision 188)
+                if (state.fileFormat === "green_button" && state.gbNeedsUnitDecl) {
+                    const uField = el("div", "calc-field calc-field-wide");
+                    const uLbl = el("label", null, t("Explicit raw unit declaration (decision 188)"));
+                    uLbl.htmlFor = "calc-gb-unit";
+                    const uSel = el("select");
+                    uSel.id = "calc-gb-unit";
+                    uSel.append(
+                        new Option(t("Use file multiplier (strict default)"), ""),
+                        new Option(t("Raw values are in Wh (÷ 1,000 for kWh)"), "Wh"),
+                        new Option(t("Raw values are in mWh (÷ 1,000,000 for kWh)"), "mWh"),
+                        new Option(t("Raw values are in kWh (× 1)"), "kWh"),
+                        new Option(t("Raw values are in µWh (÷ 1,000,000,000 for kWh)"), "uWh")
+                    );
+                    uSel.value = state.gbDeclaredUnit;
+                    uSel.addEventListener("change", () => { state.gbDeclaredUnit = uSel.value; });
+                    uField.append(uLbl, uSel);
+                    ig.append(uField);
+                }
+
+                if (meta.needs_kva) {
+                    const pfField = el("div", "calc-field");
+                    const pfLbl = el("label", null, t("Power factor (0.01 to 1.00)"));
+                    pfLbl.htmlFor = "calc-pf";
+                    const pfInp = document.createElement("input");
+                    pfInp.type = "number";
+                    pfInp.id = "calc-pf";
+                    pfInp.min = "0.01";
+                    pfInp.max = "1";
+                    pfInp.step = "0.01";
+                    pfInp.disabled = Boolean(state.optPf);
+                    pfInp.value = state.optPf ? String((configDoc.assumptions && configDoc.assumptions.power_factor) || 0.90) : state.pf;
+                    pfInp.addEventListener("input", () => { state.pf = pfInp.value; });
+                    pfField.append(pfLbl, pfInp);
+                    ig.append(pfField);
+                }
+
+                if (meta.variant_options && meta.variant_options.length > 0) {
+                    const vField = el("div", "calc-field");
+                    const vLbl = el("label", null, t("Service option"));
+                    vLbl.htmlFor = "calc-variant";
+                    const vSel = el("select");
+                    vSel.id = "calc-variant";
+                    vSel.append(new Option(t("Choose service option"), ""));
+                    meta.variant_options.forEach(opt => {
+                        const o = new Option(opt.component, opt.level);
+                        I18N.markSource(o);
+                        vSel.append(o);
+                    });
+                    vSel.value = state.variantLevel;
+                    vSel.addEventListener("change", () => { state.variantLevel = vSel.value; });
+                    vField.append(vLbl, vSel);
+                    ig.append(vField);
+                }
+
+                fFrag.append(ig);
+
+                // Interval checkboxes (EnergyPlus declarations + opt-in coarser lower-bound peak [186] + 0.90 PF [184])
+                const ivChecks = [];
+                if (state.fileFormat === "energyplus") {
+                    const dstRow = el("div", "calc-check-row");
+                    const dstCb = document.createElement("input");
+                    dstCb.type = "checkbox";
+                    dstCb.id = "calc-ep-dst";
+                    dstCb.checked = Boolean(state.epDst);
+                    dstCb.addEventListener("change", () => { state.epDst = dstCb.checked; });
+                    const dstLbl = el("label", null, t("DST was observed in this EnergyPlus simulation (clock rules +1 h during DST)"));
+                    dstLbl.htmlFor = "calc-ep-dst";
+                    dstRow.append(dstCb, dstLbl);
+                    ivChecks.push(dstRow);
+
+                    const genRow = el("div", "calc-check-row");
+                    const genCb = document.createElement("input");
+                    genCb.type = "checkbox";
+                    genCb.id = "calc-ep-no-onsite";
+                    genCb.checked = Boolean(state.epNoOnsiteGen);
+                    genCb.addEventListener("change", () => { state.epNoOnsiteGen = genCb.checked; });
+                    const genLbl = el("label", null, t("No on-site generation (required when pricing Electricity:Facility as grid import)"));
+                    genLbl.htmlFor = "calc-ep-no-onsite";
+                    genRow.append(genCb, genLbl);
+                    ivChecks.push(genRow);
+                }
+
+                if (meta.needs_kw) {
+                    const cRow = el("div", "calc-check-row");
+                    const cCb = document.createElement("input");
+                    cCb.type = "checkbox";
+                    cCb.id = "calc-opt-coarser-peak";
+                    cCb.checked = Boolean(state.optCoarserPeak);
+                    cCb.addEventListener("change", () => { state.optCoarserPeak = cCb.checked; });
+                    const cLbl = el("label");
+                    cLbl.htmlFor = "calc-opt-coarser-peak";
+                    const diRule = meta.demand_interval
+                        ? (I18N.lang === "fr" ? meta.demand_interval.label_fr : meta.demand_interval.label_en)
+                        : "";
+                    cLbl.append(
+                        document.createTextNode(t("Use coarser-interval peak as lower bound (assumption)")),
+                        el("span", "calc-check-detail", t("Only used if the file's interval is coarser than the tariff's demand interval ({rule}). Labels peaks “at least” and totals as a lower bound.", { rule: diRule }))
+                    );
+                    cRow.append(cCb, cLbl);
+                    ivChecks.push(cRow);
+                }
+
+                if (meta.needs_kva) {
+                    const pfRow = el("div", "calc-check-row");
+                    const pfCb = document.createElement("input");
+                    pfCb.type = "checkbox";
+                    pfCb.id = "calc-opt-pf";
+                    pfCb.checked = Boolean(state.optPf);
+                    pfCb.addEventListener("change", () => {
+                        state.optPf = pfCb.checked;
+                        renderSelectedMetaAndFields();
+                    });
+                    const pfLbl = el("label");
+                    pfLbl.htmlFor = "calc-opt-pf";
+                    pfLbl.append(
+                        document.createTextNode(t("Assume 0.90 power factor (assumption)")),
+                        el("span", "calc-check-detail", t("Converts peak kW to kVA as kW / 0.90 instead of using a metered power factor."))
+                    );
+                    pfRow.append(pfCb, pfLbl);
+                    ivChecks.push(pfRow);
+                }
+
+                if (ivChecks.length > 0) {
+                    const fs = el("fieldset", "calc-assumptions");
+                    fs.append(el("legend", null, t("Interval options and optional assumptions")));
+                    ivChecks.forEach(r => fs.append(r));
+                    fFrag.append(fs);
+                }
+
+                dynamicFields.replaceChildren(fFrag);
+                return;
+            }
+
             const inputsGrid = el("div", "calc-inputs-grid");
             const isGas = rec.utility_type === "gas";
             const unitLabel = isGas ? (meta.volume_unit === "m3" ? "m\u00b3" : (meta.volume_unit || "GJ")) : "kWh";
@@ -1241,13 +2083,41 @@
             resultsBox.replaceChildren(el("p", "calc-help", t("Enter your monthly usage and select “Calculate estimate”.")));
         });
 
+        manualBtn.addEventListener("click", () => {
+            if (state.inputMode === "manual") return;
+            terminateWorker();
+            state.inputMode = "manual";
+            renderSelectedMetaAndFields();
+            resultsBox.replaceChildren(el("p", "calc-help", t("Enter your monthly usage and select “Calculate estimate”.")));
+        });
+
+        intervalBtn.addEventListener("click", () => {
+            if (state.inputMode === "interval") return;
+            state.inputMode = "interval";
+            renderSelectedMetaAndFields();
+            resultsBox.replaceChildren(el("p", "calc-help", t("Choose an interval file and select “Parse & estimate”.")));
+        });
+
+        cancelBtn.addEventListener("click", () => {
+            terminateWorker();
+            cancelBtn.disabled = true;
+            progressEl.textContent = "";
+            renderErrorBox(resultsBox, t("Parsing cancelled."), [t("CM-E04 · Cancelled; nothing was kept.")], "info");
+        });
+
         form.addEventListener("submit", e => {
             e.preventDefault();
-            runCalculation(resultsBox);
+            if (state.inputMode === "interval") {
+                runIntervalParse(resultsBox, progressEl, cancelBtn, () => renderSelectedMetaAndFields());
+            } else {
+                runCalculation(resultsBox);
+            }
         });
 
         clearBtn.addEventListener("click", () => {
             resetInputsOnly();
+            cancelBtn.disabled = true;
+            progressEl.textContent = "";
             renderSelectedMetaAndFields();
             resultsBox.replaceChildren(el("p", "calc-help", t("Inputs cleared. Enter your monthly usage and select “Calculate estimate”.")));
         });
