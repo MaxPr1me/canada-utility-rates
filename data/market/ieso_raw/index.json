@@ -700,6 +700,21 @@
       "size": 6058,
       "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261221_v1.xml"
     },
+    "PUB_DAHourlyOntarioZonalPrice_20261222_v1.xml.7543309cb5ddbdbb0345cbe9995e61de1de75a878ce1999ce52d9cb9d8d4ef04.gz": {
+      "sha256": "7543309cb5ddbdbb0345cbe9995e61de1de75a878ce1999ce52d9cb9d8d4ef04",
+      "size": 6048,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261222_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261223_v1.xml.02a5386a4f7170adf097515dcbfc9809fef6cae699c4f2d39ebd6f25e6eb7434.gz": {
+      "sha256": "02a5386a4f7170adf097515dcbfc9809fef6cae699c4f2d39ebd6f25e6eb7434",
+      "size": 6086,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261223_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261224_v1.xml.3980b486af38fe71d579a0808ffabbc8966faf3e37847feb2b384bdcbb2f37ad.gz": {
+      "sha256": "3980b486af38fe71d579a0808ffabbc8966faf3e37847feb2b384bdcbb2f37ad",
+      "size": 6041,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261224_v1.xml"
+    },
     "PUB_HourlyLFDA_2025_v1.csv.2454e4689c6eb7536f0e845ae3ea778ef9e0936ae5099c663b44611a329a6747.gz": {
       "sha256": "2454e4689c6eb7536f0e845ae3ea778ef9e0936ae5099c663b44611a329a6747",
       "size": 145471,
@@ -743,6 +758,11 @@
     "PUB_HourlyLFDA_2026_v1.csv.a4bc59b83b9477f13cb0730488ec25e15caa6a36036c56a56b0048c1e9eacf89.gz": {
       "sha256": "a4bc59b83b9477f13cb0730488ec25e15caa6a36036c56a56b0048c1e9eacf89",
       "size": 182747,
+      "source_url": "https://reports-public.ieso.ca/public/HourlyLFDA/PUB_HourlyLFDA_2026_v1.csv"
+    },
+    "PUB_HourlyLFDA_2026_v1.csv.cf6c804cc58a5be5699345b132af5a23a569729891ddf472f51d6d0b2bfa2cb6.gz": {
+      "sha256": "cf6c804cc58a5be5699345b132af5a23a569729891ddf472f51d6d0b2bfa2cb6",
+      "size": 214140,
       "source_url": "https://reports-public.ieso.ca/public/HourlyLFDA/PUB_HourlyLFDA_2026_v1.csv"
     }
   },
