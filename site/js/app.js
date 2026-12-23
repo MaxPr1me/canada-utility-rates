@@ -797,15 +797,19 @@
         const marketCallout = buildMarketCallout(components);
 
         // Owner decision 48 (2026-11-23): every live tariff opens its price history (only live tariffs reach the modal).
+        // Owner decision 182 (2026-12-11): every tariff's details also offer "Estimate a monthly cost".
         const historyButton = isLiveRate(rate)
             ? `<button type="button" class="btn-secondary btn-rate-history" title="${escapeHtml(t("Open this tariff's price lines in the Rate History view"))}">${escapeHtml(t("History"))}</button>`
+            : "";
+        const calcButton = isLiveRate(rate)
+            ? `<button type="button" class="btn-secondary btn-calc-estimate" title="${escapeHtml(t("Open this tariff in the Monthly Cost Calculator"))}">${escapeHtml(t("Estimate a monthly cost"))}</button>`
             : "";
 
         const tariffName = rate.name || rate.tariff_name;
         content.innerHTML = `
             <h2 id="modal-title"${tariffName ? sourceAttr : ""}>${escapeHtml(tariffName || t("Tariff Details"))}</h2>
             <p class="modal-subtitle">${escapeHtml(rate.utility_name || "")} \u2014 ${escapeHtml(PROVINCE_NAMES[rate.province] || rate.province || "")}</p>
-            <div class="modal-actions">${historyButton}</div>
+            <div class="modal-actions">${historyButton}${calcButton}</div>
 
             <div class="meta-grid">
                 <span class="meta-label">${escapeHtml(t("Fuel Type"))}</span>
@@ -858,6 +862,14 @@
                 // Rate History moves focus to the chart it opens.
                 hideModal({ restoreFocus: false });
                 if (window.CanadaUtilityRateHistory) window.CanadaUtilityRateHistory.openTariff(rate);
+            });
+        }
+        const calcLink = content.querySelector(".btn-calc-estimate");
+        if (calcLink) {
+            calcLink.addEventListener("click", () => {
+                // Calculator moves focus to its heading when opened from a tariff detail window.
+                hideModal({ restoreFocus: false });
+                if (window.CanadaUtilityCalculator) window.CanadaUtilityCalculator.openTariff(rate);
             });
         }
         content.querySelector(".modal-actions").append(copyButton(rate, "modal"));

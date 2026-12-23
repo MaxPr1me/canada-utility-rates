@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/build_alberta_market.py"
       - "pipeline/representative_models.py"
+      - "pipeline/export_calculator.py"
       - "pipeline/archetype_profiles.py"
       - "pipeline/archetype_costs.py"
       - "pipeline/spark_gap.py"
@@ -90,6 +91,10 @@ jobs:
         continue-on-error: true
         run: python -m pipeline.archetype_costs --build --output site/data/archetype_costs.json 2>&1 | tee archetype_costs_output.txt
 
+      - name: Refresh calculator config
+        continue-on-error: true
+        run: python -m pipeline.export_calculator --build --output site/data/calculator_config.json 2>&1 | tee calculator_config_output.txt
+
       - name: Record model change history
         id: monitor_history
         continue-on-error: true
@@ -106,6 +111,7 @@ jobs:
           if [ -f site/data/model_cost_quarterly.json ]; then git add site/data/model_cost_quarterly.json; fi
           if [ -f site/data/spark_gap.json ]; then git add site/data/spark_gap.json; fi
           if [ -f site/data/archetype_costs.json ]; then git add site/data/archetype_costs.json; fi
+          if [ -f site/data/calculator_config.json ]; then git add site/data/calculator_config.json; fi
           if git diff --staged --quiet; then
             echo "No market changes to commit."
           else

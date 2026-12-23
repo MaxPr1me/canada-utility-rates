@@ -3004,18 +3004,79 @@
     }
   }
 
+  // Public tax and eligibility helpers for the interactive Calculator UI (owner decisions 182-184): reuse the exact
+  // Python-parity functions already verified by test_calc_engine_parity.py, never a second formula.
+  function applyTaxesRaw(taxes, province, fuel, sector, kwh, kw, asOfValue, cost, energySubtotal) {
+    const asOfOrd = asOf(asOfValue);
+    const gas = pyEq(fuel, "gas");
+    const [applied, notApplied] = taxLines(taxes, province, fuel, sector, gas ? null : kwh, kw, asOfOrd);
+    const [withTax, amounts] = applyTaxLines(pyFloat(cost), pyFloat(energySubtotal), applied);
+    return { status: "ok", with_tax: withTax, tax_lines: applied, tax_not_applied: notApplied, tax_amounts: amounts };
+  }
+
+  function checkEligibilityRaw(recordJson, kwh, kw, options) {
+    const opts = options || {};
+    const record = fromJsonRecord(recordJson);
+    const fuel = get(record, "utility_type");
+    if (pyEq(fuel, "gas")) {
+      const volume = or(opts.volume_unit, gasVolumeUnit([record]), "none");
+      const sector = opts.sector !== undefined && opts.sector !== null ? opts.sector
+        : (pyEq(get(record, "customer_class"), "residential") ? "residential" : null);
+      const peakFactor = peakMonthFactor(or(opts.usage_levels, {}), get(record, "province"), fuel, sector);
+      const problem = volumeBoundProblem(record, pyFloat(kwh), volume, peakFactor);
+      if (truthy(problem)) {
+        return { eligible: false, reason: problem, reason_fr: frenchOf(problem) };
+      }
+      return { eligible: true, reason: null, reason_fr: null };
+    }
+    const covers = recordCoversLevel(record, pyFloat(kwh), kw === undefined || kw === null ? null : pyFloat(kw));
+    if (!covers) {
+      const problem = get(record, "demand_bounds_problem");
+      const fallback = enfr("eligibility does not cover the entered usage or demand",
+        "l'admissibilité ne couvre pas la consommation ou la puissance saisie");
+      const reason = truthy(problem) ? problem : fallback;
+      return { eligible: false, reason, reason_fr: frenchOf(reason) };
+    }
+    return { eligible: true, reason: null, reason_fr: null };
+  }
+
+  // Exact IEEE-754 float.hex string matching Python's float(v).hex(), used by calculator.js for golden self-checks.
+  const HEX_BUF = new ArrayBuffer(8);
+  const HEX_F64 = new Float64Array(HEX_BUF);
+  const HEX_U64 = new BigUint64Array(HEX_BUF);
+  function floatHex(v) {
+    if (Number.isNaN(v)) return "nan";
+    if (!Number.isFinite(v)) return v < 0 ? "-inf" : "inf";
+    HEX_F64[0] = v;
+    const bits = HEX_U64[0];
+    const sign = (bits >> 63n) ? "-" : "";
+    const exp = Number((bits >> 52n) & 0x7ffn);
+    const frac = bits & ((1n << 52n) - 1n);
+    if (exp === 0 && frac === 0n) return sign + "0x0.0p+0";
+    const hex = frac.toString(16).padStart(13, "0");
+    if (exp === 0) return `${sign}0x0.${hex}p-1022`;
+    const p = exp - 1023;
+    return `${sign}0x1.${hex}p${p >= 0 ? "+" : ""}${p}`;
+  }
+
   const api = {
     prepareConfig,
     gasVolumeUnit: (records) => gasVolumeUnit(records.map(fromJsonRecord)),
     recordMonthlyCost: (record, kwh, kw, options) => guarded(() => recordMonthlyCostRaw(record, kwh,
       kw === undefined ? null : kw, options)),
     priceRecordAtLevel: (record, options) => guarded(() => priceRecordAtLevelRaw(record, options)),
+    applyTaxes: (taxes, province, fuel, sector, kwh, kw, asOfValue, cost, energySubtotal) =>
+      guarded(() => applyTaxesRaw(taxes, province, fuel, sector, kwh, kw, asOfValue, cost, energySubtotal)),
+    checkEligibility: (record, kwh, kw, options) =>
+      guarded(() => checkEligibilityRaw(record, kwh, kw, options)),
+    floatHex,
     frenchOf,
     isBilingualText: (value) => value instanceof EnFr,
     // Building blocks re-checked against Python by tests/test_calc_engine_parity.py.
     internals: Object.freeze({ fsum, pyRound, reprFloat, reprStr, pyFormat, formatGeneral, formatFixed, frNumber, frDay,
       translatePattern, compiled, fullmatch, asDate, isoformat, pyJsonDumps, EnFr, EngineError,
-      recordMonthlyCostRaw, priceRecordAtLevelRaw, subsidyPolicy, taxLines }),
+      recordMonthlyCostRaw, priceRecordAtLevelRaw, subsidyPolicy, taxLines, applyTaxLines, applyTaxesRaw,
+      checkEligibilityRaw }),
   };
 
   root.CanadaUtilityCalcEngine = Object.freeze(api);

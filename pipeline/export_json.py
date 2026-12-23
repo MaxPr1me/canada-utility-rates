@@ -168,6 +168,7 @@ def export_all(generation_receipt_path: Path | None = None) -> None:
                                          generation_receipt_path=generation_receipt_path)
     spark_gap = export_spark_gap(tariffs, SITE_DATA_DIR / "spark_gap.json")
     archetypes = export_archetype_costs(tariffs, SITE_DATA_DIR / "archetype_costs.json")
+    calc_config = export_calculator_config(tariffs, SITE_DATA_DIR / "calculator_config.json")
     print(f"JSON export complete -> {SITE_DATA_DIR}")
     if revisions is None:
         print("Rate history revisions export FAILED; the previous revisions file was retained.")
@@ -177,6 +178,8 @@ def export_all(generation_receipt_path: Path | None = None) -> None:
         print("Spark gap refresh FAILED; the previous spark gap file was retained.")
     if archetypes is None:
         print("Archetype cost refresh FAILED; the previous archetype cost file was retained.")
+    if calc_config is None:
+        print("Calculator config refresh FAILED; the previous calculator config file was retained.")
 
 
 def _number_or_none(value: object) -> bool:
@@ -385,6 +388,23 @@ def export_archetype_costs(tariffs: list[dict], out_path: Path) -> dict | None:
         logger.exception("Archetype cost export failed; %s left unchanged", out_path)
         return None
     logger.info("Exported the simulated archetype costs to %s", out_path)
+    return result
+
+
+def export_calculator_config(tariffs: list[dict], out_path: Path) -> dict | None:
+    """Build ``site/data/calculator_config.json`` (owner decisions 182-184) with Python golden self-checks.
+
+    Never raises: on any failure the error is logged, ``None`` is returned and an existing file is left untouched.
+    """
+    try:
+        from pipeline import export_calculator
+
+        result = export_calculator.write_calculator_config(out_path, rates=tariffs)
+    except Exception:
+        logger.exception("Calculator config export failed; %s left unchanged", out_path)
+        return None
+    logger.info("Exported calculator config (%d live tariffs) to %s",
+                result["summary"]["total_live_tariffs"], out_path)
     return result
 
 

@@ -25,12 +25,13 @@ import re
 import pytest
 from playwright.sync_api import expect
 
+from pipeline.export_calculator import build_calculator_config
 from tests.test_across_canada import model_template  # noqa: F401
 from tests.test_alberta_market import built  # noqa: F401
 from tests.test_archetypes_site import ARCH, document  # noqa: F401
 from tests.test_downloads_site import DOWNLOADS
 from tests.test_market_rolling import _base, _month_keys
-from tests.test_rate_history_site import ALL_FILES, browser, new_page  # noqa: F401
+from tests.test_rate_history_site import ALL_FILES, RATES, browser, new_page  # noqa: F401
 from tests.test_spark_gap import inputs, result  # noqa: F401
 from tests.test_spark_gap_site import SPARK
 
@@ -170,7 +171,8 @@ def files(built, document, result):  # noqa: F811
     return {**ALL_FILES, "data/market_pricing_ontario.json": ontario,
             "data/market_pricing_alberta.json": copy.deepcopy(built[0]),
             ARCH: copy.deepcopy(document), SPARK: copy.deepcopy(result),
-            "data/downloads.json": copy.deepcopy(DOWNLOADS)}
+            "data/downloads.json": copy.deepcopy(DOWNLOADS),
+            "data/calculator_config.json": build_calculator_config(RATES, as_of="2026-11-23")}
 
 
 @pytest.fixture
@@ -260,6 +262,18 @@ def walk_views(page, visit):
         _card(page, tariff).locator(".compare-add").click()
     expect(page.locator(".compare-charts .tou-strip")).to_be_visible()
     visit("Compare, time-of-use hours and energy blocks")
+
+    page.locator('[data-view="calculator"]').click()
+    expect(page.locator("#calc-tariff")).to_be_visible()
+    visit("Calculator")
+    # Select Toronto Hydro Residential Tiered (id=9103), calculate 1,000 kWh so totals and breakdown table are audited.
+    page.select_option("#calc-province", "ON")
+    page.select_option("#calc-tariff", "9103")
+    page.fill("#calc-energy", "1000")
+    page.locator("#calc-submit").click()
+    expect(page.locator(".calc-totals-grid")).to_be_visible()
+    expect(page.locator("#calc-results table")).to_be_visible()
+    visit("Calculator, result shown")
 
     page.locator('[data-view="downloads"]').click()
     expect(page.locator("#downloads-content table")).to_be_visible()

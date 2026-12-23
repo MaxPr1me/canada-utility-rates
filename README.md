@@ -67,7 +67,7 @@ python -m pipeline.export_json
 ```
 
 It writes the JSON files in `site/data/` (rates, utilities, summaries, the representative models,
-the spark gap and the building archetype costs) and prints `JSON export complete`.
+the spark gap, the building archetype costs and the calculator configuration) and prints `JSON export complete`.
 Change history is recorded by automated refreshes, not this local export; model prices still work
 if the optional history panel is unavailable.
 
@@ -77,9 +77,9 @@ if the optional history panel is unavailable.
 python -m http.server --directory site 8000
 ```
 
-Open http://localhost:8000 (pick another free port if 8000 is busy) to see eight views: Rate
+Open http://localhost:8000 (pick another free port if 8000 is busy) to see nine views: Rate
 Browser, Rate History, Market Pricing, Representative Models, Building Archetypes, Across-Canada,
-Compare and Downloads; http://localhost:8000/?lang=fr shows them in French. Opening the HTML file directly
+Compare, Calculator and Downloads; http://localhost:8000/?lang=fr shows them in French. Opening the HTML file directly
 (`file://`) does not load the data reliably. Press `Ctrl + C` to stop the server.
 
 **Important limitations:**

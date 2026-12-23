@@ -30,21 +30,29 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
 
 ## Views
 
-- Eight views: **Rate Browser** (filters, cards, details), **Rate History** (how stored prices changed),
+- Nine views: **Rate Browser** (filters, cards, details), **Rate History** (how stored prices changed),
   **Market Pricing**, **Representative Models**, **Building Archetypes** (simulated building costs),
-  **Across-Canada** (residential comparison and, in its second sub-tab, the spark gap), **Compare**
-  (up to four tariffs) and **Downloads** (the data packages; last in the tab row, owner decision 176).
-  Across-Canada and Compare stay separate.
+  **Across-Canada** ("Typical costs" and, in its second sub-tab, the spark gap), **Compare**
+  (up to four tariffs), **Calculator** (monthly cost estimates at current stored tariffs; owner decisions
+  182-184) and **Downloads** (the data packages; last in the tab row, owner decision 176).
+  Across-Canada, Compare and Calculator stay separate.
 - Test over HTTP (`python -m http.server --directory site 8000`); opening the HTML file directly does
   not reliably load the JSON.
-- **Browser pricing engine (`site/js/calc-engine.js`, owner decision 183, 2026-12-11):** plain-JS
-  browser port (`window.CanadaUtilityCalcEngine`) of `pipeline/representative_models.py`'s per-record
-  pricing rules (`recordMonthlyCost`, `priceRecordAtLevel`, `prepareConfig`, `gasVolumeUnit`). Fails
-  closed with `{status: "engine_error", reasons: [...]}` (bilingual EN/FR) on unsupported inputs or
-  constructs and makes zero network requests. Whenever per-record pricing logic changes in
-  `pipeline/representative_models.py`, update `site/js/calc-engine.js` in the same change and prove
-  bit-for-bit parity with `pytest tests/test_calc_engine_parity.py` (all frozen `rm_*.json` fixtures)
-  and `python -m pipeline.calc_parity` (live `site/data/rates.json`).
+- **Browser pricing engine (`site/js/calc-engine.js`, owner decision 183, 2026-12-11) and Calculator
+  tab (`site/js/calculator.js`, `site/css/calculator.css`, `site/js/i18n/fr-calculator.js`,
+  `pipeline/export_calculator.py`, `site/data/calculator_config.json`, owner decisions 182 and 184):**
+  `calc-engine.js` (`window.CanadaUtilityCalcEngine`) ports `pipeline/representative_models.py`'s
+  per-record pricing, tax and eligibility rules to plain JS, failing closed with bilingual
+  `{status: "engine_error", reasons: [...]}` and making zero network requests. `calculator.js` loads
+  `data/calculator_config.json` lazily, verifies each tariff's Python golden bit for bit (`floatHex`)
+  before showing any total, keeps the three approved opt-in assumptions (Ontario dated TOU split,
+  0.90 power factor, 30.4375-day month) off until explicitly checked, keeps all user inputs strictly
+  in browser memory (no storage, cookies, URL state, telemetry or console logs), and is reachable
+  both from the **Calculator** tab and the `"Estimate a monthly cost"` button in every tariff detail
+  window. Whenever per-record pricing logic changes in `pipeline/representative_models.py`, update
+  `site/js/calc-engine.js` in the same change and prove parity with
+  `pytest tests/test_calc_engine_parity.py tests/test_calculator_site.py` and
+  `python -m pipeline.calc_parity`.
 - **Deployment settings (fork portability, 2026-12-08):** the footer's "View on GitHub" and licence
   links come from `site/js/site-config.js` (`window.CUC_SITE_CONFIG`), loaded before `app.js` and
   applied by `applySiteConfig()`. The tracked copy names no repository (`null`); Deploy Site rewrites it
