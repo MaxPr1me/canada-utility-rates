@@ -489,11 +489,12 @@ class SiteApiSource(ReportSource):
 def api_get(url: str) -> bytes:
     """Like generate_market_pricing.http_get, but a 404 (no data for those dates) is an empty body."""
     error = "not attempted"
+    timeout = (gmp.HTTP_CONNECT_TIMEOUT_SECONDS, gmp.HTTP_TIMEOUT_SECONDS)
     for attempt in range(gmp.HTTP_ATTEMPTS):
         if attempt:
-            time.sleep(gmp.RETRY_DELAY_SECONDS)
+            time.sleep(gmp.retry_delay(attempt))
         try:
-            response = requests.get(url, headers=SITE_API_HEADERS, timeout=gmp.HTTP_TIMEOUT_SECONDS)
+            response = requests.get(url, headers=SITE_API_HEADERS, timeout=timeout)
         except requests.RequestException as exc:
             error = type(exc).__name__
             continue
@@ -502,7 +503,7 @@ def api_get(url: str) -> bytes:
         if response.status_code == 200:
             return response.content
         error = f"HTTP {response.status_code}"
-        if response.status_code < 500:
+        if response.status_code < 500 and response.status_code not in gmp.RETRYABLE_STATUS_CODES:
             break
     raise MarketDataError(f"could not download {url}: {error}")
 

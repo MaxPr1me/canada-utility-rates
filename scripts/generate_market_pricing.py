@@ -104,9 +104,15 @@ HOEP_UNIT_TOLERANCE_CENTS = 0.006
 GA_UNIT_TOLERANCE_PER_MWH = 0.051
 
 REQUEST_DELAY_SECONDS = 0.5
-RETRY_DELAY_SECONDS = 5.0
-HTTP_ATTEMPTS = 2
+# IESO reports-public.ieso.ca (Apache 2.4) intermittently drops 50%+ of connections with RemoteDisconnected or stalls on
+# read (issue #13, 2026-12-23). Retry transient transport errors, 5xx, 408 and 429 with short capped exponential backoff
+# (1, 2, 4, 8... s) across 12 attempts while failing closed immediately on permanent 4xx errors.
+RETRY_DELAY_SECONDS = 1.0
+MAX_RETRY_DELAY_SECONDS = 8.0
+HTTP_ATTEMPTS = 12
+HTTP_CONNECT_TIMEOUT_SECONDS = 15
 HTTP_TIMEOUT_SECONDS = 60
+RETRYABLE_STATUS_CODES = frozenset({408, 429})
 USER_AGENT = "canada-utility-costs/0.1 (Ontario legacy market history; python-requests)"
 
 DERIVATION_METHOD_TEMPLATE = "observed_legacy_hoep_{start}_{end}_average"
@@ -485,20 +491,26 @@ def parse_ga_recovery(sheets: dict, label: str = "GA $/MWh workbook") -> dict[st
 
 # -- downloading -----------------------------------------------------------------------------------
 
+def retry_delay(attempt: int) -> float:
+    """Capped exponential backoff in seconds before retry ``attempt`` (1-indexed)."""
+    return min(RETRY_DELAY_SECONDS * (2 ** (attempt - 1)), MAX_RETRY_DELAY_SECONDS)
+
+
 def http_get(url: str) -> bytes:
     error = "not attempted"
+    timeout = (HTTP_CONNECT_TIMEOUT_SECONDS, HTTP_TIMEOUT_SECONDS)
     for attempt in range(HTTP_ATTEMPTS):
         if attempt:
-            time.sleep(RETRY_DELAY_SECONDS)
+            time.sleep(retry_delay(attempt))
         try:
-            response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=HTTP_TIMEOUT_SECONDS)
+            response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
         except requests.RequestException as exc:
             error = type(exc).__name__
             continue
         if response.status_code == 200:
             return response.content
         error = f"HTTP {response.status_code}"
-        if response.status_code < 500:
+        if response.status_code < 500 and response.status_code not in RETRYABLE_STATUS_CODES:
             break
     raise MarketDataError(f"could not download {url}: {error}")
 

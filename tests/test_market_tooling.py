@@ -255,3 +255,94 @@ def test_ontario_raw_reports_are_saved_before_validation_even_after_partial_capt
     assert "data/market/ieso_raw" in artifact["with"]["path"]
     assert artifact["with"]["retention-days"] == 90
     assert "git pull --rebase" not in ARCHIVE_WORKFLOW.read_text(encoding="utf-8")
+
+
+def test_http_get_retries_transient_ieso_disconnects_with_capped_backoff(monkeypatch):
+    """Issue #13 (2026-12-23): IESO reports-public.ieso.ca drops connections intermittently (3-4 attempts needed)."""
+    import requests
+
+    class _Resp:
+        def __init__(self, status_code, content=b""):
+            self.status_code = status_code
+            self.content = content
+
+    outcomes = iter([
+        requests.ConnectionError("RemoteDisconnected"),
+        requests.ReadTimeout("read timed out"),
+        _Resp(503),
+        _Resp(429),
+        _Resp(200, b"<ok/>"),
+    ])
+    sleeps = []
+    timeouts = []
+
+    def fake_get(url, headers=None, timeout=None):
+        timeouts.append(timeout)
+        item = next(outcomes)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+    monkeypatch.setattr(gmp.requests, "get", fake_get)
+    monkeypatch.setattr(gmp.time, "sleep", sleeps.append)
+
+    assert gmp.http_get("https://reports-public.ieso.ca/public/HourlyLFDA/") == b"<ok/>"
+    assert sleeps == [1.0, 2.0, 4.0, 8.0]
+    assert all(t == (gmp.HTTP_CONNECT_TIMEOUT_SECONDS, gmp.HTTP_TIMEOUT_SECONDS) for t in timeouts)
+
+
+def test_http_get_and_api_get_fail_closed_on_permanent_4xx_and_exhausted_retries(monkeypatch):
+    import requests
+
+    aop = _script("archive_ontario_price")
+
+    class _Resp:
+        def __init__(self, status_code, content=b""):
+            self.status_code = status_code
+            self.content = content
+
+    # Non-retryable 404 stops after 1 attempt in http_get (api_get treats 404 as empty body).
+    calls = []
+    monkeypatch.setattr(gmp.requests, "get", lambda url, **kw: (calls.append(url), _Resp(404))[1])
+    monkeypatch.setattr(gmp.time, "sleep", lambda _: None)
+    with pytest.raises(gmp.MarketDataError, match="HTTP 404"):
+        gmp.http_get("https://reports-public.ieso.ca/public/missing.xml")
+    assert len(calls) == 1
+
+    # Exhausting all HTTP_ATTEMPTS on ConnectionError fails closed with MarketDataError.
+    calls.clear()
+    sleeps = []
+
+    def always_fail(url, **kw):
+        calls.append(url)
+        raise requests.ConnectionError("reset")
+
+    monkeypatch.setattr(gmp.requests, "get", always_fail)
+    monkeypatch.setattr(gmp.time, "sleep", sleeps.append)
+    with pytest.raises(gmp.MarketDataError, match="ConnectionError"):
+        gmp.http_get("https://reports-public.ieso.ca/public/flaky.xml")
+    assert len(calls) == gmp.HTTP_ATTEMPTS == 12
+    assert sleeps == [1.0, 2.0, 4.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0]
+
+    # api_get also retries transient 429/ConnectionError and fails fast on 403.
+    api_calls = []
+    api_outcomes = iter([requests.ConnectionError("reset"), _Resp(429), _Resp(200, b"[]")])
+
+    def fake_api(url, **kw):
+        api_calls.append(url)
+        item = next(api_outcomes)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+    monkeypatch.setattr(aop.requests, "get", fake_api)
+    monkeypatch.setattr(aop.time, "sleep", lambda _: None)
+    assert aop.api_get("https://www.ieso.ca/api/test") == b"[]"
+    assert len(api_calls) == 3
+
+    api_calls.clear()
+    monkeypatch.setattr(aop.requests, "get", lambda url, **kw: (api_calls.append(url), _Resp(403))[1])
+    with pytest.raises(aop.MarketDataError, match="HTTP 403"):
+        aop.api_get("https://www.ieso.ca/api/forbidden")
+    assert len(api_calls) == 1
+
