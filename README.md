@@ -845,9 +845,6 @@ substitute for current approved tariff documents.
 ### An issue says "Rates not updated in a year"
 → Not an error: the quarterly report lists official documents whose prices have not changed for more than a year. Check each one, then record a dated `freshness_review` finding (`legitimate`, `parser_fixed` or `moved_on`) in `data/sources/coverage_ledger.json`, or fix the scraper; the issue closes itself once every listed utility is updated or reviewed. Step-by-step: [AGENTS.md](AGENTS.md), "Rates not updated in a year".
 
-### A workflow log warns that `git` exited with code 128
-→ Harmless: it comes from the checkout clean-up, because two committed `.claude/worktrees` links have no `.gitmodules` entry.
-
 More problems and step-by-step fixes are in [AGENTS.md](AGENTS.md) ("What to Do When Something Breaks").
 
 ---

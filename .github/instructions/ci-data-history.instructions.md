@@ -139,8 +139,6 @@ snapshot rules: [scrapers.instructions.md](scrapers.instructions.md). Model expo
   writes `site/data/downloads.json` into the published copy only (git-ignored). A problem (no package, an API or
   asset failure, a manifest that does not match its release) writes `"latest": null` with the reason and a
   workflow warning; it never fails the deploy. `tests/test_describe_downloads.py` covers it.
-- Known harmless warning: "git ... exit code 128" in the checkout post-step, because
-  `.claude/worktrees/agent-*` are committed gitlinks without `.gitmodules`.
 - The owner dispatches workflows from the GitHub web UI; there is no local `gh` CLI.
 
 ## Pipeline scripts

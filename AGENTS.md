@@ -96,7 +96,7 @@ These rules apply to every change. They matter more than any single feature.
    complete unless the coverage gate passes and no known source problem is open. A passing gate
    does not override a known problem.
 10. **Preserve unrelated work.** Do not change, delete or undo files or changes that are not part
-    of your task (for example `tests/_pending/` and the `.claude/worktrees/` folders).
+    of your task.
 
 ---
 

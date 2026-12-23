@@ -111,8 +111,7 @@ change, and link to details instead of growing it. Never describe planned work a
 ## Commits, pushes and teamwork
 
 - Significant tested milestones may be committed and pushed, as the owner explicitly requested.
-  Stage only the task's files: never unrelated work, `tests/_pending/` or the `.claude/worktrees/`
-  gitlinks.
+  Stage only the task's files: never unrelated work.
 - Text files are stored with LF line endings. Before committing, `git ls-files --eol <files>` must
   show `i/lf`: a stray carriage return makes Git treat a file as binary (`-text`) and store it with
   CRLF, turning a small edit into a whole-file diff.
