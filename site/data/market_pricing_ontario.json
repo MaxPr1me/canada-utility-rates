@@ -11,11 +11,11 @@
     "ga_basis": "Global Adjustment Class B actual monthly rate: \"Actual Rate ($/MWh)\" in the IESO Data Directory Global Adjustment workbook (cross-checked against the IESO cents-per-kWh workbook) or, for months the workbook does not list yet, ActualRate in the IESO Global Adjustment monthly report; where both list a month they must agree within 0.005 $/MWh. The rate applies to every hour of its month, so energy + GA is what a market-billed Class B customer paid per kWh for energy. Class A customers pay Global Adjustment by their peak demand factor instead.",
     "ga_basis_fr": "Taux mensuel réel de l'ajustement global de catégorie B : « Actual Rate ($/MWh) » dans le classeur de l'ajustement global du répertoire de données (Data Directory) de la SIERE (contre-vérifié avec le classeur en cents par kWh de la SIERE) ou, pour les mois que le classeur ne présente pas encore, ActualRate dans le rapport mensuel de l'ajustement global de la SIERE; lorsque les deux présentent un mois, ils doivent concorder à 0,005 $/MWh près. Le taux s'applique à chaque heure de son mois; l'énergie + l'AG correspond donc à ce qu'un client de catégorie B facturé au prix du marché a payé par kWh pour l'énergie. Les clients de catégorie A paient plutôt l'ajustement global selon leur facteur de demande de pointe.",
     "derivation_method": "observed_rolling_60m_hoep_oemp_ga",
-    "window_start": "2021-11-01",
-    "window_end": "2026-10-31",
+    "window_start": "2021-12-01",
+    "window_end": "2026-11-30",
     "window": {
-      "start_month": "2021-11",
-      "end_month": "2026-10",
+      "start_month": "2021-12",
+      "end_month": "2026-11",
       "months": 60,
       "complete_rule": "A month is complete when it has ended, its energy value is validated (legacy HOEP months: the hourly mean matches the IESO HOEP Monthly Averages report within 0.01 $/MWh; Ontario Price months: listed in the IESO monthly table, and within 0.01 $/MWh of the hourly archive when the archive covers the whole month) and its Class B Global Adjustment actual rate is published. The window is the latest 60 consecutive complete months.",
       "complete_rule_fr": "Un mois est complet lorsqu'il est terminé, que sa valeur d'énergie est validée (mois de l'ancien HOEP : la moyenne horaire concorde avec le rapport « HOEP Monthly Averages » de la SIERE à 0,01 $/MWh près; mois du prix de l'Ontario : présent dans le tableau mensuel de la SIERE et à 0,01 $/MWh près de l'archive horaire lorsque l'archive couvre le mois entier) et que son taux réel de l'ajustement global de catégorie B est publié. La période correspond aux 60 derniers mois complets consécutifs."
@@ -28,15 +28,15 @@
       2025,
       2026
     ],
-    "generated_at": "2026-12-16T02:05:26Z",
-    "as_of": "2026-12-16",
+    "generated_at": "2026-12-23T19:04:50Z",
+    "as_of": "2026-12-23",
     "change_date": "2025-05-01",
     "eras": [
       {
         "id": "hoep",
         "name": "Hourly Ontario Energy Price (HOEP, legacy)",
         "name_fr": "Ancien prix horaire de l'énergie en Ontario (HOEP)",
-        "from": "2021-11",
+        "from": "2021-12",
         "to": "2025-04"
       },
       {
@@ -44,7 +44,7 @@
         "name": "Ontario Electricity Market Price (Ontario Price, OEMP)",
         "name_fr": "Prix du marché de l'électricité de l'Ontario (prix de l'Ontario, OEMP)",
         "from": "2025-05",
-        "to": "2026-10"
+        "to": "2026-11"
       }
     ],
     "gap": {
@@ -64,11 +64,11 @@
       "days": 1826,
       "hours": 32640,
       "months": 60,
-      "weekday_days": 1305,
-      "weekend_days": 521,
+      "weekday_days": 1304,
+      "weekend_days": 522,
       "calendar_hours": 43824,
-      "hours_hoep": 29928,
-      "hours_oemp": 2712,
+      "hours_hoep": 29208,
+      "hours_oemp": 3432,
       "unobserved_hours": 11184,
       "hours_per_bin": {
         "weekday": {
@@ -90,14 +90,6 @@
       }
     },
     "months": [
-      {
-        "month": "2021-11",
-        "days": 30,
-        "weekday_days": 22,
-        "weekend_days": 8,
-        "hours": 720,
-        "observed_hours": 720
-      },
       {
         "month": "2021-12",
         "days": 31,
@@ -569,6 +561,14 @@
         "weekend_days": 9,
         "hours": 744,
         "observed_hours": 744
+      },
+      {
+        "month": "2026-11",
+        "days": 30,
+        "weekday_days": 21,
+        "weekend_days": 9,
+        "hours": 720,
+        "observed_hours": 720
       }
     ],
     "unobserved_hoep_months": [
@@ -578,19 +578,12 @@
         "reason_fr": "Aucune valeur horaire validée de l'ancien HOEP : le rapport annuel du HOEP horaire de la SIERE pour la dernière année, partielle, ne reproduit pas le rapport « HOEP Monthly Averages » pour ce mois (ou aucun rapport horaire n'existe); les heures du mois sont donc exclues de la carte de chaleur, et ses valeurs mensuelles proviennent du rapport des moyennes mensuelles de l'ancien HOEP."
       }
     ],
-    "incomplete_months": [
-      {
-        "month": "2026-11",
-        "reason": "energy not validated (not in the IESO monthly table)",
-        "reason_fr": "énergie non validée (absente du tableau mensuel de la SIERE)"
-      }
-    ],
+    "incomplete_months": [],
     "revisions": [],
     "ga_adjustments": [
       {
         "type": "deferral_recovery_not_included",
         "months": [
-          "2021-11",
           "2021-12"
         ],
         "description": "During 2021 the deferred 2020 amount was recovered from non-RPP Class B customers through separate monthly Class B recovery rates (actual 5.01-7.09 $/MWh). The IESO's published 2021 actual rates, used here, do not include them.",
@@ -1131,8 +1124,8 @@
         "basis_fr": "moyenne arithmétique du prix horaire de l'Ontario archivé comparée au tableau mensuel de la SIERE (onglet AA), pour les mois dont chaque heure a un prix de l'Ontario publié dans l'archive",
         "unit": "$/MWh",
         "tolerance": 0.01,
-        "months_checked": 3,
-        "max_abs_difference": 0.0084,
+        "months_checked": 4,
+        "max_abs_difference": 0.0092,
         "months": [
           {
             "month": "2026-08",
@@ -1160,6 +1153,15 @@
             "difference": 0.0084,
             "da_ozp": "pass",
             "lfda": "pass"
+          },
+          {
+            "month": "2026-11",
+            "hours": 720,
+            "computed": 55.0092,
+            "published": 55.0,
+            "difference": 0.0092,
+            "da_ozp": "pass",
+            "lfda": "pass"
           }
         ]
       },
@@ -1169,7 +1171,7 @@
         "basis_fr": "DA-OZP + LFDA comparé au prix de l'Ontario (OEMP) dans chaque ligne des deux tableaux mensuels de la SIERE",
         "unit": "$/MWh",
         "tolerance": 0.01,
-        "months_checked": 36,
+        "months_checked": 38,
         "max_abs_difference": 0.0
       },
       "ga_class_b_units": {
@@ -1219,17 +1221,6 @@
     "notes_fr": "Historique observé du marché, à titre de comparaison seulement : il ne s'agit ni d'un tarif, ni d'une facture, ni d'une prévision. L'ancien prix horaire de l'énergie en Ontario (HOEP) a été aboli le 30 avril 2025 et remplacé par le prix de l'Ontario. L'énergie correspond à l'ancien HOEP jusqu'en avril 2025, puis au prix de l'Ontario (OEMP = DA-OZP + LFDA) à partir de mai 2025; l'ajustement global est le taux mensuel réel de catégorie B, de sorte que l'énergie + l'AG correspond à ce qu'un client de catégorie B facturé au prix du marché a payé par kWh pour l'énergie. Les clients de catégorie A paient l'ajustement global selon leur facteur de demande de pointe, et non le taux de catégorie B présenté ici. Les frais de livraison, les frais réglementaires, les pertes et les frais des contrats de détail ne sont pas compris. Le prix horaire de l'Ontario du 1er mai 2025 au 10 juillet 2026 n'est pas disponible (la SIERE garde ses rapports quotidiens environ 90 jours et l'archive du projet commence après cette période); ces heures sont donc exclues de la carte de chaleur et ne sont jamais modélisées. Les valeurs mensuelles de ces mois proviennent du tableau mensuel de la SIERE."
   },
   "monthly": [
-    {
-      "month": "2021-11",
-      "era": "hoep",
-      "energy_arithmetic": 0.03936,
-      "energy_weighted": 0.04044,
-      "ga_class_b": 0.05417,
-      "total_arithmetic": 0.09353,
-      "energy_source": "hoep_hourly",
-      "ga_source": "ga_workbook",
-      "observed_hours": 720
-    },
     {
       "month": "2021-12",
       "era": "hoep",
@@ -1878,6 +1869,17 @@
       "energy_source": "oemp_monthly_table",
       "ga_source": "ga_monthly_report",
       "observed_hours": 744
+    },
+    {
+      "month": "2026-11",
+      "era": "oemp",
+      "energy_arithmetic": 0.055,
+      "energy_weighted": 0.05644,
+      "ga_class_b": 0.05508,
+      "total_arithmetic": 0.11008,
+      "energy_source": "oemp_monthly_table",
+      "ga_source": "ga_monthly_report",
+      "observed_hours": 720
     }
   ],
   "hourly_surface": [
@@ -7165,529 +7167,529 @@
       "month": 11,
       "day_type": "weekday",
       "hour": 0,
-      "hours_count": 87,
-      "avg_energy_price": 0.022864,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.093657,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.025382,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.09659,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 1,
-      "hours_count": 87,
-      "avg_energy_price": 0.020832,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.091625,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.02354,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.094748,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 2,
-      "hours_count": 87,
-      "avg_energy_price": 0.020409,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.091202,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.022748,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.093956,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 3,
-      "hours_count": 87,
-      "avg_energy_price": 0.018636,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.089428,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.021659,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.092867,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 4,
-      "hours_count": 87,
-      "avg_energy_price": 0.017368,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.088161,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.021031,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.092239,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 5,
-      "hours_count": 87,
-      "avg_energy_price": 0.020458,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.09125,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.024102,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.09531,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 6,
-      "hours_count": 87,
-      "avg_energy_price": 0.033518,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.10431,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.037392,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.1086,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 7,
-      "hours_count": 87,
-      "avg_energy_price": 0.040202,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.110994,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.047762,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.11897,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 8,
-      "hours_count": 87,
-      "avg_energy_price": 0.039803,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.110596,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.045246,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.116454,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 9,
-      "hours_count": 87,
-      "avg_energy_price": 0.041001,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.111793,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.045065,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.116273,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 10,
-      "hours_count": 87,
-      "avg_energy_price": 0.038967,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.10976,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.04342,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.114628,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 11,
-      "hours_count": 87,
-      "avg_energy_price": 0.037958,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.10875,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.042014,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.113222,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 12,
-      "hours_count": 87,
-      "avg_energy_price": 0.035389,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.106181,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.039856,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.111064,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 13,
-      "hours_count": 87,
-      "avg_energy_price": 0.036593,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.107386,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.040952,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.11216,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 14,
-      "hours_count": 87,
-      "avg_energy_price": 0.036255,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.107048,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.040778,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.111987,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 15,
-      "hours_count": 87,
-      "avg_energy_price": 0.037713,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.108505,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.043234,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.114443,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 16,
-      "hours_count": 87,
-      "avg_energy_price": 0.043175,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.113968,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.050412,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.12162,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 17,
-      "hours_count": 87,
-      "avg_energy_price": 0.046147,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.11694,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.055367,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.126575,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 18,
-      "hours_count": 87,
-      "avg_energy_price": 0.041823,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.112615,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.050246,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.121454,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 19,
-      "hours_count": 87,
-      "avg_energy_price": 0.039779,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.110572,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.045698,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.116906,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 20,
-      "hours_count": 87,
-      "avg_energy_price": 0.04031,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.111103,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.045423,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.116631,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 21,
-      "hours_count": 87,
-      "avg_energy_price": 0.036463,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.107255,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.040881,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.112089,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 22,
-      "hours_count": 87,
-      "avg_energy_price": 0.030801,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.101593,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.034281,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.105489,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekday",
       "hour": 23,
-      "hours_count": 87,
-      "avg_energy_price": 0.025914,
-      "avg_ga_class_b": 0.070793,
-      "combined": 0.096706,
-      "hours_hoep": 87,
-      "hours_oemp": 0
+      "hours_count": 86,
+      "avg_energy_price": 0.029072,
+      "avg_ga_class_b": 0.071208,
+      "combined": 0.10028,
+      "hours_hoep": 65,
+      "hours_oemp": 21
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 0,
-      "hours_count": 33,
-      "avg_energy_price": 0.025613,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.097159,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.026977,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.098253,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 1,
-      "hours_count": 33,
-      "avg_energy_price": 0.02783,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.099376,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.027064,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.098341,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 2,
-      "hours_count": 33,
-      "avg_energy_price": 0.02405,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.095596,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.024516,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.095793,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 3,
-      "hours_count": 33,
-      "avg_energy_price": 0.021969,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.093516,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.022619,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.093895,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 4,
-      "hours_count": 33,
-      "avg_energy_price": 0.022693,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.094239,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.023088,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.094365,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 5,
-      "hours_count": 33,
-      "avg_energy_price": 0.022556,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.094103,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.024215,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.095491,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 6,
-      "hours_count": 33,
-      "avg_energy_price": 0.025936,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.097483,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.028291,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.099568,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 7,
-      "hours_count": 33,
-      "avg_energy_price": 0.02907,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.100616,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.030759,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.102036,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 8,
-      "hours_count": 33,
-      "avg_energy_price": 0.032103,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.10365,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.032428,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.103704,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 9,
-      "hours_count": 33,
-      "avg_energy_price": 0.037729,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.109276,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.036099,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.107376,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 10,
-      "hours_count": 33,
-      "avg_energy_price": 0.029351,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.100898,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.031233,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.102509,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 11,
-      "hours_count": 33,
-      "avg_energy_price": 0.032169,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.103715,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.034905,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.106181,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 12,
-      "hours_count": 33,
-      "avg_energy_price": 0.026844,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.098391,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.028353,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.099629,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 13,
-      "hours_count": 33,
-      "avg_energy_price": 0.027404,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.098951,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.029278,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.100554,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 14,
-      "hours_count": 33,
-      "avg_energy_price": 0.028278,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.099825,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.030504,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.10178,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 15,
-      "hours_count": 33,
-      "avg_energy_price": 0.030589,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.102136,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.034021,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.105297,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 16,
-      "hours_count": 33,
-      "avg_energy_price": 0.034879,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.106425,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.040058,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.111334,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 17,
-      "hours_count": 33,
-      "avg_energy_price": 0.033866,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.105413,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.042586,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.113863,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 18,
-      "hours_count": 33,
-      "avg_energy_price": 0.034136,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.105683,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.038351,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.109628,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 19,
-      "hours_count": 33,
-      "avg_energy_price": 0.032043,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.10359,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.035838,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.107115,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 20,
-      "hours_count": 33,
-      "avg_energy_price": 0.032376,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.103923,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.033595,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.104871,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 21,
-      "hours_count": 33,
-      "avg_energy_price": 0.029174,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.10072,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.031637,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.102914,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 22,
-      "hours_count": 33,
-      "avg_energy_price": 0.030585,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.102132,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.032005,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.103282,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 11,
       "day_type": "weekend",
       "hour": 23,
-      "hours_count": 33,
-      "avg_energy_price": 0.024702,
-      "avg_ga_class_b": 0.071547,
-      "combined": 0.096249,
-      "hours_hoep": 33,
-      "hours_oemp": 0
+      "hours_count": 34,
+      "avg_energy_price": 0.025792,
+      "avg_ga_class_b": 0.071276,
+      "combined": 0.097069,
+      "hours_hoep": 25,
+      "hours_oemp": 9
     },
     {
       "month": 12,
