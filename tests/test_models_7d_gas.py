@@ -170,6 +170,33 @@ def test_mixed_volume_units_make_the_model_not_computable():
     assert any("one native volume unit" in str(e.get("reason")) for e in model["exclusions"])
 
 
-def test_across_canada_view_stays_residential_electricity():
-    script = (ROOT / "site" / "js" / "across-canada.js").read_text(encoding="utf-8")
-    assert 'model.key.fuel === "electricity"' in script
+def test_gas_levels_publish_per_gj_medians_using_heating_values_and_cer_fallback():
+    # Owner decision 179 (2026-12-11): per-GJ gas medians for Across-Canada ranking, keeping native monthly costs.
+    built = _build(_records())
+    ab = _model(built, "AB|gas|residential|flat|-")
+    ab_ref = next(lv for lv in ab["levels"] if lv["id"] == "gj_reference")
+    assert ab_ref["per_gj"]["basis"] == "native_gj"
+    assert ab_ref["per_gj"]["conversions"] == []
+    assert ab_ref["per_gj"]["without_tax"]["median"] == pytest.approx(round(ab_ref["without_tax"]["median"] / 8.0, 2), abs=0.01)
+
+    sk = _model(built, "SK|gas|residential|flat|-")
+    sk_ref = next(lv for lv in sk["levels"] if lv["id"] == "m3_reference")
+    assert sk_ref["per_gj"]["basis"] == "converted_m3"
+    assert [(c["utility"], c["mj_per_m3"], c["fallback"]) for c in sk_ref["per_gj"]["conversions"]] == [
+        ("SaskEnergy", 39.5, False)]
+    assert sk_ref["per_gj"]["without_tax"]["median"] == pytest.approx(
+        round(sk_ref["without_tax"]["median"] / (200.0 * 39.5 / 1000.0), 2), abs=0.01)
+
+    mb = _model(built, "MB|gas|residential|flat|-")
+    mb_ref = next(lv for lv in mb["levels"] if lv["id"] == "m3_reference")
+    assert [(c["utility"], c["mj_per_m3"], c["fallback"]) for c in mb_ref["per_gj"]["conversions"]] == [
+        ("Centra Gas Manitoba", 37.3, True)]
+
+    # Fail closed when gas_heating_values is unavailable: native GJ still gets per_gj, m3 omits per_gj.
+    no_hv = rm.build_models(_records(), rm.load_crosswalk(), rm.load_usage_levels(), rm.load_taxes(),
+                            provinces=None, fuels=("gas",), as_of=AS_OF, block_periods=[],
+                            market_document=None, gas_heating_values=None)
+    assert "per_gj" not in next(lv for lv in _model(no_hv, "SK|gas|residential|flat|-")["levels"]
+                                if lv["id"] == "m3_reference")
+    assert "per_gj" in next(lv for lv in _model(no_hv, "AB|gas|residential|flat|-")["levels"]
+                            if lv["id"] == "gj_reference")

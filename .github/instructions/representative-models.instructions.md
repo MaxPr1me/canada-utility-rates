@@ -492,19 +492,22 @@ or live coverage. Page presentation: [website.instructions.md](website.instructi
   It prices the delivery-only costs (never on top of the estimated energy) and is shown as the
   same-use-every-hour comparison in the energy note (decision 123) and as Rate History's benchmark line.
 
-## Across-Canada (`site/js/across-canada.js`)
+## Across-Canada (`site/js/across-canada.js`, decisions 177-179)
 
-- Two sub-tabs (owner decision 144, 2026-11-26): "Residential electricity" (this section, the default)
-  and "Spark gap" (next section).
-- Residential electricity only, at 500, 1,000 or 2,000 kWh (default 1,000), with tax by default and a
-  before-tax option; all 13 jurisdictions; rate structures stay separate.
-- Read the model file through the shared loader in `models.js`. Never recalculate bills, never use
-  estimated, simulated or benchmark values (only complete modeled residential costs enter Across-Canada) and never show a computed bill
-  breakdown.
-- Chart and table share one eligibility rule. Show missing, pending and withheld states explicitly,
-  and never turn a missing model into a zero bar. Territorial totals are before subsidies (decision
-  74): their rows and bars say "before subsidies", and each row states the published cost after
-  automatic subsidies, before tax, or why there is none (Nunavut).
+- Two sub-tabs (decision 144, reopened by decision 177 on 2026-12-11): **"Typical costs"** (default)
+  and **"Spark gap"** (next section). Opens on residential electricity at 1,000 kWh, with tax by default.
+- Fuel selector (electricity, natural gas), customer selector (electricity: residential, small, medium,
+  large, 5,000 kW+; gas: residential, small commercial, mid-size commercial) and usage-level selector.
+- Read the model file through the shared loader in `models.js`. Never recalculate bills or convert units
+  in the browser. Electricity rows stay alphabetical by jurisdiction (never ranked across structures) and
+  include Ontario and Alberta 50 kW+ models with their labelled estimated market energy (decision 178).
+- For natural gas (decision 179), `pipeline/representative_models.py` publishes `per_gj` on every gas
+  model level using `data/models/spark_gap.json` `gas_heating_values` (each utility's published MJ/m³,
+  or the labelled CER 37.3 MJ/m³ factor for Centra Gas Manitoba and EPCOR Aylmer; native GJ models need
+  no conversion). Across-Canada ranks gas rows by `per_gj` while showing monthly costs in native units.
+- Chart and table share one eligibility rule. Show missing, pending, withheld and uncomparable states
+  explicitly, never as zero bars. Territorial totals stay labelled "before subsidies" (decision 74) with
+  their after-subsidy before-tax median (or reason none is shown) in the table.
 
 ## Spark gap (method SG-1, owner decisions 118 and 124-165, 2026-11-25 and 2026-11-26)
 

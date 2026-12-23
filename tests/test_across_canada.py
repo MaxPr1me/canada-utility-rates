@@ -658,3 +658,74 @@ def test_french_across_canada_rows_pseudo_language_and_failure_notices(open_site
     expect(failed.locator("#models-notice")).to_contain_text("Les modèles représentatifs ne sont pas disponibles")
     assert failed.evaluate("window.CUC_I18N.missing()") == []
     assert not errors
+
+
+def test_typical_costs_selectors_estimated_energy_and_ranked_gas_per_gj(open_site, payload):
+    # Owner decisions 177-179 (2026-12-11): "Typical costs" sub-tab with fuel, customer and usage selectors,
+    # ON/AB 50 kW+ labelled estimated market energy, and gas ranked by published $/GJ with native monthly costs.
+    from tests.test_models_7d_gas import _build as build_gas
+
+    gas_models = [copy.deepcopy(m) for m in build_gas()["models"]
+                  if m["key"]["fuel"] == "gas" and m["key"]["sector"] == "residential"]
+    # Add an ON 50-499 kW model with estimated market energy and an AB one with market_energy_pending.
+    med_on = {
+        "id": "ON|electricity|commercial|demand|commercial_medium",
+        "key": {"province": "ON", "fuel": "electricity", "sector": "commercial", "structure": "demand",
+                "size_band": "commercial_medium"},
+        "label": "Ontario electricity - commercial medium - demand",
+        "state": "market_energy_estimated", "provenance": "modeled",
+        "cost_basis": "delivery_and_estimated_market_energy",
+        "energy": {"status": "market_estimated", "market_pending": []},
+        "coverage": {"contributing_utilities": ["Alpha Hydro"], "effective_dates": ["2026-01-01"]},
+        "utilities": [], "warnings": [], "method": "Estimated market energy included.",
+        "levels": [{"id": "m1", "kwh": 25000, "kw": 100, "role": "reference",
+                    "without_tax": {"median": 4200.0, "n": 2}, "with_tax": {"median": 4746.0, "n": 2}}],
+    }
+    med_ab = copy.deepcopy(med_on)
+    med_ab.update(id="AB|electricity|commercial|demand|commercial_medium",
+                  key={**med_on["key"], "province": "AB"},
+                  state="market_energy_pending", cost_basis="delivery_only",
+                  energy={"status": "market_pending", "market_pending": ["ENMAX Power"]})
+    payload["models"] = [m for m in payload["models"] if m["id"] not in (med_on["id"], med_ab["id"])] + [
+        med_on, med_ab, *gas_models]
+
+    page, _, errors = open_site(payload)
+    page.locator('[data-view="across-canada"]').click()
+    expect(page.locator('[data-across-tab="residential"]')).to_have_text("Typical costs")
+    expect(page.locator("#across-fuel")).to_have_value("electricity")
+    expect(page.locator("#across-customer")).to_have_value("residential")
+    expect(page.locator("#across-usage")).to_have_value("1000")
+
+    # Electricity -> Medium business: ON estimated market energy is charted & labelled; AB pending has no bar.
+    page.select_option("#across-customer", "commercial_medium")
+    expect(page.locator("#across-usage")).to_have_value("m1")
+    expect(page.locator('.across-group[data-province="ON"] .across-bar')).to_have_count(1)
+    expect(page.locator('.across-group[data-province="ON"]')).to_contain_text("Estimated energy")
+    expect(page.locator(".across-estimated-note")).to_be_visible()
+    expect(page.locator('.across-group[data-province="AB"] .across-bar')).to_have_count(0)
+    expect(page.locator('tr[data-province="AB"]')).to_contain_text("Market energy pending")
+
+    # Natural gas -> Residential: ranked lowest to highest by $/GJ; native monthly costs and conversions shown.
+    page.select_option("#across-fuel", "gas")
+    expect(page.locator("#across-customer")).to_have_value("commercial_medium")
+    page.select_option("#across-customer", "residential")
+    expect(page.locator("#across-usage")).to_have_value("reference")
+    ranked_vals = page.locator("#across-chart .across-bar").evaluate_all(
+        "bars => bars.map(b => parseFloat(b.dataset.value))")
+    assert len(ranked_vals) >= 4 and ranked_vals == sorted(ranked_vals)
+    expect(page.locator('tr[data-province="AB"]')).to_contain_text("Billed in GJ (no conversion)")
+    expect(page.locator('tr[data-province="MB"]')).to_contain_text("37.3 MJ/m³ (CER factor)")
+    expect(page.locator('tr[data-province="MB"]')).to_contain_text("200 m³")
+    expect(page.locator('tr[data-province="PE"] .across-incomplete')).to_contain_text("No representative model")
+    expect(page.locator('.across-group[data-province="PE"] .across-bar')).to_have_count(0)
+
+    # French page + pseudo-language check on ranked gas view.
+    fr_page, _, fr_errors = french_page(open_site, payload)
+    fr_page.locator('[data-view="across-canada"]').click()
+    expect(fr_page.locator('[data-across-tab="residential"]')).to_have_text("Coûts typiques")
+    fr_page.select_option("#across-fuel", "gas")
+    expect(fr_page.locator("#across-content thead th").first).to_have_text("Rang")
+    expect(fr_page.locator('tr[data-province="AB"]')).to_contain_text("Facturé en GJ (sans conversion)")
+    expect(fr_page.locator('tr[data-province="MB"]')).to_contain_text("37,3 MJ/m³ (facteur de la REC)")
+    assert fr_page.evaluate("window.CUC_I18N.missing()") == []
+    assert not errors and not fr_errors

@@ -31,6 +31,7 @@ RATES_PATH = ROOT / "site" / "data" / "rates.json"
 BLOCK_PERIODS_PATH = ROOT / "data" / "models" / "block_periods.json"
 PERCENTAGE_RIDERS_PATH = ROOT / "data" / "models" / "percentage_riders.json"
 SUBSIDIES_PATH = ROOT / "data" / "models" / "subsidies.json"
+SPARK_GAP_PATH = ROOT / "data" / "models" / "spark_gap.json"
 MARKET_PATH = ROOT / "site" / "data" / "market_pricing_ontario.json"
 DEMAND_BOUNDS = "@demand_bounds"
 MATCH_FIELDS = ("tariff_code", "tariff_code_regex", "name_regex", "customer_class", "rate_structure")
@@ -3836,12 +3837,69 @@ def _large_user_method_parts(model: dict) -> list[tuple[str, str]]:
     return parts
 
 
+def load_gas_heating_values(path: PathLike = None) -> Optional[dict]:
+    """Reviewed natural-gas heating values from data/models/spark_gap.json (owner decisions 153 and 179).
+
+    Used only to publish per-GJ gas comparison medians alongside each gas model level's native-unit monthly costs
+    (Across-Canada 'Typical costs', decision 179). Returns None when the file or section is missing or unusable,
+    so per-GJ ranking fails closed without blocking the models themselves."""
+    target = Path(path or SPARK_GAP_PATH)
+    if not target.is_file():
+        return None
+    try:
+        document = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    values = document.get("gas_heating_values") if isinstance(document, dict) else None
+    return _gas_heating_values_config(values)
+
+
+def _gas_heating_values_config(values: Any) -> Optional[dict]:
+    if not isinstance(values, dict):
+        return None
+    fallback = values.get("fallback")
+    if not isinstance(fallback, dict) or not isinstance(fallback.get("mj_per_m3"), (int, float)) \
+            or isinstance(fallback.get("mj_per_m3"), bool) or fallback["mj_per_m3"] <= 0:
+        return None
+    entries = []
+    for entry in values.get("entries") or []:
+        if not isinstance(entry, dict) or not entry.get("id") or not entry.get("utility"):
+            return None
+        mj = entry.get("mj_per_m3")
+        if not isinstance(mj, (int, float)) or isinstance(mj, bool) or mj <= 0:
+            return None
+        regex = (entry.get("match") or {}).get("tariff_code_regex")
+        if regex is not None and not _regex_ok(regex):
+            return None
+        entries.append(entry)
+    return {"fallback": fallback, "entries": entries}
+
+
+def _gas_heating_value(record: dict, heating_values: Optional[dict]) -> Optional[dict]:
+    """Published MJ/m3 conversion for a gas record billed in m3, else the labelled CER fallback (decision 179)."""
+    if not heating_values:
+        return None
+    for entry in heating_values.get("entries") or []:
+        if entry.get("utility") != record.get("utility_name"):
+            continue
+        regex = (entry.get("match") or {}).get("tariff_code_regex")
+        if regex and not _fullmatch(regex, record.get("tariff_code") or ""):
+            continue
+        return {"id": entry["id"], "utility": record.get("utility_name"), "mj_per_m3": float(entry["mj_per_m3"]),
+                "fallback": False, "label": entry.get("kind") or "published heating value",
+                "label_fr": entry.get("kind_fr") or "pouvoir calorifique publié"}
+    fb = heating_values["fallback"]
+    return {"id": "cer_fallback", "utility": record.get("utility_name"), "mj_per_m3": float(fb["mj_per_m3"]),
+            "fallback": True, "label": fb.get("label") or "CER approximate energy content",
+            "label_fr": fb.get("label_fr") or "contenu énergétique approximatif de la REC"}
+
+
 def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, crosswalk: dict, usage_levels: dict,
                  taxes: dict, as_of: date, zone_policy: str, province_utilities: set[str], input_label: str,
                  block_periods: Optional[list] = None, archetypes: Optional[dict] = None,
                  benchmark_market: Optional[dict] = None, percentage_riders: Optional[list] = None,
                  subsidies: Optional[dict] = None, exact_costs: bool = False,
-                 live_records: Optional[list] = None) -> dict:
+                 live_records: Optional[list] = None, gas_heating_values: Optional[dict] = None) -> dict:
     """One model: per-utility costs at each usage level, statistics, buckets, energy blocks and method text; for a
     territory also the cost after automatic subsidies (subsidy_policy) and the reviewed percentage riders it applies; for
     the 5,000 kW and over models the method 7S-3 'large_user' block (``live_records``: the build's latest live records,
@@ -3928,6 +3986,11 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
         # Tax eligibility thresholds are in kWh; gas volumes never satisfy or fail a kWh test.
         applied, not_applied = tax_lines(taxes, province, fuel, level_sector, None if fuel == "gas" else kwh, kw, as_of)
         costs, taxed, line_amounts, rows_out = {}, {}, defaultdict(list), []
+        gj_without: dict[str, float] = {}
+        gj_with: dict[str, float] = {}
+        gj_conversions: dict[tuple, dict] = {}
+        gj_possible = fuel == "gas" and volume in ("m3", "GJ") and kwh > 0 and (
+            volume == "GJ" or gas_heating_values is not None)
         level_used, level_fallbacks, zone_inputs, level_variants, level_electives = [], [], {}, [], []
         level_estimated: set = set()
         after_costs, after_problems, after_applied, after_skipped = {}, {}, set(), []
@@ -3985,6 +4048,23 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
                 level_fallbacks.append(utility)
             costs[utility] = statistics.median([row[2] for row in zone_rows])
             taxed[utility] = statistics.median([row[3] for row in zone_rows])
+            if gj_possible:
+                row_gj_wo, row_gj_wt = [], []
+                for row in zone_rows:
+                    if volume == "GJ":
+                        gj = float(kwh)
+                    else:
+                        hv = _gas_heating_value(row[0], gas_heating_values)
+                        if hv is None:
+                            gj_possible = False
+                            break
+                        gj = float(kwh) * hv["mj_per_m3"] / 1000.0
+                        gj_conversions[(hv["utility"], hv["id"], hv["mj_per_m3"])] = hv
+                    row_gj_wo.append(row[2] / gj)
+                    row_gj_wt.append(row[3] / gj)
+                if gj_possible and row_gj_wo:
+                    gj_without[utility] = statistics.median(row_gj_wo)
+                    gj_with[utility] = statistics.median(row_gj_wt)
             for index in range(len(applied)):
                 line_amounts[index].append(statistics.median([row[4][index] for row in zone_rows]))
             level_used.extend((utility, row[0]) for row in zone_rows)
@@ -3996,6 +4076,9 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
                        "zone_costs": [{"record_id": row[0].get("id"), "tariff_code": row[0].get("tariff_code"),
                                        "zone": row[1], "cost_without_tax": round(row[2], 2)}
                                       for row in zone_rows] if len(zone_rows) > 1 else None}
+            if utility in gj_without and utility in gj_with:
+                row_out["per_gj_without_tax"] = round(gj_without[utility], 2)
+                row_out["per_gj_with_tax"] = round(gj_with[utility], 2)
             if any(row[10] for row in zone_rows):
                 row_out["estimated_market_energy"] = True
             picks = [(row[0], choice) for row in zone_rows for choice in row[6]]
@@ -4056,6 +4139,7 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
                                             f"calculés ({', '.join(sorted(costs))}) sont retenus "
                                             f"({withheld['reason_fr']})" if withheld["reason_fr"] is not None else None})
             costs, taxed, line_amounts, rows_out, zone_inputs = {}, {}, defaultdict(list), [], {}
+            gj_without, gj_with, gj_conversions = {}, {}, {}
             after_costs, after_problems = {}, {}
             level_estimated = set()
         else:
@@ -4100,6 +4184,16 @@ def _build_model(key: tuple, entries: list[tuple[dict, str, Optional[str]]], *, 
         if policy is not None:
             level_out[-1]["after_subsidy"] = _after_subsidy_level(policy, costs, after_costs, after_problems,
                                                                   withheld, after_applied, after_skipped)
+        if gj_possible and costs and len(gj_without) == len(costs) and len(gj_with) == len(costs):
+            # Owner decision 179 (2026-12-11): per-GJ gas medians for Across-Canada ranking, keeping monthly
+            # costs in each utility's native billing unit (m3 or GJ).
+            level_out[-1]["per_gj"] = {
+                "unit": "$/GJ",
+                "basis": "native_gj" if volume == "GJ" else "converted_m3",
+                "without_tax": _money(summary_stats(gj_without.values())),
+                "with_tax": _money(summary_stats(gj_with.values())),
+                "conversions": [gj_conversions[k] for k in sorted(gj_conversions)],
+            }
     if not levels:
         for utility, rows in chosen.items():
             for record, _, _ in rows:
@@ -4582,7 +4676,7 @@ def build_models(rates: Union[list[dict], dict], crosswalk: dict, usage_levels: 
                  fuels: Optional[Iterable[str]] = MODEL_FUELS, block_periods: Any = _DEFAULT,
                  market_document: Any = _DEFAULT, market_documents: Any = _DEFAULT,
                  percentage_riders: Any = _DEFAULT, subsidies: Any = _DEFAULT, archetypes: Any = _DEFAULT,
-                 exact_costs: bool = False) -> dict:
+                 exact_costs: bool = False, gas_heating_values: Any = _DEFAULT) -> dict:
     """Representative models for every crosswalk model key of the given provinces and fuels (Phases 7B/7C, 7T).
 
     ``block_periods``: a block_periods document or entry list (default data/models/block_periods.json; a missing file
@@ -4603,6 +4697,8 @@ def build_models(rates: Union[list[dict], dict], crosswalk: dict, usage_levels: 
     periods = load_block_periods() if block_periods is _DEFAULT else block_periods_config(block_periods)
     riders = load_percentage_riders() if percentage_riders is _DEFAULT else percentage_riders_config(percentage_riders)
     subsidy_cfg = load_subsidies() if subsidies is _DEFAULT else subsidies_config(subsidies)
+    heating_cfg = load_gas_heating_values() if gas_heating_values is _DEFAULT else _gas_heating_values_config(
+        gas_heating_values)
     rows = rates.get("records", []) if isinstance(rates, dict) else list(rates)
     wanted = None if provinces is None else {str(p).upper() for p in provinces}
     wanted_fuels = None if fuels is None else {str(f) for f in fuels}
@@ -4667,7 +4763,7 @@ def build_models(rates: Union[list[dict], dict], crosswalk: dict, usage_levels: 
                            block_periods=periods["entries"], archetypes=archetype_ctx,
                            benchmark_market=benchmarks.get(key[0]),
                            percentage_riders=riders["entries"], subsidies=subsidy_cfg, exact_costs=exact_costs,
-                           live_records=live)
+                           live_records=live, gas_heating_values=heating_cfg)
               for key in sorted(groups, key=lambda k: _model_order(k, crosswalk))]
     shapes_used = {k: v for k, v in (usage_levels.get("market_energy_shapes") or {}).items()
                    if isinstance(v, dict) and (wanted is None or wanted & set(

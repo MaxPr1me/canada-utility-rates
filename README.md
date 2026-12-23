@@ -216,12 +216,12 @@ every earlier one (owner decision 176; Deploy Site writes that list when it publ
 [matrix](docs/phase5_completion_matrix.md#where-things-stand)): every waiting question was answered,
 including the provisional choices of December 8 and 10, which the owner confirmed.
 
-**Next approved work, in order:** the "Typical costs" comparison in Across-Canada (decisions 177-179)
-and the cost calculator (decisions 182-189: JS engine parity, demand-interval list, manual entry, then
-interval files). The 5,000 kW model (method `7S-3`), the time-of-use strip and tier-step chart (decision
-180), and the ownership-transfer preparation (code, two-organization branding and EN/FR runbook) are
-done. The owner is doing a manual accessibility review and the 2027 Ontario tariffs are added as they are
-issued.
+**Next approved work, in order:** the cost calculator (decisions 182-189: JS engine parity,
+demand-interval list, manual entry, then interval files). The 5,000 kW model (method `7S-3`), the
+"Typical costs" comparison in Across-Canada (decisions 177-179), the time-of-use strip and tier-step
+chart (decision 180), simplified tariff Copy (decision of December 23), 22 Ontario 2027 rate orders,
+and the ownership-transfer preparation (code, two-organization branding and EN/FR runbook) are done.
+The owner is doing a manual accessibility review.
 
 **Validation:** all 2,942 tests passed on Python 3.11 using `pytest tests`.
 

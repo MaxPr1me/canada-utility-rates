@@ -250,14 +250,23 @@ components and fail closed: when anything is in doubt, nothing is shown, never a
 
 ## Across-Canada (`site/js/across-canada.js`, `site/css/across-canada.css`)
 
-- Two sub-tab buttons above the view (owner decision 144, 2026-11-26), styled like Rate History's but
-  with their own `across-subtab` class and `aria-pressed` (`data-across-tab`): "Residential
-  electricity" (default, `#across-residential`) and "Spark gap" (`#across-spark`, below).
-- A scrollable national table and grouped horizontal CSS bars by province, with a stable province hue
-  and related shades per rate structure, for desktop and phone screens.
-- Territories with a model show their before-subsidy totals labelled "before subsidies" (status and
-  chart label, plus a note under the chart) and, in the row, the published after-subsidy median before
-  tax or the reason none is shown; a territory without a model keeps "Not modelled yet".
+- Two sub-tab buttons above the view (owner decision 144, reopened by decision 177 on 2026-12-11),
+  styled like Rate History's with their own `across-subtab` class and `aria-pressed` (`data-across-tab`):
+  **"Typical costs"** (default, `#across-residential`, `data-across-tab="residential"`) and **"Spark gap"**
+  (`#across-spark`).
+- Selectors for **Fuel** (`#across-fuel`: Electricity, Natural gas), **Customer** (`#across-customer`),
+  **Usage level** (`#across-usage`) and **Chart cost basis** (`#across-tax`, with tax by default). Opens
+  on **Electricity → Residential → 1,000 kWh**.
+- **Electricity** stays in alphabetical jurisdiction order (never ranked across rate structures), with a
+  stable province hue and shades per structure. Includes Ontario and Alberta 50-499 kW, 500-4,999 kW and
+  5,000 kW+ models with their labelled estimated market energy (decision 178); `market_energy_pending`
+  and unmodelled states stay explicit with no zero bars. Territories show their before-subsidy totals
+  labelled "before subsidies" with the published after-subsidy median before tax in the table.
+- **Natural gas** (decision 179) ranks complete rows lowest to highest by the pipeline's published
+  `level.per_gj` `$/GJ` median (nothing calculated in the browser), while keeping monthly costs in each
+  utility's native billing unit (`m³` or `GJ`) with labelled heating-value conversions (`39.08 MJ/m³`,
+  `37.3 MJ/m³ (CER factor)`, or `Billed in GJ (no conversion)`). Missing/uncomputable jurisdictions stay
+  below ranked rows with no zero bars.
 
 ## Spark gap (`site/js/spark-gap.js`, `site/css/spark-gap.css`; method SG-1, decisions 124-165)
 
