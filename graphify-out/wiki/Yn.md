@@ -29,7 +29,7 @@
 - [chart.umd.min.js](chart.umd.min.js.md) (1 shared connections)
 - [wa](wa.md) (1 shared connections)
 - [.notifyPlugins](notifyPlugins.md) (1 shared connections)
-- [yt](yt.md) (1 shared connections)
+- [._resize](_resize.md) (1 shared connections)
 - [no](no.md) (1 shared connections)
 
 ## Source Files

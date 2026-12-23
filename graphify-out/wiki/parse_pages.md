@@ -1,12 +1,11 @@
 # .parse_pages
 
-> 21 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **LibertyGasNBScraper** (19 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **.parse_pages()** (12 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- **._build()** (7 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **date** (6 connections)
 - **._carbon()** (5 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **._class_values()** (5 connections) — `scrapers/utilities/liberty_gas_nb.py`
@@ -15,8 +14,6 @@
 - **._long_date()** (4 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **._detail()** (3 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **._num()** (3 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- **_month_end()** (3 connections) — `scrapers/utilities/liberty_gas_nb.py`
-- **comp()** (2 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **.__init__()** (2 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **._norm()** (2 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **Explicit federal zero fuel charge, with New Brunswick's charge period ending…** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
@@ -28,9 +25,9 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (8 shared connections)
-- [BaseScraper](BaseScraper.md) (3 shared connections)
-- [parse_html](parse_html.md) (2 shared connections)
+- [TariffRecord](TariffRecord.md) (6 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (5 shared connections)
+- [BaseScraper](BaseScraper.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
@@ -39,7 +36,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 49 (96%)
+- EXTRACTED: 43 (96%)
 - INFERRED: 2 (4%)
 - AMBIGUOUS: 0 (0%)
 

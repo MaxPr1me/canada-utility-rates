@@ -1,6 +1,6 @@
 # graphify_hook.py
 
-> 73 nodes
+> 71 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **git()** (10 connections) — `scripts/graphify_hook.py`
 - **main()** (10 connections) — `scripts/graphify_hook.py`
 - **run_hook()** (10 connections) — `scripts/graphify_hook.py`
-- **subprocess** (10 connections)
 - **Repo** (9 connections) — `scripts/graphify_hook.py`
 - **export_views()** (9 connections) — `scripts/graphify_hook.py`
 - **require_pinned()** (9 connections) — `scripts/graphify_hook.py`
@@ -29,18 +28,17 @@
 - **working_changes()** (7 connections) — `scripts/graphify_hook.py`
 - **callflow_sections()** (6 connections) — `scripts/graphify_hook.py`
 - **existing_hook()** (6 connections) — `scripts/graphify_hook.py`
-- *... and 48 more nodes in this community*
+- **graph_summary()** (6 connections) — `scripts/graphify_hook.py`
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [json](json.md) (5 shared connections)
-- [export_packages.py](export_packages.py.md) (4 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (4 shared connections)
-- [migrate_history.py](migrate_history.py.md) (4 shared connections)
-- [resource_monitor.py](resource_monitor.py.md) (3 shared connections)
-- [enmax_power.py](enmax_power.py.md) (3 shared connections)
-- [export_json.py](export_json.py.md) (2 shared connections)
-- [os](os.md) (2 shared connections)
+- [os](os.md) (12 shared connections)
+- [representative_models.py](representative_models.py.md) (5 shared connections)
+- [argparse](argparse.md) (4 shared connections)
+- [re](re.md) (3 shared connections)
+- [export_packages.py](export_packages.py.md) (2 shared connections)
+- [resource_monitor.py](resource_monitor.py.md) (1 shared connections)
 - [BaseScraper](BaseScraper.md) (1 shared connections)
 
 ## Source Files
@@ -49,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 216 (99%)
+- EXTRACTED: 209 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

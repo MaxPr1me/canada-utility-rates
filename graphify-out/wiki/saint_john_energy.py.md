@@ -32,11 +32,11 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (8 shared connections)
-- [BaseScraper](BaseScraper.md) (7 shared connections)
-- [enmax_power.py](enmax_power.py.md) (7 shared connections)
-- [extract_effective_date](extract_effective_date.md) (4 shared connections)
-- [parse_html](parse_html.md) (4 shared connections)
+- [BaseScraper](BaseScraper.md) (9 shared connections)
+- [TariffRecord](TariffRecord.md) (7 shared connections)
+- [re](re.md) (7 shared connections)
+- [DocumentPage](DocumentPage.md) (4 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files

@@ -34,7 +34,7 @@
 ## Relationships
 
 - [build_demand_records](build_demand_records.md) (23 shared connections)
-- [extract_effective_date](extract_effective_date.md) (5 shared connections)
+- [DocumentPage](DocumentPage.md) (5 shared connections)
 - [_new_charge](_new_charge.md) (4 shared connections)
 - [TariffCharge](TariffCharge.md) (3 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (2 shared connections)

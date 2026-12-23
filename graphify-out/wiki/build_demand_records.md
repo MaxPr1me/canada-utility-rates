@@ -35,14 +35,15 @@
 
 - [parse_tariff_pages](parse_tariff_pages.md) (23 shared connections)
 - [TariffCharge](TariffCharge.md) (21 shared connections)
-- [BaseScraper](BaseScraper.md) (9 shared connections)
+- [BaseScraper](BaseScraper.md) (8 shared connections)
 - [_new_charge](_new_charge.md) (6 shared connections)
-- [TariffRecord](TariffRecord.md) (4 shared connections)
 - [._energy_entries](_energy_entries.md) (4 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (2 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (2 shared connections)
+- [TariffRecord](TariffRecord.md) (2 shared connections)
+- [re](re.md) (2 shared connections)
 - [extract_tariff_pages](extract_tariff_pages.md) (2 shared connections)
-- [enmax_power.py](enmax_power.py.md) (1 shared connections)
-- [extract_effective_date](extract_effective_date.md) (1 shared connections)
+- [DocumentPage](DocumentPage.md) (1 shared connections)
 - [io](io.md) (1 shared connections)
 
 ## Source Files

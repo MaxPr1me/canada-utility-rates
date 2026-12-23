@@ -23,8 +23,8 @@
 ## Relationships
 
 - [TariffRecord](TariffRecord.md) (9 shared connections)
-- [BaseScraper](BaseScraper.md) (3 shared connections)
-- [parse_html](parse_html.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (4 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files

@@ -33,15 +33,15 @@
 
 ## Relationships
 
-- [migrate_history.py](migrate_history.py.md) (4 shared connections)
-- [json](json.md) (4 shared connections)
-- [graphify_hook.py](graphify_hook.py.md) (3 shared connections)
+- [os](os.md) (6 shared connections)
+- [argparse](argparse.md) (5 shared connections)
 - [BaseScraper](BaseScraper.md) (3 shared connections)
 - [archive_ontario_price.py](archive_ontario_price.py.md) (2 shared connections)
-- [export_json.py](export_json.py.md) (2 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (2 shared connections)
-- [os](os.md) (1 shared connections)
+- [representative_models.py](representative_models.py.md) (2 shared connections)
+- [graphify_hook.py](graphify_hook.py.md) (1 shared connections)
 - [io](io.md) (1 shared connections)
+- [main](main.md) (1 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,9 +1,10 @@
 # red_deer.py
 
-> 23 nodes
+> 25 nodes
 
 ## Key Concepts
 
+- **red_deer.py** (22 connections) — `scrapers/utilities/red_deer.py`
 - **._try_live_scrape()** (12 connections) — `scrapers/utilities/red_deer.py`
 - **RedDeerScraper** (8 connections) — `scrapers/utilities/red_deer.py`
 - **parse_rolr_page()** (8 connections) — `scrapers/utilities/red_deer.py`
@@ -19,6 +20,7 @@
 - **.scrape()** (3 connections) — `scrapers/utilities/red_deer.py`
 - **date** (3 connections)
 - **.__init__()** (2 connections) — `scrapers/utilities/red_deer.py`
+- **red_deer.py — Scraper for the City of Red Deer Electric Light & Power…** (1 connections) — `scrapers/utilities/red_deer.py`
 - **Effective date and the Administration Charge and application text per Regulated…** (1 connections) — `scrapers/utilities/red_deer.py`
 - **The delivery page's charges by rate class, Local Access Fee, Balancing Pool and…** (1 connections) — `scrapers/utilities/red_deer.py`
 - **The current term's Rate of Last Resort energy price and the page's…** (1 connections) — `scrapers/utilities/red_deer.py`
@@ -31,10 +33,10 @@
 ## Relationships
 
 - [BaseScraper](BaseScraper.md) (11 shared connections)
-- [parse_html](parse_html.md) (7 shared connections)
-- [TariffRecord](TariffRecord.md) (5 shared connections)
-- [enmax_power.py](enmax_power.py.md) (5 shared connections)
-- [extract_effective_date](extract_effective_date.md) (3 shared connections)
+- [TariffRecord](TariffRecord.md) (9 shared connections)
+- [re](re.md) (6 shared connections)
+- [DocumentPage](DocumentPage.md) (4 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
@@ -43,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 61 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 73 (95%)
+- INFERRED: 4 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

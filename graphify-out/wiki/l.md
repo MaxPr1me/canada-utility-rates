@@ -1,6 +1,6 @@
 # l
 
-> 29 nodes
+> 30 nodes
 
 ## Key Concepts
 
@@ -25,23 +25,23 @@
 - **_getAxisCount()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **getFirstScaleIdForIndexAxis()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **_getStackIndex()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.getMaxOffset()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.countVisibleElements()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.update()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getLabelAndValue()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **getMaxOverflow()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 4 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
 - [chart.umd.min.js](chart.umd.min.js.md) (24 shared connections)
-- [fn](fn.md) (13 shared connections)
-- [a](a.md) (5 shared connections)
-- [_o](_o.md) (4 shared connections)
+- [fn](fn.md) (14 shared connections)
+- [a](a.md) (6 shared connections)
+- [_o](_o.md) (5 shared connections)
 - [s](s.md) (3 shared connections)
-- [wa](wa.md) (3 shared connections)
 - [Dn](Dn.md) (3 shared connections)
-- [o](o.md) (3 shared connections)
 - [n](n.md) (2 shared connections)
+- [wa](wa.md) (2 shared connections)
+- [o](o.md) (2 shared connections)
 - [pa](pa.md) (1 shared connections)
 - [.update](update.md) (1 shared connections)
 - [On](On.md) (1 shared connections)
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 113 (99%)
+- EXTRACTED: 115 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

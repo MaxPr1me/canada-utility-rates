@@ -1,6 +1,6 @@
 # fortisbc_electric.py
 
-> 46 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -22,21 +22,23 @@
 - **_parse_large_commercial_primary_tou()** (11 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_primary_tou()** (11 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_secondary_tou()** (11 connections) — `scrapers/utilities/fortisbc_electric.py`
+- **FortisBCElectricScraper** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_customer_charge_component()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_residential_tou()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_adopted_customer_charge()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_tou_rates()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_residential()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_small_commercial()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
-- **_small_commercial_record()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
-- *... and 21 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (28 shared connections)
-- [extract_effective_date](extract_effective_date.md) (20 shared connections)
-- [enmax_power.py](enmax_power.py.md) (16 shared connections)
+- [TariffRecord](TariffRecord.md) (23 shared connections)
+- [DocumentPage](DocumentPage.md) (23 shared connections)
+- [re](re.md) (18 shared connections)
 - [BaseScraper](BaseScraper.md) (10 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (8 shared connections)
+- [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 199 (80%)
-- INFERRED: 50 (20%)
+- EXTRACTED: 214 (80%)
+- INFERRED: 52 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

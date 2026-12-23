@@ -26,9 +26,8 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (11 shared connections)
+- [BaseScraper](BaseScraper.md) (12 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (7 shared connections)
-- [parse_html](parse_html.md) (1 shared connections)
 - [._energy_entries](_energy_entries.md) (1 shared connections)
 
 ## Source Files

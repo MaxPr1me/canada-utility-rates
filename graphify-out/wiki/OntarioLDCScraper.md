@@ -33,11 +33,11 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (16 shared connections)
-- [BaseScraper](BaseScraper.md) (7 shared connections)
+- [TariffRecord](TariffRecord.md) (13 shared connections)
+- [BaseScraper](BaseScraper.md) (8 shared connections)
 - [._energy_entries](_energy_entries.md) (7 shared connections)
 - [parse_rpp_page](parse_rpp_page.md) (7 shared connections)
-- [parse_html](parse_html.md) (3 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (5 shared connections)
 - [parse_tariff_pages](parse_tariff_pages.md) (2 shared connections)
 - [build_demand_records](build_demand_records.md) (2 shared connections)
 - [extract_tariff_pages](extract_tariff_pages.md) (1 shared connections)

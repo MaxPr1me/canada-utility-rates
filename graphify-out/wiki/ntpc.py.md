@@ -1,6 +1,6 @@
 # ntpc.py
 
-> 54 nodes
+> 58 nodes
 
 ## Key Concepts
 
@@ -21,6 +21,7 @@
 - **_Schedule** (7 connections) — `scrapers/utilities/ntpc.py`
 - **build_records()** (7 connections) — `scrapers/utilities/ntpc.py`
 - **_iso()** (7 connections) — `scrapers/utilities/ntpc.py`
+- **.scrape()** (7 connections) — `scrapers/utilities/ntpc.py`
 - **parse_schedule_index()** (7 connections) — `scrapers/utilities/ntpc.py`
 - **_Block** (6 connections) — `scrapers/utilities/ntpc.py`
 - **_content()** (6 connections) — `scrapers/utilities/ntpc.py`
@@ -28,18 +29,18 @@
 - **parse_tpsp()** (6 connections) — `scrapers/utilities/ntpc.py`
 - **_ResidentialPage** (5 connections) — `scrapers/utilities/ntpc.py`
 - **_schedule_component()** (5 connections) — `scrapers/utilities/ntpc.py`
-- **_norm()** (5 connections) — `scrapers/utilities/ntpc.py`
-- *... and 29 more nodes in this community*
+- *... and 33 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (16 shared connections)
-- [enmax_power.py](enmax_power.py.md) (12 shared connections)
-- [BaseScraper](BaseScraper.md) (10 shared connections)
-- [extract_effective_date](extract_effective_date.md) (7 shared connections)
-- [parse_html](parse_html.md) (6 shared connections)
-- [run_scrape.py](run_scrape.py.md) (2 shared connections)
+- [TariffRecord](TariffRecord.md) (14 shared connections)
+- [BaseScraper](BaseScraper.md) (13 shared connections)
+- [re](re.md) (12 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (7 shared connections)
+- [DocumentPage](DocumentPage.md) (6 shared connections)
+- [registry.py](registry.py.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [extract_effective_date](extract_effective_date.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 168 (95%)
-- INFERRED: 8 (5%)
+- EXTRACTED: 176 (96%)
+- INFERRED: 8 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

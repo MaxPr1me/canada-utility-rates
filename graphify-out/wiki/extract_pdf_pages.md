@@ -2,7 +2,7 @@
 
 > God node · 69 connections · `scrapers/utils/parsing.py`
 
-**Community:** [parse_html](parse_html.md)
+**Community:** [BaseScraper](BaseScraper.md)
 
 ## Connections by Relation
 
@@ -43,7 +43,7 @@
 - [epcor_energy_alberta.py](epcor_energy_alberta.py.md) `EXTRACTED`
 - enmax_energy.py `EXTRACTED`
 - atco_gas.py `EXTRACTED`
-- [lethbridge.py](lethbridge.py.md) `EXTRACTED`
+- lethbridge.py `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
 - yukon_energy.py `EXTRACTED`
@@ -51,7 +51,7 @@
 - hydro_quebec.py `EXTRACTED`
 - [saint_john_energy.py](saint_john_energy.py.md) `EXTRACTED`
 - [red_deer.py](red_deer.py.md) `EXTRACTED`
-- new_westminster.py `EXTRACTED`
+- [new_westminster.py](new_westminster.py.md) `EXTRACTED`
 - summerland.py `EXTRACTED`
 - *…and 10 more `imports` connection(s) not listed (lowest-degree first to go)*
 

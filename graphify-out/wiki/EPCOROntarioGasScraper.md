@@ -1,44 +1,44 @@
 # EPCOROntarioGasScraper
 
-> 43 nodes
+> 61 nodes
 
 ## Key Concepts
 
+- **epcor_gas_ontario.py** (39 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **EPCOROntarioGasScraper** (25 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._build()** (22 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._zone_context()** (13 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._rider()** (12 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **date** (11 connections)
+- **_norm()** (10 connections) — `scrapers/utilities/epcor_gas_ontario.py`
+- **._fetch_zone()** (9 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **.parse_sources()** (9 connections) — `scrapers/utilities/epcor_gas_ontario.py`
+- **page_effective_date()** (9 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._aylmer_supply()** (8 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._lines()** (7 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **_long_date()** (7 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **_ZoneContext** (6 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._carbon()** (6 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._columns()** (6 connections) — `scrapers/utilities/epcor_gas_ontario.py`
+- **.scrape()** (6 connections) — `scrapers/utilities/epcor_gas_ontario.py`
+- **find_rate_order_url()** (6 connections) — `scrapers/utilities/epcor_gas_ontario.py`
+- **_page_classes()** (6 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **_cell_values()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **_display()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
+- **._fetch_pdf_pages()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
+- **._fetch_text()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._require_effective()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
 - **._seasons()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- **notice_url()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- **_order_section()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- **_period()** (5 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- **_Line** (4 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- **Zone** (4 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- **._supply_note()** (4 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- **_order_numbers()** (4 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- **_quarter_end()** (4 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- **ClassSpec** (3 connections) — `scrapers/utilities/epcor_gas_ontario.py`
-- *... and 18 more nodes in this community*
+- *... and 36 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (17 shared connections)
-- [parse_html](parse_html.md) (16 shared connections)
-- [TariffRecord](TariffRecord.md) (7 shared connections)
-- [enmax_power.py](enmax_power.py.md) (4 shared connections)
+- [BaseScraper](BaseScraper.md) (13 shared connections)
+- [re](re.md) (10 shared connections)
+- [TariffRecord](TariffRecord.md) (9 shared connections)
+- [nl_hydro.py](nl_hydro.py.md) (5 shared connections)
+- [DocumentPage](DocumentPage.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
-- [extract_effective_date](extract_effective_date.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 129 (97%)
-- INFERRED: 4 (3%)
+- EXTRACTED: 183 (98%)
+- INFERRED: 4 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

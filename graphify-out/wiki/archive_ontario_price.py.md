@@ -1,10 +1,11 @@
 # archive_ontario_price.py
 
-> 69 nodes
+> 92 nodes
 
 ## Key Concepts
 
 - **archive_ontario_price.py** (62 connections) — `scripts/archive_ontario_price.py`
+- **market_quarterly.py** (17 connections) — `scripts/market_quarterly.py`
 - **update_archive()** (16 connections) — `scripts/archive_ontario_price.py`
 - **date** (16 connections)
 - **Decimal** (16 connections)
@@ -14,11 +15,13 @@
 - **Archive** (11 connections)
 - **month_status()** (10 connections) — `scripts/archive_ontario_price.py`
 - **parse_lfda_csv()** (10 connections) — `scripts/archive_ontario_price.py`
+- **build_document()** (10 connections) — `scripts/market_quarterly.py`
 - **fetch_site_api()** (9 connections) — `scripts/archive_ontario_price.py`
 - **main()** (9 connections) — `scripts/archive_ontario_price.py`
 - **download_reports()** (8 connections) — `scripts/archive_ontario_price.py`
 - **parse_da_report()** (8 connections) — `scripts/archive_ontario_price.py`
 - **set_day()** (8 connections) — `scripts/archive_ontario_price.py`
+- **QuarterlyError** (7 connections) — `scripts/market_quarterly.py`
 - **_price()** (7 connections) — `scripts/archive_ontario_price.py`
 - **parse_site_api()** (7 connections) — `scripts/archive_ontario_price.py`
 - **month_statuses()** (6 connections) — `scripts/archive_ontario_price.py`
@@ -26,33 +29,31 @@
 - **MonthStatus** (5 connections) — `scripts/archive_ontario_price.py`
 - **Row** (5 connections) — `scripts/archive_ontario_price.py`
 - **SiteApiSource** (5 connections) — `scripts/archive_ontario_price.py`
-- **_by_month()** (5 connections) — `scripts/archive_ontario_price.py`
-- **_check_days()** (5 connections) — `scripts/archive_ontario_price.py`
-- **_hour()** (5 connections) — `scripts/archive_ontario_price.py`
-- *... and 44 more nodes in this community*
+- *... and 67 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (8 shared connections)
+- [re](re.md) (9 shared connections)
 - [ReportSource](ReportSource.md) (7 shared connections)
+- [BaseScraper](BaseScraper.md) (5 shared connections)
 - [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
-- [enmax_power.py](enmax_power.py.md) (4 shared connections)
-- [migrate_history.py](migrate_history.py.md) (4 shared connections)
-- [json](json.md) (2 shared connections)
-- [export_json.py](export_json.py.md) (2 shared connections)
+- [argparse](argparse.md) (4 shared connections)
+- [representative_models.py](representative_models.py.md) (4 shared connections)
+- [os](os.md) (3 shared connections)
 - [io](io.md) (2 shared connections)
 - [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
-- [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
-- [os](os.md) (1 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
 
 ## Source Files
 
 - `scripts/archive_ontario_price.py`
+- `scripts/market_quarterly.py`
 
 ## Audit Trail
 
-- EXTRACTED: 210 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 253 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---
