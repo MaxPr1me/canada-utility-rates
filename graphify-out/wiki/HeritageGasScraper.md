@@ -1,11 +1,12 @@
 # HeritageGasScraper
 
-> 22 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **HeritageGasScraper** (19 connections) — `scrapers/utilities/heritage_gas.py`
 - **.parse_pages()** (11 connections) — `scrapers/utilities/heritage_gas.py`
+- **._try_live_scrape()** (10 connections) — `scrapers/utilities/heritage_gas.py`
 - **._table()** (7 connections) — `scrapers/utilities/heritage_gas.py`
 - **._build_rc3()** (6 connections) — `scrapers/utilities/heritage_gas.py`
 - **_gcrr_end()** (6 connections) — `scrapers/utilities/heritage_gas.py`
@@ -26,15 +27,14 @@
 - **Cross-check the Rate Class 3 column against the approved tariff schedule;…** (1 connections) — `scrapers/utilities/heritage_gas.py`
 - **End of the gas cost recovery rate's period (owner decision 2026-11-20). Rate…** (1 connections) — `scrapers/utilities/heritage_gas.py`
 - **Scrape Heritage Gas natural gas rates for Nova Scotia.** (1 connections) — `scrapers/utilities/heritage_gas.py`
+- **Fetch both rate pages and the monthly rate table they link to, then parse…** (1 connections) — `scrapers/utilities/heritage_gas.py`
 
 ## Relationships
 
-- [DocumentPage](DocumentPage.md) (6 shared connections)
-- [extract_effective_date](extract_effective_date.md) (5 shared connections)
-- [BaseScraper](BaseScraper.md) (4 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (3 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
-- [.mark_fallback](mark_fallback.md) (1 shared connections)
+- [TariffRecord](TariffRecord.md) (8 shared connections)
+- [BaseScraper](BaseScraper.md) (6 shared connections)
+- [RateComponent](RateComponent.md) (5 shared connections)
+- [.fetch_page](fetch_page.md) (4 shared connections)
 
 ## Source Files
 
@@ -42,7 +42,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 60 (97%)
+- EXTRACTED: 67 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

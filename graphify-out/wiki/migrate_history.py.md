@@ -1,53 +1,50 @@
 # migrate_history.py
 
-> 61 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **check_db_history.py** (28 connections) — `scripts/check_db_history.py`
 - **migrate_history.py** (26 connections) — `scripts/migrate_history.py`
-- **GitHub** (12 connections) — `scripts/migrate_history.py`
-- **read_stats()** (12 connections) — `scripts/check_db_history.py`
 - **MigrationError** (11 connections) — `scripts/migrate_history.py`
 - **migrate()** (11 connections) — `scripts/migrate_history.py`
-- **main()** (10 connections) — `scripts/check_db_history.py`
-- **_snapshot_digest()** (10 connections) — `scripts/check_db_history.py`
-- **HistoryCheckError** (8 connections) — `scripts/check_db_history.py`
 - **check_database()** (7 connections) — `scripts/migrate_history.py`
 - **copy_packages()** (7 connections) — `scripts/migrate_history.py`
-- **._request()** (7 connections) — `scripts/migrate_history.py`
 - **main()** (7 connections) — `scripts/migrate_history.py`
-- **_connect_readonly()** (6 connections) — `scripts/check_db_history.py`
-- **Path** (6 connections)
-- **_check_integrity()** (5 connections) — `scripts/check_db_history.py`
-- **_columns()** (5 connections) — `scripts/check_db_history.py`
-- **load_before()** (5 connections) — `scripts/check_db_history.py`
-- **verify()** (5 connections) — `scripts/check_db_history.py`
 - **_assets()** (5 connections) — `scripts/migrate_history.py`
 - **fetch()** (5 connections) — `scripts/migrate_history.py`
 - **plan_target()** (5 connections) — `scripts/migrate_history.py`
 - **read_source()** (5 connections) — `scripts/migrate_history.py`
-- **_file_sha256()** (4 connections) — `scripts/check_db_history.py`
-- **Connection** (4 connections)
-- *... and 36 more nodes in this community*
+- **_sha256()** (3 connections) — `scripts/migrate_history.py`
+- **Path** (2 connections)
+- **urllib_request** (2 connections)
+- **published()** (1 connections) — `scripts/migrate_history.py`
+- **Exception** (1 connections)
+- **Copy the canonical history database into this repository: the Monthly Scrape…** (1 connections) — `scripts/migrate_history.py`
+- **The source release and the asset names to copy (backups by date, then…** (1 connections) — `scripts/migrate_history.py`
+- **check_db_history's integrity check and counts, plus the newest scrape run,…** (1 connections) — `scripts/migrate_history.py`
+- **Asset names still to upload, in upload order; refuses anything that would…** (1 connections) — `scripts/migrate_history.py`
+- **Runs the migration; returns {"uploaded": [...], "skipped": [...], "manifest":…** (1 connections) — `scripts/migrate_history.py`
+- **Copies every published download package (owner decision 198, 2026-12-11),…** (1 connections) — `scripts/migrate_history.py`
+- **A reason to stop before anything else is uploaded; the message names what to…** (1 connections) — `scripts/migrate_history.py`
+- **urllib_error** (1 connections)
 
 ## Relationships
 
-- [argparse](argparse.md) (19 shared connections)
-- [os](os.md) (7 shared connections)
-- [BaseScraper](BaseScraper.md) (4 shared connections)
-- [re](re.md) (2 shared connections)
-- [describe_downloads.py](describe_downloads.py.md) (1 shared connections)
+- [json](json.md) (6 shared connections)
+- [BaseScraper](BaseScraper.md) (5 shared connections)
+- [os](os_2.md) (4 shared connections)
+- [GitHub](GitHub.md) (3 shared connections)
+- [check_db_history.py](check_db_history.py.md) (2 shared connections)
+- [run_scrape.py](run_scrape.py.md) (2 shared connections)
 
 ## Source Files
 
-- `scripts/check_db_history.py`
 - `scripts/migrate_history.py`
 
 ## Audit Trail
 
-- EXTRACTED: 152 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 64 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

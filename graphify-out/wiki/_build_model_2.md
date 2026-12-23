@@ -2,15 +2,15 @@
 
 > God node · 52 connections · `pipeline/representative_models.py`
 
-**Community:** [representative_models.py](representative_models.py.md)
+**Community:** [_build_model](_build_model.md)
 
 ## Connections by Relation
 
 ### calls
 - [re](re.md) `EXTRACTED`
-- json `EXTRACTED`
+- [json](json.md) `EXTRACTED`
 - build_models() `EXTRACTED`
-- _EnFr `EXTRACTED`
+- [_EnFr](_EnFr.md) `EXTRACTED`
 - _prepare() `EXTRACTED`
 - french_of() `EXTRACTED`
 - _after_subsidy_record() `EXTRACTED`
@@ -20,7 +20,7 @@
 - _energy_estimate() `EXTRACTED`
 - _select_variants() `EXTRACTED`
 - _price() `EXTRACTED`
-- statistics `EXTRACTED`
+- [statistics](statistics.md) `EXTRACTED`
 - volume_bound_problem() `EXTRACTED`
 - gas_volume_unit() `EXTRACTED`
 - summary_stats() `EXTRACTED`
@@ -30,7 +30,7 @@
 - *…and 29 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
-- [representative_models.py](representative_models.py.md) `EXTRACTED`
+- representative_models.py `EXTRACTED`
 
 ### rationale_for
 - One model: per-utility costs at each usage level, statistics, buckets, energy… `EXTRACTED`

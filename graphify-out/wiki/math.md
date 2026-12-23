@@ -1,9 +1,10 @@
 # math
 
-> 41 nodes
+> 46 nodes
 
 ## Key Concepts
 
+- **math** (47 connections)
 - **archetype_profiles.py** (33 connections) — `pipeline/archetype_profiles.py`
 - **ArchetypeSet** (9 connections) — `pipeline/archetype_profiles.py`
 - **_run()** (9 connections) — `pipeline/archetype_profiles.py`
@@ -14,6 +15,7 @@
 - **_aeso_bin_moment()** (6 connections) — `pipeline/archetype_profiles.py`
 - **holiday_dates()** (6 connections) — `pipeline/archetype_profiles.py`
 - **hour_calendar()** (6 connections) — `pipeline/archetype_profiles.py`
+- **period_kwh()** (6 connections) — `pipeline/archetype_profiles.py`
 - **_prevailing()** (6 connections) — `pipeline/archetype_profiles.py`
 - **datetime** (6 connections)
 - **_load()** (5 connections) — `pipeline/archetype_profiles.py`
@@ -27,24 +29,22 @@
 - **_number()** (3 connections) — `pipeline/archetype_profiles.py`
 - **_step_starts()** (3 connections) — `pipeline/archetype_profiles.py`
 - **date** (3 connections)
-- **_within()** (2 connections) — `pipeline/archetype_profiles.py`
-- **number()** (1 connections) — `pipeline/archetype_profiles.py`
-- *... and 16 more nodes in this community*
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [archetype_costs.py](archetype_costs.py.md) (7 shared connections)
-- [market_pricing.py](market_pricing.py.md) (4 shared connections)
-- [.price_fuel](price_fuel.md) (4 shared connections)
-- [_energy_estimate](_energy_estimate.md) (3 shared connections)
-- [representative_models.py](representative_models.py.md) (3 shared connections)
-- [argparse](argparse.md) (3 shared connections)
-- [.__init__](__init__.md) (2 shared connections)
-- [os](os.md) (2 shared connections)
-- [io](io.md) (2 shared connections)
-- [BaseScraper](BaseScraper.md) (2 shared connections)
-- [Any](Any.md) (1 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (15 shared connections)
+- [os](os_2.md) (9 shared connections)
+- [MarketDataError](MarketDataError.md) (6 shared connections)
+- [Any](Any.md) (5 shared connections)
+- [market_pricing.py](market_pricing.py.md) (5 shared connections)
+- [_energy_estimate](_energy_estimate.md) (4 shared connections)
+- [BaseScraper](BaseScraper.md) (4 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (4 shared connections)
+- [spark_gap.py](spark_gap.py.md) (4 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (3 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (3 shared connections)
+- [_EnFr](_EnFr.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,8 +53,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 105 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 152 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

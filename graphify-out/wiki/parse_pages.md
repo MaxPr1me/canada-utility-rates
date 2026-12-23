@@ -1,6 +1,6 @@
 # .parse_pages
 
-> 24 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -14,9 +14,7 @@
 - **._carbon()** (5 connections) — `scrapers/utilities/saskenergy.py`
 - **._industrial_rows()** (5 connections) — `scrapers/utilities/saskenergy.py`
 - **._num()** (5 connections) — `scrapers/utilities/saskenergy.py`
-- **.scrape()** (5 connections) — `scrapers/utilities/saskenergy.py`
 - **._effective()** (4 connections) — `scrapers/utilities/saskenergy.py`
-- **._seed_data()** (4 connections) — `scrapers/utilities/saskenergy.py`
 - **._norm()** (3 connections) — `scrapers/utilities/saskenergy.py`
 - **._page_text()** (3 connections) — `scrapers/utilities/saskenergy.py`
 - **._service_rows()** (3 connections) — `scrapers/utilities/saskenergy.py`
@@ -31,12 +29,10 @@
 
 ## Relationships
 
-- [DocumentPage](DocumentPage.md) (7 shared connections)
-- [extract_effective_date](extract_effective_date.md) (4 shared connections)
+- [TariffRecord](TariffRecord.md) (8 shared connections)
 - [BaseScraper](BaseScraper.md) (3 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
-- [.mark_fallback](mark_fallback.md) (1 shared connections)
+- [RateComponent](RateComponent.md) (3 shared connections)
+- [.fetch_page](fetch_page.md) (3 shared connections)
 
 ## Source Files
 
@@ -44,7 +40,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 64 (97%)
+- EXTRACTED: 59 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

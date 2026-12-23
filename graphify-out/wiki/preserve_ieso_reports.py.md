@@ -1,9 +1,10 @@
 # preserve_ieso_reports.py
 
-> 26 nodes
+> 31 nodes
 
 ## Key Concepts
 
+- **preserve_ieso_reports.py** (22 connections) — `scripts/preserve_ieso_reports.py`
 - **RawStore** (11 connections) — `scripts/preserve_ieso_reports.py`
 - **preserve()** (8 connections) — `scripts/preserve_ieso_reports.py`
 - **.capture()** (7 connections) — `scripts/preserve_ieso_reports.py`
@@ -16,6 +17,7 @@
 - **.__init__()** (5 connections) — `scripts/preserve_ieso_reports.py`
 - **.__init__()** (5 connections) — `scripts/preserve_ieso_reports.py`
 - **.read_da()** (5 connections) — `scripts/preserve_ieso_reports.py`
+- **importlib_util** (5 connections)
 - **._write_index()** (4 connections) — `scripts/preserve_ieso_reports.py`
 - **._load_index()** (3 connections) — `scripts/preserve_ieso_reports.py`
 - **.names()** (3 connections) — `scripts/preserve_ieso_reports.py`
@@ -24,19 +26,21 @@
 - **.archived()** (2 connections) — `scripts/preserve_ieso_reports.py`
 - **.get()** (2 connections) — `scripts/preserve_ieso_reports.py`
 - **date** (2 connections)
+- **_load_archive()** (1 connections) — `scripts/preserve_ieso_reports.py`
 - **Pattern** (1 connections)
-- **Persist bytes before parsing, including malformed responses. Return whether new.** (1 connections) — `scripts/preserve_ieso_reports.py`
-- **Choose a parseable capture, but reject two differing valid immutable reports.** (1 connections) — `scripts/preserve_ieso_reports.py`
-- **Read-only DA replay; LFDA, listings and monthly tables are always fetched live.** (1 connections) — `scripts/preserve_ieso_reports.py`
-- **Continue independent downloads after expected fetch/parse/write failures.** (1 connections) — `scripts/preserve_ieso_reports.py`
-- *... and 1 more nodes in this community*
+- **Preserve unverified IESO DA-OZP/LFDA bytes independently of monthly price…** (1 connections) — `scripts/preserve_ieso_reports.py`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [os](os.md) (10 shared connections)
-- [argparse](argparse.md) (1 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
-- [export_packages.py](export_packages.py.md) (1 shared connections)
+- [os](os_2.md) (6 shared connections)
+- [json](json.md) (5 shared connections)
+- [build_files](build_files.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (2 shared connections)
+- [ReportSource](ReportSource.md) (1 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (1 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -44,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 70 (93%)
+- INFERRED: 5 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

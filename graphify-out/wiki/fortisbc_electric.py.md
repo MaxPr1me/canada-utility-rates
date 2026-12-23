@@ -1,6 +1,6 @@
 # fortisbc_electric.py
 
-> 56 nodes
+> 46 nodes
 
 ## Key Concepts
 
@@ -22,25 +22,21 @@
 - **_parse_large_commercial_primary_tou()** (11 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_primary_tou()** (11 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_secondary_tou()** (11 connections) — `scrapers/utilities/fortisbc_electric.py`
-- **FortisBCElectricScraper** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_customer_charge_component()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_residential_tou()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_adopted_customer_charge()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_tou_rates()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_residential()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_small_commercial()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
-- *... and 31 more nodes in this community*
+- **_small_commercial_record()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
+- *... and 21 more nodes in this community*
 
 ## Relationships
 
-- [DocumentPage](DocumentPage.md) (44 shared connections)
-- [re](re.md) (18 shared connections)
-- [BaseScraper](BaseScraper.md) (8 shared connections)
-- [extract_effective_date](extract_effective_date.md) (8 shared connections)
-- [io](io.md) (2 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
-- [.mark_fallback](mark_fallback.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (25 shared connections)
+- [DocumentPage](DocumentPage.md) (24 shared connections)
+- [TariffRecord](TariffRecord.md) (17 shared connections)
+- [RateComponent](RateComponent.md) (8 shared connections)
 
 ## Source Files
 
@@ -48,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 222 (81%)
-- INFERRED: 52 (19%)
+- EXTRACTED: 199 (80%)
+- INFERRED: 50 (20%)
 - AMBIGUOUS: 0 (0%)
 
 ---

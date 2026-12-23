@@ -1,35 +1,35 @@
 # calculator.js
 
-> 29 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **calculator.js** (24 connections) — `site/js/calculator.js`
-- **renderApp()** (11 connections) — `site/js/calculator.js`
+- **calculator.js** (30 connections) — `site/js/calculator.js`
+- **renderApp()** (14 connections) — `site/js/calculator.js`
+- **renderSelectedMetaAndFields()** (11 connections) — `site/js/calculator.js`
 - **runCalculation()** (11 connections) — `site/js/calculator.js`
-- **renderSelectedMetaAndFields()** (9 connections) — `site/js/calculator.js`
-- **renderResults()** (9 connections) — `site/js/calculator.js`
-- **el()** (7 connections) — `site/js/calculator.js`
+- **runIntervalParse()** (11 connections) — `site/js/calculator.js`
+- **renderResults()** (10 connections) — `site/js/calculator.js`
+- **el()** (8 connections) — `site/js/calculator.js`
+- **formatNum()** (8 connections) — `site/js/calculator.js`
+- **renderErrorBox()** (8 connections) — `site/js/calculator.js`
 - **loadOnce()** (6 connections) — `site/js/calculator.js`
+- **renderIntervalResults()** (6 connections) — `site/js/calculator.js`
+- **resetInputsOnly()** (6 connections) — `site/js/calculator.js`
 - **engineNode()** (5 connections) — `site/js/calculator.js`
-- **formatNum()** (5 connections) — `site/js/calculator.js`
-- **renderErrorBox()** (5 connections) — `site/js/calculator.js`
+- **prepareRecord()** (5 connections) — `site/js/calculator.js`
+- **buildPairedRecord()** (4 connections) — `site/js/calculator.js`
+- **getSelected()** (4 connections) — `site/js/calculator.js`
 - **labelCode()** (4 connections) — `site/js/calculator.js`
 - **openTariff()** (4 connections) — `site/js/calculator.js`
-- **prepareRecord()** (4 connections) — `site/js/calculator.js`
-- **resetInputsOnly()** (4 connections) — `site/js/calculator.js`
+- **parseStrictNumber()** (4 connections) — `site/js/calculator.js`
+- **handleWorkerOutcome()** (4 connections) — `site/js/calculator.js`
 - **selectTariffById()** (4 connections) — `site/js/calculator.js`
+- **terminateWorker()** (4 connections) — `site/js/calculator.js`
 - **touLabel()** (4 connections) — `site/js/calculator.js`
-- **buildPairedRecord()** (3 connections) — `site/js/calculator.js`
+- **verifyGolden()** (4 connections) — `site/js/calculator.js`
 - **downloadCsv()** (3 connections) — `site/js/calculator.js`
-- **getSelected()** (3 connections) — `site/js/calculator.js`
-- **parseStrictNumber()** (3 connections) — `site/js/calculator.js`
-- **updateTouSum()** (3 connections) — `site/js/calculator.js`
-- **repopulateTariffs()** (3 connections) — `site/js/calculator.js`
-- **verifyGolden()** (3 connections) — `site/js/calculator.js`
-- **csvCell()** (2 connections) — `site/js/calculator.js`
-- **engineText()** (2 connections) — `site/js/calculator.js`
-- *... and 4 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
@@ -41,8 +41,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 71 (96%)
-- INFERRED: 3 (4%)
+- EXTRACTED: 101 (97%)
+- INFERRED: 3 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

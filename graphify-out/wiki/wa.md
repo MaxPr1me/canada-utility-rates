@@ -1,6 +1,6 @@
 # wa
 
-> 34 nodes
+> 31 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **.getLabelTimestamps()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.normalize()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **Ua** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **b()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **_getTimestampsForTable()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.initOffsets()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._tickFormatFunction()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
@@ -28,19 +27,19 @@
 - **_generate()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **rt()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.afterAutoSkip()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.init()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 9 more nodes in this community*
+- **.constructor()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.interpolate()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [chart.umd.min.js](chart.umd.min.js.md) (14 shared connections)
-- [Dn](Dn.md) (7 shared connections)
-- [a](a.md) (7 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (13 shared connections)
+- [Dn](Dn.md) (6 shared connections)
+- [a](a.md) (6 shared connections)
+- [s](s.md) (3 shared connections)
 - [o](o.md) (2 shared connections)
-- [l](l.md) (2 shared connections)
-- [s](s.md) (1 shared connections)
-- [n](n.md) (1 shared connections)
 - [Yn](Yn.md) (1 shared connections)
+- [n](n.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 86 (99%)
+- EXTRACTED: 80 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

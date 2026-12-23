@@ -1,46 +1,47 @@
 # no
 
-> 25 nodes
+> 89 nodes
 
 ## Key Concepts
 
 - **no** (68 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.update()** (19 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **u()** (19 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.notifyPlugins()** (15 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.getDatasetMeta()** (14 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **yt** (13 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.constructor()** (9 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.render()** (9 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._resize()** (9 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.bindResponsiveEvents()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.buildOrUpdateControllers()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._handleEvent()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._eventHandler()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.buildOrUpdateScales()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._deactivateHidden()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.draw()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._drawDataset()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._initialize()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._stop()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._updateHoverStyles()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._updateVisibility()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.getSortedVisibleDatasetMetas()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **._resetElements()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **._updateHiddenIndices()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **oo()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **._getActiveElements()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.getElementsAtEventForMode()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.reset()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.setDatasetVisibility()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **._getSortedDatasetMetas()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **._getUniformDataChanges()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.getVisibleDatasetCount()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.hide()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.register()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.show()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.unregister()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.data()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.getActiveElements()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.getDataVisibility()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.isPluginEnabled()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.options()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.registry()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.toBase64Image()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.toggleDataVisibility()** (1 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **Ge()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._activeFilter()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.bindEvents()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.destroy()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- *... and 64 more nodes in this community*
 
 ## Relationships
 
-- [.notifyPlugins](notifyPlugins.md) (16 shared connections)
-- [.getDatasetMeta](getDatasetMeta.md) (14 shared connections)
-- [.update](update.md) (13 shared connections)
-- [._handleEvent](_handleEvent.md) (7 shared connections)
-- [chart.umd.min.js](chart.umd.min.js.md) (2 shared connections)
-- [yt](yt.md) (2 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (16 shared connections)
+- [o](o.md) (10 shared connections)
+- [s](s.md) (8 shared connections)
+- [Cr](Cr.md) (7 shared connections)
+- [Dn](Dn.md) (4 shared connections)
+- [Yn](Yn.md) (3 shared connections)
 - [n](n.md) (2 shared connections)
-- [s](s.md) (1 shared connections)
-- [Yn](Yn.md) (1 shared connections)
+- [a](a.md) (1 shared connections)
+- [Gs](Gs.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +49,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 91 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 248 (95%)
+- INFERRED: 13 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

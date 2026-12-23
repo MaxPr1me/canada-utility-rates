@@ -1,6 +1,6 @@
 # EnergirScraper
 
-> 39 nodes
+> 38 nodes
 
 ## Key Concepts
 
@@ -29,15 +29,14 @@
 - **_month_end()** (4 connections) — `scrapers/utilities/energir.py`
 - **_quarter_start()** (4 connections) — `scrapers/utilities/energir.py`
 - **_long()** (3 connections) — `scrapers/utilities/energir.py`
-- *... and 14 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [DocumentPage](DocumentPage.md) (8 shared connections)
+- [TariffRecord](TariffRecord.md) (8 shared connections)
 - [BaseScraper](BaseScraper.md) (7 shared connections)
-- [extract_effective_date](extract_effective_date.md) (5 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
+- [RateComponent](RateComponent.md) (5 shared connections)
+- [.fetch_page](fetch_page.md) (3 shared connections)
 
 ## Source Files
 
@@ -45,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 114 (97%)
+- EXTRACTED: 113 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

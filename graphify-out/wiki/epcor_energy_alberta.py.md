@@ -1,6 +1,6 @@
 # epcor_energy_alberta.py
 
-> 73 nodes
+> 71 nodes
 
 ## Key Concepts
 
@@ -29,21 +29,19 @@
 - **uca_detail()** (10 connections) — `scrapers/utils/alberta_rolr.py`
 - **parse_ders_page()** (9 connections) — `scrapers/utilities/direct_energy_regulated.py`
 - **_parse_uca_grid()** (8 connections) — `scrapers/utils/alberta_rolr.py`
-- *... and 48 more nodes in this community*
+- *... and 46 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (30 shared connections)
-- [re](re.md) (15 shared connections)
-- [DocumentPage](DocumentPage.md) (12 shared connections)
-- [extract_effective_date](extract_effective_date.md) (8 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (7 shared connections)
-- [.__init__](__init__.md) (4 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
-- [DirectEnergyRegulatedScraper](DirectEnergyRegulatedScraper.md) (3 shared connections)
-- [argparse](argparse.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (50 shared connections)
+- [TariffRecord](TariffRecord.md) (11 shared connections)
+- [RateComponent](RateComponent.md) (8 shared connections)
+- [.fetch_page](fetch_page.md) (8 shared connections)
+- [DocumentPage](DocumentPage.md) (4 shared connections)
+- [json](json.md) (2 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
 - [epcor_distribution.py](epcor_distribution.py.md) (1 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -54,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 295 (96%)
+- EXTRACTED: 291 (96%)
 - INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 

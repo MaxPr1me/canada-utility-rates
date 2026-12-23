@@ -1,6 +1,6 @@
 # CentraGasScraper
 
-> 52 nodes
+> 51 nodes
 
 ## Key Concepts
 
@@ -29,15 +29,14 @@
 - **._appendix_text()** (3 connections) — `scrapers/utilities/centra_gas.py`
 - **._check_appendix_row()** (3 connections) — `scrapers/utilities/centra_gas.py`
 - **._eligibility()** (3 connections) — `scrapers/utilities/centra_gas.py`
-- *... and 27 more nodes in this community*
+- *... and 26 more nodes in this community*
 
 ## Relationships
 
-- [DocumentPage](DocumentPage.md) (7 shared connections)
-- [BaseScraper](BaseScraper.md) (6 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (5 shared connections)
-- [extract_effective_date](extract_effective_date.md) (2 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
+- [TariffRecord](TariffRecord.md) (7 shared connections)
+- [.fetch_page](fetch_page.md) (6 shared connections)
+- [BaseScraper](BaseScraper.md) (5 shared connections)
+- [RateComponent](RateComponent.md) (2 shared connections)
 
 ## Source Files
 
@@ -45,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 123 (98%)
+- EXTRACTED: 121 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 

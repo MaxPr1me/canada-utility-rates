@@ -1,6 +1,6 @@
 # enmax_power.py
 
-> 49 nodes
+> 47 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **parse_schedule_pages()** (12 connections) — `scrapers/utilities/enmax_power.py`
 - **_date()** (11 connections) — `scrapers/utilities/enmax_power.py`
 - **_rider_page()** (9 connections) — `scrapers/utilities/enmax_power.py`
-- **extract_schedule_pages()** (8 connections) — `scrapers/utilities/enmax_power.py`
 - **_parse_riders()** (8 connections) — `scrapers/utilities/enmax_power.py`
 - **_class_pages()** (7 connections) — `scrapers/utilities/enmax_power.py`
 - **_class_values()** (7 connections) — `scrapers/utilities/enmax_power.py`
@@ -29,17 +28,18 @@
 - **_split_footer()** (5 connections) — `scrapers/utilities/enmax_power.py`
 - **_Riders** (4 connections) — `scrapers/utilities/enmax_power.py`
 - **_component()** (4 connections) — `scrapers/utilities/enmax_power.py`
-- *... and 24 more nodes in this community*
+- **render_page_words()** (4 connections) — `scrapers/utilities/enmax_power.py`
+- *... and 22 more nodes in this community*
 
 ## Relationships
 
-- [re](re.md) (18 shared connections)
-- [DocumentPage](DocumentPage.md) (18 shared connections)
-- [BaseScraper](BaseScraper.md) (9 shared connections)
-- [extract_effective_date](extract_effective_date.md) (3 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (3 shared connections)
-- [io](io.md) (3 shared connections)
-- [os](os.md) (1 shared connections)
+- [BaseScraper](BaseScraper.md) (26 shared connections)
+- [DocumentPage](DocumentPage.md) (14 shared connections)
+- [ENMAXPowerScraper](ENMAXPowerScraper.md) (6 shared connections)
+- [RateComponent](RateComponent.md) (3 shared connections)
+- [TariffRecord](TariffRecord.md) (3 shared connections)
+- [os](os_2.md) (1 shared connections)
+- [json](json.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +47,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 163 (92%)
-- INFERRED: 15 (8%)
+- EXTRACTED: 158 (91%)
+- INFERRED: 15 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

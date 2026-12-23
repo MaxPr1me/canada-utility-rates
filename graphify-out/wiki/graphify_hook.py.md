@@ -34,13 +34,12 @@
 ## Relationships
 
 - [status](status.md) (35 shared connections)
-- [argparse](argparse.md) (8 shared connections)
-- [os](os.md) (5 shared connections)
+- [json](json.md) (7 shared connections)
+- [os](os_2.md) (6 shared connections)
 - [export_packages.py](export_packages.py.md) (4 shared connections)
+- [BaseScraper](BaseScraper.md) (4 shared connections)
 - [callflow_sections](callflow_sections.md) (3 shared connections)
-- [re](re.md) (3 shared connections)
 - [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
-- [BaseScraper](BaseScraper.md) (1 shared connections)
 
 ## Source Files
 

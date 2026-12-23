@@ -33,15 +33,16 @@
 
 ## Relationships
 
-- [io](io.md) (9 shared connections)
-- [argparse](argparse.md) (6 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (6 shared connections)
-- [re](re.md) (4 shared connections)
-- [os](os.md) (4 shared connections)
-- [BaseScraper](BaseScraper.md) (4 shared connections)
+- [BaseScraper](BaseScraper.md) (11 shared connections)
+- [json](json.md) (6 shared connections)
+- [ReportSource](ReportSource.md) (6 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (4 shared connections)
+- [os](os_2.md) (4 shared connections)
 - [SiteApiSource](SiteApiSource.md) (3 shared connections)
 - [resource_monitor.py](resource_monitor.py.md) (2 shared connections)
 - [market_quarterly.py](market_quarterly.py.md) (1 shared connections)
+- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
+- [ntpc.py](ntpc.py.md) (1 shared connections)
 - [_load_generator](_load_generator.md) (1 shared connections)
 
 ## Source Files

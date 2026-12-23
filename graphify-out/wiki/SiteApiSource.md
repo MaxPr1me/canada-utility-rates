@@ -12,7 +12,7 @@
 ## Relationships
 
 - [archive_ontario_price.py](archive_ontario_price.py.md) (3 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
+- [ReportSource](ReportSource.md) (1 shared connections)
 
 ## Source Files
 

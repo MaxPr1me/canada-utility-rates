@@ -33,15 +33,13 @@
 
 ## Relationships
 
-- [representative_models.py](representative_models.py.md) (16 shared connections)
-- [.price_fuel](price_fuel.md) (7 shared connections)
-- [Any](Any.md) (4 shared connections)
-- [build_ontario_market.py](build_ontario_market.py.md) (4 shared connections)
-- [_build_model](_build_model.md) (3 shared connections)
+- [Any](Any.md) (17 shared connections)
+- [_EnFr](_EnFr.md) (7 shared connections)
+- [_build_model](_build_model.md) (6 shared connections)
+- [build_ontario_market.py](build_ontario_market.py.md) (5 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
 - [_energy_estimate](_energy_estimate.md) (2 shared connections)
-- [re](re.md) (2 shared connections)
-- [export_calculator.py](export_calculator.py.md) (1 shared connections)
-- [BaseScraper](BaseScraper.md) (1 shared connections)
+- [_fullmatch](_fullmatch.md) (1 shared connections)
 - [archetype_costs.py](archetype_costs.py.md) (1 shared connections)
 - [model_monitoring.py](model_monitoring.py.md) (1 shared connections)
 - [spark_gap.py](spark_gap.py.md) (1 shared connections)

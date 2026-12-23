@@ -1,50 +1,49 @@
 # s
 
-> 42 nodes
+> 36 nodes
 
 ## Key Concepts
 
 - **s()** (40 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **As** (11 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **fs()** (11 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **l()** (26 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **resolveDataElementOptions()** (14 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **_calculateBarIndexPixels()** (11 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **On** (9 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **Us** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **cs()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **us()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **nearest()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **js()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **ds()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **Ce()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **hs()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **_getStacks()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **parseArrayData()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **parseObjectData()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **co()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **_getAxis()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **_getRuler()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.notify()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **parsePrimitiveData()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **dt()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **_getStackCount()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **ho()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._createDescriptors()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._descriptors()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._notify()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **._notifyStateChanges()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **uo()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.addEventListener()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **average()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **dataset()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **fe()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **ft()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **gr()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **index()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **ls()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **numeric()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **ur()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **l()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **fr()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **gs()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **label()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 17 more nodes in this community*
+- **_getAxisCount()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **getFirstScaleIdForIndexAxis()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [chart.umd.min.js](chart.umd.min.js.md) (30 shared connections)
-- [o](o.md) (7 shared connections)
-- [a](a.md) (7 shared connections)
-- [n](n.md) (3 shared connections)
-- [l](l.md) (3 shared connections)
-- [fn](fn.md) (3 shared connections)
-- [pa](pa.md) (3 shared connections)
-- [Dn](Dn.md) (2 shared connections)
-- [On](On.md) (2 shared connections)
-- [_o](_o.md) (1 shared connections)
-- [no](no.md) (1 shared connections)
-- [wa](wa.md) (1 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (36 shared connections)
+- [fn](fn.md) (15 shared connections)
+- [o](o.md) (12 shared connections)
+- [no](no.md) (8 shared connections)
+- [a](a.md) (5 shared connections)
+- [pa](pa.md) (4 shared connections)
+- [wa](wa.md) (3 shared connections)
+- [Dn](Dn.md) (3 shared connections)
+- [_o](_o.md) (3 shared connections)
+- [As](As.md) (3 shared connections)
+- [Cr](Cr.md) (2 shared connections)
 
 ## Source Files
 
@@ -52,8 +51,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 103 (87%)
-- INFERRED: 15 (13%)
+- EXTRACTED: 140 (92%)
+- INFERRED: 13 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

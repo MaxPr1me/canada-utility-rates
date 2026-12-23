@@ -1,6 +1,6 @@
 # ATCOGasScraper
 
-> 41 nodes
+> 44 nodes
 
 ## Key Concepts
 
@@ -15,11 +15,13 @@
 - **._uca_rate()** (8 connections) — `scrapers/utilities/atco_gas.py`
 - **._rider_table()** (7 connections) — `scrapers/utilities/atco_gas.py`
 - **._carbon()** (7 connections) — `scrapers/utilities/atco_gas.py`
+- **_flat()** (6 connections) — `scrapers/utilities/atco_gas.py`
 - **._rider_e()** (5 connections) — `scrapers/utilities/atco_gas.py`
 - **_amount()** (5 connections) — `scrapers/utilities/atco_gas.py`
 - **_Page** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **RiderTable** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **._today()** (4 connections) — `scrapers/utilities/atco_gas.py`
+- **_soup_text()** (4 connections) — `scrapers/utilities/atco_gas.py`
 - **ClassSpec** (3 connections) — `scrapers/utilities/atco_gas.py`
 - **Commodity** (3 connections) — `scrapers/utilities/atco_gas.py`
 - **DeemedValue** (3 connections) — `scrapers/utilities/atco_gas.py`
@@ -27,17 +29,15 @@
 - **Schedule** (3 connections) — `scrapers/utilities/atco_gas.py`
 - **._reject()** (3 connections) — `scrapers/utilities/atco_gas.py`
 - **_class_key()** (3 connections) — `scrapers/utilities/atco_gas.py`
-- **_long()** (3 connections) — `scrapers/utilities/atco_gas.py`
-- **_month_end()** (3 connections) — `scrapers/utilities/atco_gas.py`
-- *... and 16 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (23 shared connections)
-- [.__init__](__init__.md) (12 shared connections)
-- [DocumentPage](DocumentPage.md) (4 shared connections)
-- [extract_effective_date](extract_effective_date.md) (2 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
+- [BaseScraper](BaseScraper.md) (22 shared connections)
+- [.fetch_page](fetch_page.md) (14 shared connections)
+- [RateComponent](RateComponent.md) (2 shared connections)
+- [DocumentPage](DocumentPage.md) (2 shared connections)
+- [TariffRecord](TariffRecord.md) (2 shared connections)
 
 ## Source Files
 
@@ -45,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 112 (100%)
+- EXTRACTED: 118 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -23,22 +23,20 @@
 - **._footer_after()** (5 connections) — `scrapers/utilities/fortisbc_energy.py`
 - **._money()** (5 connections) — `scrapers/utilities/fortisbc_energy.py`
 - **._rate_section()** (5 connections) — `scrapers/utilities/fortisbc_energy.py`
-- **.scrape()** (5 connections) — `scrapers/utilities/fortisbc_energy.py`
-- **._discover_documents()** (4 connections) — `scrapers/utilities/fortisbc_energy.py`
 - **._document_text()** (4 connections) — `scrapers/utilities/fortisbc_energy.py`
-- **._seed_data()** (4 connections) — `scrapers/utilities/fortisbc_energy.py`
 - **AreaClassSpec** (3 connections) — `scrapers/utilities/fortisbc_energy.py`
-- **._page_text()** (3 connections) — `scrapers/utilities/fortisbc_energy.py`
+- **comp()** (2 connections) — `scrapers/utilities/fortisbc_energy.py`
+- **comp()** (2 connections) — `scrapers/utilities/fortisbc_energy.py`
+- **comp()** (2 connections) — `scrapers/utilities/fortisbc_energy.py`
+- **comp()** (2 connections) — `scrapers/utilities/fortisbc_energy.py`
 - *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [extract_effective_date](extract_effective_date.md) (13 shared connections)
-- [DocumentPage](DocumentPage.md) (10 shared connections)
-- [extract_pdf_pages](extract_pdf_pages.md) (6 shared connections)
-- [BaseScraper](BaseScraper.md) (5 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
-- [.mark_fallback](mark_fallback.md) (1 shared connections)
+- [RateComponent](RateComponent.md) (12 shared connections)
+- [TariffRecord](TariffRecord.md) (10 shared connections)
+- [.fetch_page](fetch_page.md) (6 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
 
 ## Source Files
 
@@ -46,7 +44,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 121 (98%)
+- EXTRACTED: 115 (98%)
 - INFERRED: 2 (2%)
 - AMBIGUOUS: 0 (0%)
 
