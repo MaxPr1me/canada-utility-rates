@@ -675,6 +675,31 @@
       "size": 6006,
       "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261216_v1.xml"
     },
+    "PUB_DAHourlyOntarioZonalPrice_20261217_v1.xml.57f31602bc8fd620644bd9a03e6d8157e3948f11a4d65605d6d920118c6e5905.gz": {
+      "sha256": "57f31602bc8fd620644bd9a03e6d8157e3948f11a4d65605d6d920118c6e5905",
+      "size": 6010,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261217_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261218_v1.xml.34cd5709fa766920ce68600213c86d836f2899f97bf9bb647e55a37e408bece3.gz": {
+      "sha256": "34cd5709fa766920ce68600213c86d836f2899f97bf9bb647e55a37e408bece3",
+      "size": 6013,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261218_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261219_v1.xml.35927cb5a76543398e5188788b83985783b331103b75cc483079ba787470f674.gz": {
+      "sha256": "35927cb5a76543398e5188788b83985783b331103b75cc483079ba787470f674",
+      "size": 6042,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261219_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261220_v1.xml.76e71b5e1c6de8dcb4bba72f25eb25742751fa009d602fcda04a760ee6c81de8.gz": {
+      "sha256": "76e71b5e1c6de8dcb4bba72f25eb25742751fa009d602fcda04a760ee6c81de8",
+      "size": 6045,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261220_v1.xml"
+    },
+    "PUB_DAHourlyOntarioZonalPrice_20261221_v1.xml.607faf712efc88475b37bf629f69eac73a1bbef6fe8dc0c533a4d0dc014cbf98.gz": {
+      "sha256": "607faf712efc88475b37bf629f69eac73a1bbef6fe8dc0c533a4d0dc014cbf98",
+      "size": 6058,
+      "source_url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice_20261221_v1.xml"
+    },
     "PUB_HourlyLFDA_2025_v1.csv.2454e4689c6eb7536f0e845ae3ea778ef9e0936ae5099c663b44611a329a6747.gz": {
       "sha256": "2454e4689c6eb7536f0e845ae3ea778ef9e0936ae5099c663b44611a329a6747",
       "size": 145471,
