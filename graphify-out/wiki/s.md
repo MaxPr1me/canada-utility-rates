@@ -33,16 +33,16 @@
 
 ## Relationships
 
-- [chart.umd.min.js](chart.umd.min.js.md) (24 shared connections)
-- [o](o.md) (12 shared connections)
-- [a](a.md) (5 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (25 shared connections)
+- [o](o.md) (9 shared connections)
+- [a](a.md) (4 shared connections)
+- [n](n.md) (3 shared connections)
+- [wa](wa.md) (3 shared connections)
 - [l](l.md) (3 shared connections)
 - [fn](fn.md) (3 shared connections)
-- [wa](wa.md) (2 shared connections)
 - [Dn](Dn.md) (2 shared connections)
 - [On](On.md) (2 shared connections)
 - [pa](pa.md) (2 shared connections)
-- [_o](_o.md) (1 shared connections)
 - [no](no.md) (1 shared connections)
 - [Cr](Cr.md) (1 shared connections)
 

@@ -1,35 +1,35 @@
 # spark-gap.js
 
-> 29 nodes
+> 54 nodes
 
 ## Key Concepts
 
 - **spark-gap.js** (28 connections) — `site/js/spark-gap.js`
+- **tariff-charts.js** (24 connections) — `site/js/tariff-charts.js`
 - **table()** (17 connections) — `site/js/spark-gap.js`
 - **el()** (11 connections) — `site/js/spark-gap.js`
+- **chart()** (9 connections) — `site/js/spark-gap.js`
 - **detailsFor()** (9 connections) — `site/js/spark-gap.js`
-- **chart()** (8 connections) — `site/js/spark-gap.js`
+- **blockSection()** (9 connections) — `site/js/tariff-charts.js`
 - **dataNode()** (8 connections) — `site/js/spark-gap.js`
 - **render()** (8 connections) — `site/js/spark-gap.js`
 - **renderNotes()** (8 connections) — `site/js/spark-gap.js`
+- **blockTable()** (8 connections) — `site/js/tariff-charts.js`
+- **el()** (7 connections) — `site/js/tariff-charts.js`
 - **src()** (6 connections) — `site/js/spark-gap.js`
+- **energyBlocks()** (6 connections) — `site/js/tariff-charts.js`
+- **fill()** (6 connections) — `site/js/tariff-charts.js`
+- **ladder()** (6 connections) — `site/js/tariff-charts.js`
+- **stepChart()** (6 connections) — `site/js/tariff-charts.js`
 - **fill()** (5 connections) — `site/js/spark-gap.js`
+- **rangeNodes()** (5 connections) — `site/js/tariff-charts.js`
+- **sections()** (5 connections) — `site/js/tariff-charts.js`
+- **source()** (5 connections) — `site/js/tariff-charts.js`
+- **textOf()** (5 connections) — `site/js/tariff-charts.js`
+- **touGrid()** (5 connections) — `site/js/tariff-charts.js`
+- **touSection()** (5 connections) — `site/js/tariff-charts.js`
 - **copText()** (4 connections) — `site/js/spark-gap.js`
-- **customerName()** (4 connections) — `site/js/spark-gap.js`
-- **fuelName()** (4 connections) — `site/js/spark-gap.js`
-- **joinWith()** (4 connections) — `site/js/spark-gap.js`
-- **month()** (4 connections) — `site/js/spark-gap.js`
-- **ratio()** (4 connections) — `site/js/spark-gap.js`
-- **regionName()** (4 connections) — `site/js/spark-gap.js`
-- **renderExplain()** (4 connections) — `site/js/spark-gap.js`
-- **sourceItem()** (4 connections) — `site/js/spark-gap.js`
-- **dataItems()** (3 connections) — `site/js/spark-gap.js`
-- **lines()** (3 connections) — `site/js/spark-gap.js`
-- **link()** (3 connections) — `site/js/spark-gap.js`
-- **load()** (3 connections) — `site/js/spark-gap.js`
-- **customer()** (2 connections) — `site/js/spark-gap.js`
-- **nodes()** (2 connections) — `site/js/spark-gap.js`
-- *... and 4 more nodes in this community*
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
@@ -38,11 +38,12 @@
 ## Source Files
 
 - `site/js/spark-gap.js`
+- `site/js/tariff-charts.js`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 145 (96%)
+- INFERRED: 6 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

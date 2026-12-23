@@ -13,7 +13,7 @@
 ## Relationships
 
 - [BaseScraper](BaseScraper.md) (2 shared connections)
-- [.fetch_bytes](fetch_bytes.md) (1 shared connections)
+- [parse_html](parse_html.md) (1 shared connections)
 
 ## Source Files
 

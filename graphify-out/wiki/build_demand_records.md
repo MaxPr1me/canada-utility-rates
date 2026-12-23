@@ -1,9 +1,10 @@
 # build_demand_records
 
-> 29 nodes
+> 38 nodes
 
 ## Key Concepts
 
+- **oeb_tariff.py** (69 connections) — `scrapers/utils/oeb_tariff.py`
 - **build_demand_records()** (23 connections) — `scrapers/utils/oeb_tariff.py`
 - **Classification** (20 connections) — `scrapers/utils/oeb_tariff.py`
 - **_norm_name()** (13 connections) — `scrapers/utils/oeb_tariff.py`
@@ -18,27 +19,31 @@
 - **exclusion_reason()** (5 connections) — `scrapers/utils/oeb_tariff.py`
 - **_num()** (5 connections) — `scrapers/utils/oeb_tariff.py`
 - **_selected()** (5 connections) — `scrapers/utils/oeb_tariff.py`
+- **market_energy_component()** (4 connections) — `scrapers/utils/oeb_tariff.py`
 - **_cls_title()** (4 connections) — `scrapers/utils/oeb_tariff.py`
+- **_signature()** (4 connections) — `scrapers/utils/oeb_tariff.py`
 - **_st_load_path()** (4 connections) — `scrapers/utils/oeb_tariff.py`
 - **_tariff_code()** (4 connections) — `scrapers/utils/oeb_tariff.py`
 - **_validate_st()** (4 connections) — `scrapers/utils/oeb_tariff.py`
+- **LossFactor** (3 connections) — `scrapers/utils/oeb_tariff.py`
+- **.classification()** (3 connections) — `scrapers/utils/oeb_tariff.py`
 - **_energy_loss_factors()** (3 connections) — `scrapers/utilities/ontario_ldc.py`
 - **_validate_common()** (3 connections) — `scrapers/utils/oeb_tariff.py`
-- **_class_title()** (2 connections) — `scrapers/utils/oeb_tariff.py`
-- **kW floor of a residential class billed on a demand basis; ``None`` unless every…** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- **Categorise a classification for record builders; one of ``CLASS_CATEGORIES``.…** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- **Loss factors that belong to ``cls``. Code-keyed tables (Hydro One "General…** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- **Why an "excluded" class is never built (``None`` for other categories).** (1 connections) — `scrapers/utils/oeb_tariff.py`
-- *... and 4 more nodes in this community*
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (26 shared connections)
-- [parse_tariff_pages](parse_tariff_pages.md) (13 shared connections)
-- [TariffCharge](TariffCharge.md) (5 shared connections)
-- [._energy_entries](_energy_entries.md) (3 shared connections)
+- [parse_tariff_pages](parse_tariff_pages.md) (23 shared connections)
+- [TariffCharge](TariffCharge.md) (21 shared connections)
+- [BaseScraper](BaseScraper.md) (9 shared connections)
+- [_new_charge](_new_charge.md) (6 shared connections)
+- [TariffRecord](TariffRecord.md) (4 shared connections)
+- [._energy_entries](_energy_entries.md) (4 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (2 shared connections)
-- [TariffRecord](TariffRecord.md) (1 shared connections)
+- [extract_tariff_pages](extract_tariff_pages.md) (2 shared connections)
+- [enmax_power.py](enmax_power.py.md) (1 shared connections)
+- [extract_effective_date](extract_effective_date.md) (1 shared connections)
+- [io](io.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 102 (98%)
-- INFERRED: 2 (2%)
+- EXTRACTED: 158 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

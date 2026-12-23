@@ -28,8 +28,9 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (7 shared connections)
-- [BaseScraper](BaseScraper.md) (6 shared connections)
+- [TariffRecord](TariffRecord.md) (8 shared connections)
+- [BaseScraper](BaseScraper.md) (3 shared connections)
+- [parse_html](parse_html.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files

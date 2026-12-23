@@ -33,12 +33,10 @@
 
 ## Relationships
 
-- [nl_hydro.py](nl_hydro.py.md) (20 shared connections)
-- [TariffRecord](TariffRecord.md) (17 shared connections)
-- [re](re.md) (16 shared connections)
-- [BaseScraper](BaseScraper.md) (16 shared connections)
-- [.fetch_bytes](fetch_bytes.md) (3 shared connections)
-- [extract_schedule_pages](extract_schedule_pages.md) (2 shared connections)
+- [TariffRecord](TariffRecord.md) (28 shared connections)
+- [extract_effective_date](extract_effective_date.md) (20 shared connections)
+- [enmax_power.py](enmax_power.py.md) (16 shared connections)
+- [BaseScraper](BaseScraper.md) (10 shared connections)
 
 ## Source Files
 

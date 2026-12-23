@@ -1,21 +1,25 @@
 # renderHeatmapBasis
 
-> 5 nodes
+> 10 nodes
 
 ## Key Concepts
 
 - **renderHeatmapBasis()** (7 connections) — `site/js/app.js`
-- **rollingHoursText()** (4 connections) — `site/js/app.js`
+- **renderRollingWindow()** (7 connections) — `site/js/app.js`
+- **formatMarketDay()** (6 connections) — `site/js/app.js`
+- **pendingMonths()** (5 connections) — `site/js/app.js`
+- **formatMarketDate()** (4 connections) — `site/js/app.js`
+- **rollingAsOf()** (4 connections) — `site/js/app.js`
 - **unobservedHoepMonths()** (4 connections) — `site/js/app.js`
+- **joinNodes()** (3 connections) — `site/js/app.js`
 - **monthNotes()** (3 connections) — `site/js/app.js`
 - **dayAfter()** (2 connections) — `site/js/app.js`
 
 ## Relationships
 
-- [app.js](app.js.md) (5 shared connections)
-- [renderRollingMethodology](renderRollingMethodology.md) (5 shared connections)
-- [formatMonthKey](formatMonthKey.md) (1 shared connections)
-- [renderMarketPricing](renderMarketPricing.md) (1 shared connections)
+- [app.js](app.js.md) (10 shared connections)
+- [renderRollingMethodology](renderRollingMethodology.md) (10 shared connections)
+- [renderMarketPricing](renderMarketPricing.md) (5 shared connections)
 
 ## Source Files
 
@@ -23,7 +27,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 35 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

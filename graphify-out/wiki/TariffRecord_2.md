@@ -19,9 +19,9 @@
 - parse_rates() `EXTRACTED`
 - parse_manual() `EXTRACTED`
 - rolr_record() `EXTRACTED`
+- parse_tariff() `EXTRACTED`
 - parse_rates() `EXTRACTED`
 - parse_appendix() `EXTRACTED`
-- parse_tariff() `EXTRACTED`
 - parse_bylaw() `EXTRACTED`
 - build_interruptible_record() `EXTRACTED`
 - _record() `EXTRACTED`
@@ -52,7 +52,7 @@
 - [lethbridge.py](lethbridge.py.md) `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
-- [nb_power.py](nb_power.py.md) `EXTRACTED`
+- nb_power.py `EXTRACTED`
 - *…and 30 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ### rationale_for
@@ -91,7 +91,7 @@
 - BCHydroScraper `INFERRED`
 - [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) `INFERRED`
 - NBPowerScraper `INFERRED`
-- [NewfoundlandPowerScraper](NewfoundlandPowerScraper.md) `INFERRED`
+- NewfoundlandPowerScraper `INFERRED`
 - main() `INFERRED`
 - [ATCOGasScraper](ATCOGasScraper.md) `INFERRED`
 - HydroQuebecScraper `INFERRED`
@@ -99,7 +99,7 @@
 - MaritimeElectricScraper `INFERRED`
 - [SaskEnergyScraper](SaskEnergyScraper.md) `INFERRED`
 - YukonEnergyScraper `INFERRED`
-- [HeritageGasScraper](HeritageGasScraper.md) `INFERRED`
+- HeritageGasScraper `INFERRED`
 - LibertyGasNBScraper `INFERRED`
 - parse_sources() `INFERRED`
 - *…and 58 more `uses` connection(s) not listed (lowest-degree first to go)*

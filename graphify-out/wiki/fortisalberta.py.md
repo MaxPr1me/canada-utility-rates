@@ -1,6 +1,6 @@
 # fortisalberta.py
 
-> 42 nodes
+> 52 nodes
 
 ## Key Concepts
 
@@ -9,14 +9,17 @@
 - **_date()** (17 connections) — `scrapers/utilities/fortisalberta.py`
 - **_Section** (12 connections) — `scrapers/utilities/fortisalberta.py`
 - **_Document** (11 connections) — `scrapers/utilities/fortisalberta.py`
+- **FortisAlbertaScraper** (11 connections) — `scrapers/utilities/fortisalberta.py`
 - **_charge()** (11 connections) — `scrapers/utilities/fortisalberta.py`
 - **_balancing_pool_rider()** (11 connections) — `scrapers/utilities/fortisalberta.py`
 - **_base_rider()** (11 connections) — `scrapers/utilities/fortisalberta.py`
 - **_schedule()** (11 connections) — `scrapers/utilities/fortisalberta.py`
+- **._current_schedule()** (10 connections) — `scrapers/utilities/fortisalberta.py`
 - **_option_a()** (10 connections) — `scrapers/utilities/fortisalberta.py`
 - **_option_i()** (10 connections) — `scrapers/utilities/fortisalberta.py`
 - **_quarterly_rider()** (10 connections) — `scrapers/utilities/fortisalberta.py`
 - **_ClassSpec** (9 connections) — `scrapers/utilities/fortisalberta.py`
+- **.scrape()** (9 connections) — `scrapers/utilities/fortisalberta.py`
 - **parse_schedule_pages()** (9 connections) — `scrapers/utilities/fortisalberta.py`
 - **_kw_kva_pair()** (8 connections) — `scrapers/utilities/fortisalberta.py`
 - **_rider_row()** (8 connections) — `scrapers/utilities/fortisalberta.py`
@@ -26,18 +29,16 @@
 - **document_edition_date()** (6 connections) — `scrapers/utilities/fortisalberta.py`
 - **_document()** (6 connections) — `scrapers/utilities/fortisalberta.py`
 - **Match** (6 connections)
-- **.one()** (5 connections) — `scrapers/utilities/fortisalberta.py`
-- **_demand_rules()** (4 connections) — `scrapers/utilities/fortisalberta.py`
-- **_link_date()** (4 connections) — `scrapers/utilities/fortisalberta.py`
-- *... and 17 more nodes in this community*
+- *... and 27 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (20 shared connections)
-- [re](re.md) (7 shared connections)
-- [._try_live_scrape](_try_live_scrape.md) (6 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (4 shared connections)
-- [TariffRecord](TariffRecord.md) (3 shared connections)
+- [TariffRecord](TariffRecord.md) (18 shared connections)
+- [BaseScraper](BaseScraper.md) (9 shared connections)
+- [parse_html](parse_html.md) (8 shared connections)
+- [extract_effective_date](extract_effective_date.md) (7 shared connections)
+- [enmax_power.py](enmax_power.py.md) (7 shared connections)
+- [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
 
@@ -45,8 +46,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 152 (92%)
-- INFERRED: 13 (8%)
+- EXTRACTED: 177 (92%)
+- INFERRED: 16 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

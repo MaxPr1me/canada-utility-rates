@@ -2,7 +2,7 @@
 
 > God node · 288 connections · `scrapers/base.py`
 
-**Community:** [BaseScraper](BaseScraper.md)
+**Community:** [TariffRecord](TariffRecord.md)
 
 ## Connections by Relation
 
@@ -51,8 +51,8 @@
 - [lethbridge.py](lethbridge.py.md) `EXTRACTED`
 - manitoba_hydro.py `EXTRACTED`
 - [naka_power.py](naka_power.py.md) `EXTRACTED`
-- [nb_power.py](nb_power.py.md) `EXTRACTED`
-- maritime_electric.py `EXTRACTED`
+- nb_power.py `EXTRACTED`
+- [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
 - *…and 28 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ### rationale_for
@@ -88,7 +88,7 @@
 - BCHydroScraper `INFERRED`
 - [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) `INFERRED`
 - NBPowerScraper `INFERRED`
-- [NewfoundlandPowerScraper](NewfoundlandPowerScraper.md) `INFERRED`
+- NewfoundlandPowerScraper `INFERRED`
 - [ATCOGasScraper](ATCOGasScraper.md) `INFERRED`
 - HydroQuebecScraper `INFERRED`
 - NLHydroScraper `INFERRED`
@@ -96,7 +96,7 @@
 - _build_record() `INFERRED`
 - [SaskEnergyScraper](SaskEnergyScraper.md) `INFERRED`
 - YukonEnergyScraper `INFERRED`
-- [HeritageGasScraper](HeritageGasScraper.md) `INFERRED`
+- HeritageGasScraper `INFERRED`
 - LibertyGasNBScraper `INFERRED`
 - _tariff() `INFERRED`
 - *…and 28 more `uses` connection(s) not listed (lowest-degree first to go)*

@@ -1,57 +1,97 @@
 # DocumentPage
 
-> 63 nodes
+> God node · 241 connections · `scrapers/utils/parsing.py`
 
-## Key Concepts
+**Community:** [extract_effective_date](extract_effective_date.md)
 
-- **NovaScotiaPowerScraper** (40 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_industrial_tariff()** (11 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_business_tariff()** (10 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_business_pilot()** (9 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._business_rider_components()** (9 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._continuous_pages()** (9 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._seed_data()** (9 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._try_live_commercial()** (9 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._try_live_scrape()** (9 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_rtp_tariff()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_business_pilot_tariffs()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_business_tariffs()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_industrial_tariffs()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_rtp_tariffs()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._try_live_residential()** (8 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_community_solar_rider()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_murb_tariff()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._parse_solar_garden_rider()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._footer_effective_date()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._murb_rider_components()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._rtp_rider_components()** (7 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **.scrape()** (6 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._seed_data_rate10()** (5 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._seed_data_rate11()** (5 connections) — `scrapers/utilities/nova_scotia_power.py`
-- **._seed_data_rate12()** (5 connections) — `scrapers/utilities/nova_scotia_power.py`
-- *... and 38 more nodes in this community*
+## Connections by Relation
 
-## Relationships
+### calls
+- [extract_pdf_pages()](extract_pdf_pages.md) `EXTRACTED`
+- extract_schedule_pages() `EXTRACTED`
+- extract_handbook_pages() `EXTRACTED`
+- extract_schedule_pages() `EXTRACTED`
+- _extract_pages() `EXTRACTED`
+- extract_brochure_columns() `EXTRACTED`
+- extract_tariff_pages() `EXTRACTED`
 
-- [BaseScraper](BaseScraper.md) (27 shared connections)
-- [TariffRecord](TariffRecord.md) (21 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (19 shared connections)
-- [extract_effective_date](extract_effective_date.md) (8 shared connections)
-- [._parse_residential](_parse_residential.md) (3 shared connections)
-- [.fetch_bytes](fetch_bytes.md) (3 shared connections)
-- [.fetch_page](fetch_page.md) (2 shared connections)
-- [.__init__](__init__.md) (1 shared connections)
-- [.mark_live_parsed](mark_live_parsed.md) (1 shared connections)
+### contains
+- parsing.py `EXTRACTED`
 
-## Source Files
+### imports
+- oeb_tariff.py `EXTRACTED`
+- [enmax_power.py](enmax_power.py.md) `EXTRACTED`
+- [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
+- [fortisbc_electric.py](fortisbc_electric.py.md) `EXTRACTED`
+- [ntpc.py](ntpc.py.md) `EXTRACTED`
+- [fortisalberta.py](fortisalberta.py.md) `EXTRACTED`
+- epcor_gas_ontario.py `EXTRACTED`
+- [nl_hydro.py](nl_hydro.py.md) `EXTRACTED`
+- atco_electric.py `EXTRACTED`
+- enbridge_gas.py `EXTRACTED`
+- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) `EXTRACTED`
+- enmax_energy.py `EXTRACTED`
+- atco_gas.py `EXTRACTED`
+- [lethbridge.py](lethbridge.py.md) `EXTRACTED`
+- manitoba_hydro.py `EXTRACTED`
+- [naka_power.py](naka_power.py.md) `EXTRACTED`
+- [maritime_electric.py](maritime_electric.py.md) `EXTRACTED`
+- yukon_energy.py `EXTRACTED`
+- grand_forks.py `EXTRACTED`
+- medicine_hat.py `EXTRACTED`
+- *…and 12 more `imports` connection(s) not listed (lowest-degree first to go)*
 
-- `scrapers/utilities/nova_scotia_power.py`
+### method
+- .source_detail() `EXTRACTED`
 
-## Audit Trail
+### rationale_for
+- Text extracted from one source page, retaining its human page number. `EXTRACTED`
 
-- EXTRACTED: 179 (98%)
-- INFERRED: 3 (2%)
-- AMBIGUOUS: 0 (0%)
+### references
+- ._schedule_record() `EXTRACTED`
+- ._parse_building_extras() `EXTRACTED`
+- ._parse_spec() `EXTRACTED`
+- .parse_documents() `EXTRACTED`
+- .parse_sources() `EXTRACTED`
+- ._parse_optional_domestic_rates() `EXTRACTED`
+- ._parse_labrador_nonfirm() `EXTRACTED`
+- ._schedule() `EXTRACTED`
+- ._parse_large_power_rates() `EXTRACTED`
+- ._parse_pages() `EXTRACTED`
+- .parse_schedule_pages() `EXTRACTED`
+- ._published_sections() `EXTRACTED`
+- ._order_context() `EXTRACTED`
+- ._parse_industrial_tariff() `EXTRACTED`
+- ._parse_residential_tariffs() `EXTRACTED`
+- ._interruptible() `EXTRACTED`
+- ._parse_business_tariff() `EXTRACTED`
+- ._current_schedule() `EXTRACTED`
+- ._parse_island_industrial() `EXTRACTED`
+- ._parse_island_nonfirm() `EXTRACTED`
+- *…and 70 more `references` connection(s) not listed (lowest-degree first to go)*
+
+### uses
+- NovaScotiaPowerScraper `INFERRED`
+- [EnbridgeGasScraper](EnbridgeGasScraper.md) `INFERRED`
+- BCHydroScraper `INFERRED`
+- [EPCOROntarioGasScraper](EPCOROntarioGasScraper.md) `INFERRED`
+- NewfoundlandPowerScraper `INFERRED`
+- [ATCOGasScraper](ATCOGasScraper.md) `INFERRED`
+- parse_tariff_pages() `INFERRED`
+- HydroQuebecScraper `INFERRED`
+- NLHydroScraper `INFERRED`
+- Schedule `INFERRED`
+- MaritimeElectricScraper `INFERRED`
+- _build_record() `INFERRED`
+- YukonEnergyScraper `INFERRED`
+- _page_source() `INFERRED`
+- _schedule_page() `INFERRED`
+- SaskPowerScraper `INFERRED`
+- parse_manual() `INFERRED`
+- [ManitobaHydroScraper](ManitobaHydroScraper.md) `INFERRED`
+- parse_tariff_pages() `INFERRED`
+- _parse_commercial() `INFERRED`
+- *…and 89 more `uses` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -21,12 +21,13 @@
 
 ## Relationships
 
-- [.update](update.md) (5 shared connections)
+- [.notifyPlugins](notifyPlugins.md) (4 shared connections)
 - [no](no.md) (2 shared connections)
 - [chart.umd.min.js](chart.umd.min.js.md) (1 shared connections)
 - [Yn](Yn.md) (1 shared connections)
 - [.buildOrUpdateControllers](buildOrUpdateControllers.md) (1 shared connections)
 - [Gs](Gs.md) (1 shared connections)
+- [.update](update.md) (1 shared connections)
 - [s](s.md) (1 shared connections)
 - [n](n.md) (1 shared connections)
 

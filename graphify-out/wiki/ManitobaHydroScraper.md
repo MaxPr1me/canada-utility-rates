@@ -1,6 +1,6 @@
 # ManitobaHydroScraper
 
-> 31 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -8,36 +8,32 @@
 - **._parse_commercial()** (11 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **._parse_lubd()** (9 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **._parse_residential()** (8 connections) — `scrapers/utilities/manitoba_hydro.py`
-- **_mb_component()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **_mb_stamp()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **._parse_diesel_commercial()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
-- **_mb_pairs()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **_mb_schedule_effective()** (6 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **_mb_effective()** (5 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **_mb_lines()** (5 connections) — `scrapers/utilities/manitoba_hydro.py`
-- **_mb_number()** (5 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **._lubd_record()** (4 connections) — `scrapers/utilities/manitoba_hydro.py`
-- **_mb_assign_blocks()** (4 connections) — `scrapers/utilities/manitoba_hydro.py`
-- **_mb_assign_demand_blocks()** (4 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **_mb_flat()** (4 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **_mb_section()** (3 connections) — `scrapers/utilities/manitoba_hydro.py`
+- **.__init__()** (2 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **section()** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
-- **Parse a Manitoba Hydro value line into (kind, value, unit); glyph-agnostic for…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
-- **Build a RateComponent from a label line and the value line that follows it.** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
-- **Turn the parsed energy block rows into 1..n tiers with cumulative upper bounds…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
-- **Pair the zero-priced first kVA block with its balance row (both carry the same…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **First 'Rates effective <date>' line ahead of the electricity tables -> (iso,…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
-- **Pair label/value lines against an exact spec; any unknown, missing or repeated…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
 - **Cover-page 'EFFECTIVE <date>' and 'APPROVED IN ORDER <n>' -> (iso, printed,…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
-- *... and 6 more nodes in this community*
+- **Scrape Manitoba Hydro electricity rates.** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
+- **Parse residential rates from the Manitoba Hydro residential page text.** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
+- **Parse every general-service class from the Manitoba Hydro commercial rates…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
+- **Parse the diesel-zone general service and government/First Nation education…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
+- **Parse the Limited Use of Billing Demand options from the approved electricity…** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
+- **Map a header line to a commercial section index (see _MB_COMMERCIAL), else None.** (1 connections) — `scrapers/utilities/manitoba_hydro.py`
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (20 shared connections)
-- [TariffRecord](TariffRecord.md) (7 shared connections)
-- [re](re.md) (6 shared connections)
-- [.fetch_bytes](fetch_bytes.md) (4 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (13 shared connections)
+- [TariffRecord](TariffRecord.md) (11 shared connections)
+- [enmax_power.py](enmax_power.py.md) (4 shared connections)
+- [parse_html](parse_html.md) (3 shared connections)
+- [extract_effective_date](extract_effective_date.md) (3 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
@@ -46,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 74 (91%)
-- INFERRED: 7 (9%)
+- EXTRACTED: 59 (92%)
+- INFERRED: 5 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,54 +1,61 @@
 # migrate_history.py
 
-> 34 nodes
+> 62 nodes
 
 ## Key Concepts
 
+- **argparse** (50 connections)
+- **pathlib** (29 connections)
+- **sys** (27 connections)
 - **migrate_history.py** (26 connections) — `scripts/migrate_history.py`
+- **validate.py** (14 connections) — `pipeline/validate.py`
+- **diff_report.py** (13 connections) — `pipeline/diff_report.py`
+- **sqlite3** (13 connections)
 - **GitHub** (12 connections) — `scripts/migrate_history.py`
 - **MigrationError** (11 connections) — `scripts/migrate_history.py`
+- **setup_logging()** (11 connections) — `scrapers/utils/logging_config.py`
 - **migrate()** (11 connections) — `scripts/migrate_history.py`
+- **logging_config.py** (10 connections) — `scrapers/utils/logging_config.py`
+- **main()** (9 connections) — `pipeline/validate.py`
+- **main()** (8 connections) — `pipeline/diff_report.py`
 - **check_database()** (7 connections) — `scripts/migrate_history.py`
 - **copy_packages()** (7 connections) — `scripts/migrate_history.py`
 - **._request()** (7 connections) — `scripts/migrate_history.py`
 - **main()** (7 connections) — `scripts/migrate_history.py`
+- **generate_missing_classes_report()** (6 connections) — `pipeline/validate.py`
+- **diff_runs()** (5 connections) — `pipeline/diff_report.py`
+- **get_snapshots_for_run()** (5 connections) — `pipeline/diff_report.py`
 - **_assets()** (5 connections) — `scripts/migrate_history.py`
 - **fetch()** (5 connections) — `scripts/migrate_history.py`
 - **plan_target()** (5 connections) — `scripts/migrate_history.py`
 - **read_source()** (5 connections) — `scripts/migrate_history.py`
-- **.release()** (3 connections) — `scripts/migrate_history.py`
-- **_sha256()** (3 connections) — `scripts/migrate_history.py`
-- **.create_package()** (2 connections) — `scripts/migrate_history.py`
-- **.create_release()** (2 connections) — `scripts/migrate_history.py`
-- **.download()** (2 connections) — `scripts/migrate_history.py`
-- **.releases()** (2 connections) — `scripts/migrate_history.py`
-- **.upload()** (2 connections) — `scripts/migrate_history.py`
-- **Path** (2 connections)
-- **urllib_request** (2 connections)
-- **published()** (1 connections) — `scripts/migrate_history.py`
-- **.__init__()** (1 connections) — `scripts/migrate_history.py`
-- **.publish()** (1 connections) — `scripts/migrate_history.py`
-- **Exception** (1 connections)
-- *... and 9 more nodes in this community*
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [check_db_history.py](check_db_history.py.md) (4 shared connections)
-- [json](json.md) (3 shared connections)
-- [os](os.md) (3 shared connections)
-- [BaseScraper](BaseScraper.md) (3 shared connections)
-- [run_scrape.py](run_scrape.py.md) (2 shared connections)
-- [re](re.md) (2 shared connections)
-- [fetch_heating_oil.py](fetch_heating_oil.py.md) (1 shared connections)
-- [sys](sys.md) (1 shared connections)
+- [json](json.md) (16 shared connections)
+- [run_scrape.py](run_scrape.py.md) (14 shared connections)
+- [export_json.py](export_json.py.md) (13 shared connections)
+- [BaseScraper](BaseScraper.md) (8 shared connections)
+- [check_db_history.py](check_db_history.py.md) (8 shared connections)
+- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (6 shared connections)
+- [os](os.md) (5 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (4 shared connections)
+- [calc_parity.py](calc_parity.py.md) (4 shared connections)
+- [export_packages.py](export_packages.py.md) (4 shared connections)
+- [archive_ontario_price.py](archive_ontario_price.py.md) (4 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (4 shared connections)
 
 ## Source Files
 
+- `pipeline/diff_report.py`
+- `pipeline/validate.py`
+- `scrapers/utils/logging_config.py`
 - `scripts/migrate_history.py`
 
 ## Audit Trail
 
-- EXTRACTED: 80 (100%)
+- EXTRACTED: 246 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -17,7 +17,7 @@
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (6 shared connections)
+- [build_demand_records](build_demand_records.md) (6 shared connections)
 - [parse_tariff_pages](parse_tariff_pages.md) (4 shared connections)
 - [TariffCharge](TariffCharge.md) (1 shared connections)
 

@@ -1,10 +1,9 @@
 # nl_hydro.py
 
-> 64 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **DocumentPage** (241 connections) — `scrapers/utils/parsing.py`
 - **nl_hydro.py** (39 connections) — `scrapers/utilities/nl_hydro.py`
 - **NLHydroScraper** (22 connections) — `scrapers/utilities/nl_hydro.py`
 - **_Reject** (21 connections) — `scrapers/utilities/nl_hydro.py`
@@ -29,35 +28,26 @@
 - **_billing_conditions()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **._audit_island_industrial_other()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **_option_components()** (7 connections) — `scrapers/utilities/nl_hydro.py`
-- *... and 39 more nodes in this community*
+- **_verify_nonfirm_formula()** (7 connections) — `scrapers/utilities/nl_hydro.py`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (53 shared connections)
-- [re](re.md) (36 shared connections)
-- [extract_effective_date](extract_effective_date.md) (20 shared connections)
-- [fortisbc_electric.py](fortisbc_electric.py.md) (20 shared connections)
-- [DocumentPage](DocumentPage.md) (19 shared connections)
-- [._try_live_scrape](_try_live_scrape.md) (16 shared connections)
-- [TariffRecord](TariffRecord.md) (15 shared connections)
+- [TariffRecord](TariffRecord.md) (31 shared connections)
 - [enmax_power.py](enmax_power.py.md) (15 shared connections)
-- [epcor_distribution.py](epcor_distribution.py.md) (15 shared connections)
-- [.fetch_bytes](fetch_bytes.md) (11 shared connections)
-- [NewfoundlandPowerScraper](NewfoundlandPowerScraper.md) (11 shared connections)
-- [naka_power.py](naka_power.py.md) (7 shared connections)
+- [extract_effective_date](extract_effective_date.md) (13 shared connections)
+- [parse_html](parse_html.md) (13 shared connections)
+- [BaseScraper](BaseScraper.md) (8 shared connections)
+- [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
 
-- `scrapers/utilities/atco_gas.py`
-- `scrapers/utilities/enmax_energy.py`
 - `scrapers/utilities/nl_hydro.py`
-- `scrapers/utils/oeb_tariff.py`
-- `scrapers/utils/parsing.py`
 
 ## Audit Trail
 
-- EXTRACTED: 357 (76%)
-- INFERRED: 112 (24%)
+- EXTRACTED: 225 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

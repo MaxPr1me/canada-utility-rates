@@ -1,6 +1,6 @@
 # renderRollingMethodology
 
-> 33 nodes
+> 28 nodes
 
 ## Key Concepts
 
@@ -12,12 +12,10 @@
 - **describeMarketChecks()** (7 connections) — `site/js/app.js`
 - **formatCount()** (7 connections) — `site/js/app.js`
 - **marketSourcesList()** (7 connections) — `site/js/app.js`
-- **renderRollingWindow()** (7 connections) — `site/js/app.js`
 - **albertaPending()** (6 connections) — `site/js/app.js`
 - **dataSpan()** (6 connections) — `site/js/app.js`
 - **describeMonthNotes()** (6 connections) — `site/js/app.js`
 - **formatGeneratedAt()** (6 connections) — `site/js/app.js`
-- **formatMarketDay()** (6 connections) — `site/js/app.js`
 - **inline()** (6 connections) — `site/js/app.js`
 - **marketData()** (6 connections) — `site/js/app.js`
 - **renderMarketWindow()** (6 connections) — `site/js/app.js`
@@ -25,18 +23,19 @@
 - **marketNotes()** (5 connections) — `site/js/app.js`
 - **marketSourceLink()** (5 connections) — `site/js/app.js`
 - **methodologyGrid()** (5 connections) — `site/js/app.js`
-- **pendingMonths()** (5 connections) — `site/js/app.js`
 - **sourcesTitle()** (5 connections) — `site/js/app.js`
 - **describeRevisions()** (4 connections) — `site/js/app.js`
-- **formatMarketDate()** (4 connections) — `site/js/app.js`
-- *... and 8 more nodes in this community*
+- **marketLines()** (4 connections) — `site/js/app.js`
+- **rollingHoursText()** (4 connections) — `site/js/app.js`
+- **templateParts()** (4 connections) — `site/js/app.js`
+- **binRangeText()** (3 connections) — `site/js/app.js`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [app.js](app.js.md) (38 shared connections)
-- [renderMarketPricing](renderMarketPricing.md) (14 shared connections)
-- [formatMonthKey](formatMonthKey.md) (10 shared connections)
-- [renderHeatmapBasis](renderHeatmapBasis.md) (5 shared connections)
+- [app.js](app.js.md) (28 shared connections)
+- [renderMarketPricing](renderMarketPricing.md) (26 shared connections)
+- [renderHeatmapBasis](renderHeatmapBasis.md) (10 shared connections)
 
 ## Source Files
 
@@ -44,7 +43,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 151 (100%)
+- EXTRACTED: 137 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

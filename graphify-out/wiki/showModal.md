@@ -1,40 +1,40 @@
 # showModal
 
-> 26 nodes
+> 36 nodes
 
 ## Key Concepts
 
-- **showModal()** (16 connections) — `site/js/app.js`
-- **escapeHtml()** (15 connections) — `site/js/app.js`
+- **showModal()** (17 connections) — `site/js/app.js`
+- **escapeHtml()** (16 connections) — `site/js/app.js`
+- **renderComparison()** (15 connections) — `site/js/app.js`
 - **renderRates()** (15 connections) — `site/js/app.js`
-- **renderComparison()** (14 connections) — `site/js/app.js`
+- **sourceHtml()** (10 connections) — `site/js/app.js`
 - **addToComparison()** (9 connections) — `site/js/app.js`
-- **sourceHtml()** (9 connections) — `site/js/app.js`
+- **codeName()** (9 connections) — `site/js/app.js`
 - **compareChargeHtml()** (8 connections) — `site/js/app.js`
 - **endedBadge()** (8 connections) — `site/js/app.js`
 - **chargeHtml()** (7 connections) — `site/js/app.js`
 - **formatDetailsHtml()** (7 connections) — `site/js/app.js`
-- **componentPeriod()** (5 connections) — `site/js/app.js`
+- **modalCopyText()** (7 connections) — `site/js/app.js`
+- **cardCopyText()** (6 connections) — `site/js/app.js`
+- **compareTariffCharts()** (6 connections) — `site/js/app.js`
+- **componentEnded()** (6 connections) — `site/js/app.js`
+- **componentPeriod()** (6 connections) — `site/js/app.js`
+- **tariffNames()** (5 connections) — `site/js/app.js`
 - **buildMarketCallout()** (4 connections) — `site/js/app.js`
 - **buildSourceSection()** (4 connections) — `site/js/app.js`
+- **capitalize()** (4 connections) — `site/js/app.js`
 - **cleanNotes()** (4 connections) — `site/js/app.js`
 - **fillHtml()** (4 connections) — `site/js/app.js`
 - **focusViewHeading()** (4 connections) — `site/js/app.js`
+- **formatCharge()** (4 connections) — `site/js/app.js`
 - **limitsHtml()** (4 connections) — `site/js/app.js`
-- **showMissingNotice()** (4 connections) — `site/js/app.js`
-- **switchView()** (4 connections) — `site/js/app.js`
-- **syncComparisonState()** (4 connections) — `site/js/app.js`
-- **tariffIdentity()** (4 connections) — `site/js/app.js`
-- **tariffNames()** (4 connections) — `site/js/app.js`
-- **hideModal()** (3 connections) — `site/js/app.js`
-- **modalOpen()** (3 connections) — `site/js/app.js`
-- **getFilteredRates()** (2 connections) — `site/js/app.js`
-- *... and 1 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [app.js](app.js.md) (44 shared connections)
-- [renderMarketPricing](renderMarketPricing.md) (1 shared connections)
+- [app.js](app.js.md) (50 shared connections)
+- [renderMarketPricing](renderMarketPricing.md) (2 shared connections)
 
 ## Source Files
 
@@ -42,8 +42,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 103 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 135 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---
