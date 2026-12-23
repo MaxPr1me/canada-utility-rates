@@ -28,6 +28,7 @@ from pipeline import representative_models as rm
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RATES = ROOT / "site" / "data" / "rates.json"
 DEFAULT_OUTPUT = ROOT / "site" / "data" / "calculator_config.json"
+DEMAND_INTERVALS_PATH = ROOT / "data" / "models" / "demand_intervals.json"
 
 DAILY_UNITS = {"$/day", "$/customer/day", "$/meter/day", "$/site/day", "$/service/day",
                "$/kw/day", "$/kva/day", "c/day", "¢/day", "cents/day"}
@@ -45,6 +46,41 @@ def _hex_or_none(value: Any) -> Optional[str]:
     if value is None:
         return None
     return float(value).hex()
+
+
+def load_demand_intervals(path: Path = DEMAND_INTERVALS_PATH) -> dict[str, Any]:
+    """Read the reviewed per-tariff demand-interval list (owner decision 187)."""
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def demand_interval_for_record(record: dict, demand_intervals: dict[str, Any]) -> Optional[dict[str, Any]]:
+    """Return the first reviewed demand-interval entry matching an electricity demand tariff, or None."""
+    province = record.get("province")
+    utility = record.get("utility_name")
+    code = str(record.get("tariff_code") or "")
+    name = str(record.get("name") or "")
+    for entry in demand_intervals.get("entries") or []:
+        if not isinstance(entry, dict):
+            continue
+        if entry.get("province") is not None and entry.get("province") != province:
+            continue
+        if entry.get("utility") is not None and entry.get("utility") != utility:
+            continue
+        match = entry.get("match") or {}
+        if "tariff_code_regex" in match and not re.fullmatch(match["tariff_code_regex"], code):
+            continue
+        if "name_regex" in match and not re.fullmatch(match["name_regex"], name):
+            continue
+        return {
+            "id": entry["id"],
+            "interval_minutes": int(entry["interval_minutes"]),
+            "window_type": entry["window_type"],
+            "basis": entry["basis"],
+            "label_en": entry["label_en"],
+            "label_fr": entry["label_fr"],
+        }
+    return None
 
 
 def _load_documents() -> dict[str, Any]:
@@ -322,12 +358,14 @@ def _pair_links_for_live(live: list[dict], crosswalk: dict) -> dict[str, dict[st
 
 def build_calculator_config(tariffs: Iterable[dict], *, as_of: Optional[str] = None,
                             crosswalk: Optional[dict] = None,
-                            documents: Optional[dict[str, Any]] = None) -> dict[str, Any]:
+                            documents: Optional[dict[str, Any]] = None,
+                            demand_intervals: Optional[dict[str, Any]] = None) -> dict[str, Any]:
     """Build the complete ``calculator_config.json`` document for all current live tariffs."""
     as_of_str = as_of or date.today().isoformat()
     as_of_date = rm._as_of(as_of_str)
     cw = crosswalk if crosswalk is not None else rm.load_crosswalk()
     docs = documents if documents is not None else _load_documents()
+    intervals_doc = demand_intervals if demand_intervals is not None else load_demand_intervals()
 
     raw_live = [r for r in rm.latest_live_records(tariffs) if r.get("utility_type") in rm.MODEL_FUELS]
     prepared_live = [rm.label_interim(rm.apply_usage_bounds(r, cw), cw) for r in raw_live]
@@ -386,6 +424,14 @@ def build_calculator_config(tariffs: Iterable[dict], *, as_of: Optional[str] = N
             "golden": golden,
             **flags,
         }
+        if rec.get("utility_type") == "electricity" and flags["needs_kw"]:
+            di = demand_interval_for_record(rec, intervals_doc)
+            if di is None:
+                raise ValueError(
+                    f"No reviewed demand_intervals.json entry for {rec.get('province')} "
+                    f"{rec.get('utility_name')} ({rec.get('tariff_code') or rec.get('name')})"
+                )
+            entry["demand_interval"] = di
         if rid in pair_links:
             entry["pair_rolr"] = pair_links[rid]
         records_meta[rid] = entry

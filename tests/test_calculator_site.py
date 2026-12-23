@@ -39,7 +39,7 @@ def _synthetic_kva_record():
         "rate_structure": "demand", "effective_date": "2026-01-01", "end_date": None,
         "source_id": None, "source_url": "https://example.org/kva.pdf", "source_page": "p. 1",
         "confidence": "high", "notes": "Provenance: live_parsed.", "created_at": "2026-11-01 00:00:00",
-        "utility_name": "Sample kVA Utility", "province": "BC", "provenance": "live",
+        "utility_name": "BC Hydro", "province": "BC", "provenance": "live",
         "components": [
             {"component_type": "fixed", "component_name": "Basic Charge", "charge_value": 25.0,
              "charge_unit": "$/month", "charge_currency": "CAD", "effective_date": "2026-01-01",
