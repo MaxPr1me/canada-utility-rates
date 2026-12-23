@@ -37,6 +37,14 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
   Across-Canada and Compare stay separate.
 - Test over HTTP (`python -m http.server --directory site 8000`); opening the HTML file directly does
   not reliably load the JSON.
+- **Browser pricing engine (`site/js/calc-engine.js`, owner decision 183, 2026-12-11):** plain-JS
+  browser port (`window.CanadaUtilityCalcEngine`) of `pipeline/representative_models.py`'s per-record
+  pricing rules (`recordMonthlyCost`, `priceRecordAtLevel`, `prepareConfig`, `gasVolumeUnit`). Fails
+  closed with `{status: "engine_error", reasons: [...]}` (bilingual EN/FR) on unsupported inputs or
+  constructs and makes zero network requests. Whenever per-record pricing logic changes in
+  `pipeline/representative_models.py`, update `site/js/calc-engine.js` in the same change and prove
+  bit-for-bit parity with `pytest tests/test_calc_engine_parity.py` (all frozen `rm_*.json` fixtures)
+  and `python -m pipeline.calc_parity` (live `site/data/rates.json`).
 - **Deployment settings (fork portability, 2026-12-08):** the footer's "View on GitHub" and licence
   links come from `site/js/site-config.js` (`window.CUC_SITE_CONFIG`), loaded before `app.js` and
   applied by `applySiteConfig()`. The tracked copy names no repository (`null`); Deploy Site rewrites it
