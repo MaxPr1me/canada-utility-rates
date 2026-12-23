@@ -1,6 +1,6 @@
 # a
 
-> 66 nodes
+> 62 nodes
 
 ## Key Concepts
 
@@ -9,42 +9,42 @@
 - **r()** (16 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **oa** (12 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **Qo** (11 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **et()** (9 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.getUserBounds()** (9 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.buildTicks()** (9 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **zi()** (9 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **st()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **na()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.handleTickRangeOptions()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **ue()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getMinMax()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getPixelForDecimal()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **va()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.determineDataLimits()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **wo()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getDecimalForPixel()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **getLabelAndValue()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **ja()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **determineDataLimits()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.getMinMax()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **Eo()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **it()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **ki()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.parse()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.determineDataLimits()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.determineDataLimits()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 41 more nodes in this community*
+- **.handleTickRangeOptions()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- *... and 37 more nodes in this community*
 
 ## Relationships
 
-- [chart.umd.min.js](chart.umd.min.js.md) (37 shared connections)
-- [o](o.md) (16 shared connections)
-- [Dn](Dn.md) (12 shared connections)
-- [n](n.md) (9 shared connections)
-- [wa](wa.md) (8 shared connections)
-- [s](s.md) (6 shared connections)
-- [fn](fn.md) (6 shared connections)
-- [l](l.md) (6 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (32 shared connections)
+- [o](o.md) (14 shared connections)
+- [Dn](Dn.md) (10 shared connections)
+- [n](n.md) (10 shared connections)
+- [wa](wa.md) (7 shared connections)
+- [s](s.md) (7 shared connections)
 - [_o](_o.md) (5 shared connections)
+- [l](l.md) (5 shared connections)
 - [pa](pa.md) (4 shared connections)
-- [Cr](Cr.md) (2 shared connections)
-- [.update](update.md) (2 shared connections)
+- [fn](fn.md) (4 shared connections)
+- [.notifyPlugins](notifyPlugins.md) (1 shared connections)
+- [.update](update.md) (1 shared connections)
 
 ## Source Files
 
@@ -52,8 +52,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 201 (97%)
-- INFERRED: 7 (3%)
+- EXTRACTED: 189 (97%)
+- INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

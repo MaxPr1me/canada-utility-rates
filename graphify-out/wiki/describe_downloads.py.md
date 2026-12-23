@@ -1,6 +1,6 @@
 # describe_downloads.py
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
@@ -13,7 +13,6 @@
 - **_get()** (3 connections) — `scripts/describe_downloads.py`
 - **published_packages()** (3 connections) — `scripts/describe_downloads.py`
 - **releases_page()** (3 connections) — `scripts/describe_downloads.py`
-- **urllib_request** (2 connections)
 - **Exception** (1 connections)
 - **Describe the newest published download package for the website's Downloads tab…** (1 connections) — `scripts/describe_downloads.py`
 - **The downloads.json document; never raises: a problem is recorded in it.** (1 connections) — `scripts/describe_downloads.py`
@@ -24,8 +23,7 @@
 
 ## Relationships
 
-- [representative_models.py](representative_models.py.md) (4 shared connections)
-- [argparse](argparse.md) (4 shared connections)
+- [argparse](argparse.md) (8 shared connections)
 - [re](re.md) (2 shared connections)
 - [BaseScraper](BaseScraper.md) (2 shared connections)
 - [os](os.md) (1 shared connections)
@@ -37,7 +35,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
+- EXTRACTED: 39 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

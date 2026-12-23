@@ -33,9 +33,10 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (10 shared connections)
+- [DocumentPage](DocumentPage.md) (8 shared connections)
 - [BaseScraper](BaseScraper.md) (7 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (5 shared connections)
+- [extract_effective_date](extract_effective_date.md) (5 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files

@@ -1,63 +1,59 @@
 # representative_models.py
 
-> 101 nodes
+> 68 nodes
 
 ## Key Concepts
 
 - **representative_models.py** (186 connections) — `pipeline/representative_models.py`
-- **json** (102 connections)
-- **build_models()** (36 connections) — `pipeline/representative_models.py`
-- **load_usage_levels()** (15 connections) — `pipeline/representative_models.py`
-- **coverage_report()** (13 connections) — `pipeline/representative_models.py`
-- **main()** (13 connections) — `pipeline/representative_models.py`
-- **.__init__()** (12 connections) — `pipeline/archetype_costs.py`
-- **export_representative_models()** (12 connections) — `pipeline/export_json.py`
-- **load_crosswalk()** (12 connections) — `pipeline/representative_models.py`
-- **load_rates()** (12 connections) — `pipeline/representative_models.py`
-- **load_taxes()** (12 connections) — `pipeline/representative_models.py`
-- **write_models()** (12 connections) — `pipeline/representative_models.py`
-- **repository_or_none()** (11 connections) — `pipeline/repository.py`
-- **PathLike** (11 connections)
-- **latest_live_records()** (10 connections) — `pipeline/representative_models.py`
-- **load_block_periods()** (10 connections) — `pipeline/representative_models.py`
-- **load_percentage_riders()** (10 connections) — `pipeline/representative_models.py`
-- **gas_runs()** (10 connections) — `pipeline/spark_gap.py`
-- **load_subsidies()** (9 connections) — `pipeline/representative_models.py`
-- **_load_documents()** (8 connections) — `pipeline/export_calculator.py`
-- **start_model_receipt()** (8 connections) — `pipeline/export_json.py`
-- **block_periods_config()** (8 connections) — `pipeline/representative_models.py`
-- **compose_pairs()** (8 connections) — `pipeline/representative_models.py`
-- **match_record()** (8 connections) — `pipeline/representative_models.py`
-- **pair_config()** (8 connections) — `pipeline/representative_models.py`
-- *... and 76 more nodes in this community*
+- **_build_model()** (52 connections) — `pipeline/representative_models.py`
+- **statistics** (12 connections)
+- **_market_energy_level()** (9 connections) — `pipeline/representative_models.py`
+- **summary_stats()** (9 connections) — `pipeline/representative_models.py`
+- **_energy_block()** (8 connections) — `pipeline/representative_models.py`
+- **_territorial_fields()** (8 connections) — `pipeline/representative_models.py`
+- **_after_subsidy_level()** (7 connections) — `pipeline/representative_models.py`
+- **apply_tax_lines()** (7 connections) — `pipeline/representative_models.py`
+- **_archetype_context()** (6 connections) — `pipeline/representative_models.py`
+- **key_label()** (6 connections) — `pipeline/representative_models.py`
+- **_band_limits()** (5 connections) — `pipeline/representative_models.py`
+- **_benchmark()** (5 connections) — `pipeline/representative_models.py`
+- **_bucket_stats()** (5 connections) — `pipeline/representative_models.py`
+- **closest_to_median()** (5 connections) — `pipeline/representative_models.py`
+- **_estimate_scaling()** (5 connections) — `pipeline/representative_models.py`
+- **find_outliers()** (5 connections) — `pipeline/representative_models.py`
+- **_group_skips()** (5 connections) — `pipeline/representative_models.py`
+- **level_applies()** (5 connections) — `pipeline/representative_models.py`
+- **_no_estimate()** (5 connections) — `pipeline/representative_models.py`
+- **crosswalk_rule_levels()** (4 connections) — `pipeline/representative_models.py`
+- **find_market_energy_shape()** (4 connections) — `pipeline/representative_models.py`
+- **format_models()** (4 connections) — `pipeline/representative_models.py`
+- **_gas_heating_value()** (4 connections) — `pipeline/representative_models.py`
+- **_loss_factor_summary()** (4 connections) — `pipeline/representative_models.py`
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [_build_model](_build_model.md) (102 shared connections)
-- [export_calculator.py](export_calculator.py.md) (34 shared connections)
-- [archetype_costs.py](archetype_costs.py.md) (23 shared connections)
-- [argparse](argparse.md) (19 shared connections)
-- [french_of](french_of.md) (19 shared connections)
-- [spark_gap.py](spark_gap.py.md) (18 shared connections)
-- [os](os.md) (15 shared connections)
-- [calc_parity.py](calc_parity.py.md) (15 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (14 shared connections)
-- [BaseScraper](BaseScraper.md) (8 shared connections)
-- [_large_user_fields](_large_user_fields.md) (7 shared connections)
-- [export_packages.py](export_packages.py.md) (7 shared connections)
+- [_build_model](_build_model.md) (53 shared connections)
+- [Any](Any.md) (47 shared connections)
+- [coverage_report](coverage_report.md) (17 shared connections)
+- [french_of](french_of.md) (16 shared connections)
+- [export_calculator.py](export_calculator.py.md) (14 shared connections)
+- [.__init__](__init__.md) (13 shared connections)
+- [_energy_estimate](_energy_estimate.md) (7 shared connections)
+- [argparse](argparse.md) (6 shared connections)
+- [market_pricing.py](market_pricing.py.md) (5 shared connections)
+- [os](os.md) (4 shared connections)
+- [spark_gap.py](spark_gap.py.md) (4 shared connections)
+- [.price_fuel](price_fuel.md) (3 shared connections)
 
 ## Source Files
 
 - `pipeline/archetype_costs.py`
-- `pipeline/export_calculator.py`
-- `pipeline/export_json.py`
-- `pipeline/repository.py`
 - `pipeline/representative_models.py`
-- `pipeline/spark_gap.py`
 
 ## Audit Trail
 
-- EXTRACTED: 549 (100%)
+- EXTRACTED: 326 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

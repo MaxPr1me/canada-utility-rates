@@ -2,7 +2,7 @@
 
 > God node · 288 connections · `scrapers/base.py`
 
-**Community:** [nl_hydro.py](nl_hydro.py.md)
+**Community:** [extract_effective_date](extract_effective_date.md)
 
 ## Connections by Relation
 
@@ -33,7 +33,7 @@
 - base.py `EXTRACTED`
 
 ### imports
-- oeb_tariff.py `EXTRACTED`
+- [oeb_tariff.py](oeb_tariff.py.md) `EXTRACTED`
 - [enmax_power.py](enmax_power.py.md) `EXTRACTED`
 - [epcor_distribution.py](epcor_distribution.py.md) `EXTRACTED`
 - [fortisbc_electric.py](fortisbc_electric.py.md) `EXTRACTED`
@@ -95,7 +95,7 @@
 - MaritimeElectricScraper `INFERRED`
 - _build_record() `INFERRED`
 - SaskEnergyScraper `INFERRED`
-- YukonEnergyScraper `INFERRED`
+- [YukonEnergyScraper](YukonEnergyScraper.md) `INFERRED`
 - [HeritageGasScraper](HeritageGasScraper.md) `INFERRED`
 - LibertyGasNBScraper `INFERRED`
 - _tariff() `INFERRED`

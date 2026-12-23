@@ -1,6 +1,6 @@
 # export_packages.py
 
-> 55 nodes
+> 54 nodes
 
 ## Key Concepts
 
@@ -16,7 +16,6 @@
 - **tariff_documents()** (6 connections) — `pipeline/export_packages.py`
 - **shutil** (6 connections)
 - **check_generation()** (5 connections) — `pipeline/export_packages.py`
-- **_csv()** (5 connections) — `pipeline/export_packages.py`
 - **csv_cell()** (5 connections) — `pipeline/export_packages.py`
 - **_number()** (5 connections) — `pipeline/export_packages.py`
 - **_sha256()** (5 connections) — `pipeline/export_packages.py`
@@ -29,20 +28,21 @@
 - **schema_document()** (4 connections) — `pipeline/export_packages.py`
 - **tariff_key()** (4 connections) — `pipeline/export_packages.py`
 - **gzip** (4 connections)
-- *... and 30 more nodes in this community*
+- **_stat()** (3 connections) — `pipeline/export_packages.py`
+- *... and 29 more nodes in this community*
 
 ## Relationships
 
-- [os](os.md) (9 shared connections)
-- [representative_models.py](representative_models.py.md) (7 shared connections)
-- [re](re.md) (4 shared connections)
-- [argparse](argparse.md) (4 shared connections)
+- [argparse](argparse.md) (9 shared connections)
+- [io](io.md) (7 shared connections)
+- [os](os.md) (6 shared connections)
+- [graphify_hook.py](graphify_hook.py.md) (4 shared connections)
+- [coverage_report](coverage_report.md) (2 shared connections)
 - [build_alberta_market.py](build_alberta_market.py.md) (2 shared connections)
 - [market_pricing.py](market_pricing.py.md) (2 shared connections)
 - [BaseScraper](BaseScraper.md) (2 shared connections)
-- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (2 shared connections)
-- [graphify_hook.py](graphify_hook.py.md) (2 shared connections)
-- [io](io.md) (1 shared connections)
+- [re](re.md) (1 shared connections)
+- [preserve_ieso_reports.py](preserve_ieso_reports.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 138 (100%)
+- EXTRACTED: 136 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

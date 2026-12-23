@@ -30,17 +30,17 @@
 
 ## Relationships
 
-- [archetype_costs.py](archetype_costs.py.md) (8 shared connections)
-- [representative_models.py](representative_models.py.md) (7 shared connections)
-- [model_monitoring.py](model_monitoring.py.md) (6 shared connections)
-- [math](math.md) (5 shared connections)
-- [_build_model](_build_model.md) (4 shared connections)
-- [argparse](argparse.md) (4 shared connections)
-- [spark_gap.py](spark_gap.py.md) (4 shared connections)
-- [generate_market_pricing.py](generate_market_pricing.py.md) (4 shared connections)
+- [argparse](argparse.md) (6 shared connections)
+- [representative_models.py](representative_models.py.md) (5 shared connections)
+- [model_monitoring.py](model_monitoring.py.md) (5 shared connections)
+- [.price_fuel](price_fuel.md) (5 shared connections)
+- [build_alberta_market.py](build_alberta_market.py.md) (5 shared connections)
+- [archetype_costs.py](archetype_costs.py.md) (4 shared connections)
+- [math](math.md) (4 shared connections)
 - [BaseScraper](BaseScraper.md) (3 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (3 shared connections)
 - [os](os.md) (3 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (3 shared connections)
+- [MarketDataError](MarketDataError.md) (3 shared connections)
 - [re](re.md) (2 shared connections)
 
 ## Source Files

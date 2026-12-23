@@ -48,11 +48,11 @@
 - NLHydroScraper `EXTRACTED`
 - MaritimeElectricScraper `EXTRACTED`
 - SaskEnergyScraper `EXTRACTED`
-- YukonEnergyScraper `EXTRACTED`
+- [YukonEnergyScraper](YukonEnergyScraper.md) `EXTRACTED`
 - [HeritageGasScraper](HeritageGasScraper.md) `EXTRACTED`
 - LibertyGasNBScraper `EXTRACTED`
 - SaskPowerScraper `EXTRACTED`
-- ManitobaHydroScraper `EXTRACTED`
+- [ManitobaHydroScraper](ManitobaHydroScraper.md) `EXTRACTED`
 - *…and 26 more `inherits` connection(s) not listed (lowest-degree first to go)*
 
 ### method

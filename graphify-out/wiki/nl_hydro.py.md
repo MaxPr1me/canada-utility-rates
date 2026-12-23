@@ -1,14 +1,12 @@
 # nl_hydro.py
 
-> 76 nodes
+> 48 nodes
 
 ## Key Concepts
 
-- **RateComponent** (288 connections) — `scrapers/base.py`
 - **nl_hydro.py** (39 connections) — `scrapers/utilities/nl_hydro.py`
 - **NLHydroScraper** (22 connections) — `scrapers/utilities/nl_hydro.py`
 - **_Reject** (21 connections) — `scrapers/utilities/nl_hydro.py`
-- **._parse_building_extras()** (19 connections) — `scrapers/utilities/hydro_quebec.py`
 - **._parse_spec()** (17 connections) — `scrapers/utilities/nl_hydro.py`
 - **._parse_labrador_nonfirm()** (12 connections) — `scrapers/utilities/nl_hydro.py`
 - **_flat()** (12 connections) — `scrapers/utilities/nl_hydro.py`
@@ -24,41 +22,33 @@
 - **._new_record()** (8 connections) — `scrapers/utilities/nl_hydro.py`
 - **_demand_components()** (8 connections) — `scrapers/utilities/nl_hydro.py`
 - **_diesel_energy()** (8 connections) — `scrapers/utilities/nl_hydro.py`
-- **._build()** (7 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **._nonfirm_record()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **_basic_components()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **_billing_conditions()** (7 connections) — `scrapers/utilities/nl_hydro.py`
 - **._audit_island_industrial_other()** (7 connections) — `scrapers/utilities/nl_hydro.py`
-- *... and 51 more nodes in this community*
+- **_option_components()** (7 connections) — `scrapers/utilities/nl_hydro.py`
+- **_verify_nonfirm_formula()** (7 connections) — `scrapers/utilities/nl_hydro.py`
+- **_energy_rows()** (6 connections) — `scrapers/utilities/nl_hydro.py`
+- *... and 23 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (82 shared connections)
-- [BaseScraper](BaseScraper.md) (44 shared connections)
-- [DocumentPage](DocumentPage.md) (39 shared connections)
-- [re](re.md) (30 shared connections)
-- [extract_effective_date](extract_effective_date.md) (19 shared connections)
-- [epcor_energy_alberta.py](epcor_energy_alberta.py.md) (12 shared connections)
-- [FortisBCEnergyScraper](FortisBCEnergyScraper.md) (12 shared connections)
-- [fortisalberta.py](fortisalberta.py.md) (9 shared connections)
-- [fortisbc_electric.py](fortisbc_electric.py.md) (8 shared connections)
-- [NBPowerScraper](NBPowerScraper.md) (8 shared connections)
-- [ntpc.py](ntpc.py.md) (7 shared connections)
-- [.__init__](__init__.md) (6 shared connections)
+- [DocumentPage](DocumentPage.md) (24 shared connections)
+- [re](re.md) (15 shared connections)
+- [extract_effective_date](extract_effective_date.md) (14 shared connections)
+- [BaseScraper](BaseScraper.md) (10 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (8 shared connections)
+- [.mark_fallback](mark_fallback.md) (2 shared connections)
+- [.__init__](__init__.md) (1 shared connections)
 
 ## Source Files
 
-- `scrapers/base.py`
-- `scrapers/utilities/hydro_quebec.py`
-- `scrapers/utilities/liberty_gas_nb.py`
-- `scrapers/utilities/manitoba_hydro.py`
 - `scrapers/utilities/nl_hydro.py`
-- `scrapers/utilities/ontario_ldc.py`
 
 ## Audit Trail
 
-- EXTRACTED: 480 (91%)
-- INFERRED: 50 (9%)
+- EXTRACTED: 206 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

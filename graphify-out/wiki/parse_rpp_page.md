@@ -1,6 +1,6 @@
 # parse_rpp_page
 
-> 19 nodes
+> 17 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **parse_bill_data()** (8 connections) — `scrapers/utilities/ontario_ldc.py`
 - **_today()** (5 connections) — `scrapers/utilities/ontario_ldc.py`
 - **_validate_billdata_row()** (5 connections) — `scrapers/utilities/ontario_ldc.py`
-- **split_oeb_distributor()** (4 connections) — `scrapers/utilities/ontario_ldc.py`
 - **_cents()** (3 connections) — `scrapers/utilities/ontario_ldc.py`
 - **_kwh_threshold()** (3 connections) — `scrapers/utilities/ontario_ldc.py`
 - **_num()** (3 connections) — `scrapers/utilities/ontario_ldc.py`
@@ -19,16 +18,15 @@
 - **table()** (2 connections) — `scrapers/utilities/ontario_ldc.py`
 - **ValueError** (1 connections)
 - **Official OEB source content failed a structural or freshness check.** (1 connections) — `scrapers/utilities/ontario_ldc.py`
-- **Split an OEB <Dist> value into (distributor, zone) with the zone cleaned.** (1 connections) — `scrapers/utilities/ontario_ldc.py`
 - **Parse current OEB RPP prices, periods, thresholds and effective date. Raises…** (1 connections) — `scrapers/utilities/ontario_ldc.py`
 - **Return validated numeric values for one feed row or raise OEBDataError.** (1 connections) — `scrapers/utilities/ontario_ldc.py`
 - **Parse an OEB BillData XML into validated zone rows per OEB distributor. Returns…** (1 connections) — `scrapers/utilities/ontario_ldc.py`
 
 ## Relationships
 
-- [BaseScraper](BaseScraper.md) (12 shared connections)
+- [BaseScraper](BaseScraper.md) (10 shared connections)
 - [OntarioLDCScraper](OntarioLDCScraper.md) (7 shared connections)
-- [._energy_entries](_energy_entries.md) (1 shared connections)
+- [._energy_entries](_energy_entries.md) (2 shared connections)
 
 ## Source Files
 
@@ -36,7 +34,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 48 (100%)
+- EXTRACTED: 45 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

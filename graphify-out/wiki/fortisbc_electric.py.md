@@ -1,6 +1,6 @@
 # fortisbc_electric.py
 
-> 52 nodes
+> 56 nodes
 
 ## Key Concepts
 
@@ -29,16 +29,18 @@
 - **_tou_rates()** (10 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_residential()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
 - **_parse_small_commercial()** (9 connections) — `scrapers/utilities/fortisbc_electric.py`
-- *... and 27 more nodes in this community*
+- *... and 31 more nodes in this community*
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (23 shared connections)
-- [DocumentPage](DocumentPage.md) (23 shared connections)
+- [DocumentPage](DocumentPage.md) (44 shared connections)
 - [re](re.md) (18 shared connections)
-- [BaseScraper](BaseScraper.md) (10 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (8 shared connections)
+- [BaseScraper](BaseScraper.md) (8 shared connections)
+- [extract_effective_date](extract_effective_date.md) (8 shared connections)
+- [io](io.md) (2 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [.mark_fallback](mark_fallback.md) (1 shared connections)
 
 ## Source Files
 
@@ -46,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 214 (80%)
-- INFERRED: 52 (20%)
+- EXTRACTED: 222 (81%)
+- INFERRED: 52 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

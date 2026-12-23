@@ -1,6 +1,6 @@
 # fn
 
-> 73 nodes
+> 70 nodes
 
 ## Key Concepts
 
@@ -29,17 +29,17 @@
 - **.getStyle()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._insertElements()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._resolveElementOptions()** (5 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 48 more nodes in this community*
+- *... and 45 more nodes in this community*
 
 ## Relationships
 
 - [chart.umd.min.js](chart.umd.min.js.md) (25 shared connections)
 - [l](l.md) (14 shared connections)
 - [o](o.md) (6 shared connections)
-- [a](a.md) (6 shared connections)
+- [a](a.md) (4 shared connections)
 - [s](s.md) (3 shared connections)
+- [_o](_o.md) (3 shared connections)
 - [Cr](Cr.md) (2 shared connections)
-- [_o](_o.md) (2 shared connections)
 - [n](n.md) (2 shared connections)
 - [Gs](Gs.md) (1 shared connections)
 
@@ -49,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 211 (100%)
+- EXTRACTED: 205 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

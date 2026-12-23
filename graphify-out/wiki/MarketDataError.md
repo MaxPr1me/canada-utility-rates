@@ -1,34 +1,42 @@
 # MarketDataError
 
-> 14 nodes
+> 38 nodes
 
 ## Key Concepts
 
 - **MarketDataError** (27 connections) — `scripts/generate_market_pricing.py`
-- **parse_hoep_csv()** (9 connections) — `scripts/generate_market_pricing.py`
-- **load_hoep()** (8 connections) — `scripts/generate_market_pricing.py`
+- **month_key()** (13 connections) — `scripts/generate_market_pricing.py`
+- **_actual_rates()** (10 connections) — `scripts/generate_market_pricing.py`
+- **parse_ga_deferral()** (10 connections) — `scripts/generate_market_pricing.py`
+- **parse_ga_recovery()** (10 connections) — `scripts/generate_market_pricing.py`
+- **ga_adjustments()** (8 connections) — `scripts/generate_market_pricing.py`
+- **parse_hoep_averages()** (8 connections) — `scripts/generate_market_pricing.py`
 - **_cell_number()** (7 connections) — `scripts/generate_market_pricing.py`
 - **_number()** (7 connections) — `scripts/generate_market_pricing.py`
 - **parse_hoep_page()** (7 connections) — `scripts/generate_market_pricing.py`
-- **date** (6 connections)
-- **_parse_date()** (4 connections) — `scripts/generate_market_pricing.py`
-- **_text()** (4 connections) — `scripts/generate_market_pricing.py`
+- **_cell()** (6 connections) — `scripts/generate_market_pricing.py`
+- **_month_columns()** (6 connections) — `scripts/generate_market_pricing.py`
+- **_sheet()** (6 connections) — `scripts/generate_market_pricing.py`
+- **_parse_xml()** (5 connections) — `scripts/generate_market_pricing.py`
+- **parse_ga_kwh()** (5 connections) — `scripts/generate_market_pricing.py`
+- **parse_ga_mwh()** (5 connections) — `scripts/generate_market_pricing.py`
+- **_year_cell()** (5 connections) — `scripts/generate_market_pricing.py`
+- **check_ga_units()** (4 connections) — `scripts/generate_market_pricing.py`
+- **check_hoep_unit()** (4 connections) — `scripts/generate_market_pricing.py`
+- **validate_document()** (4 connections) — `scripts/generate_market_pricing.py`
 - **check_years()** (3 connections) — `scripts/generate_market_pricing.py`
-- **Exception** (1 connections)
-- **Inputs are missing, malformed or inconsistent; the run must not write output.** (1 connections) — `scripts/generate_market_pricing.py`
-- **Return {delivery date: {IESO hour-ending 1-24: HOEP in $/MWh}} from a yearly…** (1 connections) — `scripts/generate_market_pricing.py`
-- **Require the retirement statement; return {"YYYY-MM": weighted HOEP in…** (1 connections) — `scripts/generate_market_pricing.py`
+- **_clean()** (3 connections) — `scripts/generate_market_pricing.py`
+- **_find_text()** (3 connections) — `scripts/generate_market_pricing.py`
+- **xml_etree_elementtree** (3 connections)
+- **_join()** (2 connections) — `scripts/generate_market_pricing.py`
+- *... and 13 more nodes in this community*
 
 ## Relationships
 
-- [generate_market_pricing.py](generate_market_pricing.py.md) (24 shared connections)
-- [_actual_rates](_actual_rates.md) (8 shared connections)
-- [ReportSource](ReportSource.md) (5 shared connections)
-- [parse_hoep_averages](parse_hoep_averages.md) (3 shared connections)
-- [market_pricing.py](market_pricing.py.md) (2 shared connections)
-- [re](re.md) (2 shared connections)
-- [main](main.md) (1 shared connections)
-- [build_alberta_market.py](build_alberta_market.py.md) (1 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (48 shared connections)
+- [market_pricing.py](market_pricing.py.md) (3 shared connections)
+- [re](re.md) (3 shared connections)
+- [BaseScraper](BaseScraper.md) (1 shared connections)
 
 ## Source Files
 
@@ -36,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 65 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 120 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

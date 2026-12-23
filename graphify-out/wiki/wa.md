@@ -1,6 +1,6 @@
 # wa
 
-> 36 nodes
+> 34 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **._getLabelCapacity()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **ya()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **initOffsets()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.determineDataLimits()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getDataTimestamps()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getLabelTimestamps()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.normalize()** (6 connections) — `site/vendor/chart.js/chart.umd.min.js`
@@ -21,7 +20,6 @@
 - **._tickFormatFunction()** (4 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **ba()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **Ma()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **l()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.generateTickLabels()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getDecimalForValue()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **._getLabelBounds()** (3 connections) — `site/vendor/chart.js/chart.umd.min.js`
@@ -29,17 +27,19 @@
 - **buildLookupTable()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **_generate()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **rt()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 11 more nodes in this community*
+- **.afterAutoSkip()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **.init()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [chart.umd.min.js](chart.umd.min.js.md) (13 shared connections)
-- [Dn](Dn.md) (8 shared connections)
-- [a](a.md) (8 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (14 shared connections)
+- [Dn](Dn.md) (7 shared connections)
+- [a](a.md) (7 shared connections)
 - [o](o.md) (2 shared connections)
-- [s](s.md) (2 shared connections)
-- [n](n.md) (2 shared connections)
 - [l](l.md) (2 shared connections)
+- [s](s.md) (1 shared connections)
+- [n](n.md) (1 shared connections)
 - [Yn](Yn.md) (1 shared connections)
 
 ## Source Files
@@ -48,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 90 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 86 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

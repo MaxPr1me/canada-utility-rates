@@ -1,10 +1,9 @@
 # preserve_ieso_reports.py
 
-> 30 nodes
+> 26 nodes
 
 ## Key Concepts
 
-- **preserve_ieso_reports.py** (22 connections) — `scripts/preserve_ieso_reports.py`
 - **RawStore** (11 connections) — `scripts/preserve_ieso_reports.py`
 - **preserve()** (8 connections) — `scripts/preserve_ieso_reports.py`
 - **.capture()** (7 connections) — `scripts/preserve_ieso_reports.py`
@@ -25,22 +24,19 @@
 - **.archived()** (2 connections) — `scripts/preserve_ieso_reports.py`
 - **.get()** (2 connections) — `scripts/preserve_ieso_reports.py`
 - **date** (2 connections)
-- **_load_archive()** (1 connections) — `scripts/preserve_ieso_reports.py`
 - **Pattern** (1 connections)
-- **Preserve unverified IESO DA-OZP/LFDA bytes independently of monthly price…** (1 connections) — `scripts/preserve_ieso_reports.py`
 - **Persist bytes before parsing, including malformed responses. Return whether new.** (1 connections) — `scripts/preserve_ieso_reports.py`
-- *... and 5 more nodes in this community*
+- **Choose a parseable capture, but reject two differing valid immutable reports.** (1 connections) — `scripts/preserve_ieso_reports.py`
+- **Read-only DA replay; LFDA, listings and monthly tables are always fetched live.** (1 connections) — `scripts/preserve_ieso_reports.py`
+- **Continue independent downloads after expected fetch/parse/write failures.** (1 connections) — `scripts/preserve_ieso_reports.py`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
-- [os](os.md) (5 shared connections)
-- [argparse](argparse.md) (4 shared connections)
-- [export_packages.py](export_packages.py.md) (2 shared connections)
-- [ReportSource](ReportSource.md) (1 shared connections)
-- [io](io.md) (1 shared connections)
-- [representative_models.py](representative_models.py.md) (1 shared connections)
-- [re](re.md) (1 shared connections)
-- [BaseScraper](BaseScraper.md) (1 shared connections)
+- [os](os.md) (10 shared connections)
+- [argparse](argparse.md) (1 shared connections)
+- [generate_market_pricing.py](generate_market_pricing.py.md) (1 shared connections)
+- [export_packages.py](export_packages.py.md) (1 shared connections)
 
 ## Source Files
 
@@ -48,8 +44,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 66 (93%)
-- INFERRED: 5 (7%)
+- EXTRACTED: 52 (91%)
+- INFERRED: 5 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

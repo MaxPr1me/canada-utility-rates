@@ -22,10 +22,12 @@
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (9 shared connections)
+- [DocumentPage](DocumentPage.md) (6 shared connections)
 - [BaseScraper](BaseScraper.md) (4 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (2 shared connections)
+- [extract_effective_date](extract_effective_date.md) (2 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [.mark_fallback](mark_fallback.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,10 +1,11 @@
 # pa
 
-> 31 nodes
+> 33 nodes
 
 ## Key Concepts
 
 - **pa** (22 connections) — `site/vendor/chart.js/chart.umd.min.js`
+- **ei()** (12 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **ha()** (10 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.drawGrid()** (8 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **Z()** (7 connections) — `site/vendor/chart.js/chart.umd.min.js`
@@ -28,17 +29,16 @@
 - **la()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.computeTickLimit()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
 - **.getValueForDistanceFromCenter()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- **.setCenterPoint()** (2 connections) — `site/vendor/chart.js/chart.umd.min.js`
-- *... and 6 more nodes in this community*
+- *... and 8 more nodes in this community*
 
 ## Relationships
 
-- [chart.umd.min.js](chart.umd.min.js.md) (14 shared connections)
+- [chart.umd.min.js](chart.umd.min.js.md) (17 shared connections)
+- [Dn](Dn.md) (5 shared connections)
+- [Cr](Cr.md) (5 shared connections)
 - [a](a.md) (4 shared connections)
-- [Cr](Cr.md) (4 shared connections)
-- [n](n.md) (3 shared connections)
-- [Dn](Dn.md) (3 shared connections)
-- [s](s.md) (2 shared connections)
+- [n](n.md) (4 shared connections)
+- [s](s.md) (3 shared connections)
 - [l](l.md) (1 shared connections)
 - [o](o.md) (1 shared connections)
 - [_o](_o.md) (1 shared connections)
@@ -49,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 80 (99%)
+- EXTRACTED: 91 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

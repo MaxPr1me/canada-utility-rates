@@ -1,38 +1,52 @@
 # .parse_pages
 
-> 15 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **.parse_pages()** (12 connections) — `scrapers/utilities/saskenergy.py`
-- **.parse_fees()** (10 connections) — `scrapers/utilities/saskenergy.py`
-- **._date()** (6 connections) — `scrapers/utilities/saskenergy.py`
+- **LibertyGasNBScraper** (19 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **.parse_pages()** (12 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._try_live_scrape()** (8 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._build()** (7 connections) — `scrapers/utilities/liberty_gas_nb.py`
 - **date** (6 connections)
-- **._carbon()** (5 connections) — `scrapers/utilities/saskenergy.py`
-- **._industrial_rows()** (5 connections) — `scrapers/utilities/saskenergy.py`
-- **._num()** (5 connections) — `scrapers/utilities/saskenergy.py`
-- **._effective()** (4 connections) — `scrapers/utilities/saskenergy.py`
-- **._norm()** (3 connections) — `scrapers/utilities/saskenergy.py`
-- **._service_rows()** (3 connections) — `scrapers/utilities/saskenergy.py`
-- **confirmed()** (1 connections) — `scrapers/utilities/saskenergy.py`
-- **Parse the closed Small Industrial full-service row with its monthly delivery…** (1 connections) — `scrapers/utilities/saskenergy.py`
-- **Return (effective date, note) only for an explicit, current, zero published…** (1 connections) — `scrapers/utilities/saskenergy.py`
-- **Build tariffs from page texts keyed residential/business/carbon/retailers. Each…** (1 connections) — `scrapers/utilities/saskenergy.py`
-- **Build the one-time service fee record from the service fees page and dated…** (1 connections) — `scrapers/utilities/saskenergy.py`
+- **._carbon()** (5 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._class_values()** (5 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._ops_values()** (5 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **.scrape()** (5 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._commodity()** (4 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._long_date()** (4 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._seed_data()** (4 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._detail()** (3 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._num()** (3 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **_month_end()** (3 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **comp()** (2 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **.__init__()** (2 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **._norm()** (2 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **Explicit federal zero fuel charge, with New Brunswick's charge period ending…** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **Current month's Liberty Utility Gas rate from the year-column history table.** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **Summary-table values for one class, confirmed by its own rate-schedule section.** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **Off-Peak summary row, confirmed by its own rate-schedule section (which may be…** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **Build SGS/MGS/LGS/OPS from texts keyed…** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **Scrape Liberty Utilities natural gas rates for New Brunswick.** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
+- **Fetch each official page independently and parse complete building classes.** (1 connections) — `scrapers/utilities/liberty_gas_nb.py`
 
 ## Relationships
 
-- [TariffRecord](TariffRecord.md) (15 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (1 shared connections)
+- [DocumentPage](DocumentPage.md) (6 shared connections)
+- [BaseScraper](BaseScraper.md) (4 shared connections)
+- [extract_effective_date](extract_effective_date.md) (4 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (2 shared connections)
+- [.__init__](__init__.md) (1 shared connections)
+- [.mark_fallback](mark_fallback.md) (1 shared connections)
 
 ## Source Files
 
-- `scrapers/utilities/saskenergy.py`
+- `scrapers/utilities/liberty_gas_nb.py`
 
 ## Audit Trail
 
-- EXTRACTED: 40 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 60 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -34,11 +34,12 @@
 ## Relationships
 
 - [BaseScraper](BaseScraper.md) (13 shared connections)
-- [re](re.md) (10 shared connections)
-- [TariffRecord](TariffRecord.md) (9 shared connections)
-- [nl_hydro.py](nl_hydro.py.md) (5 shared connections)
-- [DocumentPage](DocumentPage.md) (3 shared connections)
+- [re](re.md) (9 shared connections)
+- [DocumentPage](DocumentPage.md) (8 shared connections)
+- [extract_effective_date](extract_effective_date.md) (5 shared connections)
+- [extract_pdf_pages](extract_pdf_pages.md) (4 shared connections)
 - [.__init__](__init__.md) (1 shared connections)
+- [io](io.md) (1 shared connections)
 
 ## Source Files
 
