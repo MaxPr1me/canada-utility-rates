@@ -82,27 +82,24 @@ file rules: [market-data.instructions.md](market-data.instructions.md).
   not `summary.json`'s totals (every stored version and registered utility). No match shows
   "No live-verified tariffs match these filters."
 
-## Copy (owner decision 2026-12-08)
+## Copy (owner decision 2026-12-08, updated 2026-12-23)
 
-- Every card and its details window have a **Copy** `<button>` (`.copy-tariff`, keyboard operable,
-  aria-label naming the tariff and utility; it never opens the details). It copies
-  `tariffCopyText(rate)`: readable plain text, never JSON, HTML or one flattened rate. It holds every
-  qualifying field (utility, province, fuel, class, subclass, structure, code, description,
-  eligibility, stored limits, effective and end dates, confidence, provenance, first stored, last
-  storing scrape run, source and page, notes without the internal provenance marker) and every
-  charge as published: value and unit, subcomponent, tier and threshold, time-of-use period and
-  hours, season and months, demand threshold and unit, market reference and source, its own dates
-  (an ended charge says "ended") and its own source and notes when they differ.
-- Value-less market charges say "Variable: follows ..."; a value-less charge without a market
-  reference says "No value stored"; a zero stays zero. Nothing is totalled. The footer gives the page
-  address and the copy date, labelled "the copy date, not a verification date"; an ended tariff is
-  labelled ended, never current.
+- Every Rate Browser card and its Tariff Details window have a **Copy** `<button>` (`.copy-tariff`,
+  keyboard operable, aria-label naming the tariff and utility; card Copy never opens the details).
+- **Copy what is shown (owner decision 2026-12-23):**
+  - On a **card** (`cardCopyText`), Copy copies only what is shown on the card: title + fuel badge,
+    confidence/utility/province/class/structure line, the visible component rows (up to 4) with their
+    displayed charge values and `(Ended)` tag if ended, and the `+ N more components` line when present.
+  - In the **Tariff Details window** (`modalCopyText`), Copy copies only what is shown in the modal:
+    title, subtitle, the six displayed meta fields (Fuel Type, Customer Class, Rate Structure, Tariff
+    Code, Effective Date, Confidence), displayed source link(s), Eligibility and Notes (without the
+    internal provenance prefix) when present, and the Charge Components table (Type, Component, Charge,
+    Details, tab-separated). No hidden stored metadata, timestamps, or boilerplate headers/footers are added.
 - "Copied" (button text, `#copy-status` live region) appears only after `navigator.clipboard.writeText`
   resolves. If the API is missing (insecure contexts) or refuses, a dialog (`#copy-overlay`,
   `role="dialog"`, focus kept inside, Escape or Close returns focus to the control) shows the text
   selected for manual copying with a failure message. Copy never includes anything a visitor typed.
-- The copied labels follow the page language (English, or French on `?lang=fr` pages, with French spacing before
-  colons); identifiers, values, units, source text and dates stay as stored.
+- Labels follow the page language via `t()`/`tp()` (English or French); source text and values stay as displayed.
 
 ## Compare
 

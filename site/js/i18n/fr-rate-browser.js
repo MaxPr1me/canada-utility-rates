@@ -1,7 +1,7 @@
 // French interface text of js/app.js: Rate Browser cards, filters and details, Copy, Compare and Market Pricing
 // (brief section 11: agent-drafted translations checked by automated tests). Each key is the English text exactly
 // as written in app.js, {placeholders} included; the value keeps the same placeholders. Type ordinary spaces:
-// site/js/i18n.js makes the French ones non-breaking. The copied text has its own labels (COPY_TEXT in app.js).
+// site/js/i18n.js makes the French ones non-breaking.
 // The object is strict JSON (double quotes, no comments, no trailing comma) so tests/test_site_i18n.py reads it.
 window.CUC_I18N.addFrench({
 "British Columbia": "Colombie-Britannique",
@@ -132,9 +132,9 @@ window.CUC_I18N.addFrench({
 "The commodity/supply component references: {references}. Rates are adjusted periodically based on wholesale gas market conditions.": "La composante de fourniture renvoie à : {references}. Les tarifs sont ajustés périodiquement selon les conditions du marché de gros du gaz.",
 "Market-Based Pricing": "Tarification fondée sur le marché",
 "Copy": "Copier",
-"Copy all details of {name} ({utility}) as text": "Copier tous les détails de {name} ({utility}) en texte",
+"Copy {name} ({utility}) as text": "Copier {name} ({utility}) en texte",
 "Copied": "Copié",
-"Copied the details of {name}.": "Les détails de {name} ont été copiés.",
+"Copied {name}.": "{name} a été copié.",
 "Automatic copy did not work: this browser blocked or does not offer clipboard access. The text is selected below; press Ctrl+C (⌘C on a Mac) to copy it.": "La copie automatique n'a pas fonctionné : ce navigateur a bloqué l'accès au presse-papiers ou ne l'offre pas. Le texte est sélectionné ci-dessous; appuyez sur Ctrl+C (⌘C sur Mac) pour le copier.",
 "Copy did not work. The text is shown for manual copying.": "La copie n'a pas fonctionné. Le texte est affiché pour une copie manuelle.",
 "Copy tariff details": "Copier les détails du tarif",

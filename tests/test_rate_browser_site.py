@@ -101,50 +101,63 @@ RATES = [
     # A record without a provenance label counts as an estimate.
     record(7, "Delta Utility", "General Service", "QC", "electricity", "2026-11-01", ENERGY, provenance=None),
 ]
-FOOTER = ["", "Copied from http://utility.test/ on 2026-12-08. This is the copy date, not a verification date.",
-          "Charges are listed one by one as published. A bill also depends on usage, conditions, taxes and rebates."]
-HEAD = ["Tariff details from Canada Utility Rates (published charges only; not a bill)", ""]
-LIVE = "Provenance: live: read from the official source by this project's scraper"
-CAD = "Currency: Canadian dollars (CAD) unless a charge says otherwise."
-NO_END = "   Effective 2026-01-01; no end date stored"
-ALPHA_TEXT = "\n".join(HEAD + [
-    "Tariff: Small General Service", "Utility: Alpha Hydro", "Province or territory: Ontario (ON)",
-    "Fuel: Electricity", "Customer class: Commercial", "Rate structure: Time-of-use (tou)", "Tariff code: SGS",
-    "Eligibility and service conditions: Accounts under 50 kW.", "Stored demand limits: maximum 50 kW",
-    "Effective date: 2026-11-01", "End date: none stored",
-    "Confidence: High (Official published rates from a direct utility or regulator source.)", LIVE,
-    "First stored: 2026-11-02 10:15 UTC", "Last stored by: scrape run 47",
-    "Source: https://example.org/alpha.pdf (PDF page 3)", "Notes: Delivery charges only.", CAD, "",
-    "Charges (10), each as published; no total is calculated:",
-    "1. Service Charge (fixed): $30.50/month", NO_END,
-    "2. On-Peak Energy (energy): $0.203/kWh",
-    "   Time-of-use period: on-peak; hours: Weekdays 7 a.m. to 11 a.m.",
-    "   Effective 2026-11-01; ends 2027-04-30", "   Source: https://example.org/rpp (RPP table, On-Peak)",
-    "3. Tier 1 Energy (energy): $0.0931/kWh", "   Tier 1; threshold 600 kWh/month",
-    "   Season: Winter (months 11,12,1,2,3,4)", NO_END,
-    "4. Low Voltage Service Rate (transmission): $0.00/kW", "   Subcomponent: low voltage service",
-    "   Demand unit: kW", NO_END,
-    "5. Market Energy (energy): Variable: follows IESO Ontario Electricity Market Price + Class B Global "
-    "Adjustment; no fixed value is published", "   Market source: https://www.ieso.ca/", NO_END,
-    "6. Revenue Adjustment (Rider R) (rider): 26.7%", NO_END,
-    "   Notes: Percentage of base charges; not a per-unit price.",
-    "7. Fuel Cost Adjustment (Rider A) (rebate): -$0.0275/kWh", NO_END,
-    "8. Negotiated Delivery Charge (adjustment): No value stored (see the notes)", "   Subcomponent: conditional",
-    NO_END, "   Notes: Conditional: negotiated per contract.",
-    "9. November Supply (energy): $0.10837/kWh", "   Effective 2026-11-01; ended 2026-11-30",
-    "10. Demand Charge (demand): $14.00/kW/month", "   Applies above 50 kW", "   Demand unit: kW", NO_END,
-] + FOOTER)
-BETA_TEXT = "\n".join(HEAD + [
-    "Tariff: Residential Service", "Utility: Beta Gas", "Province or territory: Manitoba (MB)",
-    "Fuel: Natural gas (gas)", "Customer class: Residential", "Subclass: Zone 1", "Rate structure: Flat",
-    "Effective date: 2026-11-01", "End date: 2026-11-30 (ended; a newer version has not been stored yet)",
-    "Confidence: Medium (Regulatory or market-variable source; values may change periodically.)", LIVE,
-    "First stored: 2026-11-20 08:00 UTC", "Last stored by: scrape run 48 on 2026-12-04",
-    "Source: https://example.org/beta.pdf (Schedule A)", CAD, "",
-    "Charges (2), each as published; no total is calculated:",
-    "1. Basic Monthly Charge (fixed): $14.00/month", NO_END,
-    "2. Primary Gas (commodity): $0.1523/m\u00b3", "   Effective 2026-11-01; ends 2027-01-31",
-] + FOOTER)
+ALPHA_CARD_TEXT = "\n".join([
+    "Small General Service (Elec)",
+    "High confidence \u00b7 Alpha Hydro \u00b7 Ontario \u00b7 Commercial \u00b7 Time-of-use",
+    "Service Charge: $30.50/month",
+    "On-Peak Energy: $0.2030/kWh",
+    "Tier 1 Energy: $0.0931/kWh",
+    "Low Voltage Service Rate: $0.0000/kW",
+    "+ 6 more components \u2014 click for details",
+])
+BETA_CARD_TEXT = "\n".join([
+    "Residential Service (Gas)",
+    "Medium confidence \u00b7 Beta Gas \u00b7 Manitoba \u00b7 Residential \u00b7 Flat",
+    "Basic Monthly Charge: $14.00/month",
+    "Primary Gas: $0.1523/m\u00b3",
+])
+ALPHA_MODAL_TEXT = "\n".join([
+    "Small General Service",
+    "Alpha Hydro \u2014 Ontario",
+    "Fuel Type: Electricity",
+    "Customer Class: Commercial",
+    "Rate Structure: Time-of-use",
+    "Tariff Code: SGS",
+    "Effective Date: 2026-11-01",
+    "Confidence: High",
+    "Data Source: https://example.org/alpha.pdf",
+    "Eligibility: Accounts under 50 kW.",
+    "Notes: Delivery charges only.",
+    "",
+    "Charge Components",
+    "Type\tComponent\tCharge\tDetails",
+    "fixed\tService Charge\t$30.50/month",
+    "energy\tOn-Peak Energy\t$0.203/kWh\ton-peak | Weekdays 7 a.m. to 11 a.m. | Nov 1, 2026 - Apr 30, 2027",
+    "energy\tTier 1 Energy\t$0.0931/kWh\tTier 1 | threshold: 600 kWh/month | Winter",
+    "transmission\tLow Voltage Service Rate\t$0.00/kW",
+    "energy\tMarket Energy (Market)\tVariable\tIESO Ontario Electricity Market Price + Class B Global Adjustment",
+    "rider\tRevenue Adjustment (Rider R)\t26.7%",
+    "rebate\tFuel Cost Adjustment (Rider A)\t-$0.0275/kWh",
+    "adjustment\tNegotiated Delivery Charge\t\u2014",
+    "energy\tNovember Supply\t$0.10837/kWh (Ended)\tNov 1-30, 2026",
+    "demand\tDemand Charge\t$14.00/kW/month\t>50 kW",
+])
+BETA_MODAL_TEXT = "\n".join([
+    "Residential Service",
+    "Beta Gas \u2014 Manitoba",
+    "Fuel Type: Natural gas",
+    "Customer Class: Residential",
+    "Rate Structure: Flat",
+    "Tariff Code: \u2014",
+    "Effective Date: 2026-11-01",
+    "Confidence: Medium",
+    "Data Source: https://example.org/beta.pdf",
+    "",
+    "Charge Components",
+    "Type\tComponent\tCharge\tDetails",
+    "fixed\tBasic Monthly Charge\t$14.00/month",
+    "commodity\tPrimary Gas\t$0.1523/m\u00b3\tNov 1, 2026 - Jan 31, 2027",
+])
 
 
 @pytest.fixture(scope="module")
@@ -237,50 +250,51 @@ def test_estimates_never_appear_in_cards_filters_counts_or_compare(open_site):
     assert not errors
 
 
-def test_card_copy_writes_the_complete_tariff_without_opening_the_details(open_site):
+def test_card_copy_writes_what_is_shown_on_the_card_without_opening_details(open_site):
     page, errors = open_site(clipboard=CLIPBOARD_OK)
     button = card(page, "Small General Service").locator(".copy-tariff")
-    expect(button).to_have_attribute("aria-label", "Copy all details of Small General Service (Alpha Hydro) as text")
+    expect(button).to_have_attribute("aria-label", "Copy Small General Service (Alpha Hydro) as text")
     button.click()
     expect(button).to_have_text("Copied")
-    expect(page.locator("#copy-status")).to_have_text("Copied the details of Small General Service.")
+    expect(page.locator("#copy-status")).to_have_text("Copied Small General Service.")
     expect(page.locator("#modal-overlay")).to_be_hidden()
-    assert page.evaluate("window.__copied") == [ALPHA_TEXT]
-    # Keyboard: the card's own Copy control copies that card's tariff, not another one.
+    assert page.evaluate("window.__copied") == [ALPHA_CARD_TEXT]
+    # Keyboard: the card's own Copy control copies that card's visible label, not another one.
     card(page, "Residential Service").locator(".copy-tariff").focus()
     page.keyboard.press("Enter")
     page.wait_for_function("window.__copied.length === 2")
-    assert page.evaluate("window.__copied[1]") == BETA_TEXT
+    assert page.evaluate("window.__copied[1]") == BETA_CARD_TEXT
     expect(page.locator("#modal-overlay")).to_be_hidden()
     assert not errors
 
 
-def test_details_copy_copies_the_selected_tariff_with_french_feedback(open_site):
+def test_details_copy_copies_what_is_shown_in_the_modal_in_english_and_french(open_site):
     page, errors = open_site(clipboard=CLIPBOARD_OK)
-    card(page, "Residential Service").locator(".card-title").click()
+    card(page, "Small General Service").locator(".card-title").click()
     copy = page.locator("#modal-content .modal-actions .copy-tariff")
     expect(page.locator("#modal-content .modal-actions .btn-rate-history")).to_be_visible()
     copy.click()
     expect(copy).to_have_text("Copied")
-    assert page.evaluate("window.__copied") == [BETA_TEXT]
+    assert page.evaluate("window.__copied") == [ALPHA_MODAL_TEXT]
+    page.keyboard.press("Escape")
+    card(page, "Residential Service").locator(".card-title").click()
+    page.locator("#modal-content .modal-actions .copy-tariff").click()
+    assert page.evaluate("window.__copied[1]") == BETA_MODAL_TEXT
     assert not errors
-    # The page language (?lang=fr) decides the labels: identifiers, values and source text stay as stored.
+    # The page language (?lang=fr) decides the shown labels; stored source text and values stay as shown.
     page, errors = open_site(clipboard=CLIPBOARD_OK, query="?lang=fr")
     card(page, "Residential Service").locator(".card-title").click()
     copy = page.locator("#modal-content .modal-actions .copy-tariff")
     expect(copy).to_have_text("Copier")
     copy.click()
     expect(copy).to_have_text("Copi\u00e9")
-    expect(page.locator("#copy-status")).to_have_text("Les d\u00e9tails de Residential Service ont \u00e9t\u00e9 copi\u00e9s.")
+    expect(page.locator("#copy-status")).to_have_text("Residential Service a \u00e9t\u00e9 copi\u00e9.")
     french = page.evaluate("window.__copied[0]").split("\n")
-    assert french[0] == "D\u00e9tails du tarif de Canada Utility Rates (frais publi\u00e9s seulement; pas une facture)"
-    for line in ("Province ou territoire : Manitoba (MB)", "\u00c9nergie : Gaz naturel (gas)",
-                 "Cat\u00e9gorie de clients : R\u00e9sidentiel (residential)", "Structure tarifaire : Uniforme (flat)",
-                 "Date de fin : 2026-11-30 (termin\u00e9; aucune version plus r\u00e9cente n\u2019est encore "
-                 "enregistr\u00e9e)",
-                 "Dernier enregistrement par : la collecte no 48 le 2026-12-04",
-                 "1. Basic Monthly Charge (fixed) : $14.00/month",
-                 "   En vigueur le 2026-11-01; se termine le 2027-01-31"):
+    assert french[:3] == ["Residential Service", "Beta Gas \u2014 Manitoba", "Type d'énergie\u00a0: Gaz naturel"]
+    for line in ("Cat\u00e9gorie de clients\u00a0: R\u00e9sidentiel", "Structure tarifaire\u00a0: Uniforme",
+                 "Date d'entr\u00e9e en vigueur\u00a0: 2026-11-01", "Confiance\u00a0: Moyenne",
+                 "Composantes des frais", "Type\tComposante\tFrais\tD\u00e9tails",
+                 "fixe\tBasic Monthly Charge\t$14.00/month"):
         assert line in french, line
     assert not errors
 
@@ -294,7 +308,7 @@ def test_failed_copy_never_claims_success_and_offers_the_text(open_site, clipboa
     expect(dialog).to_be_visible()
     expect(page.locator("#copy-overlay [role=dialog]")).to_have_attribute("aria-modal", "true")
     expect(page.locator("#copy-message")).to_contain_text("Automatic copy did not work")
-    assert page.locator("#copy-text").input_value() == ALPHA_TEXT
+    assert page.locator("#copy-text").input_value() == ALPHA_CARD_TEXT
     expect(page.locator("#copy-text")).to_be_focused()
     assert page.evaluate("(() => { const a = document.getElementById('copy-text'); "
                          "return a.selectionStart === 0 && a.selectionEnd === a.value.length; })()")
@@ -313,7 +327,7 @@ def test_failed_copy_never_claims_success_and_offers_the_text(open_site, clipboa
     card(page, "Residential Service").locator(".card-title").click()
     page.locator("#modal-content .copy-tariff").click()
     expect(dialog).to_be_visible()
-    assert page.locator("#copy-text").input_value() == BETA_TEXT
+    assert page.locator("#copy-text").input_value() == BETA_MODAL_TEXT
     page.locator("#copy-close").click()
     expect(dialog).to_be_hidden()
     expect(page.locator("#modal-overlay")).to_be_visible()

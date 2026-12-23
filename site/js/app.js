@@ -509,7 +509,7 @@
                 event.stopPropagation();
                 addToComparison(rate);
             });
-            card.querySelector(".card-actions").append(copyButton(rate));
+            card.querySelector(".card-actions").append(copyButton(rate, "card"));
 
             container.appendChild(card);
         });
@@ -860,7 +860,7 @@
                 if (window.CanadaUtilityRateHistory) window.CanadaUtilityRateHistory.openTariff(rate);
             });
         }
-        content.querySelector(".modal-actions").append(copyButton(rate));
+        content.querySelector(".modal-actions").append(copyButton(rate, "modal"));
 
         // A named modal dialog: focus moves into it and returns to the control that opened it (WCAG 2.4.3, 4.1.2).
         const dialog = overlay.querySelector(".modal");
@@ -993,183 +993,123 @@
         }
     }
 
-    // ── Copy tariff details ───────────────────────────────────
+    // ── Copy shown tariff text ────────────────────────────────
 
-    // Owner decision of 2026-12-08: a Copy control on every Rate Browser card and in its details copies the whole
-    // selected tariff as readable plain text (never JSON or HTML): every stored field that qualifies it and every
-    // charge as published, with its unit, scope, dates and notes. Nothing is totalled; a market-linked "Variable"
-    // charge, a published zero and a charge without a stored value stay distinct, and the copy date is labelled as
-    // such, never as a verification date. "Copied" is shown only after the browser confirms the copy; otherwise the
-    // text is offered for manual copying. Labels and feedback follow the page language (English or French).
+    // Owner decision of 2026-12-23 (superseding the 2026-12-08 verbose full-record copy): Copy on a Rate Browser card
+    // copies only what is shown on that card, and Copy in the Tariff Details window copies only what is shown in that
+    // window, in the page language (English or French), with no hidden database metadata or boilerplate. "Copied" is
+    // shown only after the browser confirms the copy; otherwise the text is offered for manual copying.
     const COPY_UI = {
         button: t("Copy"),
-        label: (name, utility) => t("Copy all details of {name} ({utility}) as text", { name, utility }),
+        label: (name, utility) => t("Copy {name} ({utility}) as text", { name, utility }),
         copied: t("Copied"),
-        announceCopied: name => t("Copied the details of {name}.", { name }),
+        announceCopied: name => t("Copied {name}.", { name }),
         failed: t("Automatic copy did not work: this browser blocked or does not offer clipboard access. The text "
             + "is selected below; press Ctrl+C (\u2318C on a Mac) to copy it."),
         announceFailed: t("Copy did not work. The text is shown for manual copying."),
         dialogTitle: t("Copy tariff details"),
         close: t("Close"),
     };
-    // The copied text's own labels: a plain-text format with its own spacing (" : " in French), kept apart from the
-    // interface dictionaries so the copied text stays stable. Code names come from the shared display tables above.
-    const COPY_TEXT = {
-        en: {
-            heading: "Tariff details from Canada Utility Rates (published charges only; not a bill)",
-            sep: ": ",
-            tariff: "Tariff", utility: "Utility", province: "Province or territory", fuel: "Fuel",
-            customerClass: "Customer class", subClass: "Subclass", structure: "Rate structure", code: "Tariff code",
-            description: "Description", eligibility: "Eligibility and service conditions",
-            demandLimits: "Stored demand limits", usageLimits: "Stored usage limits", minimum: "minimum",
-            maximum: "maximum", effective: "Effective date", end: "End date", noEnd: "none stored",
-            endedTariff: "ended; a newer version has not been stored yet", confidence: "Confidence",
-            provenance: "Provenance", live: "live: read from the official source by this project's scraper",
-            firstStored: "First stored", lastStored: "Last stored by", run: "scrape run", on: "on",
-            source: "Source", notes: "Notes",
-            currency: "Currency: Canadian dollars (CAD) unless a charge says otherwise.",
-            charges: count => `Charges (${count}), each as published; no total is calculated:`,
-            noCharges: "No charges are stored for this tariff.",
-            unnamed: "Unnamed charge",
-            variable: reference => `Variable: follows ${reference}; no fixed value is published`,
-            noValue: "No value stored (see the notes)",
-            subComponent: "Subcomponent", tier: "Tier", threshold: "threshold", touPeriod: "Time-of-use period",
-            hours: "hours", season: "Season", months: "months", demandAbove: "Applies above",
-            demandUnit: "Demand unit", marketSource: "Market source", effectiveFrom: "Effective", ends: "ends",
-            ended: "ended", noEndStored: "no end date stored",
-            copied: (url, date) => `Copied from ${url} on ${date}. This is the copy date, not a verification date.`,
-            caveat: "Charges are listed one by one as published. A bill also depends on usage, conditions, taxes "
-                + "and rebates.",
-        },
-        fr: {
-            heading: "Détails du tarif de Canada Utility Rates (frais publiés seulement; pas une facture)",
-            sep: " : ",
-            tariff: "Tarif", utility: "Distributeur", province: "Province ou territoire", fuel: "Énergie",
-            customerClass: "Catégorie de clients", subClass: "Sous-catégorie", structure: "Structure tarifaire",
-            code: "Code du tarif", description: "Description", eligibility: "Admissibilité et conditions de service",
-            demandLimits: "Limites de puissance enregistrées", usageLimits: "Limites de consommation enregistrées",
-            minimum: "minimum", maximum: "maximum", effective: "Date d\u2019entrée en vigueur", end: "Date de fin",
-            noEnd: "aucune enregistrée",
-            endedTariff: "terminé; aucune version plus récente n\u2019est encore enregistrée",
-            confidence: "Confiance", provenance: "Provenance",
-            live: "en direct : lu à la source officielle par l\u2019outil de collecte du projet",
-            firstStored: "Enregistré pour la première fois", lastStored: "Dernier enregistrement par",
-            run: "la collecte no", on: "le", source: "Source", notes: "Notes",
-            currency: "Devise : dollars canadiens (CAD), sauf indication contraire pour un frais.",
-            charges: count => `Frais (${count}), chacun tel que publié; aucun total n\u2019est calculé :`,
-            noCharges: "Aucun frais n\u2019est enregistré pour ce tarif.",
-            unnamed: "Frais sans nom",
-            variable: reference => `Variable : suit ${reference}; aucune valeur fixe n\u2019est publiée`,
-            noValue: "Aucune valeur enregistrée (voir les notes)",
-            subComponent: "Sous-composante", tier: "Palier", threshold: "seuil", touPeriod: "Période tarifaire",
-            hours: "heures", season: "Saison", months: "mois", demandAbove: "S\u2019applique au-delà de",
-            demandUnit: "Unité de puissance", marketSource: "Source du marché", effectiveFrom: "En vigueur le",
-            ends: "se termine le", ended: "terminé le", noEndStored: "aucune date de fin enregistrée",
-            copied: (url, date) => `Copié de ${url} le ${date}. Il s\u2019agit de la date de copie, pas d\u2019une `
-                + "date de vérification.",
-            caveat: "Les frais sont énumérés un par un, tels que publiés. Une facture dépend aussi de la consommation, "
-                + "des conditions, des taxes et des remises.",
-        },
-    };
 
-    // The copied labels follow the page language, like the rest of the interface.
-    function copyLanguage() {
-        return lang === "fr" ? "fr" : "en";
-    }
-
-    // The stored notes begin with an internal provenance marker; the copy states provenance once instead.
+    // Strips the internal provenance marker stored at the start of notes fields.
     function cleanNotes(text) {
         return String(text || "").replace(/^\s*Provenance:\s*[a-z_]+\.\s*/i, "").replace(/\s+/g, " ").trim();
     }
 
-    function storedLimits(labels, min, max, unit) {
-        const has = value => value !== null && value !== undefined && value !== "";
-        const suffix = unit ? ` ${unit}` : "";
-        return [has(min) ? `${labels.minimum} ${min}${suffix}` : "", has(max) ? `${labels.maximum} ${max}${suffix}` : ""]
-            .filter(Boolean).join(", ");
-    }
-
-    // A readable label for a stored identifier, keeping the identifier itself when the label differs from it, so
-    // the copied text stays unambiguous in both languages ("Time-of-use (tou)", "Résidentiel (residential)").
-    function codeLabel(names, value) {
-        if (!value) return "";
-        const label = codeName(names, value);
-        return label.toLowerCase() === String(value).replace(/_/g, " ").toLowerCase() ? label : `${label} (${value})`;
-    }
-
-    function tariffCopyText(rate, copiedOn = localToday(), pageUrl = location.origin + location.pathname) {
-        const L = COPY_TEXT[copyLanguage()];
-        const lines = [L.heading, ""];
-        const add = (label, value) => {
-            if (value !== null && value !== undefined && String(value).trim() !== "") lines.push(`${label}${L.sep}${value}`);
-        };
-        const conf = rate.confidence || "high";
-        add(L.tariff, rate.name || rate.tariff_name);
-        add(L.utility, rate.utility_name);
-        add(L.province, rate.province ? `${PROVINCE_NAMES[rate.province] || rate.province} (${rate.province})` : "");
-        add(L.fuel, codeLabel(FUEL_LABELS, rate.utility_type));
-        add(L.customerClass, codeLabel(CLASS_LABELS, rate.customer_class));
-        add(L.subClass, rate.sub_class);
-        add(L.structure, codeLabel(STRUCTURE_LABELS, rate.rate_structure));
-        add(L.code, rate.tariff_code);
-        add(L.description, rate.description);
-        add(L.eligibility, rate.eligibility);
-        add(L.demandLimits, storedLimits(L, rate.demand_min_kw, rate.demand_max_kw, "kW"));
-        add(L.usageLimits, storedLimits(L, rate.usage_min, rate.usage_max, rate.usage_unit));
-        add(L.effective, rate.effective_date);
-        const tariffEnd = isoParts(rate.end_date) ? String(rate.end_date).slice(0, 10) : "";
-        add(L.end, !tariffEnd ? L.noEnd : tariffEnd < copiedOn ? `${tariffEnd} (${L.endedTariff})` : tariffEnd);
-        add(L.confidence, `${codeName(CONFIDENCE_NAMES, conf)} (${CONFIDENCE_DESC[conf] || ""})`);
-        add(L.provenance, L.live);
-        if (rate.created_at) add(L.firstStored, `${String(rate.created_at).slice(0, 16)} UTC`);
-        if (rate.scrape_run_id !== null && rate.scrape_run_id !== undefined) {
-            const run = summaryData.last_scrape_run || {};
-            const runDate = run.id === rate.scrape_run_id && run.started_at ? ` ${L.on} ${String(run.started_at).slice(0, 10)}` : "";
-            add(L.lastStored, `${L.run} ${rate.scrape_run_id}${runDate}`);
+    function formatDetailsText(comp) {
+        const parts = [];
+        if (comp.tier_number) parts.push(t("Tier {n}", { n: comp.tier_number }));
+        if (comp.tier_threshold) {
+            parts.push(t("threshold: {value}", { value: `${comp.tier_threshold} ${comp.tier_unit || ""}`.trim() }));
         }
-        add(L.source, rate.source_url ? `${rate.source_url}${rate.source_page ? ` (${rate.source_page})` : ""}` : "");
-        add(L.notes, cleanNotes(rate.notes));
-        lines.push(L.currency, "");
+        if (comp.tou_period) parts.push(comp.tou_period);
+        if (comp.tou_hours) parts.push(comp.tou_hours);
+        if (comp.season) parts.push(comp.season);
+        if (comp.demand_threshold_kw) parts.push(`>${comp.demand_threshold_kw} kW`);
+        if (comp.market_reference) parts.push(comp.market_reference);
+        const period = componentPeriod(comp);
+        if (period) parts.push(period);
+        return parts.join(" | ");
+    }
 
-        const components = rate.components || [];
-        lines.push(components.length ? L.charges(components.length) : L.noCharges);
-        components.forEach((c, index) => {
-            const currency = c.charge_currency && c.charge_currency !== "CAD" ? ` ${c.charge_currency}` : "";
-            const value = c.charge_value === null || c.charge_value === undefined
-                ? (c.market_reference ? L.variable(c.market_reference) : L.noValue)
-                : `${formatCharge(c, true)}${currency}`;
-            lines.push(`${index + 1}. ${c.component_name || L.unnamed} (${c.component_type || "?"})${L.sep}${value}`);
-            const details = [];
-            if (c.sub_component) details.push(`${L.subComponent}${L.sep}${String(c.sub_component).replace(/_/g, " ")}`);
-            const tier = [c.tier_number !== null && c.tier_number !== undefined ? `${L.tier} ${c.tier_number}` : "",
-                c.tier_threshold !== null && c.tier_threshold !== undefined
-                    ? `${L.threshold} ${c.tier_threshold}${c.tier_unit ? ` ${c.tier_unit}` : ""}` : ""].filter(Boolean);
-            if (tier.length) details.push(tier.join("; "));
-            if (c.tou_period || c.tou_hours) {
-                details.push([c.tou_period ? `${L.touPeriod}${L.sep}${c.tou_period}` : "",
-                    c.tou_hours ? `${L.hours}${L.sep}${c.tou_hours}` : ""].filter(Boolean).join("; "));
-            }
-            if (c.season) details.push(`${L.season}${L.sep}${c.season}${c.season_months ? ` (${L.months} ${c.season_months})` : ""}`);
-            if (c.demand_threshold_kw !== null && c.demand_threshold_kw !== undefined) {
-                details.push(`${L.demandAbove} ${c.demand_threshold_kw} kW`);
-            }
-            if (c.demand_unit) details.push(`${L.demandUnit}${L.sep}${c.demand_unit}`);
-            if (c.market_source_url) details.push(`${L.marketSource}${L.sep}${c.market_source_url}`);
-            const end = isoParts(c.end_date) ? String(c.end_date).slice(0, 10) : "";
-            details.push([c.effective_date ? `${L.effectiveFrom} ${String(c.effective_date).slice(0, 10)}` : "",
-                end ? `${end < copiedOn ? L.ended : L.ends} ${end}` : L.noEndStored].filter(Boolean).join("; "));
-            if ((c.source_url && c.source_url !== rate.source_url) || (c.source_detail && c.source_detail !== rate.source_page)) {
-                details.push(`${L.source}${L.sep}${c.source_url || rate.source_url || ""}${c.source_detail ? ` (${c.source_detail})` : ""}`.trim());
-            }
-            const notes = cleanNotes(c.notes);
-            if (notes) details.push(`${L.notes}${L.sep}${notes}`);
-            details.forEach(detail => lines.push(`   ${detail}`));
+    function cardCopyText(rate) {
+        const title = rate.name || rate.tariff_name || t("Unnamed Tariff");
+        const fuel = rate.utility_type === "gas" ? t("Gas") : t("Elec");
+        const confidence = rate.confidence || "high";
+        const confText = CONFIDENCE_LABELS[confidence]
+            || t("{level} confidence", { level: capitalize(confidence) });
+        const meta = [
+            confText,
+            rate.utility_name || "",
+            PROVINCE_NAMES[rate.province] || rate.province || "",
+            codeName(CLASS_LABELS, rate.customer_class || ""),
+            codeName(STRUCTURE_LABELS, rate.rate_structure || ""),
+        ].filter(Boolean);
+        const lines = [`${title} (${fuel})`, meta.join(" \u00b7 ")];
+        const allComponents = rate.components || [];
+        allComponents.slice(0, 4).forEach(c => {
+            const ended = componentEnded(c) ? ` (${t("Ended")})` : "";
+            lines.push(t("{label}: {value}", { label: c.component_name || "", value: `${formatCharge(c)}${ended}` }));
         });
-        lines.push("", L.copied(pageUrl, copiedOn), L.caveat);
+        const moreCount = allComponents.length - 4;
+        if (moreCount > 0) {
+            lines.push(tp("+ {n} more component \u2014 click for details",
+                "+ {n} more components \u2014 click for details", moreCount));
+        }
         return lines.join("\n");
     }
 
-    function copyButton(rate) {
+    function modalCopyText(rate) {
+        const title = rate.name || rate.tariff_name || t("Tariff Details");
+        const province = PROVINCE_NAMES[rate.province] || rate.province || "";
+        const conf = rate.confidence || "high";
+        const kv = (label, value) => t("{label}: {value}", { label, value });
+        const lines = [
+            title,
+            `${rate.utility_name || ""} \u2014 ${province}`,
+            kv(t("Fuel Type"), codeName(FUEL_LABELS, rate.utility_type || "")),
+            kv(t("Customer Class"), codeName(CLASS_LABELS, rate.customer_class || "")),
+            kv(t("Rate Structure"), codeName(STRUCTURE_LABELS, rate.rate_structure || "")),
+            kv(t("Tariff Code"), rate.tariff_code || "\u2014"),
+            kv(t("Effective Date"), rate.effective_date || t("Unknown")),
+            kv(t("Confidence"), codeName(CONFIDENCE_NAMES, conf)),
+        ];
+        const reviewKey = (rate.utility_name || "") + "|" + (rate.province || "") + "|" + (rate.utility_type || "");
+        const review = sourceLookup[reviewKey];
+        if (rate.source_url) lines.push(kv(t("Data Source"), rate.source_url));
+        if (review && review.backup_url && review.backup_url !== rate.source_url) {
+            lines.push(kv(t("Utility Website"), review.backup_url));
+        }
+        if (!rate.source_url && !(review && review.backup_url)) {
+            lines.push(kv(t("Source"), t("Not available")));
+        }
+        if (rate.eligibility) lines.push(`${t("Eligibility:")} ${rate.eligibility}`);
+        const notes = cleanNotes(rate.notes);
+        if (notes) lines.push(`${t("Notes:")} ${notes}`);
+        lines.push("", t("Charge Components"));
+        const components = rate.components || [];
+        if (!components.length) {
+            lines.push(t("No rate components available."));
+        } else {
+            lines.push([t("Type"), t("Component"), t("Charge"), t("Details")].join("\t"));
+            components.forEach(c => {
+                const typeText = codeName(COMPONENT_TYPE_LABELS, c.component_type || "");
+                const nameText = `${c.component_name || ""}${c.market_reference ? ` (${t("Market")})` : ""}`;
+                const chargeText = `${c.charge_value == null && c.market_reference ? t("Variable") : formatCharge(c, true)}`
+                    + `${componentEnded(c) ? ` (${t("Ended")})` : ""}`;
+                const detailsText = formatDetailsText(c);
+                const row = detailsText ? [typeText, nameText, chargeText, detailsText] : [typeText, nameText, chargeText];
+                lines.push(row.join("\t"));
+            });
+        }
+        return lines.join("\n");
+    }
+
+    function tariffCopyText(rate, scope = "modal") {
+        return scope === "card" ? cardCopyText(rate) : modalCopyText(rate);
+    }
+
+    function copyButton(rate, scope = "modal") {
         const ui = COPY_UI;
         const button = document.createElement("button");
         button.type = "button";
@@ -1178,7 +1118,7 @@
         button.setAttribute("aria-label", ui.label(rate.name || rate.tariff_name || "", rate.utility_name || ""));
         button.addEventListener("click", (event) => {
             event.stopPropagation();
-            copyTariff(rate, button);
+            copyTariff(rate, button, scope);
         });
         return button;
     }
@@ -1191,9 +1131,9 @@
         setTimeout(() => { region.textContent = text; }, 50);
     }
 
-    async function copyTariff(rate, button) {
+    async function copyTariff(rate, button, scope = "modal") {
         const ui = COPY_UI;
-        const text = tariffCopyText(rate);
+        const text = tariffCopyText(rate, scope);
         let copied = false;
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
             try {

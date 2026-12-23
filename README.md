@@ -88,8 +88,8 @@ Compare and Downloads; http://localhost:8000/?lang=fr shows them in French. Open
   store scrapes locally or upload a database (see [How Monthly Updates Work](#how-monthly-updates-work)).
 - **Estimated values are not shown.** Fallback (seed) values stay in the database, labelled as
   estimates, but the Rate Browser, its details and Compare show only rates read from an official
-  source. Each tariff card and its details have a **Copy** button that copies the whole tariff as
-  plain text (every charge as published; never a bill total).
+  source. Each tariff card and its details have a **Copy** button that copies what is shown on that card
+  or details sheet as plain text (never a bill total).
 - Representative models, building archetype costs and market charts are comparison aids, never
   bills or forecasts.
 
@@ -131,8 +131,8 @@ decisions is in the [coverage matrix](docs/phase5_completion_matrix.md#where-thi
 
 **Website** (eight views, described in [What This Project Does](#what-this-project-does))
 
-- The Rate Browser, its details and Compare show only live rates, and every tariff has a **Copy**
-  button that copies the whole tariff as plain text.
+- The Rate Browser, its details and Compare show only live rates, and every card and details sheet has a
+  **Copy** button that copies what is shown as plain text.
 - **Compare & tariff charts** (expanded December 9; charts added December 21, decision 180): up to four
   tariffs side by side, their charges grouped by type (fixed, energy, demand, riders and so on) at
   their published precision. A charge type a tariff does not list says so instead of showing a zero,
