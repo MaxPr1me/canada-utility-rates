@@ -10,6 +10,7 @@
     ],
     "demand_tariffs_missing_thresholds": [
       "Large General Service - Distribution Connected (Price Schedule D31)",
+      "Large General Service - Transmission Connected (Price Schedule T31)",
       "Large General Service - Transmission Connected (Price Schedule T31)"
     ]
   },
@@ -84,6 +85,7 @@
       "residential"
     ],
     "demand_tariffs_missing_thresholds": [
+      "Medium Commercial Distribution (Rate D300)",
       "Medium Commercial Distribution (Rate D300)"
     ]
   },
@@ -96,6 +98,9 @@
       "residential"
     ],
     "demand_tariffs_missing_thresholds": [
+      "Commercial/Industrial 50 kVA to <150 kVA Distribution and Transmission (DAS-MC)",
+      "Commercial/Industrial 150 kVA to <5,000 kVA Secondary Distribution and Transmission (DAS-TOU)",
+      "Primary Commercial/Industrial >=150 kVA Distribution and Transmission (DAS-TOUP)",
       "Commercial/Industrial 50 kVA to <150 kVA Distribution and Transmission (DAS-MC)",
       "Commercial/Industrial 150 kVA to <5,000 kVA Secondary Distribution and Transmission (DAS-TOU)",
       "Primary Commercial/Industrial >=150 kVA Distribution and Transmission (DAS-TOUP)"
@@ -156,6 +161,10 @@
       "General Commercial",
       "Primary Power (under 500 kVA)",
       "Primary Power (500 to 1,000 kVA)",
+      "Primary Power (over 1,000 kVA)",
+      "General Commercial",
+      "Primary Power (under 500 kVA)",
+      "Primary Power (500 to 1,000 kVA)",
       "Primary Power (over 1,000 kVA)"
     ]
   },
@@ -170,6 +179,8 @@
       "residential"
     ],
     "demand_tariffs_missing_thresholds": [
+      "Large Commercial Service - Primary (Rate 30)",
+      "Large Commercial Service - Transmission (Rate 31)",
       "Large Commercial Service - Primary (Rate 30)",
       "Large Commercial Service - Transmission (Rate 31)"
     ]
@@ -194,7 +205,12 @@
       "LUBD General Service Medium",
       "LUBD General Service Large (>750 V to 30 kV)",
       "LUBD General Service Large (>30 kV to 100 kV)",
-      "LUBD General Service Large (>100 kV)"
+      "LUBD General Service Large (>100 kV)",
+      "General Service Small (Demand)",
+      "General Service Medium",
+      "General Service Large (>750 V to 30 kV)",
+      "General Service Large (>30 kV to 100 kV)",
+      "General Service Large (>100 kV)"
     ]
   },
   {
@@ -424,6 +440,18 @@
       "General Service Hydro, Federal & Territorial Government (Rate 2180)",
       "General Service Small Diesel, Federal & Territorial Government (Rate 2280)",
       "General Service Large Diesel, Federal & Territorial Government (Rate 2380)",
+      "General Service Old Crow Diesel, Federal & Territorial Government (Rate 2480)",
+      "General Service Hydro, Non-Government (Rate 2160)",
+      "General Service Small Diesel, Non-Government (Rate 2260)",
+      "General Service Large Diesel, Non-Government (Rate 2360)",
+      "General Service Old Crow Diesel, Non-Government (Rate 2460)",
+      "General Service Hydro, Municipal Government (Rate 2170)",
+      "General Service Small Diesel, Municipal Government (Rate 2270)",
+      "General Service Large Diesel, Municipal Government (Rate 2370)",
+      "General Service Old Crow Diesel, Municipal Government (Rate 2470)",
+      "General Service Hydro, Federal & Territorial Government (Rate 2180)",
+      "General Service Small Diesel, Federal & Territorial Government (Rate 2280)",
+      "General Service Large Diesel, Federal & Territorial Government (Rate 2380)",
       "General Service Old Crow Diesel, Federal & Territorial Government (Rate 2480)"
     ]
   },
@@ -437,6 +465,18 @@
     ],
     "demand_tariffs_missing_thresholds": [
       "General Service",
+      "General Service Hydro, Non-Government (Rate 2160)",
+      "General Service Small Diesel, Non-Government (Rate 2260)",
+      "General Service Large Diesel, Non-Government (Rate 2360)",
+      "General Service Old Crow Diesel, Non-Government (Rate 2460)",
+      "General Service Hydro, Municipal Government (Rate 2170)",
+      "General Service Small Diesel, Municipal Government (Rate 2270)",
+      "General Service Large Diesel, Municipal Government (Rate 2370)",
+      "General Service Old Crow Diesel, Municipal Government (Rate 2470)",
+      "General Service Hydro, Federal & Territorial Government (Rate 2180)",
+      "General Service Small Diesel, Federal & Territorial Government (Rate 2280)",
+      "General Service Large Diesel, Federal & Territorial Government (Rate 2380)",
+      "General Service Old Crow Diesel, Federal & Territorial Government (Rate 2480)",
       "General Service Hydro, Non-Government (Rate 2160)",
       "General Service Small Diesel, Non-Government (Rate 2260)",
       "General Service Large Diesel, Non-Government (Rate 2360)",
