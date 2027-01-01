@@ -4,17 +4,16 @@
   "formula": "(hourly HOEP or Ontario Price in $/MWh + that month's Class B GA in $/MWh) / 10",
   "hour_convention": "IESO hour-ending 1-24, Eastern Standard Time (UTC-05:00); no daylight-saving shift.",
   "hourly_start": "2020-01-01",
-  "hourly_end": "2026-12-24",
+  "hourly_end": "2027-01-01",
   "monthly_end": "2026-11",
-  "hourly_rows": 61200,
+  "hourly_rows": 61392,
   "historical_2020_2025_rows": 52608,
   "status_counts": {
     "missing_hourly_energy": 10464,
-    "observed": 49320,
+    "observed": 49440,
     "observed_monthly_mismatch": 720,
-    "observed_preliminary_lfda": 120,
-    "pending_class_b_ga": 216,
-    "pending_lfda_and_class_b_ga": 360
+    "pending_class_b_ga": 360,
+    "pending_lfda_and_class_b_ga": 408
   },
   "historical_status_counts": {
     "missing_hourly_energy": 5880,
@@ -62,7 +61,7 @@
     },
     {
       "file": "ontario_price_hourly.csv",
-      "sha256": "0f777385aaad2c2e9c696f557102ef607ba473dde0db47cc0c58edccc1ee4d9f",
+      "sha256": "5f36353a06fbcc408906528c21562b46cf3bb1cb3dd2641ab562a60eb8c854d3",
       "hash_basis": "lf_normalized_bytes"
     },
     {
